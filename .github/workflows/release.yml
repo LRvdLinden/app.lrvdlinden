@@ -223,10 +223,11 @@ jobs:
           guard() {  # guard <pad> <curl-opties>
             local u="$1"; shift
             local code; code=$(curl -s "$@" -o /tmp/guard.html -w '%{http_code}' "https://lrvdlinden.app/$u")
-            echo "/$u zonder login: HTTP $code"
+            echo "/$u zonder login: HTTP $code $(tr '\n' ' ' < /tmp/guard.html | grep -oiE '<title>[^<]*</title>' | head -1)"
             case "$code" in 401|403) return 0 ;; esac
+            # Botcontrole = titel "One moment, please..." en niets van de echte inhoud (beheer-pagina, PHP-code, wachtwoorden)
             if [ "$code" = "200" ] && grep -qiE "<title>[^<]*(one moment|just a moment|verif)" /tmp/guard.html \
-               && ! grep -qiE "publiceren|beheer|<\?php|PUBLISH|password|AuthUserFile" /tmp/guard.html; then
+               && ! grep -qiE "LRvdLinden Beheer|id=\"editor\"|mergeDraft|<\?php|PUBLISH_|AuthUserFile|\\\$apr1\\\$|\\\$2y\\\$" /tmp/guard.html; then
               echo "::warning::/$u: de hosting toont een botcontrole aan GitHub, login kon niet worden gecontroleerd."
               return 0
             fi
