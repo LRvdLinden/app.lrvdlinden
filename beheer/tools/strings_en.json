@@ -1565,5 +1565,16 @@
   "Twee aparte postvakken: Support (support@pasr.nl, gebruikers, Team Pasr) en Ondernemers (zakelijk@pasr.nl, Pasr Zakelijk), elk met eigen Inbox, Verzonden, Nieuwe mail en Nieuwsbrief en een eigen teller; de merkkeuze is vervallen, het postvak bepaalt het merk": "Two separate inboxes: Support (support@pasr.nl, users, Team Pasr) and Businesses (zakelijk@pasr.nl, Pasr Zakelijk), each with its own Inbox, Sent, New mail and Newsletter and its own counter; the brand choice is gone, the inbox decides the brand",
   "Ook op het web: beheer.pasr.nl met dezelfde zijbalk en indeling": "Also on the web: beheer.pasr.nl with the same sidebar and layout",
   "Pasr: namens een ondernemer werken": "Pasr: work on behalf of a business",
-  "Ondernemers › zaak › Open als ondernemer: opent het Pasr Zakelijk-dashboard van de zaak namens de eigenaar (eenmalige sleutel, geen wachtwoord), in een eigen tabblad met een balk Je werkt namens; stoppen wist de sessie en het staat in het logboek van de zaak. Ook op het web: beheer.pasr.nl": "Businesses › business › Open as business owner: opens the business's Pasr Zakelijk dashboard on behalf of the owner (one-time key, no password), in its own tab with a Working on behalf of bar; stopping clears the session and it is logged on the business. Also on the web: beheer.pasr.nl"
+  "Ondernemers › zaak › Open als ondernemer: opent het Pasr Zakelijk-dashboard van de zaak namens de eigenaar (eenmalige sleutel, geen wachtwoord), in een eigen tabblad met een balk Je werkt namens; stoppen wist de sessie en het staat in het logboek van de zaak. Ook op het web: beheer.pasr.nl": "Businesses › business › Open as business owner: opens the business's Pasr Zakelijk dashboard on behalf of the owner (one-time key, no password), in its own tab with a Working on behalf of bar; stopping clears the session and it is logged on the business. Also on the web: beheer.pasr.nl",
+  "Bingr: Geen plan en Gratis apart": "Bingr: No plan and Free separately",
+  "Gebruikers: een account dat een plan nodig heeft maar niets heeft (geen proef, Lifetime of abonnement) staat nu als Geen plan (oranje, betaalmuur); Gratis is alleen nog een oud account met gratis toegang, met de einddatum erbij": "Users: an account that needs a plan but has nothing (no trial, Lifetime or subscription) now shows as No plan (orange, paywall); Free is now only an old account that still has free access, with the end date",
+  "Filter en tegels Geen plan en Gratis apart; het oude filter Gratis heet nu Zonder Lifetime. Ook op het web: beheer.bingr.online": "Separate filter and tiles for No plan and Free; the old Free filter is now called Without Lifetime. Also on the web: beheer.bingr.online",
+  "Geen plan": "No plan",
+  "Gratis (oud account)": "Free (old account)",
+  "Zonder Lifetime": "Without Lifetime",
+  "Heeft een plan nodig maar geen Lifetime of abonnement: ziet de betaalmuur, geen toegang": "Needs a plan but has no Lifetime or subscription: sees the paywall, no access",
+  "Oud account met nog gratis toegang": "Old account that still has free access",
+  "oud account, nog gratis": "old account, still free",
+  "betaalmuur, geen toegang": "paywall, no access",
+  "Geen accounts zonder Lifetime gevonden.": "No accounts without Lifetime found."
 }

@@ -5058,6 +5058,22 @@
         }
       }
     },
+    "Bingr: Geen plan en Gratis apart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: No plan and Free separately"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: Geen plan en Gratis apart"
+          }
+        }
+      }
+    },
     "Bingr: Lifetime-only": {
       "localizations": {
         "en": {
@@ -8578,6 +8594,22 @@
         }
       }
     },
+    "Filter en tegels Geen plan en Gratis apart; het oude filter Gratis heet nu Zonder Lifetime. Ook op het web: beheer.bingr.online": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Separate filter and tiles for No plan and Free; the old Free filter is now called Without Lifetime. Also on the web: beheer.bingr.online"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter en tegels Geen plan en Gratis apart; het oude filter Gratis heet nu Zonder Lifetime. Ook op het web: beheer.bingr.online"
+          }
+        }
+      }
+    },
     "Filter op abonnement": {
       "localizations": {
         "en": {
@@ -8834,6 +8866,22 @@
         }
       }
     },
+    "Gebruikers: een account dat een plan nodig heeft maar niets heeft (geen proef, Lifetime of abonnement) staat nu als Geen plan (oranje, betaalmuur); Gratis is alleen nog een oud account met gratis toegang, met de einddatum erbij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Users: an account that needs a plan but has nothing (no trial, Lifetime or subscription) now shows as No plan (orange, paywall); Free is now only an old account that still has free access, with the end date"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruikers: een account dat een plan nodig heeft maar niets heeft (geen proef, Lifetime of abonnement) staat nu als Geen plan (oranje, betaalmuur); Gratis is alleen nog een oud account met gratis toegang, met de einddatum erbij"
+          }
+        }
+      }
+    },
     "Gebruikers: filter Abonnement op die soorten (ook alle Premium-abonnementen samen) met aantallen": {
       "localizations": {
         "en": {
@@ -9086,6 +9134,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen accounts met een sandbox-aankoop."
+          }
+        }
+      }
+    },
+    "Geen accounts zonder Lifetime gevonden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No accounts without Lifetime found."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen accounts zonder Lifetime gevonden."
           }
         }
       }
@@ -9406,6 +9470,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen openstaande mails."
+          }
+        }
+      }
+    },
+    "Geen plan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plan"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen plan"
           }
         }
       }
@@ -10050,6 +10130,22 @@
         }
       }
     },
+    "Gratis (oud account)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free (old account)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gratis (oud account)"
+          }
+        }
+      }
+    },
     "Groep": {
       "localizations": {
         "en": {
@@ -10254,6 +10350,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heeft een kaart van"
+          }
+        }
+      }
+    },
+    "Heeft een plan nodig maar geen Lifetime of abonnement: ziet de betaalmuur, geen toegang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs a plan but has no Lifetime or subscription: sees the paywall, no access"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heeft een plan nodig maar geen Lifetime of abonnement: ziet de betaalmuur, geen toegang"
           }
         }
       }
@@ -17938,6 +18050,22 @@
         }
       }
     },
+    "Oud account met nog gratis toegang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Old account that still has free access"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oud account met nog gratis toegang"
+          }
+        }
+      }
+    },
     "Over ons": {
       "localizations": {
         "en": {
@@ -24354,6 +24482,22 @@
         }
       }
     },
+    "Zonder Lifetime": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without Lifetime"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonder Lifetime"
+          }
+        }
+      }
+    },
     "Zonder eigenaar: jij beheert deze zaak. Maak nu de stempelkaart.": {
       "localizations": {
         "en": {
@@ -24510,6 +24654,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "beta"
+          }
+        }
+      }
+    },
+    "betaalmuur, geen toegang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "paywall, no access"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "betaalmuur, geen toegang"
           }
         }
       }
@@ -24926,6 +25086,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "online"
+          }
+        }
+      }
+    },
+    "oud account, nog gratis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "old account, still free"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oud account, nog gratis"
           }
         }
       }
