@@ -233,7 +233,7 @@
             "featured": true,
             "chart": {
                 "nl": {
-                    "rank": 163,
+                    "rank": 185,
                     "genre": "Nieuws"
                 }
             }
@@ -1623,7 +1623,9 @@
                     "rank": 1,
                     "genre": "Nieuws"
                 }
-            }
+            },
+            "rating": 5.0,
+            "reviews": 1
         },
         {
             "id": "app-lrvdlinden-pasr-zakelijk",
