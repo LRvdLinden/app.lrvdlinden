@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: Zonder plan") {
+                    Label("Nieuw onderdeel Zonder plan (Instellingen van Bingr): aantallen per stap (wacht op mail 1, mail 1 en 2 verstuurd, verwijderklaar, verwijderd) en de recente verzendingen, alleen stage en tijd", systemImage: "clock.badge.exclamationmark")
+                    Label("Schakelaar Verwijderen na 48 uur: standaard uit (dry-run), met bevestiging bij aanzetten omdat het onomkeerbaar is; elke wijziging komt in het logboek. Ook op het web: beheer.bingr.online, tab Zonder plan", systemImage: "switch.2")
+                }
                 Section("Bingr: Geen plan en Gratis apart") {
                     Label("Gebruikers: een account dat een plan nodig heeft maar niets heeft (geen proef, Lifetime of abonnement) staat nu als Geen plan (oranje, betaalmuur); Gratis is alleen nog een oud account met gratis toegang, met de einddatum erbij", systemImage: "exclamationmark.circle")
                     Label("Filter en tegels Geen plan en Gratis apart; het oude filter Gratis heet nu Zonder Lifetime. Ook op het web: beheer.bingr.online", systemImage: "safari")

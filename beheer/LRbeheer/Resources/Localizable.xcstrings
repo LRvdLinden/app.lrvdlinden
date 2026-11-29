@@ -1778,6 +1778,22 @@
         }
       }
     },
+    "Aantallen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aantallen"
+          }
+        }
+      }
+    },
     "Aantallen (droog)": {
       "localizations": {
         "en": {
@@ -1822,6 +1838,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aanvragen komen uit de app (alleen met een account). Publiceer je een winkel, dan staat hij meteen in Pasr en krijgen de aanvragers een pushmelding."
+          }
+        }
+      }
+    },
+    "Aanzetten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aanzetten"
           }
         }
       }
@@ -1890,6 +1922,22 @@
         }
       }
     },
+    "Account verwijderd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account deleted"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account verwijderd"
+          }
+        }
+      }
+    },
     "Accounts": {
       "localizations": {
         "en": {
@@ -1950,6 +1998,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accounts per platform: aangemaakt op iOS, Android of het web"
+          }
+        }
+      }
+    },
+    "Accounts zonder plan worden na 48 uur echt verwijderd. Dat kan niet ongedaan worden gemaakt. Het geldt ook voor accounts die nu al verwijderklaar zijn. Controleer eerst het aantal Verwijderklaar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accounts without a plan are really deleted after 48 hours. This cannot be undone. It also applies to accounts that are already ready for deletion. Check the Ready for deletion count first."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accounts zonder plan worden na 48 uur echt verwijderd. Dat kan niet ongedaan worden gemaakt. Het geldt ook voor accounts die nu al verwijderklaar zijn. Controleer eerst het aantal Verwijderklaar."
+          }
+        }
+      }
+    },
+    "Accounts zonder plan: mail 1 na 24 uur, mail 2 na 40 uur, verwijderen na 48 uur. Aantallen, de schakelaar Verwijderen na 48 uur (standaard uit) en de recente verzendingen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accounts without a plan: mail 1 after 24 hours, mail 2 after 40 hours, deletion after 48 hours. Counts, the Delete after 48 hours switch (off by default) and the recent sends."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accounts zonder plan: mail 1 na 24 uur, mail 2 na 40 uur, verwijderen na 48 uur. Aantallen, de schakelaar Verwijderen na 48 uur (standaard uit) en de recente verzendingen."
           }
         }
       }
@@ -5118,6 +5198,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bingr: Verzonden mails"
+          }
+        }
+      }
+    },
+    "Bingr: Zonder plan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: No plan"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: Zonder plan"
           }
         }
       }
@@ -12754,6 +12850,22 @@
         }
       }
     },
+    "Laatste verzendingen en verwijderingen, alleen stage en tijd (geen adressen of accounts).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest sends and deletions, stage and time only (no addresses or accounts)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste verzendingen en verwijderingen, alleen stage en tijd (geen adressen of accounts)."
+          }
+        }
+      }
+    },
     "Label": {
       "localizations": {
         "en": {
@@ -13630,6 +13742,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mail"
+          }
+        }
+      }
+    },
+    "Mail 1 verstuurd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail 1 sent"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail 1 verstuurd"
+          }
+        }
+      }
+    },
+    "Mail 2 verstuurd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail 2 sent"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail 2 verstuurd"
           }
         }
       }
@@ -15058,6 +15202,22 @@
         }
       }
     },
+    "Nieuw onderdeel Zonder plan (Instellingen van Bingr): aantallen per stap (wacht op mail 1, mail 1 en 2 verstuurd, verwijderklaar, verwijderd) en de recente verzendingen, alleen stage en tijd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New section No plan (Bingr settings): counts per step (waiting for mail 1, mail 1 and 2 sent, ready for deletion, deleted) and the recent sends, stage and time only"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw onderdeel Zonder plan (Instellingen van Bingr): aantallen per stap (wacht op mail 1, mail 1 en 2 verstuurd, verwijderklaar, verwijderd) en de recente verzendingen, alleen stage en tijd"
+          }
+        }
+      }
+    },
     "Nieuw ontwerp, nog niet opgeslagen": {
       "localizations": {
         "en": {
@@ -16142,6 +16302,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog geen verkopen in de afgelopen 30 dagen."
+          }
+        }
+      }
+    },
+    "Nog geen verzendingen of verwijderingen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sends or deletions yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen verzendingen of verwijderingen."
           }
         }
       }
@@ -19378,6 +19554,22 @@
         }
       }
     },
+    "Recent": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent"
+          }
+        }
+      }
+    },
     "Reeksen Website en Apple in de grafiek en de knop Apple-omzet bijwerken": {
       "localizations": {
         "en": {
@@ -19678,6 +19870,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sandbox (testaankopen)"
+          }
+        }
+      }
+    },
+    "Schakelaar Verwijderen na 48 uur: standaard uit (dry-run), met bevestiging bij aanzetten omdat het onomkeerbaar is; elke wijziging komt in het logboek. Ook op het web: beheer.bingr.online, tab Zonder plan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch Delete after 48 hours: off by default (dry run), with a confirmation when turned on because it cannot be undone; every change is logged. Also on the web: beheer.bingr.online, tab No plan"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schakelaar Verwijderen na 48 uur: standaard uit (dry-run), met bevestiging bij aanzetten omdat het onomkeerbaar is; elke wijziging komt in het logboek. Ook op het web: beheer.bingr.online, tab Zonder plan"
           }
         }
       }
@@ -20014,6 +20222,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Standaard"
+          }
+        }
+      }
+    },
+    "Standaard uit. Aan = accounts zonder plan worden na 48 uur echt en onomkeerbaar verwijderd. Uit = alleen de mails (dry-run). Elke wijziging komt in het logboek.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off by default. On = accounts without a plan are really and irreversibly deleted after 48 hours. Off = mails only (dry run). Every change is logged."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standaard uit. Aan = accounts zonder plan worden na 48 uur echt en onomkeerbaar verwijderd. Uit = alleen de mails (dry-run). Elke wijziging komt in het logboek."
           }
         }
       }
@@ -22802,6 +23026,22 @@
         }
       }
     },
+    "Verwijderd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderd"
+          }
+        }
+      }
+    },
     "Verwijderen": {
       "localizations": {
         "en": {
@@ -22814,6 +23054,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verwijderen"
+          }
+        }
+      }
+    },
+    "Verwijderen aan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletion on"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderen aan"
           }
         }
       }
@@ -22834,6 +23090,54 @@
         }
       }
     },
+    "Verwijderen na 48 uur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete after 48 hours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderen na 48 uur"
+          }
+        }
+      }
+    },
+    "Verwijderen na 48 uur aanzetten?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on deletion after 48 hours?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderen na 48 uur aanzetten?"
+          }
+        }
+      }
+    },
+    "Verwijderen uit (dry-run)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletion off (dry run)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderen uit (dry-run)"
+          }
+        }
+      }
+    },
     "Verwijderen…": {
       "localizations": {
         "en": {
@@ -22846,6 +23150,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verwijderen…"
+          }
+        }
+      }
+    },
+    "Verwijderklaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for deletion"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderklaar"
           }
         }
       }
@@ -23470,6 +23790,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wacht op goedkeuring"
+          }
+        }
+      }
+    },
+    "Wacht op mail 1": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for mail 1"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wacht op mail 1"
           }
         }
       }
@@ -24510,6 +24846,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zonder eigenaar: jij beheert deze zaak. Maak nu de stempelkaart."
+          }
+        }
+      }
+    },
+    "Zonder plan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No plan"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonder plan"
           }
         }
       }
