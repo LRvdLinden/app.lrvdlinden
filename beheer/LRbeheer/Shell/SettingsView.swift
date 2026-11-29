@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: App-update") {
+                    Label("Nieuw onderdeel App-update (Instellingen van Bingr): verplichte update per groep Apple en Android met een schakelaar, een minimum build (knop Nieuwste) en een optionele link; aanzetten vraagt een bevestiging", systemImage: "arrow.down.app")
+                    Label("Pushmelding naar oude builds met een link naar de App Store of de APK, voor apps zonder de popup. Ook op het web: beheer.bingr.online, tab App-update", systemImage: "bell.badge")
+                }
                 Section("Bingr: Zonder plan") {
                     Label("Nieuw onderdeel Zonder plan (Instellingen van Bingr): aantallen per stap (wacht op mail 1, mail 1 en 2 verstuurd, verwijderklaar, verwijderd) en de recente verzendingen, alleen stage en tijd", systemImage: "clock.badge.exclamationmark")
                     Label("Schakelaar Verwijderen na 48 uur: standaard uit (dry-run), met bevestiging bij aanzetten omdat het onomkeerbaar is; elke wijziging komt in het logboek. Ook op het web: beheer.bingr.online, tab Zonder plan", systemImage: "switch.2")

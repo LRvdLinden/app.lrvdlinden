@@ -450,6 +450,38 @@
         }
       }
     },
+    "%@: verplichte update staat AAN.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: forced update is ON."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: verplichte update staat AAN."
+          }
+        }
+      }
+    },
+    "%@: verplichte update staat uit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: forced update is off."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@: verplichte update staat uit."
+          }
+        }
+      }
+    },
     "%lld aangenomen": {
       "localizations": {
         "en": {
@@ -782,6 +814,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld teksten vertaald. Controleer ze en publiceer."
+          }
+        }
+      }
+    },
+    "%lld toestellen met build lager dan %@ krijgen een pushmelding met een link naar de update. Dit kan niet ongedaan worden gemaakt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld devices with a build lower than %@ will get a push notification with a link to the update. This cannot be undone."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld toestellen met build lager dan %@ krijgen een pushmelding met een link naar de update. Dit kan niet ongedaan worden gemaakt."
+          }
+        }
+      }
+    },
+    "%lld toestellen met build lager dan %lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld devices with a build lower than %lld."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld toestellen met build lager dan %lld."
           }
         }
       }
@@ -2562,6 +2626,22 @@
         }
       }
     },
+    "Alle %@-apps met build lager dan %lld (met de popup erin: build 201 of nieuwer) krijgen een blokkerende popup met een knop naar de update.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All %@ apps with a build lower than %lld (with the popup in them: build 201 or newer) get a blocking popup with a button to the update."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle %@-apps met build lager dan %lld (met de popup erin: build 201 of nieuwer) krijgen een blokkerende popup met een knop naar de update."
+          }
+        }
+      }
+    },
     "Alle abonnementen": {
       "localizations": {
         "en": {
@@ -3582,6 +3662,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "App toevoegen"
+          }
+        }
+      }
+    },
+    "App-update": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App update"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-update"
           }
         }
       }
@@ -5106,6 +5202,22 @@
         }
       }
     },
+    "Bingr: App-update": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: App update"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: App-update"
+          }
+        }
+      }
+    },
     "Bingr: Betalingen controleren": {
       "localizations": {
         "en": {
@@ -5454,6 +5566,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Buildnummer"
+          }
+        }
+      }
+    },
+    "Builds ouder dan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds older than"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds ouder dan"
+          }
+        }
+      }
+    },
+    "Builds van vóór de popup kunnen niets tonen. Wel te bereiken met een pushmelding, alleen naar toestellen die pushmeldingen hebben toegestaan (niet Apple TV en Android TV).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds from before the popup cannot show anything. They can be reached with a push notification, only on devices that allowed notifications (not Apple TV and Android TV)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds van vóór de popup kunnen niets tonen. Wel te bereiken met een pushmelding, alleen naar toestellen die pushmeldingen hebben toegestaan (niet Apple TV en Android TV)."
           }
         }
       }
@@ -9650,6 +9794,22 @@
         }
       }
     },
+    "Geen toestellen om te bereiken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No devices to reach."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen toestellen om te bereiken."
+          }
+        }
+      }
+    },
     "Geen verbinding met de server.": {
       "localizations": {
         "en": {
@@ -13058,6 +13218,22 @@
         }
       }
     },
+    "Let op: %lld is nieuwer dan de nieuwste bekende build; gebruikers kunnen dan mogelijk nog niet bijwerken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note: %lld is newer than the latest known build; users may not be able to update yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let op: %lld is nieuwer dan de nieuwste bekende build; gebruikers kunnen dan mogelijk nog niet bijwerken."
+          }
+        }
+      }
+    },
     "Licht": {
       "localizations": {
         "en": {
@@ -13278,6 +13454,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Link (optioneel, alleen https): een tik op de melding opent de link; voorbeeld met de link eronder en de link in de geschiedenis"
+          }
+        }
+      }
+    },
+    "Link (optioneel, https)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link (optional, https)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link (optioneel, https)"
           }
         }
       }
@@ -14498,6 +14690,22 @@
         }
       }
     },
+    "Minimum build": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum build"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum build"
+          }
+        }
+      }
+    },
     "Misgelopen betalingen": {
       "localizations": {
         "en": {
@@ -15102,6 +15310,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuw deze week"
+          }
+        }
+      }
+    },
+    "Nieuw onderdeel App-update (Instellingen van Bingr): verplichte update per groep Apple en Android met een schakelaar, een minimum build (knop Nieuwste) en een optionele link; aanzetten vraagt een bevestiging": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New section App update (Bingr settings): forced update per group, Apple and Android, with a switch, a minimum build (Latest button) and an optional link; turning it on asks for confirmation"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw onderdeel App-update (Instellingen van Bingr): verplichte update per groep Apple en Android met een schakelaar, een minimum build (knop Nieuwste) en een optionele link; aanzetten vraagt een bevestiging"
           }
         }
       }
@@ -15986,6 +16210,38 @@
         }
       }
     },
+    "Nieuwste bekende build: %lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest known build: %lld."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwste bekende build: %lld."
+          }
+        }
+      }
+    },
+    "Nieuwste build onbekend: vul de versies in bij Downloads.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest build unknown: fill in the versions under Downloads."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwste build onbekend: vul de versies in bij Downloads."
+          }
+        }
+      }
+    },
     "Nog geen apparaten met meldingen.": {
       "localizations": {
         "en": {
@@ -16382,6 +16638,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog niet aan een account gekoppeld (7 dagen)"
+          }
+        }
+      }
+    },
+    "Nog niet te tellen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot be counted yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niet te tellen."
           }
         }
       }
@@ -17134,6 +17406,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ongeldig:"
+          }
+        }
+      }
+    },
+    "Ongeldige invoer: controleer het minimum en de https-link.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid input: check the minimum and the https link."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongeldige invoer: controleer het minimum en de https-link."
           }
         }
       }
@@ -18238,6 +18526,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Oud account met nog gratis toegang"
+          }
+        }
+      }
+    },
+    "Oude builds (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Old builds (%@)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oude builds (%@)"
           }
         }
       }
@@ -19426,6 +19730,22 @@
         }
       }
     },
+    "Pushmelding naar oude builds met een link naar de App Store of de APK, voor apps zonder de popup. Ook op het web: beheer.bingr.online, tab App-update": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push notification to old builds with a link to the App Store or the APK, for apps without the popup. Also on the web: beheer.bingr.online, tab App update"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pushmelding naar oude builds met een link naar de App Store of de APK, voor apps zonder de popup. Ook op het web: beheer.bingr.online, tab App-update"
+          }
+        }
+      }
+    },
     "Pushmelding sturen": {
       "localizations": {
         "en": {
@@ -19438,6 +19758,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pushmelding sturen"
+          }
+        }
+      }
+    },
+    "Pushmelding versturen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send push notification?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pushmelding versturen?"
+          }
+        }
+      }
+    },
+    "Pushmelding voor oude builds verstuurd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push notification for old builds sent."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pushmelding voor oude builds verstuurd."
           }
         }
       }
@@ -20642,6 +20994,22 @@
         }
       }
     },
+    "Stuur bericht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send message"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stuur bericht"
+          }
+        }
+      }
+    },
     "Stuur dat toestel meteen een testmelding": {
       "localizations": {
         "en": {
@@ -20946,6 +21314,22 @@
         }
       }
     },
+    "Tel toestellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Count devices"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tel toestellen"
+          }
+        }
+      }
+    },
     "Telefoon": {
       "localizations": {
         "en": {
@@ -20958,6 +21342,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Telefoon"
+          }
+        }
+      }
+    },
+    "Telefoons, tablets en Android TV. De knop in de popup opent de APK-download.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phones, tablets and Android TV. The button in the popup opens the APK download."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefoons, tablets en Android TV. De knop in de popup opent de APK-download."
           }
         }
       }
@@ -21922,6 +22322,22 @@
         }
       }
     },
+    "Uit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit"
+          }
+        }
+      }
+    },
     "Uit de dagelijkse verkoopoverzichten van App Store Connect; die komen een dag later binnen.": {
       "localizations": {
         "en": {
@@ -22706,6 +23122,70 @@
         }
       }
     },
+    "Verplicht aan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required on"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verplicht aan"
+          }
+        }
+      }
+    },
+    "Verplichte update": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forced update"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verplichte update"
+          }
+        }
+      }
+    },
+    "Verplichte update aanzetten?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on forced update?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verplichte update aanzetten?"
+          }
+        }
+      }
+    },
+    "Verplichte update: apps met een lagere build dan het minimum krijgen een blokkerende popup. Per groep Apple en Android aan te zetten; werkt alleen in builds met de popup (201 en nieuwer). Oude builds bereik je met een pushmelding.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forced update: apps with a build lower than the minimum get a blocking popup. Can be turned on per group, Apple and Android; only works in builds that contain the popup (201 and newer). Reach old builds with a push notification."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verplichte update: apps met een lagere build dan het minimum krijgen een blokkerende popup. Per groep Apple en Android aan te zetten; werkt alleen in builds met de popup (201 en nieuwer). Oude builds bereik je met een pushmelding."
+          }
+        }
+      }
+    },
     "Versie": {
       "localizations": {
         "en": {
@@ -22862,6 +23342,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verstuurd naar %lld iPhones en iPads; Android haalt het meestal binnen een kwartier op."
+          }
+        }
+      }
+    },
+    "Verstuurd naar %lld toestellen. Voortgang bij Berichten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to %lld devices. Progress under Messages."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuurd naar %lld toestellen. Voortgang bij Berichten."
           }
         }
       }
@@ -24210,6 +24706,22 @@
         }
       }
     },
+    "Wie een oudere build heeft dan het minimum, krijgt een blokkerende popup met een knop naar de App Store (Apple) of de APK (Android). Web en Windows krijgen hem niet. Dit werkt alleen in builds die de popup bevatten (build 201 en nieuwer); oudere builds zien niets.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anyone with a build older than the minimum gets a blocking popup with a button to the App Store (Apple) or the APK (Android). Web and Windows do not get it. This only works in builds that contain the popup (build 201 and newer); older builds see nothing."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie een oudere build heeft dan het minimum, krijgt een blokkerende popup met een knop naar de App Store (Apple) of de APK (Android). Web en Windows krijgen hem niet. Dit werkt alleen in builds die de popup bevatten (build 201 en nieuwer); oudere builds zien niets."
+          }
+        }
+      }
+    },
     "Wijzigingen weggegooid": {
       "localizations": {
         "en": {
@@ -25294,6 +25806,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone en iPad krijgen direct een pushmelding. Android haalt nieuwe berichten zelf op, meestal binnen een kwartier. Gebruik berichten alleen voor wat er echt toe doet, zoals een oproep om je pakket na te lopen."
+          }
+        }
+      }
+    },
+    "iPhone, iPad, Apple TV en Mac. De knop in de popup opent de App Store.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone, iPad, Apple TV and Mac. The button in the popup opens the App Store."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone, iPad, Apple TV en Mac. De knop in de popup opent de App Store."
           }
         }
       }
