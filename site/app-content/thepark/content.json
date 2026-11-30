@@ -1,14 +1,56 @@
 {
  "slug": "thepark",
  "id": "thepark",
- "shots": {},
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1170
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1170
+   }
+  ]
+ },
  "text": {},
  "og": {
   "nl": "og-nl.jpg",
   "en": "og-en.jpg"
  },
  "sources": {
+  "shot-nl-01.webp": "c9e51f5cfa69002fc18f17c3ac421c4962571afa",
+  "shot-nl-02.webp": "18859e6debf9eedcc32fd4b3da51a31f95f9f71f",
+  "shot-nl-03.webp": "61d403258ee0f134681572392fea23b95dfe4bc0",
+  "shot-en-01.webp": "c9e51f5cfa69002fc18f17c3ac421c4962571afa",
+  "shot-en-02.webp": "18859e6debf9eedcc32fd4b3da51a31f95f9f71f",
+  "shot-en-03.webp": "61d403258ee0f134681572392fea23b95dfe4bc0",
   "og-nl.jpg": "gen:35cfd133790e9b7ae980d2d4e05905c8cb7bf320",
   "og-en.jpg": "gen:4d392c93a3d7a6e57bdb609e40f6da466c7eb71b"
- }
+ },
+ "shotsFrom": "appstore"
 }

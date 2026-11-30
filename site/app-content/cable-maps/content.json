@@ -1,14 +1,44 @@
 {
  "slug": "cable-maps",
  "id": "cablemaps",
- "shots": {},
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 960
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 960
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 960
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 960
+   }
+  ]
+ },
  "text": {},
  "og": {
   "nl": "og-nl.jpg",
   "en": "og-en.jpg"
  },
  "sources": {
+  "shot-nl-01.webp": "d7fcf73a302ef9c77124f9dde533b110868e3849",
+  "shot-nl-02.webp": "f6bec5bc19cab5b684965c9882b77738b257f5d8",
+  "shot-en-01.webp": "d7fcf73a302ef9c77124f9dde533b110868e3849",
+  "shot-en-02.webp": "f6bec5bc19cab5b684965c9882b77738b257f5d8",
   "og-nl.jpg": "gen:f91dce1b012d48fb88370425b1979cad724df527",
   "og-en.jpg": "gen:ae548ad5e2a5dfdcf0c3b84585c24ebe149c854e"
- }
+ },
+ "shotsFrom": "appstore"
 }

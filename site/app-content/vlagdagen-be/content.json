@@ -1,14 +1,68 @@
 {
  "slug": "vlagdagen-be",
  "id": "vlagdagen-be",
- "shots": {},
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-nl-04.webp",
+    "w": 540,
+    "h": 1170
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1170
+   }
+  ]
+ },
  "text": {},
  "og": {
   "nl": "og-nl.jpg",
   "en": "og-en.jpg"
  },
  "sources": {
+  "shot-nl-01.webp": "86a3806899e3b1543801aa5a01017a481f132e27",
+  "shot-nl-02.webp": "66e1774f0db728e831326f999e339d9f03f4d85d",
+  "shot-nl-03.webp": "13759962f928e299a3e91d9fc4e4b4922267ff30",
+  "shot-nl-04.webp": "5170d6dc28ca6d3c5a8b04a5a696b763b809511e",
+  "shot-en-01.webp": "86a3806899e3b1543801aa5a01017a481f132e27",
+  "shot-en-02.webp": "66e1774f0db728e831326f999e339d9f03f4d85d",
+  "shot-en-03.webp": "13759962f928e299a3e91d9fc4e4b4922267ff30",
+  "shot-en-04.webp": "5170d6dc28ca6d3c5a8b04a5a696b763b809511e",
   "og-nl.jpg": "gen:4099a5176588e5eef444b0f1f87e35d3e174d1eb",
   "og-en.jpg": "gen:7e7ad1ea5113324d1eb1c7a5b2084e6003418640"
- }
+ },
+ "shotsFrom": "appstore"
 }

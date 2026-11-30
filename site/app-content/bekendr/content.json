@@ -33,6 +33,38 @@
     "w": 540,
     "h": 1174
    }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-06.webp",
+    "w": 540,
+    "h": 1174
+   }
   ]
  },
  "text": {
@@ -52,12 +84,18 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "shot-nl-01.webp": "40813a94c036cf6fb1711df1209e097019a6f3d5",
-  "shot-nl-02.webp": "7b167be45f3f50f3560cf35243c2deef236a059f",
-  "shot-nl-03.webp": "dfefe3e78235c07e52434b833cf96d3f47fadd5a",
-  "shot-nl-04.webp": "3b340e4c0ae86b5429055ff64de151d9e291f980",
-  "shot-nl-05.webp": "2420d64a4aae58f2f0fb3d4d4f813b2e3d160198",
-  "shot-nl-06.webp": "3a0dd70f02daee4193b9820887803c4e4c69fc0c",
+  "shot-nl-01.webp": "9e2e382cbdde5214acb8a77a1c501595a5dd9472",
+  "shot-nl-02.webp": "7edcaf265c9eb8c3d9ab502a4a3e6e22ffc0c076",
+  "shot-nl-03.webp": "2f3d7583668ccfb861e8952872ba66830b28f960",
+  "shot-nl-04.webp": "e0c99a2987c1a3ef6fc52ecb8cfa8c2f13b25ce6",
+  "shot-nl-05.webp": "39f2a61a82aa5baced3a0d7d9fb773d796d9d65d",
+  "shot-nl-06.webp": "235cdbbee4db3f466ff8442d4027b0c93998869f",
+  "shot-en-01.webp": "9e2e382cbdde5214acb8a77a1c501595a5dd9472",
+  "shot-en-02.webp": "7edcaf265c9eb8c3d9ab502a4a3e6e22ffc0c076",
+  "shot-en-03.webp": "2f3d7583668ccfb861e8952872ba66830b28f960",
+  "shot-en-04.webp": "e0c99a2987c1a3ef6fc52ecb8cfa8c2f13b25ce6",
+  "shot-en-05.webp": "39f2a61a82aa5baced3a0d7d9fb773d796d9d65d",
+  "shot-en-06.webp": "235cdbbee4db3f466ff8442d4027b0c93998869f",
   "text-nl-description": "9073615996af9785ef265f8353b254e266269e58",
   "text-nl-promotional_text": "014c99f2984b441e648c1657061bf0680bf186c7",
   "text-nl-subtitle": "5361d82db0d8319269b4b4c1c82e1eee5141a8c9",
@@ -70,6 +108,7 @@
  },
  "folder": "Bekendr",
  "source": "Bekendr/AppStore/2026-11-09",
+ "shotsFrom": "appstore",
  "promo": {
   "nl": "promo-nl.webp"
  }

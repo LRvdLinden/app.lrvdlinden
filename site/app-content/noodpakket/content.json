@@ -74,16 +74,16 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "shot-nl-01.webp": "c4d2346fe69fe78285f1d83da73e5efd29b232e4",
-  "shot-nl-02.webp": "0ea8a812d8fe65ebc2af58ce929cc13065a2bf26",
-  "shot-nl-03.webp": "b4616c2a540d0d919764f07fd4d665c18294837f",
-  "shot-nl-04.webp": "7eb14bdfaf1684e86554d72dbf7a89f899e135d4",
-  "shot-nl-05.webp": "34b0b3c70b7b94b0fb100a381eb306717d0c1740",
-  "shot-en-01.webp": "62a03b88b8c1eb334c92da40876821c5b4b430a3",
-  "shot-en-02.webp": "fe25d2e2c38479daa84fe4d1d7b724913df6bd27",
-  "shot-en-03.webp": "517138ffb3b831024ee607368ebf6c8454c71d4d",
-  "shot-en-04.webp": "10cc16e87c33995c38039d11a2866f52a474db4e",
-  "shot-en-05.webp": "163b3c7ee7988bfa5c25ec4a068b73ef731a3c6c",
+  "shot-nl-01.webp": "b6268c22e5877dc647ba81fa70cc3602aea36812",
+  "shot-nl-02.webp": "0290c05aa7a57864098a866c84edddd570df968a",
+  "shot-nl-03.webp": "f3874179d8a0eeeaa43e1a5ddf7db3a43e062c21",
+  "shot-nl-04.webp": "b19322f3df3d719822181666d053b322b56aa547",
+  "shot-nl-05.webp": "2f9c7fcd4e64395ffc402044d33387c09dd627cb",
+  "shot-en-01.webp": "b6268c22e5877dc647ba81fa70cc3602aea36812",
+  "shot-en-02.webp": "0290c05aa7a57864098a866c84edddd570df968a",
+  "shot-en-03.webp": "f3874179d8a0eeeaa43e1a5ddf7db3a43e062c21",
+  "shot-en-04.webp": "b19322f3df3d719822181666d053b322b56aa547",
+  "shot-en-05.webp": "2f9c7fcd4e64395ffc402044d33387c09dd627cb",
   "text-nl-description": "d7040b2aad20ee938b3c84394822d1b006a246cd",
   "text-nl-promotional_text": "0fdd58e3ab5220309ca9ba6c33170e73e81952a7",
   "text-nl-subtitle": "7519539bc086bd205813d270b65778f770273625",
@@ -96,6 +96,7 @@
  },
  "folder": "Noodpakket",
  "source": "Noodpakket/AppStore/2026-11-12",
+ "shotsFrom": "appstore",
  "promo": {
   "nl": "promo-nl.webp"
  }

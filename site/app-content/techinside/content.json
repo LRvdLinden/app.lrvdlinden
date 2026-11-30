@@ -1,14 +1,56 @@
 {
  "slug": "techinside",
  "id": "techinside",
- "shots": {},
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1170
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1170
+   }
+  ]
+ },
  "text": {},
  "og": {
   "nl": "og-nl.jpg",
   "en": "og-en.jpg"
  },
  "sources": {
+  "shot-nl-01.webp": "f45648315ee3ae79c93d90b0d9a1ec22edc1106e",
+  "shot-nl-02.webp": "22741b04d5bd8e6d07659cfdcdf30cf0b85da930",
+  "shot-nl-03.webp": "e01eecc5c157e3e440ea55c5f5f484335d44f4e6",
+  "shot-en-01.webp": "f45648315ee3ae79c93d90b0d9a1ec22edc1106e",
+  "shot-en-02.webp": "22741b04d5bd8e6d07659cfdcdf30cf0b85da930",
+  "shot-en-03.webp": "e01eecc5c157e3e440ea55c5f5f484335d44f4e6",
   "og-nl.jpg": "gen:d9e6bffd0a0adbd0db56c25c59faef33265c29dd",
   "og-en.jpg": "gen:98e0fbc9de9c1f90e0b2d57b23f41bb61b724a0a"
- }
+ },
+ "shotsFrom": "appstore"
 }

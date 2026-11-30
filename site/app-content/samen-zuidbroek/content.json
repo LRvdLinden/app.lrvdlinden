@@ -1,14 +1,56 @@
 {
  "slug": "samen-zuidbroek",
  "id": "samenzuidbroek",
- "shots": {},
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1170
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1170
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1170
+   }
+  ]
+ },
  "text": {},
  "og": {
   "nl": "og-nl.jpg",
   "en": "og-en.jpg"
  },
  "sources": {
+  "shot-nl-01.webp": "b7d931137b3dd74df6498fe6658ecdce07d2891e",
+  "shot-nl-02.webp": "c35578f4eb37a40e93409b2b019776cf54ed5e15",
+  "shot-nl-03.webp": "61ba672f87c786874e537c65653f85b66478028e",
+  "shot-en-01.webp": "b7d931137b3dd74df6498fe6658ecdce07d2891e",
+  "shot-en-02.webp": "c35578f4eb37a40e93409b2b019776cf54ed5e15",
+  "shot-en-03.webp": "61ba672f87c786874e537c65653f85b66478028e",
   "og-nl.jpg": "gen:fd4c50229270b9d9f5780e17a82e16df39aac8a0",
   "og-en.jpg": "gen:8898da1af8e8d719670696c5f45a9484e52f2c14"
- }
+ },
+ "shotsFrom": "appstore"
 }

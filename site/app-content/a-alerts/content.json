@@ -43,6 +43,48 @@
     "w": 540,
     "h": 1174
    }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-06.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-07.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-08.webp",
+    "w": 540,
+    "h": 1174
+   }
   ]
  },
  "text": {
@@ -62,14 +104,22 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "shot-nl-01.webp": "7ab1bd05636bd62fedaf451d8080f143d4a23839",
-  "shot-nl-02.webp": "161729be08427125bf394ced64fa56ee6eec12e5",
-  "shot-nl-03.webp": "7cf21f859158f5b66fbbf66c4b7123321018aa9f",
-  "shot-nl-04.webp": "46e21c2a05918947bece251204f523f3d886db55",
-  "shot-nl-05.webp": "713e26d86c0d6a71a9d29c0b03f1fdefa48faab1",
-  "shot-nl-06.webp": "e315fae8175c64b3c7f1d7b9efed945946578b77",
-  "shot-nl-07.webp": "8d73f114bb681ef98fcddc25c33473ff7c272fec",
-  "shot-nl-08.webp": "e46f2ca87b5e08fdc220c81052eb1c00db4d8147",
+  "shot-nl-01.webp": "b6baf848d458f4e17aa09731e8f7d3269f4e824b",
+  "shot-nl-02.webp": "cb495a53035f2df46975f203cf30ce1956670243",
+  "shot-nl-03.webp": "45b176cc5d3fabaab5bc1d1455b868900d313a41",
+  "shot-nl-04.webp": "387124355edc7c199d176aeed69a792372b005af",
+  "shot-nl-05.webp": "4716c4d4cdb4e1213454cda8ca7311e918f23865",
+  "shot-nl-06.webp": "ec26792c6c6c0aab274a1daad31798df81f55034",
+  "shot-nl-07.webp": "1b183d6d4fcb9a6eeaf13a5d449e813c494ef56f",
+  "shot-nl-08.webp": "90cd545b4989d19e394d1889c396fb608f1123a0",
+  "shot-en-01.webp": "b6baf848d458f4e17aa09731e8f7d3269f4e824b",
+  "shot-en-02.webp": "cb495a53035f2df46975f203cf30ce1956670243",
+  "shot-en-03.webp": "45b176cc5d3fabaab5bc1d1455b868900d313a41",
+  "shot-en-04.webp": "387124355edc7c199d176aeed69a792372b005af",
+  "shot-en-05.webp": "4716c4d4cdb4e1213454cda8ca7311e918f23865",
+  "shot-en-06.webp": "ec26792c6c6c0aab274a1daad31798df81f55034",
+  "shot-en-07.webp": "1b183d6d4fcb9a6eeaf13a5d449e813c494ef56f",
+  "shot-en-08.webp": "90cd545b4989d19e394d1889c396fb608f1123a0",
   "text-nl-description": "f0feaeca5757f482fe8590674b6f3f44706c52ea",
   "text-nl-promotional_text": "8252ac0a547a8b0c4f54621ce61f95b8df264c77",
   "text-nl-subtitle": "3d3b4dc9d8f9b7963c75d4904f6c73a98e94023a",
@@ -82,6 +132,7 @@
  },
  "folder": "A-Alerts",
  "source": "A-Alerts/AppStore/2026-11-13",
+ "shotsFrom": "appstore",
  "promo": {
   "nl": "promo-nl.webp"
  }

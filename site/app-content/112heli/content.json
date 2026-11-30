@@ -38,6 +38,43 @@
     "w": 540,
     "h": 1174
    }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-06.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-07.webp",
+    "w": 540,
+    "h": 1174
+   }
   ]
  },
  "text": {
@@ -64,6 +101,13 @@
   "shot-nl-05.webp": "ab8fb2109c9bc4cd2e3421be6613c654d40d322c",
   "shot-nl-06.webp": "d1287e1aad8197956636034e0eee003917ab9dba",
   "shot-nl-07.webp": "eb1028363b1c497cb169731a7edc798ea0b4fd8a",
+  "shot-en-01.webp": "f9d9684710b75094b110ef6a85a4ca88f66ba11e",
+  "shot-en-02.webp": "f2d137dc907a3a3d885bee6255558e00dc6ec2e4",
+  "shot-en-03.webp": "4898515ffe5d553122c561e801a46b439c28e194",
+  "shot-en-04.webp": "50488fa54755e204fed435acaef471589e5d9dbe",
+  "shot-en-05.webp": "0648fd12896a4b98e31d4a64a61dac25287de3d9",
+  "shot-en-06.webp": "4bdb08386736f1abc54605b313d0b262c559e52d",
+  "shot-en-07.webp": "39adedd15cc651ccf9f9e348511ca0e69a80ed87",
   "text-nl-description": "81c6c0e1780cf6bb2088ff1fd286f5a8bf0e7426",
   "text-nl-promotional_text": "15ed2232abe2fcf25b132757fe560d3e9a2d76e8",
   "text-nl-subtitle": "7ff45f0ea25ab9d4658058103e11bc528675ddd9",
@@ -76,6 +120,7 @@
  },
  "folder": "112Heli",
  "source": "112Heli/AppStore/2026-11-28",
+ "shotsFrom": "appstore",
  "promo": {
   "nl": "promo-nl.webp"
  }

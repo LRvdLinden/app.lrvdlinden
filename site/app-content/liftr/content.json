@@ -6,74 +6,74 @@
    {
     "src": "shot-nl-01.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-nl-02.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-nl-03.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-nl-04.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-nl-05.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-nl-06.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-nl-07.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    }
   ],
   "en": [
    {
     "src": "shot-en-01.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-en-02.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-en-03.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-en-04.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-en-05.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-en-06.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    },
    {
     "src": "shot-en-07.webp",
     "w": 540,
-    "h": 786
+    "h": 1174
    }
   ]
  },
@@ -94,20 +94,20 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "shot-nl-01.webp": "7f0a63f5f4a9288a2c0748b0d5902c4ade62b448",
-  "shot-nl-02.webp": "21a346111f8e76621583b3a744445dcfc8f3f7ce",
-  "shot-nl-03.webp": "19bdd8cba3a4b280228cba5aec59b3b9c0a0d81b",
-  "shot-nl-04.webp": "402928f947a349f4473b2c16ce30cf6a3c7d3415",
-  "shot-nl-05.webp": "cebc70911276ced5d21adb3ef7dc945f9ca93a9d",
-  "shot-nl-06.webp": "da6b41851898ac25bb183e908201a820547bae0d",
-  "shot-nl-07.webp": "500efb1f554572778b3a15dbdcf5bb71c97e59c2",
-  "shot-en-01.webp": "9b1478024e55f1a9dad13ca313dcc223dc95d42b",
-  "shot-en-02.webp": "ccfface5cffae81f3eb2394ce499145fe2117db1",
-  "shot-en-03.webp": "6a2dc47fb1f29341481d0ce638c47603d89c2640",
-  "shot-en-04.webp": "3028f8b801e3165d1302c55b1b8c2bba888202b4",
-  "shot-en-05.webp": "ee0f96d6dab72763f09d1afe4a11ba3f1acffa6c",
-  "shot-en-06.webp": "8211df79997145b047414818af6db559769ad7e9",
-  "shot-en-07.webp": "f192739977b17e29bc7b124c30f0d73928d910c7",
+  "shot-nl-01.webp": "8585815c2eb7e9e24c29a91fe1f9b77bbeff0964",
+  "shot-nl-02.webp": "058f6ea1e7441bd4774b27983c8b736f0427f561",
+  "shot-nl-03.webp": "f069a92505046e2f41f0df0f7b2c8bc7706dae8a",
+  "shot-nl-04.webp": "8d964550d68e56ff78f6bbe1bd0461a9fbbab5c2",
+  "shot-nl-05.webp": "072af100ebcbcba3cb078008dca1fa3dd24f7fb4",
+  "shot-nl-06.webp": "905dd11791d40ebd4a3759c74de5ef5738efe330",
+  "shot-nl-07.webp": "2654ac7f067386cd65fcc5769e591493f0993a0e",
+  "shot-en-01.webp": "8585815c2eb7e9e24c29a91fe1f9b77bbeff0964",
+  "shot-en-02.webp": "058f6ea1e7441bd4774b27983c8b736f0427f561",
+  "shot-en-03.webp": "f069a92505046e2f41f0df0f7b2c8bc7706dae8a",
+  "shot-en-04.webp": "8d964550d68e56ff78f6bbe1bd0461a9fbbab5c2",
+  "shot-en-05.webp": "072af100ebcbcba3cb078008dca1fa3dd24f7fb4",
+  "shot-en-06.webp": "905dd11791d40ebd4a3759c74de5ef5738efe330",
+  "shot-en-07.webp": "2654ac7f067386cd65fcc5769e591493f0993a0e",
   "text-nl-description": "9c0c0c18b7f0c78dfb76b3ff6402e1dd46d32879",
   "text-nl-promotional_text": "e0eba72ca7663b721559a367e44e55a0ed2f2581",
   "text-nl-subtitle": "3f7625e0d70319f37cd308724330bb121cebc6b1",
@@ -121,6 +121,7 @@
  },
  "folder": "Liftr",
  "source": "Liftr/AppStore/2026-11-22",
+ "shotsFrom": "appstore",
  "promo": {
   "nl": "promo-nl.webp",
   "en": "promo-en.webp"
