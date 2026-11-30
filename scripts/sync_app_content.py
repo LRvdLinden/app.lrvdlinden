@@ -138,6 +138,10 @@ def _zip_bytes(commit, z):
 
 
 def read_file(commit, path):
+    if path.startswith("store:"):  # screenshot rechtstreeks uit de App Store
+        req = urllib.request.Request(path[6:], headers={"User-Agent": "lrvdlinden-content-sync"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read()
     if path in ZIPMAP:
         z, n = ZIPMAP[path]
         return zipfile.ZipFile(io.BytesIO(_zip_bytes(commit, z))).read(n)
@@ -453,6 +457,19 @@ def main():
             new["folder"] = folder
             if picked.get("source"):
                 new["source"] = picked["source"]
+        # Nieuwste screenshots: staan er in de App Store nieuwere (versie van na de map in de content-repo), of heeft
+        # de content-repo er geen, dan de App Store-screenshots gebruiken.
+        st = app.get("storeShots") or {}
+        cdate = (re.search(r"\d{4}-\d\d-\d\d", picked.get("source") or "") or [""])[0]
+        for lg in ("nl", "en"):
+            urls = st.get(lg) or (st.get("nl") if lg == "en" else None)
+            if not urls or (picked["shots"].get(lg) and (st.get("date") or "") <= cdate):
+                continue
+            picked["shots"][lg] = []
+            for u in urls:
+                files["store:" + u] = hashlib.sha1(u.encode()).hexdigest()
+                picked["shots"][lg].append("store:" + u)
+            new["shotsFrom"] = "appstore"
         os.makedirs(sdir, exist_ok=True)
         wanted = set(["content.json"])
 

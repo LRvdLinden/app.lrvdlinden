@@ -260,6 +260,23 @@ def chart_from_page(cc, track_id):
     return (int(m.group(1)), unescape(m.group(2)).strip()) if m else ()
 
 
+def update_store_shots(app, res):
+    """De screenshots die nu in de App Store staan (iPhone), met de datum van de huidige versie. Content-sync gebruikt
+    ze als ze nieuwer zijn dan de screenshots in de content-repo (of als die er geen heeft)."""
+    shots = {}
+    for lg, cc in (("nl", "nl"), ("en", "us")):
+        r = res.get(cc) or {}
+        urls = [re.sub(r"/\d+x\d+bb\.(jpg|png|webp)$", r"/1290x2796bb.\1", u) for u in r.get("screenshotUrls") or []]
+        if urls:
+            shots[lg] = urls[:8]
+    base = res.get("nl") or res.get("us") or {}
+    if shots:
+        shots["date"] = (base.get("currentVersionReleaseDate") or "")[:10]
+        app["storeShots"] = shots
+    else:
+        app.pop("storeShots", None)
+
+
 def update_price(app, res):
     """app["price"] = {"nl": "€ 1,99", "en": "$1.99", "amount": 1.99}; weg als de app gratis is."""
     nl, us = res.get("nl"), res.get("us")
@@ -347,6 +364,7 @@ def check_appstore(apps, log, only=None):
             app["languages"] = langs
         update_chart(app, res)
         update_price(app, res)
+        update_store_shots(app, res)
 
         # Wat is nieuw
         version = main.get("version")
