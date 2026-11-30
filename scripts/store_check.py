@@ -207,6 +207,10 @@ def upsert_history(app, version, date, notes, keep=None):
     entry.setdefault("notes", {})
     src = entry.setdefault("_src", {})
     for lang, text in notes.items():
+        prev_src = src.get(lang)
+        if entry.get("locked") or (prev_src is not None and entry["notes"].get(lang, prev_src) != prev_src):
+            # Met de hand aangepast in beheer (of vergrendeld): de App Store-tekst overschrijft dit nooit meer.
+            continue
         if text and src.get(lang) != text:
             # Nieuwe brontekst voor deze taal. Was er al een eerdere brontekst, dan is de vertaling
             # in de andere taal verouderd en wordt die opnieuw gemaakt. Handmatige teksten blijven staan.
