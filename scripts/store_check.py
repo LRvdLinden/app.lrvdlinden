@@ -269,13 +269,19 @@ def promo_from_page(cc, track_id, desc):
         return ""
     m = re.search(r'"\$kind"\s*:\s*"ProductDescription"\s*,\s*"paragraph"\s*:\s*\{[^{}]*?"text"\s*:\s*("(?:[^"\\]|\\.)*")', txt)
     if not m:
+        print(f"  promotietekst {cc}/{track_id}: geen ProductDescription op de pagina ({len(txt)} tekens)")
         return ""
     try:
         full = clean(json.loads(m.group(1)))
     except ValueError:
         return ""
-    i = full.find(desc[:60].strip())
-    return full[:i].strip() if i > 0 else ""
+    head = re.sub(r"\s+", " ", desc[:60]).strip()
+    flat = re.sub(r"\s+", " ", full)
+    i = flat.find(head)
+    if i <= 0:
+        print(f"  promotietekst {cc}/{track_id}: geen (pagina begint met {flat[:50]!r})")
+        return ""
+    return clean(flat[:i]).strip()
 
 
 def chart_from_page(cc, track_id):
