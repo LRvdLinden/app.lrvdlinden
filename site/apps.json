@@ -44,8 +44,19 @@
             "size": "2,2 MB",
             "languages": "NL",
             "nlOnly": true,
-            "rating": 5,
-            "reviews": 1
+            "rating": 5.0,
+            "reviews": 1,
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/ee/d8/67eed8b7-453b-1ac0-fd0b-6465b52374a9/01_buurt_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0b/c8/13/0bc8132c-0c08-2059-a9e7-287b019374af/02_meldingen_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/84/5e/3c/845e3cd0-259e-1f93-c3c3-c23266be1a0a/03_kaart_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9b/ab/f5/9babf57a-b7a0-e188-f60d-3426bca4823a/04_details_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/65/f3/c5/65f3c5fb-e247-2ae9-beb5-35e9aa5a6248/05_buurten_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c1/9b/b6/c19bb634-6356-9c61-9cb9-de345e860528/06_melding_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-11"
+            }
         },
         {
             "id": "app-lrvdlinden-pairr",
@@ -149,7 +160,28 @@
             },
             "added": "2026-11-04",
             "reviews": 0,
-            "size": "12,9 MB"
+            "size": "12,9 MB",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/09/96/f509968f-46d8-d1fc-b94b-50165eeedc6a/01_today_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9f/1b/49/9f1b49e1-c71e-ce3d-8b62-f3e5133079e6/02_workout_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/98/bf/47/98bf479f-795e-a5f4-b8de-e96524377621/03_rest_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f5/1a/37/f51a3741-7da1-b440-693b-2945756dac8f/04_progress_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c6/8a/26/c68a26ce-fe8c-d68b-47af-06a933be0612/05_history_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/16/d4/8016d471-1878-8197-aa98-7f7e0050c194/06_pass_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/40/c7/6a/40c76a61-0e98-1ab0-8fcf-b28ef0a527ea/07_import_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "en": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/09/96/f509968f-46d8-d1fc-b94b-50165eeedc6a/01_today_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9f/1b/49/9f1b49e1-c71e-ce3d-8b62-f3e5133079e6/02_workout_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/98/bf/47/98bf479f-795e-a5f4-b8de-e96524377621/03_rest_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f5/1a/37/f51a3741-7da1-b440-693b-2945756dac8f/04_progress_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c6/8a/26/c68a26ce-fe8c-d68b-47af-06a933be0612/05_history_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/16/d4/8016d471-1878-8197-aa98-7f7e0050c194/06_pass_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/40/c7/6a/40c76a61-0e98-1ab0-8fcf-b28ef0a527ea/07_import_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-23"
+            }
         },
         {
             "id": "nl-lrvdlinden-aalerts",
@@ -228,9 +260,22 @@
             "nlOnly": true,
             "added": "2026-11-08",
             "size": "23,4 MB",
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 2,
-            "featured": true
+            "featured": true,
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d0/68/14/d06814b5-bc01-e3d6-0a27-a3c71a20df86/01_pager_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/da/c0/a6/dac0a674-312f-eb39-75f7-9fcf6f26c2b1/02_welkom-1_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/af/e0/b0/afe0b0da-a795-3ee5-50ab-983cd4e96ed8/03_kaart_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8c/60/fb/8c60fb75-2d09-fae1-2472-e8ab8e5dd71c/04_melding_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2d/63/6e/2d636e4e-551c-7a76-774b-913d92a22421/05_knmi_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/75/65/eb/7565ebaf-dabe-bbf7-a1b5-3deacace2ed4/06_waarschuwing_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/96/81/e8968156-5109-acb6-a700-1ec95ab11e5b/07_statistieken_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f4/97/02/f49702e6-5324-874f-c2c7-aaae14201106/08_instellingen_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-27"
+            }
         },
         {
             "id": "nl-lrvdlinden-pasr",
@@ -327,9 +372,22 @@
             "size": "18,3 MB",
             "nlOnly": true,
             "added": "2026-11-02",
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 3,
-            "featured": true
+            "featured": true,
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/83/20/13/832013df-26a3-cddb-6ba8-78973d65a258/01.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/89/70/2a/89702a73-f659-5368-ecfa-d64d865ef357/02.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/51/64/cf/5164cfa7-10ea-6c2d-a799-af945e5c78d9/03.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/35/ed/69/35ed69ed-7be8-fefc-b9a4-a5289bed8d9a/04.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/19/fc/89/19fc89cb-f062-60a0-8c1e-02f6eca7762b/05.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/2f/f7/102ff7a8-5f37-ad07-3670-87f470b3de8e/06.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0c/8a/d8/0c8ad880-0851-81a6-1ef9-e58a0c086e30/07.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/60/99/26/609926cd-2cf7-23b0-56a5-08ea786a0237/08.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-28"
+            }
         },
         {
             "id": "nl-lrvdlinden-weekdot",
@@ -447,7 +505,30 @@
             "reviews": 10,
             "rating": 4.8,
             "added": "2026-10-25",
-            "featured": true
+            "featured": true,
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/de/8a/f2/de8af22a-7aa6-3741-1981-394536de7866/01-week.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6c/bd/a3/6cbda391-55af-6700-ca23-abf6d72dda08/02-day.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f8/bc/a9/f8bca9bb-addc-ca8f-b235-2b99c266b635/03-month.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/07/41/3707413a-ab98-b280-efb1-4ed6e732b511/04-discover.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/09/91/9e/09919e2b-3cb3-bb8e-6934-b99eb1d1571e/05-sports.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1a/2c/70/1a2c707c-8533-25e5-3f5b-8ace19d3aee1/06-event.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d1/09/64/d10964fa-a111-a2f6-fb0d-042b8f87cf9f/07-list.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f1/14/1b/f1141b8b-77fa-c153-5195-d3b1a25d4575/08-week-dark.png/1290x2796bb.jpg"
+                ],
+                "en": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/de/8a/f2/de8af22a-7aa6-3741-1981-394536de7866/01-week.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6c/bd/a3/6cbda391-55af-6700-ca23-abf6d72dda08/02-day.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f8/bc/a9/f8bca9bb-addc-ca8f-b235-2b99c266b635/03-month.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/07/41/3707413a-ab98-b280-efb1-4ed6e732b511/04-discover.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/09/91/9e/09919e2b-3cb3-bb8e-6934-b99eb1d1571e/05-sports.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1a/2c/70/1a2c707c-8533-25e5-3f5b-8ace19d3aee1/06-event.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d1/09/64/d10964fa-a111-a2f6-fb0d-042b8f87cf9f/07-list.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f1/14/1b/f1141b8b-77fa-c153-5195-d3b1a25d4575/08-week-dark.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-28"
+            }
         },
         {
             "id": "bingr",
@@ -480,7 +561,7 @@
                 "nl": "Live tv, films en series uit je eigen IPTV-abonnement of mediaserver. Ondersteunt Xtream Codes, M3U, MAC Portal, Plex, Jellyfin, Emby, Stremio, NAS via SMB en XMLTV. Met tv-gids, profielen, Multiview tot vier streams en synchronisatie tussen je apparaten.",
                 "en": "Live TV, movies and series from your own IPTV subscription or media server. Supports Xtream Codes, M3U, MAC Portal, Plex, Jellyfin, Emby, Stremio, NAS over SMB and XMLTV. With a TV guide, profiles, Multiview for up to four streams and sync across your devices."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 5,
             "size": "120,9 MB",
             "languages": "NL + 10",
@@ -610,7 +691,26 @@
                 "show": true
             },
             "added": "2026-10-24",
-            "featured": true
+            "featured": true,
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9f/80/39/9f8039b3-e9f7-8533-462e-bde00cb72c66/01_home_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/13/fc/8b/13fc8b4f-aa01-4ce7-44e2-e12623150b2e/02_guide_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2a/72/59/2a725933-a314-d463-5933-853b10d10342/03_detail_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/22/0c/8b/220c8bc5-c092-69c5-ae51-6187e07cef89/04_profiles_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9d/ed/73/9ded7355-834c-77ad-4a7b-73a1d7f020b4/05_categories_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/91/a4/72/91a47289-a2bb-a925-532e-915d0f1b8f28/06_devices_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "en": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9f/80/39/9f8039b3-e9f7-8533-462e-bde00cb72c66/01_home_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/13/fc/8b/13fc8b4f-aa01-4ce7-44e2-e12623150b2e/02_guide_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2a/72/59/2a725933-a314-d463-5933-853b10d10342/03_detail_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/22/0c/8b/220c8bc5-c092-69c5-ae51-6187e07cef89/04_profiles_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9d/ed/73/9ded7355-834c-77ad-4a7b-73a1d7f020b4/05_categories_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/91/a4/72/91a47289-a2bb-a925-532e-915d0f1b8f28/06_devices_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-30"
+            }
         },
         {
             "id": "healthsync",
@@ -668,7 +768,7 @@
                     }
                 }
             ],
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 2,
             "promo": {
                 "image": {
@@ -677,7 +777,22 @@
                 },
                 "show": true
             },
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7c/15/2f/7c152f79-6913-5c81-3be8-4219dfd507e5/01.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4f/18/e6/4f18e6ee-822c-586a-f21b-deb51294dcc6/02.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6a/11/e2/6a11e2aa-ef93-83df-b009-d05a43b308bc/03.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/24/55/2c/24552c9b-c514-163e-ce38-e8157e8175d6/06.png/1290x2796bb.jpg"
+                ],
+                "en": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7c/15/2f/7c152f79-6913-5c81-3be8-4219dfd507e5/01.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4f/18/e6/4f18e6ee-822c-586a-f21b-deb51294dcc6/02.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/6a/11/e2/6a11e2aa-ef93-83df-b009-d05a43b308bc/03.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/24/55/2c/24552c9b-c514-163e-ce38-e8157e8175d6/06.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-02"
+            }
         },
         {
             "id": "tunr",
@@ -789,7 +904,28 @@
             },
             "size": "13,0 MB",
             "languages": "NL + 8",
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/92/7f/de/927fdeac-8a71-e57e-de78-455d61763f7d/01-dashboard.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/9e/ba/809eba27-9a8f-f229-1310-d69701a60d17/02-app-detail.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/70/0d/4a/700d4ad7-1d42-44b5-5907-2423e08492c5/03-new-version.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2a/a9/e8/2aa9e84e-8e0d-c057-8c42-57c6c4c0a215/04-testflight.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b3/f1/e6/b3f1e6ff-0e3f-4315-3b2d-aee48e23c3c6/05-insights.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4e/c3/cc/4ec3ccf8-6607-0475-873b-16668027d13b/06-reviews.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f6/0a/af/f60aaf56-d6e0-26d2-d0cd-14740cc4aa2c/07-widgets.png/1290x2796bb.jpg"
+                ],
+                "en": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/92/7f/de/927fdeac-8a71-e57e-de78-455d61763f7d/01-dashboard.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/9e/ba/809eba27-9a8f-f229-1310-d69701a60d17/02-app-detail.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/70/0d/4a/700d4ad7-1d42-44b5-5907-2423e08492c5/03-new-version.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2a/a9/e8/2aa9e84e-8e0d-c057-8c42-57c6c4c0a215/04-testflight.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b3/f1/e6/b3f1e6ff-0e3f-4315-3b2d-aee48e23c3c6/05-insights.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/4e/c3/cc/4ec3ccf8-6607-0475-873b-16668027d13b/06-reviews.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f6/0a/af/f60aaf56-d6e0-26d2-d0cd-14740cc4aa2c/07-widgets.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-29"
+            }
         },
         {
             "id": "samenzuidbroek",
@@ -843,7 +979,15 @@
                 }
             ],
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fb/1b/24/fb1b24b7-14a1-11dc-4a30-a9e36eb74700/01.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cc/e8/7b/cce87b1f-6e82-e855-a27b-f572371414bd/02.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/26/16/1c/26161cae-df88-be44-d717-fd0643fbe392/03.png/1290x2796bb.jpg"
+                ],
+                "date": "2025-10-01"
+            }
         },
         {
             "id": "thepark",
@@ -859,7 +1003,7 @@
                 "nl": "Evenementen en activiteiten in Park Zuidbroek: kinderevents, festivals, thema-avonden en kerstmarkten in Apeldoorn.",
                 "en": "Events and activities in Park Zuidbroek: kids' events, festivals, theme nights and Christmas markets in Apeldoorn."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "size": "23,1 MB",
             "languages": "EN",
@@ -889,7 +1033,15 @@
                 }
             ],
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5f/c4/cc/5fc4cc9e-995c-78c4-0e44-b243394a0486/01.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/20/f5/eb/20f5eb01-e319-6a7d-4b47-ccc0a201137b/02.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/29/0e/2b/290e2b5e-9b62-f517-bc32-ca0923f27485/03.png/1290x2796bb.jpg"
+                ],
+                "date": "2025-10-20"
+            }
         },
         {
             "id": "cablemaps",
@@ -905,7 +1057,7 @@
                 "nl": "Doorzoek wereldwijd onderzeese kabels met gedetailleerde netwerk- en providerprofielen.",
                 "en": "Browse submarine cables worldwide with detailed network and provider profiles."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 15,
             "size": "15,3 MB",
             "languages": "EN",
@@ -942,7 +1094,18 @@
                     }
                 }
             ],
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ff/97/1b/ff971b38-ad8c-10a2-d7cf-3e4c5bd1d59e/ff5aba98-32e0-49df-8dea-c6b4b343ac1f_4-5.5_inch_-_iPhone_7_Plus-screen__1.jpg/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bd/f6/89/bdf6893f-b39c-1778-2c54-cb916b85f056/247b26ad-3cbe-4240-b864-68cdc439fd04_5-5.5_inch_-_iPhone_7_Plus-screen__2.jpg/1290x2796bb.jpg"
+                ],
+                "en": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ff/97/1b/ff971b38-ad8c-10a2-d7cf-3e4c5bd1d59e/ff5aba98-32e0-49df-8dea-c6b4b343ac1f_4-5.5_inch_-_iPhone_7_Plus-screen__1.jpg/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bd/f6/89/bdf6893f-b39c-1778-2c54-cb916b85f056/247b26ad-3cbe-4240-b864-68cdc439fd04_5-5.5_inch_-_iPhone_7_Plus-screen__2.jpg/1290x2796bb.jpg"
+                ],
+                "date": "2025-01-05"
+            }
         },
         {
             "id": "techinside",
@@ -976,7 +1139,20 @@
             ],
             "reviews": 0,
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fb/6b/f5/fb6bf595-becc-83e5-fd1a-cc25e21c1af5/01.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/78/c5/0878c560-2a08-8f6b-a355-70fcb5642b7c/02.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/39/e0/d1/39e0d1c1-31cd-f71d-2b9d-c07baf453ff9/03.png/1290x2796bb.jpg"
+                ],
+                "en": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fb/6b/f5/fb6bf595-becc-83e5-fd1a-cc25e21c1af5/01.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/78/c5/0878c560-2a08-8f6b-a355-70fcb5642b7c/02.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/39/e0/d1/39e0d1c1-31cd-f71d-2b9d-c07baf453ff9/03.png/1290x2796bb.jpg"
+                ],
+                "date": "2025-01-22"
+            }
         },
         {
             "id": "vlagdagen",
@@ -1044,7 +1220,16 @@
                 }
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4e/7c/1e/4e7c1e20-2158-9f3d-beec-48b698dad632/01.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/dd/c1/b1/ddc1b1e3-f571-8a03-61dd-aefbaa0e61f6/02.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/02/f2/e0/02f2e0d4-ddbb-b6fb-9667-0728b20c42f2/03.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d4/f6/8e/d4f68e9c-7088-b1c3-6616-9d46b32c18c9/04.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-02"
+            }
         },
         {
             "id": "homey-weekdot",
@@ -1462,7 +1647,16 @@
                 }
             ],
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/96/9a/17/969a172a-b48d-a5cb-6de9-9f0063612d37/01.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d6/34/75/d63475b9-47b5-47f5-1727-ee3c3afef7ab/02.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c0/94/8e/c0948e29-90e0-feec-8dae-4b2ab46981c5/03.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a4/10/f8/a410f80f-a213-9f3d-449f-13f0e31b3341/04.png/1290x2796bb.jpg"
+                ],
+                "date": "2025-01-07"
+            }
         },
         {
             "id": "simple-chess",
@@ -1478,7 +1672,7 @@
                 "nl": "Leer schaken op een eenvoudige manier. Met dark mode en verschillende bordthema's.",
                 "en": "Learn chess the easy way. With dark mode and several board themes."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 3,
             "size": "1,7 MB",
             "languages": "NL + 3",
@@ -1532,7 +1726,18 @@
                     "en": "app-content/simple-chess/promo-en.webp"
                 }
             },
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f4/fd/2c/f4fd2c15-0e41-849a-04f7-0fd29a3eea7b/e17acaf0-49d7-4d99-9444-a78213c607b0_4-5.5_inch_-_iPhone_7_Plus-screen__1.jpg/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/92/b6/76/92b6760e-d3fd-894c-1e43-41f02568ec31/b5b25bce-34ca-43e3-a26d-b6f08e4ac010_5-5.5_inch_-_iPhone_7_Plus-screen__2.jpg/1290x2796bb.jpg"
+                ],
+                "en": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f4/fd/2c/f4fd2c15-0e41-849a-04f7-0fd29a3eea7b/e17acaf0-49d7-4d99-9444-a78213c607b0_4-5.5_inch_-_iPhone_7_Plus-screen__1.jpg/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/92/b6/76/92b6760e-d3fd-894c-1e43-41f02568ec31/b5b25bce-34ca-43e3-a26d-b6f08e4ac010_5-5.5_inch_-_iPhone_7_Plus-screen__2.jpg/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-02"
+            }
         },
         {
             "id": "app-lrvdlinden-noodpakket",
@@ -1574,8 +1779,18 @@
             "added": "2026-11-13",
             "size": "2,9 MB",
             "languages": "NL + 1",
-            "rating": 5,
-            "reviews": 1
+            "rating": 5.0,
+            "reviews": 1,
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4c/2a/9e/4c2a9e53-1350-bee4-bb06-3e991444a094/01_kit_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c4/07/57/c407570c-a812-ae77-ebd3-72073e93f0d8/02_scan_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/29/8a/e2/298ae23d-a69f-8b3f-29bb-22d884833deb/03_shop_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a1/31/e1/a131e178-5252-23e9-e0e8-e473cf28290f/04_exp_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9b/a8/51/9ba851f5-1e85-8900-5268-84b9ec68139e/05_plan_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-16"
+            }
         },
         {
             "id": "112heli",
@@ -1630,8 +1845,20 @@
                     "genre": "Nieuws"
                 }
             },
-            "rating": 5,
-            "reviews": 1
+            "rating": 5.0,
+            "reviews": 1,
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/49/25/a0/4925a03e-7e82-71e4-e47e-07401a11ff4c/01_kaart_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/af/55/f3af552e-86b3-1f87-5180-7174419d2673/02_kaart_kaart_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/a1/98/f3a198b8-3e43-98c8-2c80-2599a6f6e67c/03_toegangsscherm_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0b/f7/f9/0bf7f9f2-46fd-3072-51ee-c1be079d9c31/04_toestellen_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/50/cf/06/50cf06ca-5c9b-edba-9cd1-4adf8405eb28/05_instellingen_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/62/99/5a/62995aae-c6fc-0352-e5fa-2e6d0e541b8f/06_historie_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ad/c8/19/adc8196c-4a19-6f38-2b40-fe12ac285a83/07_max_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-28"
+            }
         },
         {
             "id": "app-lrvdlinden-pasr-zakelijk",
@@ -1695,8 +1922,20 @@
                     "nl": "app-content/pasr-zakelijk/promo-nl.webp"
                 }
             },
-            "rating": 5,
-            "reviews": 1
+            "rating": 5.0,
+            "reviews": 1,
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/02/f5/fe/02f5fe82-6efc-2c08-ea95-09e05b63ff18/01_scannen_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6f/64/62/6f6462d6-0704-9727-2784-e48118a0a86d/02_stempels_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/24/7b/5f/247b5f0d-b138-c4e5-3a12-da6130748791/03_kaarten_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/72/9e/72/729e72a9-0535-d75c-3803-507fe4b6d381/04_qr-flyer_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7e/64/c9/7e64c955-49f3-adcc-bf38-f442e535096d/05_overzicht_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/33/65/8e/33658e89-7396-63fb-a779-ae045ace439a/06_medewerkers_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/25/06/85/250685e3-47d8-35ce-de0a-1e13279149d1/07_veilig_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-11-25"
+            }
         },
         {
             "id": "homey-appstoreconnect",
@@ -2900,7 +3139,7 @@
             "links": {
                 "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.lifeliner/"
             },
-            "rating": 5,
+            "rating": 5.0,
             "history": [
                 {
                     "version": "6.1.3",
@@ -3203,7 +3442,7 @@
             "links": {
                 "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.knmi-weerwaarschuwing/"
             },
-            "rating": 5,
+            "rating": 5.0,
             "history": [
                 {
                     "version": "4.3.5",
