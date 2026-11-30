@@ -267,21 +267,21 @@ def promo_from_page(cc, track_id, desc):
     txt = store_page(cc, track_id) if track_id else None
     if not txt or not desc:
         return ""
-    m = re.search(r'"\$kind"\s*:\s*"ProductDescription"\s*,\s*"paragraph"\s*:\s*\{[^{}]*?"text"\s*:\s*("(?:[^"\\]|\\.)*")', txt)
-    if not m:
-        print(f"  promotietekst {cc}/{track_id}: geen ProductDescription op de pagina ({len(txt)} tekens)")
-        return ""
-    try:
-        full = clean(json.loads(m.group(1)))
-    except ValueError:
-        return ""
     head = re.sub(r"\s+", " ", desc[:60]).strip()
-    flat = re.sub(r"\s+", " ", full)
-    i = flat.find(head)
-    if i <= 0:
-        print(f"  promotietekst {cc}/{track_id}: geen (pagina begint met {flat[:50]!r})")
-        return ""
-    return clean(flat[:i]).strip()
+    texts = []
+    for m in re.finditer(r'"\$kind"\s*:\s*"ProductDescription"\s*,\s*"paragraph"\s*:\s*\{[^{}]*?"text"\s*:\s*("(?:[^"\\]|\\.)*")', txt):
+        try:
+            texts.append(clean(json.loads(m.group(1))))
+        except ValueError:
+            pass
+    for full in texts:
+        flat = re.sub(r"\s+", " ", full)
+        i = flat.find(head)
+        if i > 0:  # promotietekst + beschrijving in één alinea
+            return clean(full[:full.find(desc[:20])] if desc[:20] in full else flat[:i]).strip()
+        if i < 0 and len(full) <= 200:  # losse promotietekst (max. 170 tekens bij Apple)
+            return full.strip()
+    return ""
 
 
 def chart_from_page(cc, track_id):
