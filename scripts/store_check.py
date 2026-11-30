@@ -305,6 +305,8 @@ def update_store_text(app, res):
         return
     pnl = promo_from_page("nl", rnl.get("trackId"), nl) if nl else ""
     pen = promo_from_page("us", rus.get("trackId"), en) if en else ""
+    if nl and nl == en and not pen:
+        pen = pnl  # NL-store is niet vertaald: daar staat dezelfde (Engelse) promotietekst
     old = app.get("storeText") or {}
     st = {}
     if en and not app.get("nlOnly"):
