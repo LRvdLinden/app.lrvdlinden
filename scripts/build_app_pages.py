@@ -256,7 +256,8 @@ def page_content(a, c, lang, others):
     slug = c["ckey"]
     sub = L(a.get("subtitle"), lang)
     text = (c.get("text") or {}).get(lang) or {}
-    long_desc = text.get("description") or ""
+    # Beschrijving: wat nu in de App Store staat gaat voor; anders de tekst uit de content-repo
+    long_desc = (a.get("storeText") or {}).get(lang) or text.get("description") or ""
     promo = text.get("promotional_text") or ""
     short = L(a.get("description"), lang)
     shots = (c.get("shots") or {}).get(lang) or (c.get("shots") or {}).get("nl" if lang == "en" else "en") or []

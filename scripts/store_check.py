@@ -109,6 +109,7 @@ def translate_batch(items, kind="notes"):
     names = {"nl": "Dutch", "en": "English"}
     payload = [{"i": i, "target": names[t], "text": s} for i, (s, t) in enumerate(items)]
     what = ("app release note" if kind == "notes" else
+            "App Store app description (keep headings in capitals, list dashes and paragraph breaks)" if kind == "description" else
             "short Homey smart-home app text (device name, widget name or Flow card title as shown in the Homey app)")
     prompt = (
         f"Translate each {what} below into the target language. "
@@ -260,6 +261,30 @@ def chart_from_page(cc, track_id):
     return (int(m.group(1)), unescape(m.group(2)).strip()) if m else ()
 
 
+def update_store_text(app, res):
+    """De beschrijving zoals die nu in de App Store staat (gaat op de app-pagina voor de teksten in de content-repo).
+    Heeft de NL-store geen Nederlandse tekst (zelfde als de US-store), dan wordt hij één keer vertaald."""
+    nl = clean((res.get("nl") or {}).get("description") or "")
+    en = clean((res.get("us") or {}).get("description") or "")
+    if not (nl or en):
+        return
+    old = app.get("storeText") or {}
+    st = {}
+    if en and not app.get("nlOnly"):
+        st["en"] = en
+    if nl and nl != en:
+        st["nl"] = nl
+    elif en:
+        if old.get("_src") == en and old.get("nl"):
+            st["nl"] = old["nl"]  # al vertaald
+        else:
+            tr = translate_batch([(en, "nl")], kind="description")[0]
+            st["nl"] = tr or old.get("nl") or en
+        st["_src"] = en
+    if st != old:
+        app["storeText"] = st
+
+
 def update_store_shots(app, res):
     """De screenshots die nu in de App Store staan (iPhone), met de datum van de huidige versie. Content-sync gebruikt
     ze als ze nieuwer zijn dan de screenshots in de content-repo (of als die er geen heeft)."""
@@ -365,6 +390,7 @@ def check_appstore(apps, log, only=None):
         update_chart(app, res)
         update_price(app, res)
         update_store_shots(app, res)
+        update_store_text(app, res)
 
         # Wat is nieuw
         version = main.get("version")
