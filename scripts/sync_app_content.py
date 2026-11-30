@@ -586,7 +586,8 @@ def main():
             parts = []
             if diff("shot-"):
                 n = sum(len(v) for v in new["shots"].values())
-                parts.append(f"{n} screenshots" + (f" uit {new.get('source', '').split('/AppStore/')[-1]}" if n else ""))
+                parts.append(f"{n} screenshots" + ((" uit de App Store" if new.get("shotsFrom") == "appstore"
+                                                     else f" uit {new.get('source', '').split('/AppStore/')[-1]}") if n else ""))
             if diff("text-"):
                 parts.append("teksten")
             if diff("og-"):
