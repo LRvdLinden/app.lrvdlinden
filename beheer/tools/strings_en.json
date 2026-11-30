@@ -1631,5 +1631,22 @@
   "Nog niet te tellen.": "Cannot be counted yet.",
   "Geen toestellen om te bereiken.": "No devices to reach.",
   "Verstuurd naar %lld toestellen. Voortgang bij Berichten.": "Sent to %lld devices. Progress under Messages.",
-  "Pushmelding voor oude builds verstuurd.": "Push notification for old builds sent."
+  "Pushmelding voor oude builds verstuurd.": "Push notification for old builds sent.",
+  "Klanten": "Customers",
+  "Abonnementen en geld": "Subscriptions and money",
+  "Apps en server": "Apps and server",
+  "Abonnementen": "Subscriptions",
+  "Dashboard": "Dashboard",
+  "Insights": "Insights",
+  "Pagina": "Page",
+  "Betalingen": "Payments",
+  "Overal uitloggen": "Sign out everywhere",
+  "Pushmeldingen": "Push notifications",
+  "Support": "Support",
+  "Server": "Server",
+  "Premium": "Premium",
+  "Bingr: nieuwe indeling": "Bingr: new layout",
+  "Overzicht los bovenaan, daarna de groepen Klanten (Gebruikers, Zonder plan met teller, Support), Abonnementen en geld (Abonnementen, Omzet, Betalingen), Berichten (Pushmeldingen, Nieuwsbrief, Verzonden) en Apps en server (Status, Crashes, Server, App-update, Downloads), onderaan Instellingen en Uitloggen": "Overview at the top, then the groups Customers (Users, No plan with counter, Support), Subscriptions and money (Subscriptions, Revenue, Payments), Messages (Push notifications, Newsletter, Sent) and Apps and server (Status, Crashes, Server, App update, Downloads), with Settings and Sign out at the bottom",
+  "Insights zit nu in Overzicht (keuze Dashboard of Insights); Premium en Lifetime-only zitten samen in Abonnementen; Zonder plan en App-update zijn eigen onderdelen en Betalingen staat niet meer onderaan Omzet": "Insights is now part of Overview (choose Dashboard or Insights); Premium and Lifetime-only are together in Subscriptions; No plan and App update are sections of their own and Payments is no longer at the bottom of Revenue",
+  "iPhone: vijf tabs (Overzicht, Gebruikers, Support, Status, Meer) met de gegroepeerde lijst onder Meer; iPad en Mac: zijbalk met kopjes. Oude koppelingen (bingrbeheer://insights, premium, lifetime) openen de nieuwe plek": "iPhone: five tabs (Overview, Users, Support, Status, More) with the grouped list under More; iPad and Mac: sidebar with headings. Old links (bingrbeheer://insights, premium, lifetime) open the new place"
 }

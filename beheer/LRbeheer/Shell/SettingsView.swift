@@ -92,6 +92,11 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: nieuwe indeling") {
+                    Label("Overzicht los bovenaan, daarna de groepen Klanten (Gebruikers, Zonder plan met teller, Support), Abonnementen en geld (Abonnementen, Omzet, Betalingen), Berichten (Pushmeldingen, Nieuwsbrief, Verzonden) en Apps en server (Status, Crashes, Server, App-update, Downloads), onderaan Instellingen en Uitloggen", systemImage: "square.grid.2x2")
+                    Label("Insights zit nu in Overzicht (keuze Dashboard of Insights); Premium en Lifetime-only zitten samen in Abonnementen; Zonder plan en App-update zijn eigen onderdelen en Betalingen staat niet meer onderaan Omzet", systemImage: "crown")
+                    Label("iPhone: vijf tabs (Overzicht, Gebruikers, Support, Status, Meer) met de gegroepeerde lijst onder Meer; iPad en Mac: zijbalk met kopjes. Oude koppelingen (bingrbeheer://insights, premium, lifetime) openen de nieuwe plek", systemImage: "sidebar.left")
+                }
                 Section("Bingr: App-update") {
                     Label("Nieuw onderdeel App-update (Instellingen van Bingr): verplichte update per groep Apple en Android met een schakelaar, een minimum build (knop Nieuwste) en een optionele link; aanzetten vraagt een bevestiging", systemImage: "arrow.down.app")
                     Label("Pushmelding naar oude builds met een link naar de App Store of de APK, voor apps zonder de popup. Ook op het web: beheer.bingr.online, tab App-update", systemImage: "bell.badge")

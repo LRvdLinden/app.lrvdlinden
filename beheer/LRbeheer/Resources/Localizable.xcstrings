@@ -1938,6 +1938,38 @@
         }
       }
     },
+    "Abonnementen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscriptions"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnementen"
+          }
+        }
+      }
+    },
+    "Abonnementen en geld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscriptions and money"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonnementen en geld"
+          }
+        }
+      }
+    },
     "Abonnementsbetaling": {
       "localizations": {
         "en": {
@@ -3890,6 +3922,22 @@
         }
       }
     },
+    "Apps en server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps and server"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps en server"
+          }
+        }
+      }
+    },
     "Apps op lrvdlinden.app, store-check en logboek": {
       "localizations": {
         "en": {
@@ -4722,6 +4770,22 @@
         }
       }
     },
+    "Betalingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payments"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betalingen"
+          }
+        }
+      }
+    },
     "Betalingen controleren": {
       "localizations": {
         "en": {
@@ -5362,6 +5426,22 @@
         }
       }
     },
+    "Bingr: nieuwe indeling": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: new layout"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: nieuwe indeling"
+          }
+        }
+      }
+    },
     "Bingr: omzet van Apple": {
       "localizations": {
         "en": {
@@ -5982,6 +6062,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dagelijkse check"
+          }
+        }
+      }
+    },
+    "Dashboard": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dashboard"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dashboard"
           }
         }
       }
@@ -11586,6 +11682,38 @@
         }
       }
     },
+    "Insights": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insights"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insights"
+          }
+        }
+      }
+    },
+    "Insights zit nu in Overzicht (keuze Dashboard of Insights); Premium en Lifetime-only zitten samen in Abonnementen; Zonder plan en App-update zijn eigen onderdelen en Betalingen staat niet meer onderaan Omzet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insights is now part of Overview (choose Dashboard or Insights); Premium and Lifetime-only are together in Subscriptions; No plan and App update are sections of their own and Payments is no longer at the bottom of Revenue"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Insights zit nu in Overzicht (keuze Dashboard of Insights); Premium en Lifetime-only zitten samen in Abonnementen; Zonder plan en App-update zijn eigen onderdelen en Betalingen staat niet meer onderaan Omzet"
+          }
+        }
+      }
+    },
     "Insights: reeksen Gedeelde Pasrs en Tijdelijk gedeeld; per account het aantal gedeelde Pasrs": {
       "localizations": {
         "en": {
@@ -12286,6 +12414,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Klaar in Stripe"
+          }
+        }
+      }
+    },
+    "Klanten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Customers"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klanten"
           }
         }
       }
@@ -18562,6 +18706,22 @@
         }
       }
     },
+    "Overal uitloggen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out everywhere"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overal uitloggen"
+          }
+        }
+      }
+    },
     "Overgang": {
       "localizations": {
         "en": {
@@ -18658,6 +18818,22 @@
         }
       }
     },
+    "Overzicht los bovenaan, daarna de groepen Klanten (Gebruikers, Zonder plan met teller, Support), Abonnementen en geld (Abonnementen, Omzet, Betalingen), Berichten (Pushmeldingen, Nieuwsbrief, Verzonden) en Apps en server (Status, Crashes, Server, App-update, Downloads), onderaan Instellingen en Uitloggen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview at the top, then the groups Customers (Users, No plan with counter, Support), Subscriptions and money (Subscriptions, Revenue, Payments), Messages (Push notifications, Newsletter, Sent) and Apps and server (Status, Crashes, Server, App update, Downloads), with Settings and Sign out at the bottom"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overzicht los bovenaan, daarna de groepen Klanten (Gebruikers, Zonder plan met teller, Support), Abonnementen en geld (Abonnementen, Omzet, Betalingen), Berichten (Pushmeldingen, Nieuwsbrief, Verzonden) en Apps en server (Status, Crashes, Server, App-update, Downloads), onderaan Instellingen en Uitloggen"
+          }
+        }
+      }
+    },
     "Overzicht van Pasr: kaart iOS en Android met actieve toestellen per dag per platform (Pasr of Pasr Zakelijk), nieuwe installaties en de versies die in gebruik zijn": {
       "localizations": {
         "en": {
@@ -18734,6 +18910,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "PNG"
+          }
+        }
+      }
+    },
+    "Pagina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina"
           }
         }
       }
@@ -19346,6 +19538,22 @@
         }
       }
     },
+    "Premium": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium"
+          }
+        }
+      }
+    },
     "Premium testen in de details van een account, en het blok Abonnementen op de omzetpagina": {
       "localizations": {
         "en": {
@@ -19806,6 +20014,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pushmelding zodra iets afwijkt van normaal en weer als het hersteld is (schakelaar Storingen en afwijkingen)"
+          }
+        }
+      }
+    },
+    "Pushmeldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pushmeldingen"
           }
         }
       }
@@ -20302,6 +20526,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sectie"
+          }
+        }
+      }
+    },
+    "Server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
           }
         }
       }
@@ -21086,6 +21326,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Subtitle EN"
+          }
+        }
+      }
+    },
+    "Support": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
           }
         }
       }
@@ -25822,6 +26078,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone, iPad, Apple TV en Mac. De knop in de popup opent de App Store."
+          }
+        }
+      }
+    },
+    "iPhone: vijf tabs (Overzicht, Gebruikers, Support, Status, Meer) met de gegroepeerde lijst onder Meer; iPad en Mac: zijbalk met kopjes. Oude koppelingen (bingrbeheer://insights, premium, lifetime) openen de nieuwe plek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone: five tabs (Overview, Users, Support, Status, More) with the grouped list under More; iPad and Mac: sidebar with headings. Old links (bingrbeheer://insights, premium, lifetime) open the new place"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone: vijf tabs (Overzicht, Gebruikers, Support, Status, Meer) met de gegroepeerde lijst onder Meer; iPad en Mac: zijbalk met kopjes. Oude koppelingen (bingrbeheer://insights, premium, lifetime) openen de nieuwe plek"
           }
         }
       }
