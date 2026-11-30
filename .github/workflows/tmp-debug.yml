@@ -1,0 +1,14 @@
+name: tmp-debug
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          curl -s -A "Mozilla/5.0" "https://apps.apple.com/nl/app/id6821401598" -o p.html
+          python3 - <<'PY'
+          import re
+          t=open('p.html',encoding='utf-8',errors='replace').read()
+          for m in list(re.finditer(r'beautifully organized', t))[:4]:
+              print('CTX:', t[max(0,m.start()-300):m.start()+120].replace('\n',' '))
+          PY
