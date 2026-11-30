@@ -258,7 +258,7 @@ def page_content(a, c, lang, others):
     text = (c.get("text") or {}).get(lang) or {}
     # Beschrijving: wat nu in de App Store staat gaat voor; anders de tekst uit de content-repo
     long_desc = (a.get("storeText") or {}).get(lang) or text.get("description") or ""
-    promo = text.get("promotional_text") or ""
+    promo = (a.get("storeText") or {}).get(f"promo_{lang}") or text.get("promotional_text") or ""
     short = L(a.get("description"), lang)
     shots = (c.get("shots") or {}).get(lang) or (c.get("shots") or {}).get("nl" if lang == "en" else "en") or []
     hist = [h for h in (a.get("history") or []) if L(h.get("notes"), lang)]
@@ -322,7 +322,8 @@ def page(a, c, others, lang):
     body = body.replace('href="/#', f'href="{pre}/#')
     name = a["name"]
     sub = L(a.get("subtitle"), lang)
-    desc_src = ((c.get("text") or {}).get(lang) or {}).get("promotional_text") or L(a.get("description"), lang) or sub
+    desc_src = ((a.get("storeText") or {}).get(f"promo_{lang}") or ((c.get("text") or {}).get(lang) or {}).get("promotional_text")
+                or L(a.get("description"), lang) or sub)
     desc = re.sub(r"\s+", " ", desc_src).strip()
     if len(desc) > 158:
         desc = desc[:155].rsplit(" ", 1)[0] + "…"

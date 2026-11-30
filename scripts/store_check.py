@@ -247,40 +247,85 @@ CHECKED = []  # wat de stores teruggaven, voor het overzicht in de run
 # Nederlandse site, US-store voor de Engelse). De RSS-lijsten van Apple gaan maar tot 100, de app-pagina verder.
 
 
+_PAGES = {}
+
+
+def store_page(cc, track_id):
+    """HTML van de app-pagina in de App Store (één keer per run per land)."""
+    key = (cc, str(track_id))
+    if key not in _PAGES:
+        html = get_raw(f"https://apps.apple.com/{cc}/app/id{track_id}?cb={int(time.time())}")
+        if not FIXTURES:
+            time.sleep(PAUSE)
+        _PAGES[key] = html.decode("utf-8", "replace") if html is not None else None
+    return _PAGES[key]
+
+
+def promo_from_page(cc, track_id, desc):
+    """Promotietekst (de alinea boven de beschrijving in de App Store). Op de pagina staan promotietekst en
+    beschrijving samen in de ProductDescription; alles vóór de beschrijving is de promotietekst."""
+    txt = store_page(cc, track_id) if track_id else None
+    if not txt or not desc:
+        return ""
+    m = re.search(r'"\$kind"\s*:\s*"ProductDescription"\s*,\s*"paragraph"\s*:\s*\{[^{}]*?"text"\s*:\s*("(?:[^"\\]|\\.)*")', txt)
+    if not m:
+        return ""
+    try:
+        full = clean(json.loads(m.group(1)))
+    except ValueError:
+        return ""
+    i = full.find(desc[:60].strip())
+    return full[:i].strip() if i > 0 else ""
+
+
 def chart_from_page(cc, track_id):
     """Plek in de hitlijst zoals Apple hem op de app-pagina toont ("Nr. 117 in Nieuws" / "#117 in News").
     None = pagina niet bereikbaar, () = niet in een hitlijst."""
-    html = get_raw(f"https://apps.apple.com/{cc}/app/id{track_id}?cb={int(time.time())}")
-    if not FIXTURES:
-        time.sleep(PAUSE)
-    if html is None:
+    txt = store_page(cc, track_id)
+    if txt is None:
         return None
-    txt = html.decode("utf-8", "replace")
     # In de paginadata: {"$kind":"Badge","type":"chartPosition",...,"content":{"position":"145"},...,"caption":"Nieuws"}
     m = re.search(r'"type"\s*:\s*"chartPosition".{0,200}?"position"\s*:\s*"?(\d{1,4})"?.{0,200}?"caption"\s*:\s*"([^"]{1,60})"', txt)
     return (int(m.group(1)), unescape(m.group(2)).strip()) if m else ()
 
 
 def update_store_text(app, res):
-    """De beschrijving zoals die nu in de App Store staat (gaat op de app-pagina voor de teksten in de content-repo).
-    Heeft de NL-store geen Nederlandse tekst (zelfde als de US-store), dan wordt hij één keer vertaald."""
-    nl = clean((res.get("nl") or {}).get("description") or "")
-    en = clean((res.get("us") or {}).get("description") or "")
+    """Beschrijving en promotietekst zoals ze nu in de App Store staan (gaan op de app-pagina voor de teksten in de
+    content-repo). Heeft de NL-store geen Nederlandse tekst (zelfde als de US-store), dan wordt die één keer vertaald."""
+    rnl, rus = res.get("nl") or {}, res.get("us") or {}
+    nl = clean(rnl.get("description") or "")
+    en = clean(rus.get("description") or "")
     if not (nl or en):
         return
+    pnl = promo_from_page("nl", rnl.get("trackId"), nl) if nl else ""
+    pen = promo_from_page("us", rus.get("trackId"), en) if en else ""
     old = app.get("storeText") or {}
     st = {}
     if en and not app.get("nlOnly"):
         st["en"] = en
+        if pen:
+            st["promo_en"] = pen
+    todo = []
     if nl and nl != en:
         st["nl"] = nl
+        if pnl and pnl != pen:
+            st["promo_nl"] = pnl
+        elif pnl:
+            todo.append(("promo_nl", pnl))
     elif en:
-        if old.get("_src") == en and old.get("nl"):
-            st["nl"] = old["nl"]  # al vertaald
-        else:
-            tr = translate_batch([(en, "nl")], kind="description")[0]
-            st["nl"] = tr or old.get("nl") or en
-        st["_src"] = en
+        todo.append(("nl", en))
+        if pen:
+            todo.append(("promo_nl", pen))
+    for k, src in todo:  # vertalen, maar alleen als de Engelse bron veranderd is
+        if isinstance(old.get("_src"), dict) and old["_src"].get(k) == src and old.get(k):
+            st[k] = old[k]
+    need = [(k, src) for k, src in todo if k not in st]
+    if need:
+        out = translate_batch([(src, "nl") for _, src in need], kind="description")
+        for (k, src), tr in zip(need, out):
+            st[k] = tr or old.get(k) or src
+    if todo:
+        st["_src"] = {k: src for k, src in todo}
     if st != old:
         app["storeText"] = st
 
