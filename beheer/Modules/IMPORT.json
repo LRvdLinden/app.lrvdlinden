@@ -29,6 +29,7 @@
   "Views/CoverWall.swift",
   "Views/Downloads/BuildNotesView.swift",
   "Views/Downloads/DownloadsView.swift",
+  "Views/Downloads/ReleaseAutoCard.swift",
   "Views/Downloads/ReleasesCard.swift",
   "Views/Insights/InsightsViews.swift",
   "Views/LockView.swift",

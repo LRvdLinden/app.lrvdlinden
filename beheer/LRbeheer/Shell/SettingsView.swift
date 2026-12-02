@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: automatische releasemelding") {
+                    Label("Nieuwe kaart Automatische releasemelding bij Downloads: zodra een nieuwe versie klaar staat, gaat er vanzelf een pushmelding naar gebruikers met een oudere build, met een link naar de App Store of de APK. Apple pas als iOS én tvOS allebei Ready for Distribution zijn voor dezelfde versie en hetzelfde buildnummer; Android zodra er een nieuwere APK bij Downloads staat", systemImage: "bell.badge")
+                    Label("De kaart toont de status per platform (iOS, tvOS, Android), wanneer en welke build voor het laatst is gemeld, en heeft een schakelaar om de automatische melding uit of aan te zetten. Tussen 22:00 en 08:00 wacht de melding tot de ochtend. Ook op het web: beheer.bingr.online, tab Downloads", systemImage: "switch.2")
+                }
                 Section("Bingr: App Store") {
                     Label("Nieuw onderdeel App Store (Apps en server): alleen lezen uit App Store Connect. Versies en reviewstatus per platform (iPhone en iPad, Apple TV, Mac), de nieuwste builds, TestFlight (testers, crashes en feedback), klantreviews met gemiddelde en verdeling, en de producten (abonnementen en Lifetime) met hun status", systemImage: "star.bubble")
                     Label("Een onderdeel dat Apple niet geeft (bijvoorbeeld door een ontbrekend recht van de sleutel) laat de rest gewoon staan. Ook op het web: beheer.bingr.online, tab App Store", systemImage: "safari")
