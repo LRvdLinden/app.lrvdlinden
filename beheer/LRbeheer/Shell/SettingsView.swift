@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: App Store") {
+                    Label("Nieuw onderdeel App Store (Apps en server): alleen lezen uit App Store Connect. Versies en reviewstatus per platform (iPhone en iPad, Apple TV, Mac), de nieuwste builds, TestFlight (testers, crashes en feedback), klantreviews met gemiddelde en verdeling, en de producten (abonnementen en Lifetime) met hun status", systemImage: "star.bubble")
+                    Label("Een onderdeel dat Apple niet geeft (bijvoorbeeld door een ontbrekend recht van de sleutel) laat de rest gewoon staan. Ook op het web: beheer.bingr.online, tab App Store", systemImage: "safari")
+                }
                 Section("Bingr: bedragen in euro") {
                     Label("Aankopen per account (Omzet en het account zelf): bedragen in een andere valuta, zoals Apple-aankopen buiten de eurozone, worden omgerekend naar euro met de vaste koersen van Omzet Apple, met het origineel erbij. Zonder koers staat het bedrag in de eigen valuta, nooit als euro", systemImage: "eurosign.circle")
                 }
