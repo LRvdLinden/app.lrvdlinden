@@ -92,6 +92,9 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: aankopen per account") {
+                    Label("Omzet: nieuw blok Aankopen in deze periode met per aankoop het account (gemaskeerd e-mailadres), de soort (maand-, halfjaar-, jaarabonnement of Lifetime), de aanbieder (Stripe of Apple), de status en het bedrag; tik op een rij om het account te openen. Volgt de gekozen periode en modus. Ook op het web: beheer.bingr.online, tab Omzet", systemImage: "person.crop.rectangle.stack")
+                }
                 Section("Bingr: nieuwe indeling") {
                     Label("Overzicht los bovenaan, daarna de groepen Klanten (Gebruikers, Zonder plan met teller, Support), Abonnementen en geld (Abonnementen, Omzet, Betalingen), Berichten (Pushmeldingen, Nieuwsbrief, Verzonden) en Apps en server (Status, Crashes, Server, App-update, Downloads), onderaan Instellingen en Uitloggen", systemImage: "square.grid.2x2")
                     Label("Insights zit nu in Overzicht (keuze Dashboard of Insights); Premium en Lifetime-only zitten samen in Abonnementen; Zonder plan en App-update zijn eigen onderdelen en Betalingen staat niet meer onderaan Omzet", systemImage: "crown")

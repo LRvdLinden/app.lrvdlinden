@@ -131,6 +131,7 @@ originele code.
 | Overzicht: instelbaar widget-dashboard (S/M/L, slepen, galerij), Nu kijken | ✓ |
 | Insights (grafieken, crosshair, CSV) | ✓ |
 | Omzet (Stripe, btw, kosten, CSV, live/test) | ✓ |
+| **Aankopen per account** (Bingr, ook in BingrBeheer build 61 en het web-beheer): op Omzet het blok Aankopen in deze periode met per aankoop het account (gemaskeerd, opent het account), soort, aanbieder, status en bedrag | ✓ (Omzet) |
 | Gebruikers: zoeken, naam wijzigen, e-mail tonen, blokkeren/opheffen, verwijderen, nieuwsbrief per account | ✓ |
 | Support: tickets, gesprek, antwoorden, diagnose, badge | ✓ |
 | Pushmeldingen versturen, pushabonnees, geschiedenis, releasemelding per build | ✓ |
