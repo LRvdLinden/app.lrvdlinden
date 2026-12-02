@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: aankopen en abonnement kloppen weer") {
+                    Label("Omzet, Aankopen in deze periode: een Lifetime-aankoop via Apple stond ten onrechte als Website (Stripe) en als echte betaling. Nu staat hij bij Apple, en een Apple-sandboxaankoop (TestFlight, geen echte betaling) alleen in de modus Test", systemImage: "checkmark.seal")
+                    Label("Account, abonnement: Lifetime heet nu Lifetime (gekocht) of Lifetime (Apple-sandbox, niet betaald) in plaats van altijd gratis gegeven", systemImage: "crown")
+                }
                 Section("Bingr: aankopen per account") {
                     Label("Omzet: nieuw blok Aankopen in deze periode met per aankoop het account (gemaskeerd e-mailadres), de soort (maand-, halfjaar-, jaarabonnement of Lifetime), de aanbieder (Stripe of Apple), de status en het bedrag; tik op een rij om het account te openen. Volgt de gekozen periode en modus. Ook op het web: beheer.bingr.online, tab Omzet", systemImage: "person.crop.rectangle.stack")
                 }

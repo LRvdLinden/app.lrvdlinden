@@ -164,6 +164,8 @@ struct UserDetail {
     let block: AccountBlock?
     let blocks: [AccountBlock]
     let plan: AccountPlan
+    /// Toegang uit de Apple-sandbox (`sandbox`): een testaankoop, niet betaald.
+    let sandbox: Bool
     /// Wat het account precies heeft (build 76, `access`).
     let access: AccountAccess
     /// build 167: persoonlijke kortingscode (`lifetime_code`); nil = geen code.
@@ -173,6 +175,7 @@ struct UserDetail {
         id = j["id"].text ?? ""
         lifetimeCode = LifetimeCode(j["lifetime_code"])
         plan = AccountPlan(j["plan"])
+        sandbox = j["sandbox"].bool ?? false
         access = AccountAccess(j)
         email = j["email"].text ?? ""
         firstName = j["first_name"].text
@@ -248,7 +251,12 @@ struct AccountBlock: Identifiable {
 /// (supabase/functions/_shared/plans.ts in iptv-ios-appletv); eigen limieten nil = standaard.
 struct AccountPlan: Hashable {
     static let defaults: [String: (streams: Int, devices: Int)] = ["free": (1, 8), "lifetime": (3, 15)]
-    static let options: [Option] = [.init("free", "Gratis"), .init("lifetime", "Lifetime (gratis gegeven)")]
+    static let options: [Option] = options(source: nil, sandbox: false)
+    /// Het abonnement noemen zoals het echt is: gekocht, Apple-sandbox (niet betaald) of gratis gegeven uit het beheer.
+    static func options(source: String?, sandbox: Bool) -> [Option] {
+        let life = sandbox ? "Lifetime (Apple-sandbox, niet betaald)" : source == "purchase" ? "Lifetime (gekocht)" : "Lifetime (gratis gegeven)"
+        return [.init("free", "Gratis"), .init("lifetime", life)]
+    }
 
     let plan: String
     let maxStreams: Int?
