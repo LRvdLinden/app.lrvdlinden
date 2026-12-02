@@ -92,6 +92,9 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: bedragen in euro") {
+                    Label("Aankopen per account (Omzet en het account zelf): bedragen in een andere valuta, zoals Apple-aankopen buiten de eurozone, worden omgerekend naar euro met de vaste koersen van Omzet Apple, met het origineel erbij. Zonder koers staat het bedrag in de eigen valuta, nooit als euro", systemImage: "eurosign.circle")
+                }
                 Section("Bingr: aankopen en abonnement kloppen weer") {
                     Label("Omzet, Aankopen in deze periode: een Lifetime-aankoop via Apple stond ten onrechte als Website (Stripe) en als echte betaling. Nu staat hij bij Apple, en een Apple-sandboxaankoop (TestFlight, geen echte betaling) alleen in de modus Test", systemImage: "checkmark.seal")
                     Label("Account, abonnement: Lifetime heet nu Lifetime (gekocht) of Lifetime (Apple-sandbox, niet betaald) in plaats van altijd gratis gegeven", systemImage: "crown")
