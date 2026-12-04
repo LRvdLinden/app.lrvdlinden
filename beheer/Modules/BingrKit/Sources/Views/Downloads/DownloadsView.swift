@@ -126,6 +126,9 @@ struct DownloadsView: View {
                 if p.key == "windows", let pub = overview?.windowsPublic {
                     publicDownloadRow(pub, build: b.build)
                 }
+                if p.key == "track" {
+                    publicDownloadRow(PublicDownloadStats(linkOnly: BuildsOverview.trackPublicURL), build: b.build)
+                }
                 buttons(p.key, b, primary: true)
                 if ReleasePushState.audience[p.key] != nil {
                     pushRow(p.key, b, compact: false)
@@ -237,10 +240,14 @@ struct DownloadsView: View {
                     stat(pub.last7, "Laatste 7 dagen")
                     stat(pub.last30, "Laatste 30 dagen")
                 }
-            } else {
+            } else if pub.hasCounter {
                 Text("Nog geen tellingen (teller nog niet op de server).").font(.caption).foregroundStyle(Color.textDim)
             }
-            Text("Openbare link (testversie, zonder inloggen; telt als download)").font(.caption).foregroundStyle(Color.textDim)
+            if pub.hasCounter {
+                Text("Openbare link (testversie, zonder inloggen; telt als download)").font(.caption).foregroundStyle(Color.textDim)
+            } else {
+                Text("Openbare link (testversie, zonder inloggen)").font(.caption).foregroundStyle(Color.textDim)
+            }
             HStack(spacing: 8) {
                 Text(verbatim: pub.publicURL.absoluteString)
                     .font(.subheadline)

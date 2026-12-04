@@ -162,7 +162,7 @@ originele code.
 | --- | --- |
 | "Nog niet ingericht", inloggen, Overal uitloggen, vergrendeling na 5 min | ✓ originele code |
 | Overzicht (statistieken per periode, Insights-grafiek, perskit) | ✓ |
-| Downloads (builds, kortgeldige links) | ✓ |
+| Downloads (builds, kortgeldige links; Bingr ook BingrTrack (Android, platform `track`) met openbare testlink `dl.php?app=track`) | ✓ |
 | Instellingen (nl/en-teksten) | ✓ (`Tunr.strings`) |
 | Pushmeldingen | **nieuw**: installaties en perskit via de centrale functie |
 | Mac (native) met menubalk | Mac-app van LRbeheer (Catalyst) met eigen menubalk; de Tunr-specifieke menu-items (⌘R) niet |

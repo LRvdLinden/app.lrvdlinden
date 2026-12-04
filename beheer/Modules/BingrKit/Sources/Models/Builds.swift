@@ -67,6 +67,7 @@ struct BuildPlatform: Identifiable {
     static let all: [(key: String, title: String, hint: String, icon: String)] = [
         ("android", "Android en Android TV", "APK voor telefoons, tablets, Android TV, Google TV en Fire TV", "apps.iphone"),
         ("android-aab", "Android App Bundle (Google Play)", ".aab voor Google Play (telefoon, tablet en Google TV), getekend met de upload key", "shippingbox"),
+        ("track", "BingrTrack (Android)", "APK van BingrTrack voor telefoons en tablets (los van Bingr)", "tv"),
         ("windows", "Windows (.exe)", "Installer voor Windows 10 en 11 (x64)", "pc"),
         ("apple", "Apple", "Xcode-project (zip) voor iOS, iPadOS, tvOS en macOS", "apple.logo"),
         ("beheer", "BingrBeheer", "Xcode-project (zip) van deze app voor iPhone en iPad", "wrench.and.screwdriver"),
@@ -120,6 +121,8 @@ struct BuildsOverview {
     let presskit: PresskitOverview?
     /// Openbare Windows-installer (bingr.online/windows) met downloadteller per build; nil als er geen Windows-build is
     let windowsPublic: PublicDownloadStats?
+    /// Openbare testlink van de BingrTrack-APK (dl.php?app=track); zonder teller op de server
+    static let trackPublicURL = URL(string: "https://beheer.bingr.online/dl.php?app=track")!
 
     init(_ j: JSON) {
         ready = j["ready"].bool ?? false
@@ -217,8 +220,18 @@ struct PublicDownloadStats {
     let buildTotal: Int
     let last7: Int
     let last30: Int
+    /// false = deze openbare download heeft geen teller (BingrTrack): dan geen regel over tellingen
+    let hasCounter: Bool
+
+    /// Alleen een link, zonder teller (BingrTrack-APK).
+    init(linkOnly url: URL) {
+        publicURL = url
+        total = nil; buildTotal = 0; last7 = 0; last30 = 0
+        hasCounter = false
+    }
 
     init(_ j: JSON, fallback: String) {
+        hasCounter = true
         publicURL = j["public_url"].text.flatMap { URL(string: $0) }.flatMap { $0.scheme == "https" ? $0 : nil }
             ?? URL(string: fallback)!
         let s = j["stats"]

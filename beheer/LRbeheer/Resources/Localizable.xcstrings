@@ -1426,6 +1426,22 @@
         }
       }
     },
+    "APK van BingrTrack voor telefoons en tablets (los van Bingr)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BingrTrack APK for phones and tablets (separate from Bingr)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APK van BingrTrack voor telefoons en tablets (los van Bingr)"
+          }
+        }
+      }
+    },
     "APK via de site (30 dagen)": {
       "localizations": {
         "en": {
@@ -5298,6 +5314,22 @@
         }
       }
     },
+    "Bingr: BingrTrack bij Downloads": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: BingrTrack in Downloads"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: BingrTrack bij Downloads"
+          }
+        }
+      }
+    },
     "Bingr: Crashes": {
       "localizations": {
         "en": {
@@ -5470,6 +5502,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bingr: sandbox-aankopen en betaaltrechter"
+          }
+        }
+      }
+    },
+    "BingrTrack (Android)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BingrTrack (Android)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BingrTrack (Android)"
           }
         }
       }
@@ -6174,6 +6222,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Datum (JJJJ-MM-DD)"
+          }
+        }
+      }
+    },
+    "De APK staat los van de Bingr-apps en gaat niet mee in de automatische releasemelding. Ook op het web: beheer.bingr.online, tab Downloads": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The APK is separate from the Bingr apps and is not part of the automatic release notification. Also on the web: beheer.bingr.online, Downloads tab"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De APK staat los van de Bingr-apps en gaat niet mee in de automatische releasemelding. Ook op het web: beheer.bingr.online, tab Downloads"
           }
         }
       }
@@ -15618,6 +15682,22 @@
         }
       }
     },
+    "Nieuw platform BingrTrack (Android) bij Downloads van Bingr: de nieuwste APK van BingrTrack met dezelfde knoppen als Android (kortgeldige downloadlink, notities, oudere builds) en een openbare testlink zonder inloggen om te kopiëren of te delen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New platform BingrTrack (Android) in Bingr Downloads: the latest BingrTrack APK with the same buttons as Android (short-lived download link, notes, older builds) and a public test link without sign-in to copy or share"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw platform BingrTrack (Android) bij Downloads van Bingr: de nieuwste APK van BingrTrack met dezelfde knoppen als Android (kortgeldige downloadlink, notities, oudere builds) en een openbare testlink zonder inloggen om te kopiëren of te delen"
+          }
+        }
+      }
+    },
     "Nieuw project": {
       "localizations": {
         "en": {
@@ -18238,6 +18318,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open voor dezelfde plaats"
+          }
+        }
+      }
+    },
+    "Openbare link (testversie, zonder inloggen)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public link (test version, no sign-in)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Openbare link (testversie, zonder inloggen)"
           }
         }
       }
