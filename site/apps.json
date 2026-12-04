@@ -328,6 +328,16 @@
             },
             "history": [
                 {
+                    "version": "1.0.8",
+                    "date": "2026-12-04",
+                    "notes": {
+                        "nl": "We werken Pasr regelmatig bij om je kaarten nog makkelijker bij de hand te hebben."
+                    },
+                    "_src": {
+                        "nl": "We werken Pasr regelmatig bij om je kaarten nog makkelijker bij de hand te hebben."
+                    }
+                },
+                {
                     "version": "1.0.7",
                     "date": "2026-11-30",
                     "notes": {
@@ -424,7 +434,7 @@
                     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0c/8a/d8/0c8ad880-0851-81a6-1ef9-e58a0c086e30/07.png/1290x2796bb.jpg",
                     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/60/99/26/609926cd-2cf7-23b0-56a5-08ea786a0237/08.png/1290x2796bb.jpg"
                 ],
-                "date": "2026-11-30"
+                "date": "2026-12-04"
             },
             "storeText": {
                 "nl": "Pasr is de gratis app voor al je klantenkaarten, cadeaukaarten en vouchers. Geen stapel plastic meer in je portemonnee: je pasjes staan in één app, in de stijl van Apple Wallet. Zonder reclame, zonder abonnement en zonder dat iemand meekijkt.\n\nTOEVOEGEN IN SECONDEN\n• Scan je kaart met de camera: Pasr leest de barcode of QR-code en herkent de winkel.\n• Kies uit ruim 300 winkels met het juiste logo en de juiste kleur, of maak je eigen kaart.\n• Mis je een winkel of cadeaukaart? Vraag hem aan in de app; hij komt erbij zonder update en je krijgt een melding.\n\nOVERSTAPPEN IN ÉÉN MINUUT\n• Neem je scherm op terwijl je in je oude kaarten-app je kaarten langsgaat. Pasr vindt ze allemaal.\n• Of kies screenshots, tot 50 tegelijk. Alles wordt op je eigen iPhone gelezen.\n\nAAN DE KASSA\n• Eén tik en je kaart komt naar voren, met de code op volle helderheid.\n• Alle gangbare codes: EAN-13, EAN-8, UPC-A, Code 128, Code 39, ITF, QR, PDF417 en Aztec.\n• Alles op alfabet, met zoeken, favorieten en een filter op soort kaart.\n\nSAMEN OF EVEN DELEN\n• Gedeelde Pasr: deel kaarten met je gezin of huisgenoten, tot 6 personen, elk met een eigen account.\n• Tijdelijk delen: leen een kaart uit via WhatsApp of mail tot een einddatum. Daarna verdwijnt de code vanzelf. Verlengen of eerder stoppen kan altijd.\n• Of deel een kaart blijvend met een link of QR-code.\n\nAPPLE WALLET EN MELDINGEN\n• Zet een kaart in Apple Wallet. iOS toont hem op je toegangsscherm als je bij die winkel bent.\n• Of laat Pasr je kaart tonen zodra je een winkel binnenloopt, ook als de app dicht is. Zet je vaste filiaal zelf vast.\n• Een herinnering voordat een voucher of cadeaukaart verloopt.\n\nCADEAUKAARTEN EN VOUCHERS\n• Houd saldo, pincode en vervaldatum bij. Na het tonen vraagt Pasr wat je uitgaf, zodat je het tegoed ziet afnemen.\n• Geschiedenis per kaart: wanneer en waar je hem gebruikte, zoals in Apple Wallet.\n• Zie in één oogopslag wat je nog tegoed hebt.\n\nIPHONE, IPAD, APPLE WATCH EN MAC\n• Je kaarten op je Apple Watch: draai je pols en laat de code scannen.\n• Widgets voor je beginscherm met je meest gebruikte kaarten.\n• Werkt ook op je Mac met Apple-chip en op Apple Vision Pro.\n• Licht, donker of automatisch.\n• Alles synchroniseert via je eigen iCloud of je gratis Pasr-account.\n\nPRIVÉ EN VEILIG\n• Geen reclame, geen tracking en geen verkoop van gegevens.\n• Vergrendel de app of losse kaarten met Face ID.\n• Blokkeer screenshots van je codes; tijdelijk gedeelde kaarten zijn altijd zo beschermd.\n• Optioneel een gratis Pasr-account, waarin je kaarten versleuteld (AES-256) worden bewaard.\n• Maak een back-up, versleuteld met je eigen wachtwoord.\n\nPasr is gemaakt in Nederland, voor Nederlandse winkels. Vragen? Kijk op pasr.nl.\n\nPasr is niet verbonden aan de winkels in de app. Merknamen en logo's zijn van hun eigenaren en worden alleen gebruikt om je eigen kaarten te herkennen.",
