@@ -1,0 +1,114 @@
+{
+ "slug": "bingrtrack",
+ "id": "bingrtrack",
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-06.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-06.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ]
+ },
+ "text": {
+  "nl": {
+   "description": "BingrTrack is de metgezel van Bingr voor iPhone en iPad. Je kijkt in Bingr; BingrTrack houdt bij wat je kijkt, laat zien wat er nieuw is en wat je nog wilt zien. Alles wat je volgt staat op één plek.\n\nJe logt in met je Bingr-account en kiest je Bingr-profiel. Trakt is optioneel: je koppelt het één keer in de Bingr-app (Mijn Bingr, Trakt) en BingrTrack gebruikt die koppeling automatisch. Zonder Trakt-koppeling kun je rondkijken, ontdekken en beoordelingen bekijken, maar blijven je persoonlijke lijsten leeg.\n\nWAT BINGRTRACK DOET\n• Vandaag: verder kijken, beginnen met kijken en wat er nieuw is\n• Agenda: een weekstrip met afleveringen die deze week uitkomen, met gezien-vinkjes\n• Ontdekken: trending, uitgaven en verwacht, voor series en films\n• Lijsten: kijklijst, geschiedenis, bibliotheek, eigen en gedeelde lijsten\n• Beoordelingen van Trakt, IMDb, TMDB en Rotten Tomatoes op een titelpagina, ook per seizoen en aflevering\n• “Gezien in Bingr”: zie wat je al in Bingr hebt gekeken; BingrTrack past Bingr nooit aan\n• Titels openen met één tik in Bingr\n• Face ID is optioneel te gebruiken om je sessie te herstellen\n• 11 talen: Nederlands, Engels, Duits, Frans, Spaans, Italiaans, Portugees, Turks, Pools, Arabisch en vereenvoudigd Chinees\n\nLET OP\nBingrTrack heeft een Bingr-account nodig en speelt zelf niets af. Trakt koppelen is een Lifetime-functie van Bingr. Er zijn geen advertenties en geen in-app-aankopen.\n\nTitelinformatie en afbeeldingen komen van Trakt en TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. BingrTrack is niet verbonden aan of goedgekeurd door Trakt of TMDB.\n\nPRIVACY\nGeen advertenties, geen tracking en geen analytics. Meer op bingr.online/privacy.html.\n\nHulp nodig? Kijk op support.bingr.online.\n\nBingrTrack is een app van PixelForges. Meer apps van de ontwikkelaar vind je op lrvdlinden.app.",
+   "promotional_text": "De metgezel van Bingr: zie wat je volgt, wat er deze week uitkomt en wat je nog wilt kijken. Log in met je Bingr-account; Trakt koppel je in Bingr.",
+   "subtitle": "Series en films bijhouden"
+  },
+  "en": {
+   "description": "BingrTrack is the companion to Bingr for iPhone and iPad. You watch in Bingr; BingrTrack keeps track of what you watch, shows what’s new and what you still want to see. Everything you follow, in one place.\n\nYou sign in with your Bingr account and pick your Bingr profile. Trakt is optional: you link it once in the Bingr app (My Bingr, Trakt) and BingrTrack uses that link automatically. Without a Trakt link you can still look around, discover titles, view ratings and keep a watchlist: it is saved as My List in your Bingr account and stays in sync with Bingr. Other personal Trakt data stays empty until you link Trakt.\n\nWHAT BINGRTRACK DOES\n• Today: continue watching, start watching, your calendar and recommendations\n• Calendar: a week strip with episodes airing this week, with watched checkmarks\n• Discover: trending, releases and anticipated, for shows and movies\n• Lists: watchlist, history, library, your own and shared lists; your watchlist and My List in Bingr stay in sync\n• Ratings from Trakt, IMDb, TMDB and Rotten Tomatoes on a title page, also per season and episode\n• “Watched in Bingr”: see what you have already watched in Bingr; BingrTrack never changes Bingr\n• Open titles in Bingr with one tap\n• Face ID can optionally be used to restore your session\n• 11 languages: English, Dutch, German, French, Spanish, Italian, Portuguese, Turkish, Polish, Arabic and Simplified Chinese\n\nPLEASE NOTE\nBingrTrack needs a Bingr account and does not play anything itself. Linking Trakt is a Lifetime feature of Bingr. There are no ads and no in-app purchases.\n\nTitle information and images come from Trakt and TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. BingrTrack is not affiliated with or endorsed by Trakt or TMDB.\n\nPRIVACY\nNo ads, no tracking and no analytics. More at bingr.online/privacy.html.\n\nNeed help? Visit support.bingr.online.\n\nBingrTrack is an app by PixelForges. Find more apps from the developer at lrvdlinden.app.",
+   "promotional_text": "Bingr’s companion: see what you follow, what airs this week and what you still want to watch. Sign in with your Bingr account; you link Trakt in Bingr.",
+   "subtitle": "Track shows and movies"
+  }
+ },
+ "og": {
+  "nl": "og-nl.jpg",
+  "en": "og-en.jpg"
+ },
+ "sources": {
+  "shot-nl-01.webp": "d95ef18e98ac20576280c399a2f1644b2db54c0f",
+  "shot-nl-02.webp": "f7c5f360da098cfba4a97aab20dec6f67af5c61a",
+  "shot-nl-03.webp": "3b0ff54e361238e49bfd5cc1a49edcb9f1bb3429",
+  "shot-nl-04.webp": "d9c093204126119d432c5be21392d2ba85b9f509",
+  "shot-nl-05.webp": "63d57a3bb4617881ec1ee108b6cdf037f5bcf119",
+  "shot-nl-06.webp": "bdf9ec96d8f2309d0d6919d369cff6692639dcdc",
+  "shot-en-01.webp": "1890b037e9dfaea24a0572f270ede3f743978e7b",
+  "shot-en-02.webp": "0097f5d8fdb1da4d1b88ceb5319b809d67520aea",
+  "shot-en-03.webp": "c7e8adf716c4e47b7a91773481360c27170eee73",
+  "shot-en-04.webp": "464a8ddc9aabae245b58abf29b0d50e89e98ea70",
+  "shot-en-05.webp": "40369a8865032cea29fbd852b8c79e397a985de4",
+  "shot-en-06.webp": "26eee6c82d237c3896cfbbe3bc11cc761c599596",
+  "text-nl-description": "d0d18fe7d51d478d56573215fa282e37edd658e1",
+  "text-nl-promotional_text": "eb6ec94258ddfa39142a4e176a9e157f260e4706",
+  "text-nl-subtitle": "45574155c7c85cf034f90e5e723ddec1320f2d66",
+  "text-en-description": "f75f1b04fcdcda8263f3be9fee8d811c64306fce",
+  "text-en-promotional_text": "d551d315a04fa3c2e4460b013bf1cf30b4067816",
+  "text-en-subtitle": "c5f06e641cceef630ee41d785d96fd629f75ed13",
+  "promo-en.webp": "6682d4d13a88e48e5307cdf1b6710eab3d0d83e3",
+  "og-nl.jpg": "d940f790d96a9c1682e38531fcfc0cbc590ddb46",
+  "og-en.jpg": "3f47267f373e2f967eeced0f0c23f397594d510a"
+ },
+ "folder": "BingrTrack",
+ "source": "BingrTrack/AppStore/2026-12-04-3",
+ "promo": {
+  "en": "promo-en.webp"
+ }
+}
