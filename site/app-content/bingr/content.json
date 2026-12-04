@@ -2,38 +2,6 @@
  "slug": "bingr",
  "id": "bingr",
  "shots": {
-  "nl": [
-   {
-    "src": "shot-nl-01.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-nl-02.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-nl-03.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-nl-04.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-nl-05.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-nl-06.webp",
-    "w": 540,
-    "h": 1174
-   }
-  ],
   "en": [
    {
     "src": "shot-en-01.webp",
@@ -65,18 +33,50 @@
     "w": 540,
     "h": 1174
    }
+  ],
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-06.webp",
+    "w": 540,
+    "h": 1174
+   }
   ]
  },
  "text": {
+  "en": {
+   "description": "Bingr is a clean, easy player for your own IPTV subscription. Add your M3U playlist, Xtream Codes login or your own media server and watch live TV, movies and series on iPhone, iPad, Mac and Apple TV, with one account and profiles for the whole household.\n\nImportant: Bingr does not provide any channels, movies, series or subscriptions. You need your own IPTV subscription or media server that you are legally allowed to use. Bingr only plays what you add yourself.\n\nWHAT BINGR DOES\n• Live TV with a TV guide (EPG): channels on the left, programs on the right, with NOW, catch-up and reminders\n• New: a live preview in the TV guide, muted until you turn the sound on; one tap for full screen\n• Movies and series on a clear home screen, with seasons, episodes, trailers and details\n• Profiles for everyone at home, each with its own My List and progress\n• Your server's categories, merged and without messy country tags in the names\n• Search across channels, movies and series\n• Filter categories by genre and sort them your way\n• Ratings from Trakt, IMDb, TMDB, Rotten Tomatoes and Metascore on the detail screens\n• Trakt: keep My List in sync with your watchlist, get recommendations and scrobble what you watch\n• Catch up and watch back on channels that support it\n• CarPlay: radio while driving, and video for live TV, movies and series when the car is parked\n• Multiview: up to four live channels side by side\n• AirPlay and Chromecast on your own network\n• Works with M3U/M3U8, Xtream Codes, MAC portals and media servers such as Plex, Jellyfin and Emby\n\nON ALL YOUR DEVICES\n• iPhone, iPad, Mac and Apple TV with the same Bingr account\n• On Apple TV you sign in by scanning a code with your phone\n• Your servers, profiles, lists and progress sync through your Bingr account\n\nTRY FREE, THEN PREMIUM OR LIFETIME\nNew accounts try Bingr free for 3 days. After that, choose Bingr Premium (monthly, every 6 months or yearly) or Bingr Lifetime, a single purchase. Premium and Lifetime include: up to 3 screens at once (how many you can watch at once also depends on your IPTV provider), kids profiles with age limits, Continue Watching, viewing statistics, Trakt, subtitles via OpenSubtitles, multiple servers and themes. Your servers, profiles and settings are always kept.\n\nSUBSCRIPTION INFORMATION\nPayment is charged to your Apple Account at confirmation of purchase. Bingr Premium renews automatically unless cancelled at least 24 hours before the end of the current period. You can manage or cancel your subscription in Settings > Apple Account > Subscriptions. Any unused part of a free trial is forfeited when you purchase a subscription. Restore Purchases is in the app.\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\nPrivacy Policy: https://bingr.online/privacy.html\n\nPRIVACY\nBingr requires an account (name and email address). Bingr shows no ads and uses no tracking or analytics. More at bingr.online/privacy.html.\n\nNeed help? Visit support.bingr.online.\n\nBingr is an app by PixelForges. More apps by the developer at lrvdlinden.app.",
+   "promotional_text": "New in 1.1.7: Trakt keeps My List and recommendations in sync, filter by genre, CarPlay and more. Try Bingr free for 3 days. Bring your own IPTV: no content included.",
+   "subtitle": "Live TV, movies and series"
+  },
   "nl": {
    "description": "Bingr is een overzichtelijke speler voor je eigen IPTV-abonnement. Voeg je M3U-afspeellijst, Xtream Codes-login of eigen mediaserver toe en kijk live tv, films en series op je iPhone, iPad, Mac en Apple TV, met één account en profielen voor het hele huis.\n\nBelangrijk: Bingr levert zelf geen zenders, films, series of abonnementen. Je hebt een eigen IPTV-abonnement of mediaserver nodig die je legaal mag gebruiken. Bingr speelt alleen af wat jij zelf toevoegt.\n\nWAT BINGR DOET\n• Live tv met tv-gids (EPG): zenders links, programma's rechts, met NU, terugkijken en herinneringen\n• Nieuw: live beeld in de tv-gids, zonder geluid tot je het aanzet; met één tik naar volledig scherm\n• Films en series overzichtelijk op een thuisscherm, met seizoenen, afleveringen, trailers en info\n• Profielen voor iedereen in huis, elk met een eigen Mijn lijst en eigen voortgang\n• Categorieën van je server, samengevoegd en zonder rommelige landcodes in de namen\n• Zoeken door zenders, films en series\n• Multiview: tot vier live zenders naast elkaar\n• AirPlay en Chromecast binnen je eigen netwerk\n• Werkt met M3U/M3U8, Xtream Codes, MAC-portals en mediaservers zoals Plex, Jellyfin en Emby\n\nOP AL JE APPARATEN\n• iPhone, iPad, Mac en Apple TV met hetzelfde Bingr-account\n• Op de Apple TV log je in door een code te scannen met je telefoon\n• Je servers, profielen, lijsten en voortgang synchroniseren via je Bingr-account\n\nGRATIS EN LIFETIME\nBingr is gratis te gebruiken met je eigen IPTV. Extra functies met Lifetime via je Bingr-account: Verder kijken, kinderprofielen met leeftijdsgrens, kijkstatistieken, Trakt-koppeling, ondertitels via OpenSubtitles, meerdere servers, thema's en tot 3 schermen tegelijk (hoeveel je tegelijk kunt kijken, hangt ook af van je IPTV-aanbieder).\n\nPRIVACY\nVoor Bingr heb je een account nodig (naam en e-mailadres). Bingr toont geen advertenties en gebruikt geen tracking of analytics. Meer op bingr.online/privacy.html.\n\nHulp nodig? Kijk op support.bingr.online.\n\nBingr is een app van PixelForges. Meer apps van de ontwikkelaar vind je op lrvdlinden.app.",
    "promotional_text": "Nieuw in 1.0.5: een vernieuwde tv-gids met live beeld van de zender die je kiest. Bingr speelt je eigen IPTV-abonnement af en levert zelf geen content.",
    "subtitle": "Live tv, films en series"
-  },
-  "en": {
-   "description": "Bingr is a clean, easy player for your own IPTV subscription. Add your M3U playlist, Xtream Codes login or your own media server and watch live TV, movies and series on iPhone, iPad, Mac and Apple TV, with one account and profiles for the whole household.\n\nImportant: Bingr does not provide any channels, movies, series or subscriptions. You need your own IPTV subscription or media server that you are legally allowed to use. Bingr only plays what you add yourself.\n\nWHAT BINGR DOES\n• Live TV with a TV guide (EPG): channels on the left, programs on the right, with NOW, catch-up and reminders\n• New: a live preview in the TV guide, muted until you turn the sound on; one tap for full screen\n• Movies and series on a clear home screen, with seasons, episodes, trailers and details\n• Profiles for everyone at home, each with its own My List and progress\n• Your server's categories, merged and without messy country tags in the names\n• Search across channels, movies and series\n• Multiview: up to four live channels side by side\n• AirPlay and Chromecast on your own network\n• Works with M3U/M3U8, Xtream Codes, MAC portals and media servers such as Plex, Jellyfin and Emby\n\nON ALL YOUR DEVICES\n• iPhone, iPad, Mac and Apple TV with the same Bingr account\n• On Apple TV you sign in by scanning a code with your phone\n• Your servers, profiles, lists and progress sync through your Bingr account\n\nFREE AND LIFETIME\nBingr is free to use with your own IPTV. Extra features with Lifetime via your Bingr account: Continue Watching, kids profiles with age limits, viewing statistics, Trakt, subtitles via OpenSubtitles, multiple servers, themes and up to 3 screens at once (how many you can watch at once also depends on your IPTV provider).\n\nPRIVACY\nBingr requires an account (name and email address). Bingr shows no ads and uses no tracking or analytics. More at bingr.online/privacy.html.\n\nNeed help? Visit support.bingr.online.\n\nBingr is an app by PixelForges. More apps by the developer at lrvdlinden.app.",
-   "promotional_text": "New in 1.0.5: a redesigned TV guide with a live preview of the channel you pick. Bingr plays your own IPTV subscription and does not provide any content.",
-   "subtitle": "Live TV, movies and series"
   }
  },
  "og": {
@@ -84,34 +84,33 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "shot-nl-01.webp": "969e3b44748b0d9394fc5880162b9f39a7629c9d",
-  "shot-nl-02.webp": "1a4d52b7553b89bf2e4f7f76c883e18809287443",
-  "shot-nl-03.webp": "32178f35a2f7e7ce0c87a438f7b52a984d37551b",
-  "shot-nl-04.webp": "49be96ab991766ed8b49e920af49e8b32a7e1543",
-  "shot-nl-05.webp": "b94cc29da2c0baa18ce4388815b6de9daff9f189",
-  "shot-nl-06.webp": "a40d1e4ff9619f2bde6a871cb6c7dee8d4c41df6",
-  "shot-en-01.webp": "969e3b44748b0d9394fc5880162b9f39a7629c9d",
-  "shot-en-02.webp": "1a4d52b7553b89bf2e4f7f76c883e18809287443",
-  "shot-en-03.webp": "32178f35a2f7e7ce0c87a438f7b52a984d37551b",
-  "shot-en-04.webp": "49be96ab991766ed8b49e920af49e8b32a7e1543",
-  "shot-en-05.webp": "b94cc29da2c0baa18ce4388815b6de9daff9f189",
-  "shot-en-06.webp": "a40d1e4ff9619f2bde6a871cb6c7dee8d4c41df6",
+  "shot-en-01.webp": "6ce8c5d0f4ad120237a277e4dc6b9ce767621541",
+  "shot-en-02.webp": "be8519dee4f6049f1622c2a41a6fcf97dc6b00f3",
+  "shot-en-03.webp": "c22a5ae9fa56b9e26d4671a9e9e821d7d8b6498e",
+  "shot-en-04.webp": "870c4cb0f4da4e618988269628a98d542b96b268",
+  "shot-en-05.webp": "d130c66305ebd23f8553ed94f038e86ec39cec19",
+  "shot-en-06.webp": "0d31eee6be576fc7fed13e357c54033cce85bc77",
+  "shot-nl-01.webp": "471e8164732fcaccc6cea13decd3aa61cce24e92",
+  "shot-nl-02.webp": "201127e2224ae7dec85ab5a7dc58b9dd6721a4af",
+  "shot-nl-03.webp": "dfa9f8bbbe1f52931358fcd208c33c0ff1ecbf33",
+  "shot-nl-04.webp": "ab6ce92f73496f106dab907a69618e72472bb4ac",
+  "shot-nl-05.webp": "8c32239725bf85dde2b93c15a65f18df302cc624",
+  "shot-nl-06.webp": "f634a7539059f46a256c2083babaf2d28d352936",
+  "text-en-description": "f7185df08ef52f8f9792bbd91dc577efb2bb2608",
+  "text-en-promotional_text": "9a4e470c8eeccf77bde15918456915a8ae230633",
+  "text-en-subtitle": "8f108ba004499a0a9c637b6073fb214e9fad5b06",
   "text-nl-description": "bd711409901a17f01beb5182cc557daef7a61f8a",
   "text-nl-promotional_text": "c71c4e49855580dbd4df936589d078a0a2a6ae76",
   "text-nl-subtitle": "f62f9e9ce07e9180a4981ad6f38c7732db095544",
-  "text-en-description": "bdf73906421b920b6d2fe4fad77513eb00dc6ca6",
-  "text-en-promotional_text": "f55c3376ba75143f0862de719e24d5e0565e37cc",
-  "text-en-subtitle": "d61323d60fd357caa50a0e2838a41412355b2275",
+  "promo-en.webp": "70cdd600e4f3c4b52384dc4fffc374b40005047b",
   "promo-nl.webp": "b648447c6d8a2d6ace663abaa954e60cf725318c",
-  "promo-en.webp": "15cda42af2f93564221eac2b2fa41edb1380ca3e",
   "og-nl.jpg": "ad1bdd00935bf5dab6e48487df23a45e98916633",
   "og-en.jpg": "0426ed647464dc0485a24fc6e671f53dd07b64cd"
  },
  "folder": "Bingr",
- "source": "Bingr/AppStore/2026-11-30",
- "shotsFrom": "appstore",
+ "source": "Bingr/AppStore/2026-12-04",
  "promo": {
-  "nl": "promo-nl.webp",
-  "en": "promo-en.webp"
+  "en": "promo-en.webp",
+  "nl": "promo-nl.webp"
  }
 }
