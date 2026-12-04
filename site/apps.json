@@ -2195,7 +2195,7 @@
             "promo": {
                 "image": {
                     "nl": "img/promo-bingrtrack-nl.webp",
-                    "en": "img/promo-bingrtrack-en.webp"
+                    "en": "app-content/bingrtrack/promo-en.webp"
                 },
                 "show": true
             }
