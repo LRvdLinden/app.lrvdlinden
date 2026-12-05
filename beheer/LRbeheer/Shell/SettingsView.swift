@@ -92,6 +92,9 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Pasr: categorie Legitimatie en zorg") {
+                    Label("Nieuwe categorie Legitimatie en zorg bij Winkels, voor passen zoals de Veteranenpas en de Autipas. Te kiezen bij het aanmaken en bewerken van een winkel. Ook op het web: beheer.pasr.nl", systemImage: "person.text.rectangle")
+                }
                 Section("Bingr: BingrTrack bij Downloads") {
                     Label("Nieuw platform BingrTrack (Android) bij Downloads van Bingr: de nieuwste APK van BingrTrack met dezelfde knoppen als Android (kortgeldige downloadlink, notities, oudere builds) en een openbare testlink zonder inloggen om te kopiëren of te delen", systemImage: "tv")
                     Label("De APK staat los van de Bingr-apps en gaat niet mee in de automatische releasemelding. Ook op het web: beheer.bingr.online, tab Downloads", systemImage: "safari")
