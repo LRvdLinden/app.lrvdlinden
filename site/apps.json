@@ -780,7 +780,7 @@
                     "en": "New app"
                 },
                 "image": {
-                    "nl": "img/promo-bingr-nl.webp",
+                    "nl": "app-content/bingr/promo-nl.webp",
                     "en": "app-content/bingr/promo-en.webp"
                 },
                 "show": true
@@ -2016,7 +2016,7 @@
             "promo": {
                 "show": true,
                 "image": {
-                    "nl": "img/promo-112heli-nl.webp"
+                    "nl": "app-content/112heli/promo-nl.webp"
                 }
             },
             "size": "11,1 MB",
