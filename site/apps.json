@@ -2016,7 +2016,7 @@
             "promo": {
                 "show": true,
                 "image": {
-                    "nl": "app-content/112heli/promo-nl.webp"
+                    "nl": "img/promo-112heli-nl.webp"
                 }
             },
             "size": "11,1 MB",
