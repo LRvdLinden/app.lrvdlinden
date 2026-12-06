@@ -2,6 +2,48 @@
  "slug": "cable-maps",
  "id": "cablemaps",
  "shots": {
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1171
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1171
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-05.webp",
+    "w": 540,
+    "h": 1171
+   },
+   {
+    "src": "shot-en-06.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-07.webp",
+    "w": 540,
+    "h": 1171
+   },
+   {
+    "src": "shot-en-08.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ],
   "nl": [
    {
     "src": "shot-nl-01.webp",
@@ -13,32 +55,45 @@
     "w": 540,
     "h": 960
    }
-  ],
-  "en": [
-   {
-    "src": "shot-en-01.webp",
-    "w": 540,
-    "h": 960
-   },
-   {
-    "src": "shot-en-02.webp",
-    "w": 540,
-    "h": 960
-   }
   ]
  },
- "text": {},
+ "text": {
+  "nl": {
+   "description": "Cable Maps toont alle onderzeese internetkabels van de wereld op één kaart. Zoom in op elke regio en zie welke kabels landen met elkaar verbinden.\n\n• De Submarine Cable Map van TeleGeography, op het volle scherm\n• Honderden kabels en landingspunten, van de Noordzee tot de Stille Oceaan\n• Zoom en schuif vrij over de kaart\n• Duidelijke melding als je offline bent, met opnieuw proberen\n• Instellingen: kaart opnieuw laden, cache wissen, plek van de instellingenknop, licht of donker\n• Werkt op iPhone en iPad, en op Mac en Apple Vision Pro als iPad-app\n• Beschikbaar in 10 talen\n\nPrivacy: Cable Maps verzamelt zelf geen gegevens en heeft geen account nodig.\n\nDe kaart is de Submarine Cable Map van TeleGeography. Cable Maps is een onafhankelijke app en is niet verbonden aan TeleGeography.\n\nMeer apps van de ontwikkelaar vind je op lrvdlinden.app.",
+   "promotional_text": "Nieuw in 2.0.1: een nieuw icoon, een geanimeerd startscherm en een eigen instellingenscherm. Nu in 10 talen.",
+   "subtitle": "Alle zeekabels op één kaart"
+  },
+  "en": {
+   "description": "Cable Maps shows every submarine internet cable in the world on one map. Zoom into any region and see which cables connect which countries.\n\n• TeleGeography's Submarine Cable Map, full screen\n• Hundreds of cables and landing points, from the North Sea to the Pacific\n• Pan and zoom freely across the map\n• A clear message when you're offline, with a retry button\n• Settings: reload the map, clear the cache, move the settings button, light or dark\n• Works on iPhone and iPad, and on Mac and Apple Vision Pro as an iPad app\n• Available in 10 languages\n\nPrivacy: Cable Maps collects no data itself and needs no account.\n\nThe map is TeleGeography's Submarine Cable Map. Cable Maps is an independent app and is not affiliated with TeleGeography.\n\nMore apps by the developer at lrvdlinden.app.",
+   "promotional_text": "New in 2.0.1: a new icon, an animated launch screen and a settings screen of its own. Now in 10 languages.",
+   "subtitle": "Every submarine cable, mapped"
+  }
+ },
  "og": {
   "nl": "og-nl.jpg",
   "en": "og-en.jpg"
  },
  "sources": {
+  "shot-en-01.webp": "139294c92105d0c17e1249e0794c7047990fb9e6",
+  "shot-en-02.webp": "c758c11ebbe7c95eba27c24f05d2326408b3cd22",
+  "shot-en-03.webp": "a0a16c8c5066958fb291669a93245fb300fa9c56",
+  "shot-en-04.webp": "97218f674ef4dbb5b7e055ce71594b2f073e4adb",
+  "shot-en-05.webp": "ea0b820d7dc0a84043a6cbe4cfd669b62d8227e5",
+  "shot-en-06.webp": "b4dcb94231cc3b8d134156e383dab77ff39593fd",
+  "shot-en-07.webp": "a0d329f588e0ca3ce36cbeecc880623b0f432788",
+  "shot-en-08.webp": "27bf50811af46e5e49d2889ae9a9cf094045027d",
   "shot-nl-01.webp": "d7fcf73a302ef9c77124f9dde533b110868e3849",
   "shot-nl-02.webp": "f6bec5bc19cab5b684965c9882b77738b257f5d8",
-  "shot-en-01.webp": "d7fcf73a302ef9c77124f9dde533b110868e3849",
-  "shot-en-02.webp": "f6bec5bc19cab5b684965c9882b77738b257f5d8",
+  "text-nl-description": "4db4a26ed11c31a4be008dde676d4430f4d612a3",
+  "text-nl-promotional_text": "167191883af7c46bb8be6f574dad46329fca6871",
+  "text-nl-subtitle": "5b6ebbed9a4efd40a77c8e92bf2112c5ccf6e6ba",
+  "text-en-description": "8fe836ae2350f8ac73129111d9b35b3b0b81e408",
+  "text-en-promotional_text": "96efd4cb1bf3a9caf7b50a8e43d93d98c0c7beed",
+  "text-en-subtitle": "34ee4acb2773b2e01ac7613fbc132366f9b8ec6c",
   "og-nl.jpg": "gen:f91dce1b012d48fb88370425b1979cad724df527",
   "og-en.jpg": "gen:ae548ad5e2a5dfdcf0c3b84585c24ebe149c854e"
  },
+ "folder": "Cable Maps",
+ "source": "Cable Maps/AppStore/2026-12-06",
  "shotsFrom": "appstore"
 }
