@@ -6,84 +6,44 @@
    {
     "src": "shot-nl-01.webp",
     "w": 540,
-    "h": 1174
+    "h": 1170
    },
    {
     "src": "shot-nl-02.webp",
     "w": 540,
-    "h": 1174
+    "h": 1170
    },
    {
     "src": "shot-nl-03.webp",
     "w": 540,
-    "h": 1174
+    "h": 1170
    },
    {
     "src": "shot-nl-04.webp",
     "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-nl-05.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-nl-06.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-nl-07.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-nl-08.webp",
-    "w": 540,
-    "h": 1174
+    "h": 1170
    }
   ],
   "en": [
    {
     "src": "shot-en-01.webp",
     "w": 540,
-    "h": 1174
+    "h": 1170
    },
    {
     "src": "shot-en-02.webp",
     "w": 540,
-    "h": 1174
+    "h": 1170
    },
    {
     "src": "shot-en-03.webp",
     "w": 540,
-    "h": 1174
+    "h": 1170
    },
    {
     "src": "shot-en-04.webp",
     "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-en-05.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-en-06.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-en-07.webp",
-    "w": 540,
-    "h": 1174
-   },
-   {
-    "src": "shot-en-08.webp",
-    "w": 540,
-    "h": 1174
+    "h": 1170
    }
   ]
  },
@@ -93,28 +53,21 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "shot-nl-01.webp": "18dfe2803d707e635b47e3ae5645cd6080fa2dce",
-  "shot-nl-02.webp": "ed9ba2720706f70b60870527a15b469877a3b4b3",
-  "shot-nl-03.webp": "1ff415a79f82eec97b310cceb2563fa2790b9560",
-  "shot-nl-04.webp": "0531f40728bc016a5a657039bf92b26a101d0ebe",
-  "shot-nl-05.webp": "78c144b334937dac59745496969d3c584ebed029",
-  "shot-nl-06.webp": "e2e5b5e7c67990f7f5051451d63e7feb67f240d9",
-  "shot-nl-07.webp": "9bb4a752597e51e5e4a2409bced3ed7339393836",
-  "shot-nl-08.webp": "bc3ebea3c98ad8ddbe9528da53ed5e1431a00106",
-  "shot-en-01.webp": "18dfe2803d707e635b47e3ae5645cd6080fa2dce",
-  "shot-en-02.webp": "ed9ba2720706f70b60870527a15b469877a3b4b3",
-  "shot-en-03.webp": "1ff415a79f82eec97b310cceb2563fa2790b9560",
-  "shot-en-04.webp": "0531f40728bc016a5a657039bf92b26a101d0ebe",
-  "shot-en-05.webp": "78c144b334937dac59745496969d3c584ebed029",
-  "shot-en-06.webp": "e2e5b5e7c67990f7f5051451d63e7feb67f240d9",
-  "shot-en-07.webp": "9bb4a752597e51e5e4a2409bced3ed7339393836",
-  "shot-en-08.webp": "bc3ebea3c98ad8ddbe9528da53ed5e1431a00106",
+  "shot-nl-01.webp": "ac99169b626af247d3590850a6c9575873208168",
+  "shot-nl-02.webp": "e675001fd13698c6e1ccadc5d9c2634bf86f0fbe",
+  "shot-nl-03.webp": "828e0db0b78b5c699f19bfc31cf2231481acf474",
+  "shot-nl-04.webp": "07efc7dd708128eb5fa3b2a06c77611c341337ca",
+  "shot-en-01.webp": "ac99169b626af247d3590850a6c9575873208168",
+  "shot-en-02.webp": "e675001fd13698c6e1ccadc5d9c2634bf86f0fbe",
+  "shot-en-03.webp": "828e0db0b78b5c699f19bfc31cf2231481acf474",
+  "shot-en-04.webp": "07efc7dd708128eb5fa3b2a06c77611c341337ca",
   "promo-nl.webp": "f82709ededc28985b4cdd7c78e4534b36c8c1413",
   "og-nl.jpg": "0216c1ebe0f7c5cafae47920f12cddcdae3822b6",
   "og-en.jpg": "gen:31e95e48b2792fe73d680167c9bf96ab8a8aa5d2"
  },
  "folder": "VlagDagen",
  "source": "VlagDagen/AppStore/2026-11-09",
+ "shotsFrom": "appstore",
  "promo": {
   "nl": "promo-nl.webp"
  }
