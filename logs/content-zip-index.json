@@ -322,6 +322,10 @@
   "AppStore/screenshots/en-US/ipad-13/01_home_2064x2752.png",
   "AppStore/screenshots/IPHONE_DUO.md"
  ],
+ "5850aeeae1e5254d81749d29e55bec184fbdfd88": [
+  "README.md",
+  "home-nl.png"
+ ],
  "593120497eafc3220cb18d8853eb409a684f6fa8": [
   "home-nl.png",
   "zakelijk-nl.png",
@@ -917,6 +921,11 @@
   "home-nl.png",
   "kaart-nl.png",
   "toestellen-nl.png"
+ ],
+ "aa2f00579ff8bcddb45b3ec5db04920e73bb6755": [
+  "README.md",
+  "home-fr.png",
+  "home-nl.png"
  ],
  "acb11f14c55e3b0d358ec81c0d1690de9aecc34f": [
   "1.1.6-nl.jpg",
