@@ -1824,6 +1824,11 @@
             "storeText": {
                 "nl": "Met de Vlagdagen-app blijf je altijd op de hoogte van wanneer je de Belgische vlag mag uithangen. Of het nu gaat om Koningsdag of een speciale herdenking, onze app biedt een compleet overzicht van officiële vlagdagen in België.\n\nBelangrijkste functies:\n- Agenda-integratie: Voeg vlagdagen eenvoudig toe aan je persoonlijke agenda.\n- Vlagadvies: Bekijk live weersomstandigheden en krijg advies over vlaggen bij sterke wind.\n- FAQ en richtlijnen: Alles wat je moet weten over het correct uithangen van de vlag, van wimpel gebruik tot halfstok regels.\n\nMet een duidelijke interface en actuele informatie is dit de perfecte app om nationale en Koninklijke momenten te vieren. Download nu en toon je trots!",
                 "promo_nl": "Bekijk alle vlagmomenten, regels en weersadvies. Mis nooit een gelegenheid om de Nederlandse vlag uit te hangen"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/vlagdagen-be/promo-nl.webp"
+                }
             }
         },
         {

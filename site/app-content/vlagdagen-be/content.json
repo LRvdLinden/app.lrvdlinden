@@ -6,22 +6,42 @@
    {
     "src": "shot-nl-01.webp",
     "w": 540,
-    "h": 1170
+    "h": 1174
    },
    {
     "src": "shot-nl-02.webp",
     "w": 540,
-    "h": 1170
+    "h": 1174
    },
    {
     "src": "shot-nl-03.webp",
     "w": 540,
-    "h": 1170
+    "h": 1174
    },
    {
     "src": "shot-nl-04.webp",
     "w": 540,
-    "h": 1170
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-06.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-07.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-08.webp",
+    "w": 540,
+    "h": 1174
    }
   ],
   "en": [
@@ -47,22 +67,49 @@
    }
   ]
  },
- "text": {},
+ "text": {
+  "nl": {
+   "description": "Mag de vlag vandaag uit? Met VlagDagen BE weet je het altijd. De app toont alle officiële Belgische vlagdagen volgens het koninklijk besluit van 5 juli 1974 en geeft je op de ochtend van elke vlagdag een seintje.\n\nJA OF NEE, IN ÉÉN OOGOPSLAG\nOpen de app en je ziet het meteen: Ja. of Nee. Is het een vlagdag, dan zie je ook welke vlaggen uitgaan (de Belgische, de Europese of die van je gemeenschap) en of de vlag halfstok hangt.\n\nAUTOMATISCH EEN MELDING\n• Ochtendmelding op elke vlagdag, op een tijd die jij kiest\n• Optioneel ook een seintje de avond ervoor\n• Per vlagdag aan of uit te zetten\n• Werkt ook als de app gesloten is\n\nALLE VLAGDAGEN IN JE AGENDA\nMet één tik zet de app alle vlagdagen, drie jaar vooruit, in een eigen agenda op je iPhone of iPad.\n\nJOUW GEMEENSCHAP OF GEWEST\nKies Vlaanderen, Wallonië, Brussel of de Duitstalige Gemeenschap, en zie ook de regionale feestdagen: 11 juli, 27 september, de derde zondag van september, 8 mei en 15 november.\n\nNOG MEER\n• Aftelklok tot de volgende vlagdag\n• Vlagadvies op basis van het actuele weer\n• Handleiding: hijsen, halfstok en meerdere vlaggen\n• Veelgestelde vragen over de Belgische vlag\n• Widgets voor het beginscherm en het toegangsscherm\n• Lichte en donkere weergave, ook op iPad\n• In het Nederlands en het Frans\n\nPRIVACY\nVlagDagen BE verzamelt geen persoonsgegevens. Meldingen en agenda-items worden op je eigen toestel ingepland.\n\nVlagDagen BE is geen app van de Belgische overheid. Meer apps van de ontwikkelaar: lrvdlinden.app",
+   "promotional_text": "Nieuw: VlagDagen BE 2.0! Een ochtendmelding op elke vlagdag, alle vlagdagen in je agenda, widgets en de feestdagen van jouw gemeenschap. In het Nederlands en het Frans.",
+   "subtitle": "Mag de vlag vandaag uit?"
+  },
+  "en": {
+   "description": "Can the Belgian flag go out today? With VlagDagen BE you always know. The app shows all official Belgian flag days under the Royal Decree of 5 July 1974 and notifies you on the morning of every flag day.\n\nThe app itself is available in Dutch and French.\n\nYES OR NO AT A GLANCE\nOpen the app and you see it right away. On a flag day you also see which flags go out (Belgian, European or your community’s) and whether the flag flies at half-mast.\n\nAUTOMATIC NOTIFICATIONS\n• Morning notification on every flag day, at a time you choose\n• Optionally also a reminder the evening before\n• Turn notifications on or off per flag day\n\nALL FLAG DAYS IN YOUR CALENDAR\nWith one tap the app adds all flag days, three years ahead, to a separate calendar on your iPhone or iPad.\n\nYOUR COMMUNITY OR REGION\nChoose Flanders, Wallonia, Brussels or the German-speaking Community to also see the regional holidays.\n\nMORE\n• Countdown to the next flag day\n• Flag advice based on the current weather\n• Guide and FAQ about the Belgian flag\n• Widgets for the Home Screen and Lock Screen\n• Light and dark appearance, also on iPad\n\nPRIVACY\nVlagDagen BE collects no personal data.\n\nVlagDagen BE is not an app of the Belgian government. More apps by the developer: lrvdlinden.app",
+   "promotional_text": "New: VlagDagen BE 2.0! A morning notification on every Belgian flag day, all flag days in your calendar, widgets and your community’s holidays. In Dutch and French.",
+   "subtitle": "Can the flag go out today?"
+  }
+ },
  "og": {
   "nl": "og-nl.jpg",
   "en": "og-en.jpg"
  },
  "sources": {
-  "shot-nl-01.webp": "86a3806899e3b1543801aa5a01017a481f132e27",
-  "shot-nl-02.webp": "66e1774f0db728e831326f999e339d9f03f4d85d",
-  "shot-nl-03.webp": "13759962f928e299a3e91d9fc4e4b4922267ff30",
-  "shot-nl-04.webp": "5170d6dc28ca6d3c5a8b04a5a696b763b809511e",
+  "shot-nl-01.webp": "87dca15cc61e380280bc62edc32457a11e00045a",
+  "shot-nl-02.webp": "35fdf51306c4bc47bdce8734249aa8e08f4f244e",
+  "shot-nl-03.webp": "c9c0643af9952530387208be12180d4625dec876",
+  "shot-nl-04.webp": "a9aa65705bfa479b1579bf8109804c1f2717f28d",
+  "shot-nl-05.webp": "d0aa020c39ddb0208366afacdf3e891baf7c8ae8",
+  "shot-nl-06.webp": "711a8dd9f8448565394c20a70fcb6006e86e375c",
+  "shot-nl-07.webp": "497e88ddb65adcda02ca55a3fa92bb19b2c826a8",
+  "shot-nl-08.webp": "11695adfba67ec3b19302da6b73b03ae5d1ae7cd",
   "shot-en-01.webp": "86a3806899e3b1543801aa5a01017a481f132e27",
   "shot-en-02.webp": "66e1774f0db728e831326f999e339d9f03f4d85d",
   "shot-en-03.webp": "13759962f928e299a3e91d9fc4e4b4922267ff30",
   "shot-en-04.webp": "5170d6dc28ca6d3c5a8b04a5a696b763b809511e",
+  "text-nl-description": "20e7830f618d6b8a50ffd69b2e92fb5551653e5f",
+  "text-nl-promotional_text": "2cd6890b217a957f63537af07a9274eb11d71aa2",
+  "text-nl-subtitle": "d52d306d8eaf661c9f3ced3bf886770ace006b17",
+  "text-en-description": "9addeb9b49749c480ce8401f35b7f9f365118ff2",
+  "text-en-promotional_text": "a1118b31612b694a1ef2b01b6bc4a655a7d65107",
+  "text-en-subtitle": "2934b619c03f6f596471ef03319f2e54e35cfd11",
+  "promo-nl.webp": "1122c68362ab97c109a0d2a2f0ba58f488993107",
   "og-nl.jpg": "gen:4099a5176588e5eef444b0f1f87e35d3e174d1eb",
   "og-en.jpg": "gen:7e7ad1ea5113324d1eb1c7a5b2084e6003418640"
  },
- "shotsFrom": "appstore"
+ "folder": "VlagDagen BE",
+ "source": "VlagDagen BE/AppStore/2026-12-07",
+ "shotsFrom": "appstore",
+ "promo": {
+  "nl": "promo-nl.webp"
+ }
 }
