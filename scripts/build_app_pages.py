@@ -21,7 +21,7 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else "build"
 apps = json.load(open(os.path.join(OUT, "apps.json"), encoding="utf-8")).get("apps", [])
 
 T = {
-    "nl": dict(by="Léon van der Linden", back="Alle apps", chart="Hitlijst", price="Prijs", gratis="Gratis", paid_btn="{p} in de App Store", dl_btn="Download in de App Store", prices="Bekijk de prijzen", appstore="Gratis in de App Store", review="Geef sterren", testflight="Doe mee via TestFlight",
+    "nl": dict(by="Léon van der Linden", back="Alle apps", dl_android="Download voor Android", dl_windows="Download voor Windows", dl_webapp="Open de web-app", chart="Hitlijst", price="Prijs", gratis="Gratis", paid_btn="{p} in de App Store", dl_btn="Download in de App Store", prices="Bekijk de prijzen", appstore="Gratis in de App Store", review="Geef sterren", testflight="Doe mee via TestFlight",
                website="Website", homey="Bekijk in de Homey App Store", homeyTest="Testversie installeren", shots="Screenshots",
                about="Over {n}", news="Wat is nieuw", more="Meer apps", devices="Apparaten", widgets="Widgets",
                flow="Flow-kaarten", when="Als…", andd="En…", then="Dan…", rating="Beoordeling", reviews="beoordelingen",
@@ -30,7 +30,7 @@ T = {
                hlive="Live", htest="Test", donate="Doneren", privacy="Privacy", support="Steun mijn apps",
                nlonly="Deze app is alleen in het Nederlands beschikbaar.", allv="Toon alle versies", lessv="Toon minder",
                allc="Toon alle {n}", support_link="Ondersteuning"),
-    "en": dict(by="Léon van der Linden", back="All apps", chart="Top charts", price="Price", gratis="Free", paid_btn="{p} on the App Store", dl_btn="Download on the App Store", prices="See pricing", appstore="Free on the App Store", review="Give stars", testflight="Join on TestFlight",
+    "en": dict(by="Léon van der Linden", back="All apps", dl_android="Download for Android", dl_windows="Download for Windows", dl_webapp="Open the web app", chart="Top charts", price="Price", gratis="Free", paid_btn="{p} on the App Store", dl_btn="Download on the App Store", prices="See pricing", appstore="Free on the App Store", review="Give stars", testflight="Join on TestFlight",
                website="Website", homey="View in the Homey App Store", homeyTest="Install test version", shots="Screenshots",
                about="About {n}", news="What's new", more="More apps", devices="Devices", widgets="Widgets",
                flow="Flow cards", when="When…", andd="And…", then="Then…", rating="Rating", reviews="ratings",
@@ -143,6 +143,10 @@ def buttons(a, lang):
                             t["review"], "review"))
         if l.get("testflight"):
             out.append((l["testflight"], t["testflight"], "" if out else "primary"))
+        # Ook voor andere platformen dan Apple
+        for key, os_name in (("android", "Android"), ("windows", "Windows"), ("webapp", "Web")):
+            if l.get(key):
+                out.append((l[key], t[f"dl_{key}"], ("" if out else "primary") + " os:" + os_name))
     if l.get("website"):
         out.append((l["website"], t["website"], "" if out else "primary"))
     hx = a.get("homey") or {}
@@ -153,7 +157,11 @@ def buttons(a, lang):
             out.append((sup, t["support_link"], ""))
     star = ('<svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'
             '<path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>')
-    return "".join(f'<a class="btn {c}" href="{e(u)}" target="_blank" rel="noopener">{star if c == "review" else ""}{e(x)}</a>'
+    def ico(c):
+        if c == "review":
+            return star
+        return plat_svg(c.split("os:")[1]) if "os:" in c else ""
+    return "".join(f'<a class="btn {c.split(" os:")[0].replace("os:", "").strip()}" href="{e(u)}" target="_blank" rel="noopener">{ico(c)}{e(x)}</a>'
                    for u, x, c in out)
 
 
@@ -473,6 +481,7 @@ header.top{padding-block:24px 8px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .pricenote{margin:12px 0 0;font-size:14px;color:var(--muted)}
 .pricenote a{color:var(--accent);font-weight:600}
+.btn svg:not(.star){width:18px;height:18px;flex:none}
 .btn .star{width:18px;height:18px;flex:none;color:var(--star)}
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--f-body);padding:11px 20px;border-radius:99px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .btn:hover{border-color:var(--muted)}.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}

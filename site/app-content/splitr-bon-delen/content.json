@@ -1,0 +1,104 @@
+{
+ "slug": "splitr-bon-delen",
+ "id": "splitr-bon-delen",
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-06.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-07.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-06.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-07.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ]
+ },
+ "text": {},
+ "og": {
+  "nl": "og-nl.jpg",
+  "en": "og-en.jpg"
+ },
+ "sources": {
+  "shot-nl-01.webp": "bf0c5805d2b6f683bfa64d0f95a004248ccb44ee",
+  "shot-nl-02.webp": "8611c87f4f28845f65d4641b6560d48843f1e5b5",
+  "shot-nl-03.webp": "2bbe1d875650b1b845c0b944afafc657b514a250",
+  "shot-nl-04.webp": "5de4751dca44384d85227b842a2494a612aa2c6f",
+  "shot-nl-05.webp": "2e26b84ee9c79da402c606b8fc8fb187b3bcc526",
+  "shot-nl-06.webp": "940ae0f71bbc738994e02bc3f80e9dbc6c4fd862",
+  "shot-nl-07.webp": "4b0d1d37630a7c603c2a3cbbf969592ac27a4a9a",
+  "shot-en-01.webp": "bf0c5805d2b6f683bfa64d0f95a004248ccb44ee",
+  "shot-en-02.webp": "8611c87f4f28845f65d4641b6560d48843f1e5b5",
+  "shot-en-03.webp": "2bbe1d875650b1b845c0b944afafc657b514a250",
+  "shot-en-04.webp": "5de4751dca44384d85227b842a2494a612aa2c6f",
+  "shot-en-05.webp": "2e26b84ee9c79da402c606b8fc8fb187b3bcc526",
+  "shot-en-06.webp": "940ae0f71bbc738994e02bc3f80e9dbc6c4fd862",
+  "shot-en-07.webp": "4b0d1d37630a7c603c2a3cbbf969592ac27a4a9a",
+  "og-nl.jpg": "gen:4a9fdece35ddaf0f9973f9d9fcc5f9f4702b4317",
+  "og-en.jpg": "gen:808f078fe4994b1393592ef8965cfe4eb35f9edd"
+ },
+ "shotsFrom": "appstore"
+}

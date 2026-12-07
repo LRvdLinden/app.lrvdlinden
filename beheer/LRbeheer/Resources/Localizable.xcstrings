@@ -3602,6 +3602,22 @@
         }
       }
     },
+    "Android (Play Store of download)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android (Play Store or download)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android (Play Store of download)"
+          }
+        }
+      }
+    },
     "Android (laatste 30 dagen actief)": {
       "localizations": {
         "en": {
@@ -13614,6 +13630,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "LRvdLinden, PixelForges en Tunr via de centrale pushfunctie van LRbeheer. De schakelaars gelden voor dit apparaat."
+          }
+        }
+      }
+    },
+    "LRvdLinden: download-links voor Android, Windows en een web-app per app (knoppen met OS-icoon op de site)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRvdLinden: download links for Android, Windows and a web app per app (buttons with OS icon on the site)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRvdLinden: download-links voor Android, Windows en een web-app per app (knoppen met OS-icoon op de site)"
           }
         }
       }
@@ -25714,6 +25746,22 @@
         }
       }
     },
+    "Web-app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web app"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web-app"
+          }
+        }
+      }
+    },
     "Web-beheer openen": {
       "localizations": {
         "en": {
@@ -26062,6 +26110,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wijzigingen weggooien"
+          }
+        }
+      }
+    },
+    "Windows (Microsoft Store of download)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windows (Microsoft Store or download)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windows (Microsoft Store of download)"
           }
         }
       }
