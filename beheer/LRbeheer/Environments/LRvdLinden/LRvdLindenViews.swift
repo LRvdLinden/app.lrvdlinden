@@ -454,6 +454,9 @@ struct LRAppEditor: View {
         Section("Links") {
             urlField("App Store", "links.appstore", "https://apps.apple.com/…")
             urlField("TestFlight", "links.testflight", "https://testflight.apple.com/join/…")
+            urlField("Android (Play Store of download)", "links.android", "https://play.google.com/…")
+            urlField("Windows (Microsoft Store of download)", "links.windows", "https://apps.microsoft.com/…")
+            urlField("Web-app", "links.webapp", "https://…")
             urlField("Website", "links.website", "https://…")
             urlField("Homey App Store", "links.homey", "https://homey.app/nl-nl/app/…")
             TextField("Bundle ID (Homey)", text: text("bundleId"), prompt: Text(verbatim: "nl.lrvdlinden.…"))

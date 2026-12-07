@@ -241,7 +241,7 @@ Alles van `site/beheer.html`, met dezelfde endpoints (`apps.json`, `publish.php`
 - bewerken: naam, ID, sectie, categorie (24), status, *Tonen in Nieuw en onderweg*, *Alleen Nederlands* (niet op de
   Engelse versie van de site), platformen (+ eigen apparaat), icoon
   (pad of uploaden), ondertitel/omschrijving/label NL+EN, promo-banner per taal (uploaden/verwijderen, bovenregel, titel,
-  tekst), links (App Store, TestFlight, website, Homey), bundle-id, beoordeling, reviews, grootte, talen,
+  tekst), links (App Store, TestFlight, Android, Windows, web-app, website, Homey), bundle-id, beoordeling, reviews, grootte, talen,
   versiegeschiedenis (toevoegen bovenaan, bewerken, verwijderen), hoger/lager, verwijderen, JSON van de app;
 - **Vertaal NL → EN** (met *overschrijven*), **Publiceren** (direct live + commit, zelfde commitbericht),
   **Nieuwe apps ophalen** / **Apps bijwerken** (workflow starten, voortgang, daarna samenvoegen met je concept),

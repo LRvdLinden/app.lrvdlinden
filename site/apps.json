@@ -658,6 +658,8 @@
             "languages": "NL + 10",
             "links": {
                 "appstore": "https://apps.apple.com/nl/app/bingr/id6821401598",
+                "android": "https://beheer.bingr.online/dl.php?app=android",
+                "windows": "https://beheer.bingr.online/dl.php?app=windows",
                 "website": "https://bingr.online",
                 "testflight": "https://testflight.apple.com/join/JW915fdA"
             },
