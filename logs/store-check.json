@@ -1,6 +1,27 @@
 {
  "runs": [
   {
+   "id": "47906654172",
+   "time": "2026-12-07T20:05:04+00:00",
+   "mode": "toevoegen",
+   "trigger": "manual",
+   "changed": true,
+   "lines": [
+    "Nieuwe app: Splitr: Bon delen (App Store)",
+    "Splitr: Bon delen: versie 1.0.0, – ★ (0 beoordelingen)"
+   ],
+   "checked": [
+    {
+     "app": "Splitr: Bon delen",
+     "store": "App Store",
+     "version": "1.0.0",
+     "date": "2026-12-07",
+     "changed": true
+    }
+   ],
+   "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/47906654172"
+  },
+  {
    "id": "47898160481",
    "time": "2026-12-07T19:09:59+00:00",
    "mode": "alles",
@@ -29128,16 +29149,6 @@
     }
    ],
    "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/41781136355"
-  },
-  {
-   "id": "41734071885",
-   "time": "2026-11-03T22:49:50+00:00",
-   "mode": "nieuw",
-   "trigger": "manual",
-   "changed": false,
-   "lines": [],
-   "checked": [],
-   "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/41734071885"
   }
  ]
 }
