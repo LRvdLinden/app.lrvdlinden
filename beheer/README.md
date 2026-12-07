@@ -89,7 +89,7 @@ originele code.
 
 - **Splash** (±1 s, geen netwerk) → **vergrendeling** met Face ID (Instellingen → *Vergrendelen met Face ID*) →
   **overzicht** met de omgevingen in vaste volgorde: LRvdLinden, PixelForges, Bingr, Tunr, Pasr, P2000 Apeldoorn, Bekendr,
-  Noodpakket, Pairr, 112Heli, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
+  Noodpakket, Pairr, 112Heli, Weekdot, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
 - **Wisselen**: bovenin elke omgeving staat de omgevingskiezer (logo + naam + ⌄, en op brede schermen de andere logo's).
   Eén tik wisselt direct, zonder terug naar het overzicht. De actieve omgeving is altijd zichtbaar (naam, logo en een
   lijn in de kleur van de omgeving).
@@ -337,6 +337,26 @@ gedeelde beheer-inlog (`BEHEER_APP_USER` / `BEHEER_APP_PASSWORD`, door de worker
 | Pushlog: elke pushmelding van de laatste 7 dagen (opstijgen, landing, roepnaam, grote inzet, zone, pushbericht, testmelding) met het antwoord van Apple, en totalen van 24 uur | ✓ | ✓ |
 | Downloads uit App Store Connect (verkoopoverzichten, door de worker elk uur opgehaald met `KEY_ID_`/`ISSUER_ID_APPSTORE_CONNECT`, `APPSTORE_CONNECT_P8`, `VENDOR_APPSTORE_CONNECT`): totaal, per apparaat (iPhone, iPad, Mac, Apple TV), opnieuw gedownload, updates en grafiek per dag (30 dagen) | ✓ (Swift Charts) | ✓ |
 | Pushmelding naar LRbeheer | nog niet (voorstel: melding bij een nieuwe melding uit de app en bij een storing van het ophalen van posities > 10 min) | – |
+
+### beheer.weekdot.com → Weekdot (nieuw, native)
+
+Weekdot heeft een eigen PHP-API op Léons hosting (map `beheer/` in LRvdLinden/weekdot, zelfde opzet als api.a-alerts.nl).
+App en web-beheer (beheer.weekdot.com, door Léon zelf geüpload) gebruiken dezelfde endpoints `/api/beheer/*` met de
+gedeelde beheer-inlog (`BEHEER_APP_USER` / `BEHEER_APP_PASSWORD` als `BEHEER_USER` / `BEHEER_PASSWORD` in `config.php`,
+gezet door de workflow *Weekdot beheer* in app.lrvdlinden.secrets).
+
+| Onderdeel | In LRbeheer | Web-beheer |
+| --- | --- | --- |
+| Inloggen met de gedeelde beheer-inlog (token 30 dagen), doet mee met *Eén inlog* | ✓ (sleutelhanger) | ✓ (alleen deze browser) |
+| Downloads per platform: iPhone, iPad, Mac, Apple Watch (App Store Connect, Sales & Trends) en Android (downloadkliks op weekdot.com); periode 7/30/90/365 dagen | ✓ | ✓ |
+| Grafiek downloads per dag, per platform gestapeld; updates en opnieuw gedownload | ✓ (Swift Charts) | ✓ (SVG) |
+| Apple per versie en per land | ✓ | ✓ |
+| Android: actieve installaties per dag per versie, per versie actief 7/30 dagen en totaal (`/api/ping`) | ✓ | ✓ |
+| Huidige Android-versie bekijken/zetten (versionName, versionCode, URL, notities NL/EN) of android.json van weekdot.com volgen (`/api/android/latest`) | ✓ | ✓ (+ size en sha256) |
+| Website: downloadkliks per platform, per dag en per pagina/taal (`/api/track`) | ✓ | ✓ |
+| Update-meldingen Apple: live versie per platform (iOS en macOS apart), laatst gemeld, wacht op versturen, schakelaar automatisch, nu controleren, handmatig versturen, apparaten, testmelding, antwoord van Apple | ✓ | ✓ |
+| Status: APNs, App Store Connect, laatste ophaalronde, laatste dag van App Store Connect | deels (in Updates) | ✓ |
+| Pushmelding naar LRbeheer | nog niet (voorstel: melding als een nieuwe versie live is en verstuurd is, en bij een fout van App Store Connect) | – |
 
 ## Standaarden van LRvdLinden-apps
 

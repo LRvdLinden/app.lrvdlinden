@@ -6,7 +6,7 @@ import TunrKit
 
 /// De beheeromgevingen, in de vaste volgorde van het overzicht (nieuwe omgevingen achteraan).
 enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
-    case lrvdlinden, pixelforges, bingr, tunr, pasr, p2000, bekendr, noodpakket, pairr, heli112
+    case lrvdlinden, pixelforges, bingr, tunr, pasr, p2000, bekendr, noodpakket, pairr, heli112, weekdot
 
     var id: String { rawValue }
 
@@ -22,6 +22,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .noodpakket: "Noodpakket"
         case .pairr: "Pairr"
         case .heli112: "112Heli"
+        case .weekdot: "Weekdot"
         }
     }
 
@@ -38,6 +39,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .noodpakket: "Downloads, Android-builds en berichten aan gebruikers"
         case .pairr: "Downloads, omzet en meldingen"
         case .heli112: "Status, toestellen, meldingen en push"
+        case .weekdot: "Downloads per platform, Android-versie en update-meldingen"
         }
     }
 
@@ -53,6 +55,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .noodpakket: "noodpakket.lrvdlinden.app"
         case .pairr: "pairr.lrvdlinden.app"
         case .heli112: "112heli.lrvdlinden.app"
+        case .weekdot: "beheer.weekdot.com"
         }
     }
 
@@ -69,6 +72,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .noodpakket: Color(light: 0x5A2E85, dark: 0xC9A6F0)
         case .pairr: Color(light: 0x0A8FD6, dark: 0x38C8FF)
         case .heli112: Color(light: 0x2747E8, dark: 0x4C6BFF)
+        case .weekdot: Color(rgb: 0xE8352F)
         }
     }
 
@@ -89,6 +93,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .noodpakket: return url.host?.lowercased() == "noodpakket.lrvdlinden.app"
         case .pairr: return url.host?.lowercased() == "pairr.lrvdlinden.app"
         case .heli112: return url.host?.lowercased() == "112heli.lrvdlinden.app"
+        case .weekdot: return ["beheer.weekdot.com", "weekdot.com"].contains(url.host?.lowercased() ?? "")
         }
     }
 
@@ -104,13 +109,14 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .noodpakket: NoodpakketStore.shared.isSignedIn
         case .pairr: PairrStore.shared.isSignedIn
         case .heli112: Heli112Store.shared.isSignedIn
+        case .weekdot: WeekdotStore.shared.isSignedIn
         }
     }
 
     /// Weergave die de oorspronkelijke app afdwong (Bingr, Tunr en Pasr waren altijd donker).
     @MainActor var forcedScheme: ColorScheme? {
         switch self {
-        case .lrvdlinden, .pixelforges, .bekendr, .noodpakket, .pairr, .heli112: nil
+        case .lrvdlinden, .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .weekdot: nil
         case .bingr: BingrEnvironment.colorScheme
         case .tunr: TunrEnvironment.colorScheme
         case .pasr: PasrEnvironment.colorScheme
@@ -131,13 +137,14 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .noodpakket: NoodpakketRoot()
         case .pairr: PairrRoot()
         case .heli112: Heli112Root()
+        case .weekdot: WeekdotRoot()
         }
     }
 
     /// Deeplink openen binnen de omgeving (nadat LRbeheer naar de omgeving is gewisseld).
     @MainActor func open(_ url: URL) {
         switch self {
-        case .lrvdlinden, .pixelforges, .bekendr, .noodpakket, .pairr, .heli112: break
+        case .lrvdlinden, .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .weekdot: break
         case .bingr: BingrEnvironment.open(url)
         case .tunr: TunrEnvironment.open(url)
         case .pasr: PasrEnvironment.open(url)

@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Nieuw: Weekdot") {
+                    Label("Nieuwe omgeving Weekdot (beheer.weekdot.com): downloads per platform (iPhone, iPad, Mac, Apple Watch uit App Store Connect en Android-downloadkliks op weekdot.com), per versie, per land en per dag, en actieve Android-installaties per versie", systemImage: "calendar")
+                    Label("Huidige Android-versie instellen (melding met downloadlink in de Android-app) en update-meldingen voor iPhone/iPad en Mac apart zodra een nieuwe versie live is in de App Store, met schakelaar, handmatig versturen, testmelding en het antwoord van Apple. Ook op het web: beheer.weekdot.com", systemImage: "bell.badge")
+                }
                 Section("Pasr: categorie Legitimatie en zorg") {
                     Label("Nieuwe categorie Legitimatie en zorg bij Winkels, voor passen zoals de Veteranenpas en de Autipas. Te kiezen bij het aanmaken en bewerken van een winkel. Ook op het web: beheer.pasr.nl", systemImage: "person.text.rectangle")
                 }
