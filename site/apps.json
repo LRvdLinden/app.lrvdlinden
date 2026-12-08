@@ -73,7 +73,7 @@
             "size": "2,2 MB",
             "languages": "NL",
             "nlOnly": true,
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "storeShots": {
                 "nl": [
@@ -333,7 +333,7 @@
             "nlOnly": true,
             "added": "2026-11-08",
             "size": "26,8 MB",
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 2,
             "featured": true,
             "storeShots": {
@@ -469,7 +469,7 @@
             "size": "18,3 MB",
             "nlOnly": true,
             "added": "2026-11-02",
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 3,
             "featured": true,
             "storeShots": {
@@ -672,7 +672,7 @@
                 "nl": "Live tv, films en series uit je eigen IPTV-abonnement of mediaserver. Ondersteunt Xtream Codes, M3U, MAC Portal, Plex, Jellyfin, Emby, Stremio, NAS via SMB en XMLTV. Met tv-gids, profielen, Multiview tot vier streams en synchronisatie tussen je apparaten.",
                 "en": "Live TV, movies and series from your own IPTV subscription or media server. Supports Xtream Codes, M3U, MAC Portal, Plex, Jellyfin, Emby, Stremio, NAS over SMB and XMLTV. With a TV guide, profiles, Multiview for up to four streams and sync across your devices."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 5,
             "size": "121,4 MB",
             "languages": "NL + 10",
@@ -924,7 +924,7 @@
                     }
                 }
             ],
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 3,
             "promo": {
                 "image": {
@@ -1182,7 +1182,7 @@
                 "nl": "Evenementen en activiteiten in Park Zuidbroek: kinderevents, festivals, thema-avonden en kerstmarkten in Apeldoorn.",
                 "en": "Events and activities in Park Zuidbroek: kids' events, festivals, theme nights and Christmas markets in Apeldoorn."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "size": "23,1 MB",
             "languages": "EN",
@@ -1240,7 +1240,7 @@
                 "nl": "Doorzoek wereldwijd onderzeese kabels met gedetailleerde netwerk- en providerprofielen.",
                 "en": "Browse submarine cables worldwide with detailed network and provider profiles."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 16,
             "size": "15,3 MB",
             "languages": "EN",
@@ -1900,7 +1900,7 @@
                 "nl": "Leer schaken op een eenvoudige manier. Met dark mode en verschillende bordthema's.",
                 "en": "Learn chess the easy way. With dark mode and several board themes."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 5,
             "size": "1,7 MB",
             "languages": "NL + 3",
@@ -2017,7 +2017,7 @@
             "added": "2026-11-13",
             "size": "2,9 MB",
             "languages": "NL + 1",
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "storeShots": {
                 "nl": [
@@ -2107,7 +2107,7 @@
                     "genre": "Nieuws"
                 }
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "storeShots": {
                 "nl": [
@@ -2198,7 +2198,7 @@
                     "nl": "app-content/pasr-zakelijk/promo-nl.webp"
                 }
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "storeShots": {
                 "nl": [
@@ -2289,7 +2289,7 @@
                 },
                 "show": true
             },
-            "rating": 5
+            "rating": 5.0
         },
         {
             "id": "splitr-bon-delen",
@@ -3542,7 +3542,7 @@
             "links": {
                 "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.lifeliner/"
             },
-            "rating": 5,
+            "rating": 5.0,
             "history": [
                 {
                     "version": "6.1.3",
@@ -3845,7 +3845,7 @@
             "links": {
                 "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.knmi-weerwaarschuwing/"
             },
-            "rating": 5,
+            "rating": 5.0,
             "history": [
                 {
                     "version": "4.3.5",
@@ -6769,6 +6769,18 @@
             },
             "history": [
                 {
+                    "version": "1.0.5",
+                    "date": "2026-12-08",
+                    "notes": {
+                        "nl": "De iPhone-app heet nu HealthLink (voorheen HealthSync). Alle teksten in de app zijn bijgewerkt; je verbinding en apparaten blijven gewoon werken.",
+                        "en": "The iPhone app is now called HealthLink (formerly HealthSync). All texts in the app have been updated; your connection and devices keep working."
+                    },
+                    "_src": {
+                        "nl": "De iPhone-app heet nu HealthLink (voorheen HealthSync). Alle teksten in de app zijn bijgewerkt; je verbinding en apparaten blijven gewoon werken.",
+                        "en": "The iPhone app is now called HealthLink (formerly HealthSync). All texts in the app have been updated; your connection and devices keep working."
+                    }
+                },
+                {
                     "version": "1.0.4",
                     "date": "2026-11-04",
                     "notes": {
@@ -6862,8 +6874,8 @@
                             "en": "Apple Health"
                         },
                         "class": "sensor",
-                        "image": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/drivers/apple-health-user/assets/images/small.png",
-                        "icon": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/drivers/apple-health-user/assets/icon.svg"
+                        "image": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/drivers/apple-health-user/assets/images/small.png",
+                        "icon": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/drivers/apple-health-user/assets/icon.svg"
                     }
                 ],
                 "widgets": [
@@ -6873,8 +6885,8 @@
                             "nl": "Activiteitsringen",
                             "en": "Activity rings"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/apple-activity-rings/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/apple-activity-rings/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/apple-activity-rings/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/apple-activity-rings/preview-dark.png"
                     },
                     {
                         "id": "health-glucose",
@@ -6882,8 +6894,8 @@
                             "nl": "Bloedglucose",
                             "en": "Blood glucose"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-glucose/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-glucose/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-glucose/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-glucose/preview-dark.png"
                     },
                     {
                         "id": "health-household",
@@ -6891,8 +6903,8 @@
                             "nl": "Huishouden",
                             "en": "Household"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-household/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-household/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-household/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-household/preview-dark.png"
                     },
                     {
                         "id": "health-hrv-trend",
@@ -6900,8 +6912,8 @@
                             "nl": "Hartslagvariabiliteit",
                             "en": "Heart rate variability"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-hrv-trend/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-hrv-trend/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-hrv-trend/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-hrv-trend/preview-dark.png"
                     },
                     {
                         "id": "health-overview",
@@ -6909,8 +6921,8 @@
                             "nl": "Gezondheidsoverzicht",
                             "en": "Health summary"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-overview/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-overview/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-overview/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-overview/preview-dark.png"
                     },
                     {
                         "id": "health-readiness",
@@ -6918,8 +6930,8 @@
                             "nl": "Paraatheid",
                             "en": "Readiness"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-readiness/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-readiness/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-readiness/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-readiness/preview-dark.png"
                     },
                     {
                         "id": "health-single",
@@ -6927,8 +6939,8 @@
                             "nl": "Gezondheidsmeting",
                             "en": "Health highlight"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-single/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-single/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-single/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-single/preview-dark.png"
                     },
                     {
                         "id": "health-sleep",
@@ -6936,8 +6948,8 @@
                             "nl": "Slaap",
                             "en": "Sleep"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-sleep/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-sleep/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-sleep/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-sleep/preview-dark.png"
                     },
                     {
                         "id": "health-status",
@@ -6945,8 +6957,8 @@
                             "nl": "Companion- & syncstatus",
                             "en": "Companion & sync status"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-status/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-status/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-status/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-status/preview-dark.png"
                     },
                     {
                         "id": "health-tiles",
@@ -6954,8 +6966,8 @@
                             "nl": "Gezondheidstegels",
                             "en": "Health tiles"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-tiles/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-tiles/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-tiles/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-tiles/preview-dark.png"
                     },
                     {
                         "id": "health-timeline",
@@ -6963,8 +6975,8 @@
                             "nl": "Dagtijdlijn",
                             "en": "Day timeline"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-timeline/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-timeline/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-timeline/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-timeline/preview-dark.png"
                     },
                     {
                         "id": "health-vitals",
@@ -6972,8 +6984,8 @@
                             "nl": "Vitale functies",
                             "en": "Vitals"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-vitals/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-vitals/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-vitals/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-vitals/preview-dark.png"
                     },
                     {
                         "id": "health-week",
@@ -6981,8 +6993,8 @@
                             "nl": "Gezondheidsgrafiek",
                             "en": "Health chart"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-week/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-week/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-week/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-week/preview-dark.png"
                     },
                     {
                         "id": "health-workout",
@@ -6990,8 +7002,8 @@
                             "nl": "Laatste training",
                             "en": "Last workout"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-workout/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/7/0840fadf-cb1a-4c26-b1d5-96811af81823/widgets/health-workout/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-workout/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/widgets/health-workout/preview-dark.png"
                     }
                 ],
                 "flow": {
@@ -7374,7 +7386,7 @@
                 "homepage": "https://lrvdlinden.app",
                 "support": "https://community.homey.app/t/app-pro-apple-health/160608",
                 "category": "tools",
-                "live": "1.0.4"
+                "live": "1.0.5"
             },
             "added": "2026-10-24"
         },
