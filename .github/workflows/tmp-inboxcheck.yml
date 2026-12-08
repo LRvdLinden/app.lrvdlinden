@@ -1,0 +1,17 @@
+name: tmp-inboxcheck
+on:
+  push:
+    paths: [".github/workflows/tmp-inboxcheck.yml"]
+jobs:
+  c:
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          U: ${{ secrets.BEHEER_USER }}
+          P: ${{ secrets.BEHEER_PASSWORD }}
+        run: |
+          for i in 1 2 3; do
+            curl -s -u "$U:$P" -H "X-LR-Beheer: 1" "https://lrvdlinden.app/inbox.php?action=list" -o r.json -w "HTTP %{http_code}\n"
+            if jq -e . r.json >/dev/null 2>&1; then jq -c '{ok, error, counts}' r.json; break; fi
+            echo "geen JSON (botcontrole?)"; sleep 10
+          done
