@@ -18,7 +18,14 @@
             },
             "links": [],
             "history": [],
-            "icon": "img/app-lrvdlinden-jigglr.webp"
+            "icon": "img/app-lrvdlinden-jigglr.webp",
+            "promo": {
+                "image": {
+                    "nl": "img/promo-jigglr-nl.webp",
+                    "en": "img/promo-jigglr-en.webp"
+                },
+                "show": true
+            }
         },
         {
             "id": "app-lrvdlinden-bekendr",
