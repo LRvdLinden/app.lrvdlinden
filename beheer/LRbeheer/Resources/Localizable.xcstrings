@@ -4274,6 +4274,22 @@
         }
       }
     },
+    "Apparaten met Homey": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devices with Homey"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apparaten met Homey"
+          }
+        }
+      }
+    },
     "Apparaten met een zone": {
       "localizations": {
         "en": {
@@ -8898,6 +8914,22 @@
         }
       }
     },
+    "Een stille push wekt Weekdot zodat gewijzigde afspraken sneller op Homey staan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A silent push wakes Weekdot so changed events reach Homey sooner."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een stille push wekt Weekdot zodat gewijzigde afspraken sneller op Homey staan."
+          }
+        }
+      }
+    },
     "Een tik op de melding opent deze link (in de app; links van pasr.nl openen de juiste plek in Pasr).": {
       "localizations": {
         "en": {
@@ -12210,6 +12242,38 @@
         }
       }
     },
+    "Homey-wekker": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey wake-up"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey-wekker"
+          }
+        }
+      }
+    },
+    "Homey-wekker: hoeveel Apple-apparaten met Homey elk uur een stille push krijgen, zodat gewijzigde afspraken sneller op Homey staan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey wake-up: how many Apple devices with Homey get a silent push every hour, so changed events reach Homey sooner"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey-wekker: hoeveel Apple-apparaten met Homey elk uur een stille push krijgen, zodat gewijzigde afspraken sneller op Homey staan"
+          }
+        }
+      }
+    },
     "Hoog": {
       "localizations": {
         "en": {
@@ -14430,6 +14494,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Laatste rapporten"
+          }
+        }
+      }
+    },
+    "Laatste ronde (gelukt / mislukt)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last round (delivered / failed)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste ronde (gelukt / mislukt)"
           }
         }
       }
@@ -27074,6 +27154,22 @@
         }
       }
     },
+    "Weekdot-updates: de Homey-wekker laat zien hoeveel Apple-apparaten met Homey elk uur een stille push krijgen, zodat gewijzigde afspraken sneller op Homey staan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot updates: the Homey wake-up shows how many Apple devices with Homey get a silent push every hour, so changed events reach Homey sooner"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot-updates: de Homey-wekker laat zien hoeveel Apple-apparaten met Homey elk uur een stille push krijgen, zodat gewijzigde afspraken sneller op Homey staan"
+          }
+        }
+      }
+    },
     "Weekdot: feedback, reviews en meer": {
       "localizations": {
         "en": {
@@ -28302,6 +28398,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "e-mail bekend: wordt vanzelf gekoppeld bij inloggen"
+          }
+        }
+      }
+    },
+    "elk uur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "every hour"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "elk uur"
           }
         }
       }

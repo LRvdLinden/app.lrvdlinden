@@ -93,6 +93,7 @@ struct WhatsNewView: View {
         NavigationStack {
             List {
                 Section("Weekdot: feedback, reviews en meer") {
+                    Label("Weekdot-updates: de Homey-wekker laat zien hoeveel Apple-apparaten met Homey elk uur een stille push krijgen, zodat gewijzigde afspraken sneller op Homey staan", systemImage: "house")
                     Label("Nieuwe onderdelen bij Weekdot: TestFlight-feedback en crashes (met screenshots en crashlog, af te vinken), reviews met sterren per land en antwoorden vanuit de app, TestFlight (builds met verloopdatum, testers en groepen) en een weekoverzicht met CSV-export", systemImage: "star.bubble")
                     Label("Overzicht: hoeveel actieve apparaten al op de nieuwste versie zitten (iPhone/iPad, Mac en Android), actieve Apple-apparaten per versie, aflevering van update-meldingen en opgeruimde tokens, en paginaweergaven van weekdot.com zonder cookies", systemImage: "chart.bar")
                     Label("Android: minimumversie met dringende melding en eigen notities per build. Meldingen voor jou (Meer → Meldingen) bij nieuwe feedback, reviews, een versie die live gaat, een nieuwe APK, fouten en het weekoverzicht, per soort aan of uit. Ook op het web: beheer.weekdot.com", systemImage: "bell.badge")

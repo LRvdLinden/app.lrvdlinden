@@ -33,6 +33,9 @@ struct WeekdotDelivery: Decodable {
     let reasons: [Reason]
     let disabled: Int
     let cleaned: Int
+    /// Stille push (elk uur) naar Apple-apparaten die aan Homey gekoppeld zijn (beheer 1.1.1).
+    struct Homey: Decodable { let devices: Int; let lastRun: Double?; let lastOk: Int; let lastFailed: Int }
+    let homey: Homey?
 }
 
 struct WeekdotWebsite: Decodable {
@@ -832,6 +835,22 @@ struct WeekdotDeliveryCard: View {
             LabeledContent("Opgeruimd na 30 dagen", value: delivery.cleaned.formatted())
             ForEach(delivery.reasons) { r in
                 LabeledContent { Text(r.n.formatted()) } label: { Text(verbatim: r.reason).font(.caption).foregroundStyle(.secondary) }
+            }
+            if let h = delivery.homey {
+                Divider()
+                HStack {
+                    Text("Homey-wekker").font(.subheadline.bold())
+                    Spacer()
+                    Text("elk uur").font(.caption).foregroundStyle(.secondary)
+                }
+                LabeledContent("Apparaten met Homey", value: h.devices.formatted())
+                LabeledContent {
+                    Text(verbatim: "\(h.lastOk.formatted()) / \(h.lastFailed.formatted())").monospacedDigit()
+                } label: {
+                    Text("Laatste ronde (gelukt / mislukt)")
+                    if let t = h.lastRun { Text(Date(timeIntervalSince1970: t), format: .dateTime.day().month().hour().minute()).font(.caption).foregroundStyle(.secondary) }
+                }
+                Text("Een stille push wekt Weekdot zodat gewijzigde afspraken sneller op Homey staan.").font(.caption).foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
