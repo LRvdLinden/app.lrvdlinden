@@ -1,5 +1,7 @@
-name: tmp-names
-on: workflow_dispatch
+name: tmp-mailnames
+on:
+  push:
+    paths: [".github/workflows/tmp-mailnames.yml"]
 jobs:
   n:
     runs-on: ubuntu-24.04
