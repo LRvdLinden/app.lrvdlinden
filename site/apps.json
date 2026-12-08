@@ -1470,6 +1470,18 @@
             },
             "history": [
                 {
+                    "version": "1.1.0",
+                    "date": "2026-12-07",
+                    "notes": {
+                        "nl": "Weekdot is nu ook beschikbaar voor Android. De instellingenpagina, meldingen en widgets noemen nu ook Android, naast iPhone, iPad en Mac.",
+                        "en": "Weekdot is now also available for Android. The settings page, messages and widgets now mention Android too, next to iPhone, iPad and Mac."
+                    },
+                    "_src": {
+                        "nl": "Weekdot is nu ook beschikbaar voor Android. De instellingenpagina, meldingen en widgets noemen nu ook Android, naast iPhone, iPad en Mac.",
+                        "en": "Weekdot is now also available for Android. The settings page, messages and widgets now mention Android too, next to iPhone, iPad and Mac."
+                    }
+                },
+                {
                     "version": "1.0.9",
                     "date": "2026-12-07",
                     "notes": {
@@ -1575,17 +1587,6 @@
                     "_src": {
                         "en": "First release"
                     }
-                },
-                {
-                    "version": "0.0.7",
-                    "date": "2026-10-31",
-                    "notes": {
-                        "en": "Support Homey internationalization",
-                        "nl": "Ondersteuning voor Homey-internationalisering"
-                    },
-                    "_src": {
-                        "en": "Support Homey internationalization"
-                    }
                 }
             ],
             "homey": {
@@ -1596,8 +1597,8 @@
                             "nl": "Agenda",
                             "en": "Agenda"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/agenda/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/agenda/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/agenda/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/agenda/preview-dark.png"
                     },
                     {
                         "id": "countdown",
@@ -1605,8 +1606,8 @@
                             "nl": "Aftellen",
                             "en": "Countdown"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/countdown/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/countdown/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/countdown/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/countdown/preview-dark.png"
                     },
                     {
                         "id": "free_busy",
@@ -1614,8 +1615,8 @@
                             "nl": "Vrij of bezet",
                             "en": "Free or busy"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/free_busy/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/free_busy/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/free_busy/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/free_busy/preview-dark.png"
                     },
                     {
                         "id": "month",
@@ -1623,8 +1624,8 @@
                             "nl": "Minimaand",
                             "en": "Mini month"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/month/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/month/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/month/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/month/preview-dark.png"
                     },
                     {
                         "id": "month_list",
@@ -1632,8 +1633,8 @@
                             "nl": "Maandoverzicht",
                             "en": "Month overview"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/month_list/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/month_list/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/month_list/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/month_list/preview-dark.png"
                     },
                     {
                         "id": "next_call",
@@ -1641,8 +1642,8 @@
                             "nl": "Volgend videogesprek",
                             "en": "Next video call"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/next_call/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/next_call/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/next_call/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/next_call/preview-dark.png"
                     },
                     {
                         "id": "next_event",
@@ -1650,8 +1651,8 @@
                             "nl": "Volgende afspraak",
                             "en": "Next event"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/next_event/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/next_event/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/next_event/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/next_event/preview-dark.png"
                     },
                     {
                         "id": "timeline",
@@ -1659,8 +1660,8 @@
                             "nl": "Tijdlijn van vandaag",
                             "en": "Today's timeline"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/timeline/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/timeline/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/timeline/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/timeline/preview-dark.png"
                     },
                     {
                         "id": "week",
@@ -1668,8 +1669,8 @@
                             "nl": "Deze week",
                             "en": "This week"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/week/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/week/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/week/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/week/preview-dark.png"
                     },
                     {
                         "id": "week_list",
@@ -1677,8 +1678,8 @@
                             "nl": "Weekoverzicht",
                             "en": "Week overview"
                         },
-                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/week_list/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/14/696c0f62-8290-4a98-b08f-fbd69ef5b82b/widgets/week_list/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/week_list/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/17/ac569004-77fa-490b-a577-4671f14c1705/widgets/week_list/preview-dark.png"
                     }
                 ],
                 "flow": {
@@ -1709,6 +1710,20 @@
                             "title": {
                                 "nl": "Een videogesprek begint over … minuten",
                                 "en": "A video call starts in … minutes"
+                            }
+                        },
+                        {
+                            "id": "event_create_failed",
+                            "title": {
+                                "nl": "Een afspraak uit een Flow kon niet worden toegevoegd",
+                                "en": "An event from a Flow could not be added"
+                            }
+                        },
+                        {
+                            "id": "event_created",
+                            "title": {
+                                "nl": "Een afspraak uit een Flow staat in de agenda",
+                                "en": "An event from a Flow was added to the calendar"
                             }
                         },
                         {
@@ -1807,6 +1822,13 @@
                     ],
                     "actions": [
                         {
+                            "id": "create_event",
+                            "title": {
+                                "nl": "Zet een afspraak in een agenda",
+                                "en": "Add an event to a calendar"
+                            }
+                        },
+                        {
                             "id": "get_agenda",
                             "title": {
                                 "nl": "Haal de agenda op",
@@ -1830,8 +1852,8 @@
                 "homepage": "https://lrvdlinden.app",
                 "support": "https://community.homey.app/t/app-pro-weekdot/161566",
                 "category": "tools",
-                "live": "1.0.7",
-                "test": "1.1.0"
+                "live": "1.1.0",
+                "test": "1.1.1"
             },
             "added": "2026-10-30"
         },
