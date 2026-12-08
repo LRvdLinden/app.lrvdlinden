@@ -8,7 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
 <style>
-/* Layout: werkbalk bovenaan, links de lijst met apps, rechts het formulier van de gekozen app. */
+/* Layout: vaste zijbalk met menu (op mobiel achter de hamburgerknop), rechts de gekozen pagina:
+   Overzicht, Apps (lijst + formulier), Berichten en Logboek. */
 :root{
   --bg:#F3F5F9;--surface:#FFFFFF;--ink:#121726;--muted:#5D6578;--line:#DDE2EC;
   --accent:#2747E8;--accent-soft:#E6EBFF;--on-accent:#FFFFFF;--danger:#B42318;--danger-soft:#FDECEA;
@@ -28,10 +29,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--f-bo
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 h1,h2{font-family:var(--f-display);margin:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
-header{padding-block:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header .brand{display:flex;align-items:center;gap:10px}
-header img{width:34px;height:34px}
-header h1{font-size:20px}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 .btn{font:600 14px var(--f-body);padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--muted)}
@@ -71,7 +68,7 @@ textarea{min-height:84px;resize:vertical}
 .more{position:relative}
 .more summary{list-style:none}
 .more summary::-webkit-details-marker{display:none}
-.more .menu{position:absolute;right:0;top:calc(100% + 6px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.more .menu{position:absolute;left:0;bottom:calc(100% + 6px);z-index:5;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:220px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
 .state{font-size:13px;font-weight:600;color:var(--muted)}
 .state.dirty{color:var(--dev)}
 .btn[disabled]{opacity:.55;cursor:default}
@@ -117,6 +114,59 @@ textarea{min-height:84px;resize:vertical}
 .bannerrow .prev{width:240px;max-width:100%;aspect-ratio:16/9;border-radius:12px;object-fit:cover;background:var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);text-align:center;padding:6px}
 .switch{grid-column:1/-1;flex-direction:row !important;align-items:center;gap:8px !important;color:var(--ink) !important;font-weight:600}
 .switch input{width:auto}
+/* ---------- Zijbalk en pagina's ---------- */
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px calc(16px + env(safe-area-inset-bottom,0px))}
+.sbrand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;font:700 16px var(--f-display)}
+.sbrand img{width:30px;height:30px}
+.sbrand i{font:600 11px var(--f-body);font-style:normal;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px;margin-left:auto}
+.snav{display:flex;flex-direction:column;gap:2px;flex:1}
+.sgroup{font-size:12.5px;color:var(--muted);font-weight:600;margin:16px 10px 4px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;font:500 14.5px var(--f-body);color:var(--ink);background:none;border:0;border-radius:10px;padding:9px 10px;cursor:pointer;text-decoration:none;text-align:left}
+.nav svg{width:18px;height:18px;flex:none;color:var(--muted)}
+.nav:hover{background:var(--bg)}
+.nav[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav[aria-current="page"] svg{color:var(--accent)}
+.nav em{margin-left:auto;font-style:normal;font-size:12px;color:var(--muted)}
+.nav .badge{margin-left:auto}
+.nav:disabled{opacity:.55;cursor:default}
+.sfoot{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;display:grid;gap:2px}
+.sfoot .more summary.nav{list-style:none}
+.main{min-width:0;padding:0 max(20px,env(safe-area-inset-right,0px)) 40px 28px}
+header.top{position:sticky;top:0;z-index:4;background:var(--bg);display:flex;align-items:center;gap:12px;padding:18px 0 14px;flex-wrap:nowrap}
+header.top h1{font-size:24px;margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topact{display:flex;align-items:center;gap:8px}
+.topact .btn svg{width:16px;height:16px}
+.hamb{display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);align-items:center;justify-content:center;cursor:pointer;flex:none}
+.hamb svg{width:20px;height:20px}
+.scrim{position:fixed;inset:0;background:rgba(8,10,16,.45);z-index:9}
+.view > .panel{margin-bottom:16px}
+.badge[hidden],.scrim[hidden]{display:none}
+.empty{padding:40px 12px;text-align:center}
+.backlist{display:none;margin-bottom:12px}
+.view .loghead h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.view .loghead .seg{margin-right:auto}
+@media (max-width:900px){
+  .ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .layout.has-sel > aside{display:none}
+  .layout:not(.has-sel) > #editor{display:none}
+  .backlist{display:inline-flex}
+  .list{max-height:none}
+}.empty b{font:700 18px var(--f-display)}
+#overview .ov{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);z-index:10;transform:translateX(-100%);transition:transform .2s ease-out;padding-top:calc(16px + env(safe-area-inset-top,0px));box-shadow:0 12px 40px rgba(0,0,0,.25)}
+  .side.open{transform:none}
+  .hamb{display:inline-flex}
+  .main{padding:0 max(14px,env(safe-area-inset-right,0px)) 32px max(14px,env(safe-area-inset-left,0px))}
+  header.top{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  header.top h1{font-size:20px}
+  .topact .state{display:none}
+  .topact .btn .lbl{display:none}
+}
+@media (prefers-reduced-motion:reduce){.side{transition:none}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px}
 pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font:12px/1.5 var(--f-mono);max-height:320px;overflow:auto;white-space:pre-wrap;word-break:break-all}
 .muted{color:var(--muted);font-size:13px}
@@ -174,18 +224,24 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="brand"><img src="logo.svg" alt=""><h1>Apps beheren</h1></div>
-    <div class="tools">
-      <button class="btn" type="button" id="btnNew">+ Nieuwe app</button>
-      <button type="button" id="btnNewManual" hidden></button>
-      <button class="btn" type="button" id="btnFetch" data-mode="nieuw" title="Zoekt nieuwe apps in de App Store en de Homey App Store en vult beta-apps aan">Nieuwe apps ophalen</button>
-      <button class="btn" type="button" id="btnUpdate" data-mode="bijwerken" title="Werkt versies, wat-is-nieuw, sterren, beoordelingen en Homey-details van alle apps bij">Apps bijwerken</button>
-      <button class="btn" type="button" id="btnLog" aria-expanded="false" aria-controls="logbook">Logboek</button>
-      <button class="btn" type="button" id="btnInbox" aria-expanded="false" aria-controls="inbox">Berichten <span class="badge" id="inboxBadge" hidden></span></button>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Menu">
+    <div class="sbrand"><img src="logo.svg" alt=""><span>lrvdlinden.app</span><i>Beheer</i></div>
+    <nav class="snav">
+      <button type="button" class="nav" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Overzicht</span></button>
+      <div class="sgroup">Inhoud</div>
+      <button type="button" class="nav" data-view="apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Apps</span><em id="appsCount"></em></button>
+      <div class="sgroup">Contact</div>
+      <button type="button" class="nav" data-view="inbox" id="btnInbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></svg><span>Berichten</span><span class="badge" id="inboxBadge" hidden></span></button>
+      <div class="sgroup">Stores</div>
+      <button type="button" class="nav" id="btnFetch" data-mode="nieuw" title="Zoekt nieuwe apps in de App Store en de Homey App Store en vult beta-apps aan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Nieuwe apps ophalen</span></button>
+      <button type="button" class="nav" id="btnUpdate" data-mode="bijwerken" title="Werkt versies, wat-is-nieuw, sterren, beoordelingen en Homey-details van alle apps bij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg><span>Apps bijwerken</span></button>
+      <button type="button" class="nav" data-view="log" id="btnLog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Logboek</span></button>
+    </nav>
+    <div class="sfoot">
+      <a class="nav" href="/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9z"/></svg><span>Bekijk de site</span></a>
       <details class="more">
-        <summary class="btn">Meer</summary>
+        <summary class="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>Meer</span></summary>
         <div class="menu">
           <label class="btn small" for="fileIn" style="flex-direction:row">Bestand openen<input type="file" id="fileIn" accept=".json,application/json" hidden></label>
           <button class="btn small" type="button" id="btnCopy">Kopieer JSON</button>
@@ -193,39 +249,35 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
           <button class="btn small danger" type="button" id="btnDiscard">Wijzigingen weggooien</button>
         </div>
       </details>
-      <span class="state" id="state" aria-live="polite"></span>
-      <button class="btn primary" type="button" id="btnPublish">Publiceren</button>
     </div>
-  </header>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
 
-  <div class="help">
-    <b>Zo werkt het</b>
-    <ol>
-      <li>Kies links een app of maak een nieuwe aan. Pas status, platformen, teksten en icoon aan.</li>
-      <li>Klik <b>Publiceren</b>. Je wijzigingen staan direct live en worden opgeslagen in GitHub.</li>
-      <li>GitHub zet daarna de hele site opnieuw neer en maakt een zip-release als back-up.</li>
-    </ol>
-    <div class="muted" style="margin-top:6px">Tot je publiceert, worden je wijzigingen in deze browser bewaard.</div>
-  </div>
-
-  <div id="result"></div>
-
-  <section class="panel logbook" id="logbook" hidden aria-labelledby="logTitle">
-    <div class="loghead">
-      <h2 id="logTitle">Logboek</h2>
-      <div class="seg" role="group" aria-label="Filter">
-        <label><input type="radio" name="logf" value="all" checked> Alles</label>
-        <label><input type="radio" name="logf" value="changed"> Met wijzigingen</label>
-        <label><input type="radio" name="logf" value="bijwerken"> Apps bijwerken</label>
-        <label><input type="radio" name="logf" value="nieuw"> Nieuwe apps</label>
+  <div class="main">
+    <header class="top">
+      <button type="button" class="hamb" id="btnMenu" aria-label="Menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <h1 id="pageTitle">Overzicht</h1>
+      <div class="topact">
+        <span class="state" id="state" aria-live="polite"></span>
+        <button class="btn" type="button" id="btnNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Nieuwe app</span></button>
+        <button type="button" id="btnNewManual" hidden></button>
+        <button class="btn primary" type="button" id="btnPublish">Publiceren</button>
       </div>
-      <button class="btn small" type="button" id="btnLogRefresh">Vernieuwen</button>
-      <button class="btn small" type="button" id="btnLogClose" aria-label="Logboek sluiten">Sluiten</button>
-    </div>
-    <div id="logList"><p class="muted">Laden…</p></div>
-  </section>
+    </header>
 
-  <section class="panel inbox" id="inbox" hidden aria-labelledby="inboxTitle">
+    <div id="result"></div>
+
+    <section class="view" data-v="overview" id="overview"></section>
+
+    <section class="view" data-v="apps" hidden>
+      <div class="layout">
+        <aside class="panel"><div class="list" id="list"></div></aside>
+        <section class="panel" id="editor"></section>
+      </div>
+    </section>
+
+    <div class="view" data-v="inbox" hidden>
+  <section class="panel inbox" id="inbox" aria-labelledby="inboxTitle">
     <div class="loghead">
       <h2 id="inboxTitle">Berichten</h2>
       <div class="seg" role="group" aria-label="Filter">
@@ -236,17 +288,31 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
         <label><input type="radio" name="inf" value="all"> Alles</label>
       </div>
       <button class="btn small" type="button" id="btnInboxRefresh">Vernieuwen</button>
-      <button class="btn small" type="button" id="btnInboxClose" aria-label="Berichten sluiten">Sluiten</button>
+      
     </div>
     <div class="inboxgrid">
       <div class="threads" id="threads"><p class="muted">Laden…</p></div>
       <div class="thread" id="thread"><p class="muted">Kies links een gesprek.</p></div>
     </div>
   </section>
+    </div>
 
-  <div class="layout">
-    <aside class="panel"><div class="list" id="list"></div></aside>
-    <section class="panel" id="editor"></section>
+    <div class="view" data-v="log" hidden>
+  <section class="panel logbook" id="logbook" aria-labelledby="logTitle">
+    <div class="loghead">
+      <h2 id="logTitle">Logboek</h2>
+      <div class="seg" role="group" aria-label="Filter">
+        <label><input type="radio" name="logf" value="all" checked> Alles</label>
+        <label><input type="radio" name="logf" value="changed"> Met wijzigingen</label>
+        <label><input type="radio" name="logf" value="bijwerken"> Apps bijwerken</label>
+        <label><input type="radio" name="logf" value="nieuw"> Nieuwe apps</label>
+      </div>
+      <button class="btn small" type="button" id="btnLogRefresh">Vernieuwen</button>
+      
+    </div>
+    <div id="logList"><p class="muted">Laden…</p></div>
+  </section>
+    </div>
   </div>
 </div>
 
@@ -299,8 +365,8 @@ function overviewHtml(){
   const tile = (n, label, sub) => `<div class="ov-t"><b>${n}</b><span>${esc(label)}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
   const newest = ios.filter(a => a.featured).sort((x, y) => (y.added||"").localeCompare(x.added||"")).slice(0, 6);
   return `<div class="ov">
-    <h2>Overzicht lrvdlinden.app</h2>
-    <p class="muted">Kies links een app om te bewerken, of klik <b>+ Nieuwe app</b>.</p>
+    <h2>lrvdlinden.app</h2>
+    <p class="muted">Kies <b>Apps</b> in het menu om een app te bewerken, of klik <b>Nieuwe app</b> rechtsboven. Wijzigingen gaan live met <b>Publiceren</b>.</p>
     <div class="ov-grid">
       ${tile(ios.filter(a => a.status === "live").length, "iOS-apps live")}
       ${tile(ios.filter(a => a.status !== "live").length, "In beta of ontwikkeling")}
@@ -308,6 +374,7 @@ function overviewHtml(){
       ${tile(ios.filter(a => a.featured).length, "In Nieuw en onderweg", A.filter(a => a.promo && a.promo.show).length + " promo-banners aan")}
       ${tile(A.filter(a => a.nlOnly).length, "Alleen Nederlands")}
       ${tile(dirty ? "Ja" : "Nee", "Niet gepubliceerd", dirty ? "klik Publiceren" : "alles staat live")}
+      ${tile(INBOX ? INBOX.counts.new : "–", "Nieuwe berichten", INBOX ? (INBOX.counts.open + INBOX.counts.new) + " open gesprekken" : "")}
     </div>
     ${newest.length ? `<h3>Nieuw en onderweg (nieuwste eerst)</h3><div class="ov-list">${newest.map(a => `<button type="button" class="ov-app" data-id="${esc(a.id)}">${a.icon ? `<img src="${esc(a.icon)}" alt="">` : ""}<span><b>${esc(a.name)}</b><small>${esc(a.added || "")}</small></span></button>`).join("")}</div>` : ""}
     <div class="ov-links"><a class="btn" href="/" target="_blank" rel="noopener">Bekijk de site</a><a class="btn" href="/en/" target="_blank" rel="noopener">Engelse site</a></div>
@@ -316,9 +383,9 @@ function overviewHtml(){
 
 function renderEditor(){
   const a = cur();
-  if (!a){ $("#editor").innerHTML = overviewHtml(); return; }
+  if (!a){ $("#editor").innerHTML = `<div class="empty"><b>Kies links een app</b><p class="muted">of maak een nieuwe aan met <b>Nieuwe app</b> rechtsboven.</p></div>`; return; }
   const L = a.links || {}, isIos = (a.section||"ios") === "ios";
-  $("#editor").innerHTML = `
+  $("#editor").innerHTML = `<button type="button" class="btn small backlist" id="btnBackList">← Alle apps</button>
   <form id="form" autocomplete="off">
     <fieldset>
       <legend>${esc(a.name||"Nieuwe app")}</legend>
@@ -437,7 +504,28 @@ function setPath(obj, path, val){
   if (val === "" || val == null) delete o[last]; else o[last] = val;
   for (let i=k.length-2;i>=0;i--){ if (Object.keys(chain[i+1]).length === 0) delete chain[i][k[i]]; else break; }
 }
-function render(){ renderList(); renderEditor(); }
+function render(){ renderList(); renderEditor(); document.querySelector(".layout")?.classList.toggle("has-sel", !!cur()); if (view === "overview") renderOverview(); const c = $("#appsCount"); if (c) c.textContent = DATA.apps.length; }
+
+// ---------- Pagina's (zijbalk) ----------
+let view = "overview";
+const VIEW_TITLE = { overview:"Overzicht", apps:"Apps", inbox:"Berichten", log:"Logboek" };
+function renderOverview(){ $("#overview").innerHTML = overviewHtml(); }
+function setView(v, opts = {}){
+  view = VIEW_TITLE[v] ? v : "overview";
+  document.querySelectorAll(".view").forEach(el => el.hidden = el.dataset.v !== view);
+  document.querySelectorAll(".nav[data-view]").forEach(el => el.setAttribute("aria-current", el.dataset.view === view ? "page" : "false"));
+  $("#pageTitle").textContent = view === "apps" && cur() ? cur().name || "Apps" : VIEW_TITLE[view];
+  if (view === "overview") renderOverview();
+  if (view === "inbox") loadInbox();
+  if (view === "log") loadLog();
+  menu(false);
+  if (!opts.keepHash) { try { history.replaceState(null, "", view === "overview" ? location.pathname : "#" + view); } catch(_){} }
+  window.scrollTo({ top:0 });
+}
+function menu(open){
+  $("#side").classList.toggle("open", open); $("#scrim").hidden = !open;
+  $("#btnMenu").setAttribute("aria-expanded", open);
+}
 
 document.addEventListener("input", e => {
   const a = cur(); if (!a) return;
@@ -465,26 +553,29 @@ document.addEventListener("input", e => {
 
 document.addEventListener("click", e => {
   const it = e.target.closest(".item, .ov-app");
-  if (it){ sel = it.dataset.id; confirmDel = false; render(); return; }
-  const a = cur(), id = e.target.id;
+  if (it){ sel = it.dataset.id; confirmDel = false; render(); if (view !== "apps") setView("apps"); else $("#pageTitle").textContent = cur()?.name || "Apps"; return; }
+  const idEl = e.target.closest("button[id], a[id], label[id]");
+  const a = cur(), id = idEl ? idEl.id : e.target.id;
   if (id === "btnNew"){ openNewDialog(); return; }
+  if (id === "btnBackList"){ sel = null; render(); $("#pageTitle").textContent = "Apps"; window.scrollTo({top:0}); return; }
   if (id === "newCancel"){ $("#newDlg").close(); return; }
   if (id === "btnNewManual"){
     let n = 1, nid; do { nid = "nieuwe-app-"+n++; } while (DATA.apps.some(x=>x.id===nid));
     DATA.apps.unshift({ id:nid, name:"Nieuwe app", section:"ios", status:"dev", featured:true, added:new Date().toISOString().slice(0,10), category:"utilities", platforms:["iPhone"], description:{nl:"",en:""}, links:{}, history:[] });
-    sel = nid; confirmDel = false; save(); render(); setTimeout(()=>$("#f_name")?.select(),0); return;
+    sel = nid; confirmDel = false; save(); render(); setView("apps"); setTimeout(()=>$("#f_name")?.select(),0); return;
   }
   if (id === "btnPublish") return publish();
-  if (id === "btnFetch" || id === "btnUpdate") return fetchStores(e.target.dataset.mode);
-  if (id === "btnLog") return toggleLog();
-  if (id === "btnInbox") return toggleInbox();
-  if (id === "btnInboxClose") return toggleInbox(false);
+  const nv = e.target.closest(".nav[data-view]");
+  if (nv) return setView(nv.dataset.view);
+  if (e.target.closest("#btnMenu")) return menu(!$("#side").classList.contains("open"));
+  if (e.target.closest("#scrim")) return menu(false);
+  const fb = e.target.closest("#btnFetch, #btnUpdate");
+  if (fb) { menu(false); return fetchStores(fb.dataset.mode); }
   if (id === "btnInboxRefresh") return loadInbox();
   const thb = e.target.closest(".th");
   if (thb) return openThread(thb.dataset.id);
   if (id === "btnReply") return sendReply();
   if (id === "btnClose" || id === "btnReopen") return setThreadStatus(id === "btnClose" ? "closed" : "open");
-  if (id === "btnLogClose") return toggleLog(false);
   if (id === "btnLogRefresh") return loadLog();
   if (e.target.matches?.("[data-openlog]")) { e.preventDefault(); return toggleLog(true, e.target.dataset.openlog); }
   if (id === "btnDiscard"){ if (!dirty) return toast("Er zijn geen wijzigingen");
@@ -582,19 +673,14 @@ async function inboxApi(method, q, body){
   if (!r.ok || !d.ok) throw new Error(INBOX_ERR[d.error] || d.error || ("De server gaf HTTP " + r.status + "."));
   return d;
 }
-function toggleInbox(show){
-  const box = $("#inbox");
-  show = show ?? box.hidden;
-  box.hidden = !show; $("#btnInbox").setAttribute("aria-expanded", show);
-  if (show) { box.scrollIntoView({block:"nearest", behavior:"smooth"}); loadInbox(); }
-}
+function toggleInbox(show){ setView(show === false ? "overview" : "inbox"); }
 function inboxBadge(){
   const n = INBOX ? INBOX.counts.new : 0, b = $("#inboxBadge");
   b.hidden = !n; b.textContent = n;
 }
 async function loadInbox(quiet){
   if (!INBOX && !quiet) $("#threads").innerHTML = `<p class="muted">Laden…</p>`;
-  try { INBOX = await inboxApi("GET", "action=list"); inboxBadge(); if (!quiet || !$("#inbox").hidden) renderThreads(); }
+  try { INBOX = await inboxApi("GET", "action=list"); inboxBadge(); renderThreads(); if (view === "overview") renderOverview(); }
   catch(err) { if (!quiet) $("#threads").innerHTML = `<div class="result bad"><b>Berichten laden mislukt.</b> ${esc(err.message)}</div>`; }
 }
 const dtFmt = new Intl.DateTimeFormat("nl-NL", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
@@ -646,18 +732,18 @@ async function setThreadStatus(status){
 }
 document.addEventListener("change", e => { if (e.target.name === "inf") { inboxFilter = e.target.value; renderThreads(); } });
 // Bij openen: aantal nieuwe berichten op de knop; ?berichten of #berichten opent het paneel (link uit de pushmelding)
-setTimeout(() => { if (/[?#&]berichten/.test(location.search + location.hash)) toggleInbox(true); else loadInbox(true); }, 400);
+// Startpagina: #apps, #inbox, #log of ?berichten (link uit de pushmelding); anders Overzicht
+setTimeout(() => {
+  const h = (location.hash || "").slice(1);
+  if (/[?#&]berichten/.test(location.search + location.hash) || h === "inbox") setView("inbox", { keepHash:true });
+  else if (VIEW_TITLE[h]) setView(h, { keepHash:true });
+  else { setView("overview", { keepHash:true }); loadInbox(true); }
+}, 0);
 
 // ---------- Logboek: uitkomst van elke store-check ----------
 let LOG = null, logFilter = "all", logOpenId = null;
 const MODE_LABEL = { bijwerken:"Apps bijwerken", nieuw:"Nieuwe apps ophalen", alles:"Automatische check", toevoegen:"App toevoegen" };
-function toggleLog(show, openId){
-  const box = $("#logbook");
-  show = show ?? box.hidden;
-  box.hidden = !show; $("#btnLog").setAttribute("aria-expanded", show);
-  if (openId) logOpenId = openId;
-  if (show) { box.scrollIntoView({block:"nearest", behavior:"smooth"}); loadLog(); }
-}
+function toggleLog(show, openId){ if (openId) logOpenId = openId; setView(show === false ? "overview" : "log"); }
 async function loadLog(){
   if (!LOG) $("#logList").innerHTML = `<p class="muted">Laden…</p>`;
   try {
@@ -779,7 +865,7 @@ async function fetchStores(mode = "nieuw", addUrl = "", nlOnly = false){
     if (mode === "toevoegen"){
       // de nieuwe (of aangevulde) app meteen openen
       const nw = d.apps.find(a => !beforeIds.has(a.id)) || d.apps.find(a => Object.values(a.links || {}).some(v => v && addUrl.includes(String(v).replace(/^https?:\/\//, "").replace(/\/$/, ""))));
-      if (nw) sel = nw.id;
+      if (nw) { sel = nw.id; setTimeout(() => setView("apps"), 0); }
     }
     save(); render();
     const runId = (String(res.url || "").match(/runs\/(\d+)/) || [])[1] || "";
