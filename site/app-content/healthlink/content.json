@@ -1,0 +1,68 @@
+{
+ "slug": "healthlink",
+ "id": "healthlink",
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-04.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ]
+ },
+ "text": {},
+ "og": {
+  "nl": "og-nl.jpg",
+  "en": "og-en.jpg"
+ },
+ "sources": {
+  "shot-nl-01.webp": "9c41954b0ef8a0e29dfae4dcfae43cfad347ff26",
+  "shot-nl-02.webp": "06449ec07f5af896ea4d2a1928e48973b548b36c",
+  "shot-nl-03.webp": "b3018a9657b97cbea67bfc0505cc30d72446c7c4",
+  "shot-nl-04.webp": "cec8a5f553977496002258b07a196bd34fc5e956",
+  "shot-en-01.webp": "9c41954b0ef8a0e29dfae4dcfae43cfad347ff26",
+  "shot-en-02.webp": "06449ec07f5af896ea4d2a1928e48973b548b36c",
+  "shot-en-03.webp": "b3018a9657b97cbea67bfc0505cc30d72446c7c4",
+  "shot-en-04.webp": "cec8a5f553977496002258b07a196bd34fc5e956",
+  "og-nl.jpg": "gen:6070182f933cde287e0ebf2617895d68e6157740",
+  "og-en.jpg": "gen:09c63e6d57fb30a75f23de42dd9b5c97e05ef50f"
+ },
+ "shotsFrom": "appstore"
+}
