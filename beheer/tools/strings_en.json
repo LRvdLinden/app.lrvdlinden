@@ -1688,7 +1688,6 @@
   "Live TV": "Live TV",
   "Minuten": "Minutes",
   "Niet bereikbaar (%@)": "Unreachable (%@)",
-  "Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL, beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series": "New section BingrTV (Apps and server): add Bingr's own videos (title, mp4 URL, cover URL, optional 1080p URL, description, visible and order), with a Check links button, edit, hide and delete. The videos appear in the apps under Live TV and Series",
   "Nog geen video's. Tik op + om er een op te voeren.": "No videos yet. Tap + to add one.",
   "Opvoeren": "Add",
   "Per apparaat": "Per device",
@@ -1712,7 +1711,6 @@
   "Volgorde": "Order",
   "Volgorde: een heel getal van 0 tot 100000.": "Order: a whole number from 0 to 100000.",
   "Volgorde: een heel getal.": "Order: a whole number.",
-  "Volledige adressen van bingrtv.bingr.online. Apple TV HD, oudere Apple TV's en lichte modus gebruiken de 1080p-versie als die er is.": "Full addresses on bingrtv.bingr.online. Apple TV HD, older Apple TVs and light mode use the 1080p version if there is one.",
   "Vul de mp4-URL en de cover-URL in.": "Enter the mp4 URL and the cover URL.",
   "Vul een titel in.": "Enter a title.",
   "Zichtbaar": "Visible",
@@ -1721,5 +1719,10 @@
   "per sessie": "per session",
   "volgorde %lld": "order %lld",
   "sessie": "session",
-  "sessies": "sessions"
+  "sessies": "sessions",
+  "Volledige adressen van bingrtv.bingr.online. Apple TV HD, oudere Apple TV's en lichte modus gebruiken de 1080p-versie als die er is. Series toont de poster (2:3) als die er is, anders de cover; Live TV gebruikt altijd de cover.": "Full addresses on bingrtv.bingr.online. Apple TV HD, older Apple TVs and light mode use the 1080p version if there is one. Series shows the poster (2:3) if there is one, otherwise the cover; Live TV always uses the cover.",
+  "Poster-URL (2:3, optioneel)": "Poster URL (2:3, optional)",
+  "Poster": "Poster",
+  "De poster-URL moet een adres op bingrtv.bingr.online zijn (jpg, png of webp).": "The poster URL must be an address on bingrtv.bingr.online (jpg, png or webp).",
+  "Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL en een poster-URL (2:3, voor Series), beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series": "New section BingrTV (Apps and server): add Bingr's own videos (title, mp4 URL, cover URL, optional 1080p URL and a poster URL (2:3, for Series), description, visible and order), with a Check links button, edit, hide and delete. The videos appear in the apps under Live TV and Series"
 }

@@ -6962,6 +6962,22 @@
         }
       }
     },
+    "De poster-URL moet een adres op bingrtv.bingr.online zijn (jpg, png of webp).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The poster URL must be an address on bingrtv.bingr.online (jpg, png or webp)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De poster-URL moet een adres op bingrtv.bingr.online zijn (jpg, png of webp)."
+          }
+        }
+      }
+    },
     "De pushfunctie gaf een fout (%@).": {
       "localizations": {
         "en": {
@@ -16082,18 +16098,18 @@
         }
       }
     },
-    "Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL, beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series": {
+    "Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL en een poster-URL (2:3, voor Series), beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New section BingrTV (Apps and server): add Bingr's own videos (title, mp4 URL, cover URL, optional 1080p URL, description, visible and order), with a Check links button, edit, hide and delete. The videos appear in the apps under Live TV and Series"
+            "value": "New section BingrTV (Apps and server): add Bingr's own videos (title, mp4 URL, cover URL, optional 1080p URL and a poster URL (2:3, for Series), description, visible and order), with a Check links button, edit, hide and delete. The videos appear in the apps under Live TV and Series"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL, beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series"
+            "value": "Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL en een poster-URL (2:3, voor Series), beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series"
           }
         }
       }
@@ -20286,6 +20302,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Positie %lld van %lld"
+          }
+        }
+      }
+    },
+    "Poster": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster"
+          }
+        }
+      }
+    },
+    "Poster-URL (2:3, optioneel)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster URL (2:3, optional)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster-URL (2:3, optioneel)"
           }
         }
       }
@@ -25170,18 +25218,18 @@
         }
       }
     },
-    "Volledige adressen van bingrtv.bingr.online. Apple TV HD, oudere Apple TV's en lichte modus gebruiken de 1080p-versie als die er is.": {
+    "Volledige adressen van bingrtv.bingr.online. Apple TV HD, oudere Apple TV's en lichte modus gebruiken de 1080p-versie als die er is. Series toont de poster (2:3) als die er is, anders de cover; Live TV gebruikt altijd de cover.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Full addresses on bingrtv.bingr.online. Apple TV HD, older Apple TVs and light mode use the 1080p version if there is one."
+            "value": "Full addresses on bingrtv.bingr.online. Apple TV HD, older Apple TVs and light mode use the 1080p version if there is one. Series shows the poster (2:3) if there is one, otherwise the cover; Live TV always uses the cover."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Volledige adressen van bingrtv.bingr.online. Apple TV HD, oudere Apple TV's en lichte modus gebruiken de 1080p-versie als die er is."
+            "value": "Volledige adressen van bingrtv.bingr.online. Apple TV HD, oudere Apple TV's en lichte modus gebruiken de 1080p-versie als die er is. Series toont de poster (2:3) als die er is, anders de cover; Live TV gebruikt altijd de cover."
           }
         }
       }
