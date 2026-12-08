@@ -242,6 +242,22 @@
         }
       }
     },
+    "%@ live · %@ series": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ live · %2$@ series"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ live · %@ series"
+          }
+        }
+      }
+    },
     "%@ staat al in je portfolio": {
       "localizations": {
         "en": {
@@ -254,6 +270,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ staat al in je portfolio"
+          }
+        }
+      }
+    },
+    "%@ uur totaal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hours in total"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ uur totaal"
           }
         }
       }
@@ -334,6 +366,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ verwijderen?"
+          }
+        }
+      }
+    },
+    "%@ video's bekeken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ videos watched"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ video's bekeken"
           }
         }
       }
@@ -478,6 +526,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@: verplichte update staat uit."
+          }
+        }
+      }
+    },
+    "%@×": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@×"
           }
         }
       }
@@ -1058,6 +1122,22 @@
         }
       }
     },
+    "1 jaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 year"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 jaar"
+          }
+        }
+      }
+    },
     "1 mail": {
       "localizations": {
         "en": {
@@ -1102,6 +1182,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 tot 3 minuten"
+          }
+        }
+      }
+    },
+    "1080p-mp4-URL (optioneel)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1080p mp4 URL (optional)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1080p-mp4-URL (optioneel)"
           }
         }
       }
@@ -1198,6 +1294,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "7 dagen"
+          }
+        }
+      }
+    },
+    "90 dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "90 dagen"
           }
         }
       }
@@ -3506,6 +3618,22 @@
         }
       }
     },
+    "Anoniem per afspeelsessie; geen account, e-mail of IP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anonymous per playback session; no account, email or IP"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anoniem per afspeelsessie; geen account, e-mail of IP"
+          }
+        }
+      }
+    },
     "Antwoord": {
       "localizations": {
         "en": {
@@ -3726,6 +3854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "App-update"
+          }
+        }
+      }
+    },
+    "Apparaattypes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device types"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apparaattypes"
           }
         }
       }
@@ -4338,6 +4482,22 @@
         }
       }
     },
+    "Bekijkcijfers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viewing figures"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekijkcijfers"
+          }
+        }
+      }
+    },
     "Belangrijkste voordelen": {
       "localizations": {
         "en": {
@@ -4462,6 +4622,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bereik: …"
+          }
+        }
+      }
+    },
+    "Bereikbaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reachable"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereikbaar"
           }
         }
       }
@@ -4626,6 +4802,22 @@
         }
       }
     },
+    "Beschrijving (optioneel)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Description (optional)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beschrijving (optioneel)"
+          }
+        }
+      }
+    },
     "Bestaande app aangevuld met de gegevens van de link.": {
       "localizations": {
         "en": {
@@ -4702,6 +4894,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bestand openen"
+          }
+        }
+      }
+    },
+    "Bestanden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestanden"
           }
         }
       }
@@ -5314,6 +5522,22 @@
         }
       }
     },
+    "Bingr: BingrTV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: BingrTV"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: BingrTV"
+          }
+        }
+      }
+    },
     "Bingr: BingrTrack bij Downloads": {
       "localizations": {
         "en": {
@@ -5502,6 +5726,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bingr: sandbox-aankopen en betaaltrechter"
+          }
+        }
+      }
+    },
+    "BingrTV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BingrTV"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BingrTV"
+          }
+        }
+      }
+    },
+    "BingrTV is nog niet ingericht op de server (BINGRTV_KEY en het schema; workflow Backend in iptv-ios-appletv).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BingrTV is not set up on the server yet (BINGRTV_KEY and the schema; run the Backend workflow in iptv-ios-appletv)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BingrTV is nog niet ingericht op de server (BINGRTV_KEY en het schema; workflow Backend in iptv-ios-appletv)."
           }
         }
       }
@@ -5986,6 +6242,22 @@
         }
       }
     },
+    "Controleer links": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check links"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleer links"
+          }
+        }
+      }
+    },
     "CookieYes-ID": {
       "localizations": {
         "en": {
@@ -6018,6 +6290,38 @@
         }
       }
     },
+    "Cover": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover"
+          }
+        }
+      }
+    },
+    "Cover-URL (jpg, png of webp)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover URL (jpg, png or webp)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover-URL (jpg, png of webp)"
+          }
+        }
+      }
+    },
     "Crashes": {
       "localizations": {
         "en": {
@@ -6046,6 +6350,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cursief"
+          }
+        }
+      }
+    },
+    "Daaronder de bekijkcijfers: kijktijd en sessies per dag, per scherm (Live TV of Series), per platform, per apparaat en per video, voor 7, 30, 90 of 365 dagen of alles. Anoniem, zonder account of IP. Ook op het web: beheer.bingr.online, tab BingrTV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Below it the viewing figures: watch time and sessions per day, per screen (Live TV or Series), per platform, per device and per video, for 7, 30, 90 or 365 days or all time. Anonymous, without account or IP. Also on the web: beheer.bingr.online, tab BingrTV"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daaronder de bekijkcijfers: kijktijd en sessies per dag, per scherm (Live TV of Series), per platform, per apparaat en per video, voor 7, 30, 90 of 365 dagen of alles. Anoniem, zonder account of IP. Ook op het web: beheer.bingr.online, tab BingrTV"
           }
         }
       }
@@ -6226,6 +6546,22 @@
         }
       }
     },
+    "De 1080p-URL moet een adres op bingrtv.bingr.online zijn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 1080p URL must be an address on bingrtv.bingr.online."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De 1080p-URL moet een adres op bingrtv.bingr.online zijn."
+          }
+        }
+      }
+    },
     "De APK staat los van de Bingr-apps en gaat niet mee in de automatische releasemelding. Ook op het web: beheer.bingr.online, tab Downloads": {
       "localizations": {
         "en": {
@@ -6334,6 +6670,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "De controle op GitHub is mislukt. Bekijk de details in het logboek."
+          }
+        }
+      }
+    },
+    "De cover-URL moet een adres op bingrtv.bingr.online zijn (jpg, png of webp).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cover URL must be an address on bingrtv.bingr.online (jpg, png or webp)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De cover-URL moet een adres op bingrtv.bingr.online zijn (jpg, png of webp)."
           }
         }
       }
@@ -6578,6 +6930,22 @@
         }
       }
     },
+    "De mp4-URL moet een adres op bingrtv.bingr.online zijn (zonder .. of \\).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The mp4 URL must be an address on bingrtv.bingr.online (without .. or \\)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De mp4-URL moet een adres op bingrtv.bingr.online zijn (zonder .. of \\)."
+          }
+        }
+      }
+    },
     "De nieuwsbrief wordt verstuurd naar %@ ontvangers.": {
       "localizations": {
         "en": {
@@ -6638,6 +7006,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "De server heeft het verzendlogboek nog niet (workflow Backend in iptv-ios-appletv)."
+          }
+        }
+      }
+    },
+    "De server kent BingrTV nog niet (workflow Admin-functie in bingr-beheer draaien).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The server does not know BingrTV yet (run the Admin function workflow in bingr-beheer)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De server kent BingrTV nog niet (workflow Admin-functie in bingr-beheer draaien)."
           }
         }
       }
@@ -10146,6 +10530,22 @@
         }
       }
     },
+    "Gemiddeld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemiddeld"
+          }
+        }
+      }
+    },
     "Gemiddelde levertijd": {
       "localizations": {
         "en": {
@@ -12434,6 +12834,70 @@
         }
       }
     },
+    "Kijktijd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch time"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kijktijd"
+          }
+        }
+      }
+    },
+    "Kijktijd in minuten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch time in minutes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kijktijd in minuten"
+          }
+        }
+      }
+    },
+    "Kijktijd in minuten, tussen haakjes het aantal sessies": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch time in minutes, with the number of sessions"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kijktijd in minuten, tussen haakjes het aantal sessies"
+          }
+        }
+      }
+    },
+    "Kijktijd in minuten; sessies in Live TV en Series": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch time in minutes; sessions in Live TV and Series"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kijktijd in minuten; sessies in Live TV en Series"
+          }
+        }
+      }
+    },
     "Kinderen": {
       "localizations": {
         "en": {
@@ -13106,6 +13570,22 @@
         }
       }
     },
+    "Laagste volgorde staat bovenaan. Verborgen video's blijven bewaard maar verdwijnen uit Live TV en Series.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lowest order comes first. Hidden videos are kept but disappear from Live TV and Series."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laagste volgorde staat bovenaan. Verborgen video's blijven bewaard maar verdwijnen uit Live TV en Series."
+          }
+        }
+      }
+    },
     "Laatst gebruikt": {
       "localizations": {
         "en": {
@@ -13758,6 +14238,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Live Activities"
+          }
+        }
+      }
+    },
+    "Live TV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live TV"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live TV"
           }
         }
       }
@@ -14914,6 +15410,22 @@
         }
       }
     },
+    "Minuten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minutes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuten"
+          }
+        }
+      }
+    },
     "Misgelopen betalingen": {
       "localizations": {
         "en": {
@@ -15250,6 +15762,22 @@
         }
       }
     },
+    "Niet bereikbaar (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unreachable (%@)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet bereikbaar (%@)"
+          }
+        }
+      }
+    },
     "Niet geclaimd": {
       "localizations": {
         "en": {
@@ -15550,6 +16078,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuw onderdeel Berichten: pushbericht aan iedereen met Nieuws over mijn kaarten, met doelgroep (iedereen, heeft kaart van een winkel, nieuwe gebruikers, inactief 30 dagen), voorbeeld, aantal ontvangers en geschiedenis"
+          }
+        }
+      }
+    },
+    "Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL, beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New section BingrTV (Apps and server): add Bingr's own videos (title, mp4 URL, cover URL, optional 1080p URL, description, visible and order), with a Check links button, edit, hide and delete. The videos appear in the apps under Live TV and Series"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL, beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series"
           }
         }
       }
@@ -16814,6 +17358,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog geen verzonden mails."
+          }
+        }
+      }
+    },
+    "Nog geen video's. Tik op + om er een op te voeren.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No videos yet. Tap + to add one."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen video's. Tik op + om er een op te voeren."
           }
         }
       }
@@ -18722,6 +19282,22 @@
         }
       }
     },
+    "Opvoeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opvoeren"
+          }
+        }
+      }
+    },
     "Opzoeken": {
       "localizations": {
         "en": {
@@ -19442,6 +20018,38 @@
         }
       }
     },
+    "Per apparaat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per device"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per apparaat"
+          }
+        }
+      }
+    },
+    "Per dag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per day"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per dag"
+          }
+        }
+      }
+    },
     "Per platform": {
       "localizations": {
         "en": {
@@ -19454,6 +20062,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per platform"
+          }
+        }
+      }
+    },
+    "Per scherm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per screen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per scherm"
           }
         }
       }
@@ -19474,6 +20098,22 @@
         }
       }
     },
+    "Per video": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per video"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per video"
+          }
+        }
+      }
+    },
     "Per zaak Bewerken en Nieuwe stempelkaart: live voorbeeld zoals op pasr.nl/zakelijk, Huisstijl ophalen van de website, QR-code, link en flyer, publiceren of offline halen": {
       "localizations": {
         "en": {
@@ -19486,6 +20126,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per zaak Bewerken en Nieuwe stempelkaart: live voorbeeld zoals op pasr.nl/zakelijk, Huisstijl ophalen van de website, QR-code, link en flyer, publiceren of offline halen"
+          }
+        }
+      }
+    },
+    "Periode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Period"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periode"
           }
         }
       }
@@ -20626,6 +21282,22 @@
         }
       }
     },
+    "Series": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Series"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Series"
+          }
+        }
+      }
+    },
     "Server": {
       "localizations": {
         "en": {
@@ -20670,6 +21342,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Server-versie laden"
+          }
+        }
+      }
+    },
+    "Sessies": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessions"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessies"
           }
         }
       }
@@ -22530,6 +23218,22 @@
         }
       }
     },
+    "Top 25": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top 25"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top 25"
+          }
+        }
+      }
+    },
     "Tot en met": {
       "localizations": {
         "en": {
@@ -23538,6 +24242,22 @@
         }
       }
     },
+    "Verschijnen in Live TV (één kanaal per video) en Series (één serie per video)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shown in Live TV (one channel per video) and Series (one series per video)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschijnen in Live TV (één kanaal per video) en Series (één serie per video)"
+          }
+        }
+      }
+    },
     "Versie": {
       "localizations": {
         "en": {
@@ -24018,6 +24738,22 @@
         }
       }
     },
+    "Verwijdert de video en zijn bekijkcijfers. De bestanden op de hosting blijven staan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletes the video and its viewing figures. The files on the hosting stay in place."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijdert de video en zijn bekijkcijfers. De bestanden op de hosting blijven staan."
+          }
+        }
+      }
+    },
     "Verzenden annuleren?": {
       "localizations": {
         "en": {
@@ -24078,6 +24814,134 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vet"
+          }
+        }
+      }
+    },
+    "Video": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "Video \"%@\" en zijn bekijkcijfers verwijderen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete video \"%@\" and its viewing figures?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video \"%@\" en zijn bekijkcijfers verwijderen?"
+          }
+        }
+      }
+    },
+    "Video bewerken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit video"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video bewerken"
+          }
+        }
+      }
+    },
+    "Video opgeslagen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video saved."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video opgeslagen."
+          }
+        }
+      }
+    },
+    "Video opgevoerd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video added."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video opgevoerd."
+          }
+        }
+      }
+    },
+    "Video opvoeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add video"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video opvoeren"
+          }
+        }
+      }
+    },
+    "Video verwijderd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video deleted."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video verwijderd."
+          }
+        }
+      }
+    },
+    "Video's": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videos"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video's"
           }
         }
       }
@@ -24242,6 +25106,54 @@
         }
       }
     },
+    "Volgorde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgorde"
+          }
+        }
+      }
+    },
+    "Volgorde: een heel getal van 0 tot 100000.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order: a whole number from 0 to 100000."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgorde: een heel getal van 0 tot 100000."
+          }
+        }
+      }
+    },
+    "Volgorde: een heel getal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order: a whole number."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgorde: een heel getal."
+          }
+        }
+      }
+    },
     "Volgorde: instellingen invullen (nog uit laten), codes genereren (eerst droog), mail testen; op dag D Lifetime-only aan, mail versturen en de melding in de apps klaarzetten; 7 dagen voor de overgang de herinnering.": {
       "localizations": {
         "en": {
@@ -24254,6 +25166,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volgorde: instellingen invullen (nog uit laten), codes genereren (eerst droog), mail testen; op dag D Lifetime-only aan, mail versturen en de melding in de apps klaarzetten; 7 dagen voor de overgang de herinnering."
+          }
+        }
+      }
+    },
+    "Volledige adressen van bingrtv.bingr.online. Apple TV HD, oudere Apple TV's en lichte modus gebruiken de 1080p-versie als die er is.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full addresses on bingrtv.bingr.online. Apple TV HD, older Apple TVs and light mode use the 1080p version if there is one."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volledige adressen van bingrtv.bingr.online. Apple TV HD, oudere Apple TV's en lichte modus gebruiken de 1080p-versie als die er is."
           }
         }
       }
@@ -24402,6 +25330,22 @@
         }
       }
     },
+    "Vul de mp4-URL en de cover-URL in.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the mp4 URL and the cover URL."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul de mp4-URL en de cover-URL in."
+          }
+        }
+      }
+    },
     "Vul een geldig testadres, een onderwerp en een bericht in.": {
       "localizations": {
         "en": {
@@ -24462,6 +25406,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vul een onderwerp in."
+          }
+        }
+      }
+    },
+    "Vul een titel in.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a title."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul een titel in."
           }
         }
       }
@@ -25458,6 +26418,38 @@
         }
       }
     },
+    "Zichtbaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visible"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zichtbaar"
+          }
+        }
+      }
+    },
+    "Zichtbaar in de apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visible in the apps"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zichtbaar in de apps"
+          }
+        }
+      }
+    },
     "Zijn er betalingen misgelopen? Apple en Stripe tegen onze administratie": {
       "localizations": {
         "en": {
@@ -26274,6 +27266,22 @@
         }
       }
     },
+    "mp4-URL (hoogste kwaliteit, 4K)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mp4 URL (highest quality, 4K)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mp4-URL (hoogste kwaliteit, 4K)"
+          }
+        }
+      }
+    },
     "na btw, inhouding en terugbetalingen": {
       "localizations": {
         "en": {
@@ -26354,6 +27362,54 @@
         }
       }
     },
+    "per sessie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per session"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "per sessie"
+          }
+        }
+      }
+    },
+    "sessie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "session"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sessie"
+          }
+        }
+      }
+    },
+    "sessies": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sessions"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sessies"
+          }
+        }
+      }
+    },
     "sinds %@": {
       "localizations": {
         "en": {
@@ -26414,6 +27470,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "verstuurd"
+          }
+        }
+      }
+    },
+    "volgorde %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "order %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "volgorde %lld"
           }
         }
       }
