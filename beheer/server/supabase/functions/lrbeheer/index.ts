@@ -47,6 +47,7 @@ import {
   NP_MESSAGE_DAYS, type NpMessage, npPayload, npTargets, readScopedToken,
   openIssues, PAIRR_ORIGIN, PAIRR_REPO,
   parseEcbRates, parseSalesRevenue, revenueSummary, type RevenueDbRow, type SalesMatch, toEur,
+  siteNotifyKey,
 } from "./logic.ts";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
@@ -716,7 +717,12 @@ Deno.serve(async (req) => {
       return json({ ok: true, ...(await cron(body.force_bekendr === true)) });
     }
     if (action === "notify") {
-      if (!(await sameSecret(req.headers.get("x-lrbeheer-secret"), env("LRBEHEER_NOTIFY_SECRET")))) return json({ error: "unauthorized" }, 401);
+      const given = req.headers.get("x-lrbeheer-secret");
+      const full = await sameSecret(given, env("LRBEHEER_NOTIFY_SECRET"));
+      // lrvdlinden.app (contactformulier): sleutel afgeleid van de gedeelde beheer-inlog, alleen voor env lrvdlinden
+      const site = !full && body.env === "lrvdlinden" &&
+        await sameSecret(given, await siteNotifyKey(env("BEHEER_APP_PASSWORD"), "lrvdlinden"));
+      if (!full && !site) return json({ error: "unauthorized" }, 401);
       const n = cleanNotify(body);
       if (typeof n === "string") return json({ error: n }, 400);
       return json({ ok: true, ...(await deliver([n])) });

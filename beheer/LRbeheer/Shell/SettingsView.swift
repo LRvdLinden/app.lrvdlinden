@@ -282,6 +282,7 @@ struct WhatsNewView: View {
                     Label("LRbeheer start altijd in het overzicht: kies zelf waar je heen gaat (de laatstgebruikte omgeving is gemarkeerd)", systemImage: "square.grid.2x2")
                 }
                 Section("LRvdLinden") {
+                    Label("LRvdLinden: Berichten van het contactformulier op lrvdlinden.app/contact en het postvak, met antwoorden en een pushmelding bij een nieuw bericht", systemImage: "envelope")
                     Label("LRvdLinden: download-links voor Android, Windows en een web-app per app (knoppen met OS-icoon op de site)", systemImage: "arrow.down.app")
                     Label("Publiceren voegt nu per veld samen: wat de automatische check intussen bijwerkte (versies, beoordelingen, datum toegevoegd) blijft behouden", systemImage: "arrow.triangle.merge")
                     Label("LRvdLinden opent altijd in het overzicht van lrvdlinden.app, niet meteen in een app", systemImage: "rectangle.grid.1x2")
@@ -478,6 +479,7 @@ struct NotificationSettingsView: View {
                 Group {
                     Toggle(isOn: $c.prefs.lrvdlindenStore) { envLabel(.lrvdlinden, "Store-check: nieuwe apps en updates") }
                     Toggle(isOn: $c.prefs.lrvdlindenDeploy) { envLabel(.lrvdlinden, "Site gepubliceerd of deploy mislukt") }
+                    Toggle(isOn: $c.prefs.lrvdlindenContact) { envLabel(.lrvdlinden, "Nieuw bericht via het contactformulier") }
                     Toggle(isOn: $c.prefs.pixelforgesDeploy) { envLabel(.pixelforges, "Site gepubliceerd of deploy mislukt") }
                     Toggle(isOn: $c.prefs.pixelforgesContent) { envLabel(.pixelforges, "Inhoud gewijzigd") }
                     Toggle(isOn: $c.prefs.pixelforgesContact) { envLabel(.pixelforges, "Nieuwe aanvraag via het contactformulier") }

@@ -73,6 +73,15 @@ jobs:
           BEHEER_USER: ${{ secrets.BEHEER_USER }}
           BEHEER_PASSWORD: ${{ secrets.BEHEER_PASSWORD }}
           BEHEER_HTPASSWD_PATH: ${{ secrets.BEHEER_HTPASSWD_PATH }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_PORT: ${{ secrets.IMAP_PORT }}
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
         run: |
           BEHEER_HTPASSWD_PATH=$(printf '%s' "$BEHEER_HTPASSWD_PATH" | tr -d '\r\n' | sed -e 's/^[[:space:]"'"'"']*//' -e 's/[[:space:]"'"'"']*$//')
           case "$BEHEER_HTPASSWD_PATH" in */) BEHEER_HTPASSWD_PATH="${BEHEER_HTPASSWD_PATH}.htpasswd" ;; esac
@@ -104,12 +113,32 @@ jobs:
             printf "<?php\nreturn ['key' => '%s', 'workspace' => '%s', 'model' => 'claude-haiku-5-5'];\n" "$AK" "$WS" > build/.translate-config.php
           fi
 
+          # Mail voor het contactformulier en Berichten in beheer (alleen op de server, nooit in repo of zip).
+          # Pushmelding naar LRbeheer: sleutel afgeleid van de gedeelde beheer-inlog (zelfde berekening als siteNotifyKey
+          # in de functie lrbeheer), zodat er geen extra secret nodig is.
+          if [ -n "$SMTP_HOST" ] && [ -n "$SMTP_PASSWORD" ]; then
+            export NOTIFY_KEY=$(printf '%s' "lrbeheer-notify:lrvdlinden" | openssl dgst -sha256 -hmac "$BEHEER_PASSWORD" -r | cut -d' ' -f1)
+            python3 - > build/.mail-config.php <<'PY'
+          import os
+          def q(v): return "'" + (v or "").strip().replace("\\", "\\\\").replace("'", "\\'") + "'"
+          e = os.environ
+          print("<?php\nreturn [")
+          print(f"  'imap' => ['host' => {q(e.get('IMAP_HOST'))}, 'port' => {int((e.get('IMAP_PORT') or '993').strip() or 993)}, 'user' => {q(e.get('IMAP_USER'))}, 'pass' => {q(e.get('IMAP_PASSWORD'))}],")
+          print(f"  'smtp' => ['host' => {q(e.get('SMTP_HOST'))}, 'port' => {int((e.get('SMTP_PORT') or '465').strip() or 465)}, 'user' => {q(e.get('SMTP_USER'))}, 'pass' => {q(e.get('SMTP_PASSWORD'))}, 'from' => {q(e.get('SMTP_FROM') or e.get('SMTP_USER'))}],")
+          print(f"  'notify' => ['url' => 'https://vbhkewgyujzgbukkbtml.supabase.co/functions/v1/lrbeheer', 'key' => {q(e.get('NOTIFY_KEY'))}],")
+          print("];")
+          PY
+            php -l build/.mail-config.php > /dev/null 2>&1 || echo "::warning::.mail-config.php niet te controleren (geen php op de runner)"
+          else
+            echo "::warning::SMTP_*-secrets ontbreken: het contactformulier en Berichten in beheer werken nog niet."
+          fi
+
           cat > build/.htaccess <<EOF
           AddDefaultCharset UTF-8
           AddCharset UTF-8 .html .json .svg
 
           # Beheerpagina en publiceren alleen met gebruikersnaam en wachtwoord
-          <FilesMatch "^(beheer\.html|publish\.php|store-refresh\.php|store-log\.php|translate\.php)$">
+          <FilesMatch "^(beheer\.html|publish\.php|store-refresh\.php|store-log\.php|translate\.php|inbox\.php)$">
             AuthType Basic
             AuthName "LRvdLinden beheer"
             AuthUserFile "${BEHEER_HTPASSWD_PATH}"
@@ -117,9 +146,12 @@ jobs:
           </FilesMatch>
 
           # .htaccess, .htpasswd en de token-config nooit uitleveren
-          <FilesMatch "^\.(ht|publish-config|translate-config)">
+          <FilesMatch "^\.(ht|publish-config|translate-config|mail-config)">
             Require all denied
           </FilesMatch>
+
+          # Gegevens van Berichten (status per gesprek, verstuurde antwoorden) nooit uitleveren
+          RedirectMatch 403 ^/\.inbox-data(/|$)
 
           # Nette URL's zonder .html: /privacy toont privacy.html, /privacy.html stuurt door naar /privacy
           <IfModule mod_rewrite.c>
@@ -234,14 +266,14 @@ jobs:
             echo "::error::/$u is bereikbaar zonder login (HTTP $code)."; exit 1
           }
           for u in beheer beheer.html; do guard "$u" -L; done
-          for f in publish.php store-refresh.php store-log.php translate.php .publish-config.php .translate-config.php .htpasswd; do guard "$f"; done
+          for f in publish.php store-refresh.php store-log.php translate.php inbox.php .publish-config.php .translate-config.php .mail-config.php .htpasswd .inbox-data/state.json; do guard "$f"; done
 
       - name: Maak zip
         id: zip
         run: |
           TAG="v$(date -u +%Y.%m.%d)-${GITHUB_RUN_NUMBER}"
           NAME="lrvdlinden-site-${TAG}.zip"
-          (cd build && zip -qr "../${NAME}" . -x .htpasswd .publish-config.php .translate-config.php)
+          (cd build && zip -qr "../${NAME}" . -x .htpasswd .publish-config.php .translate-config.php .mail-config.php)
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
           unzip -l "${NAME}" | tail -1

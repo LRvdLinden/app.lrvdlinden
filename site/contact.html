@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Start cookieyes banner --> <script id="cookieyes" type="text/javascript" src="https://cdn-cookieyes.com/client_data/1471e3c42ec503ecd9bd0f17/script.js"></script> <!-- End cookieyes banner -->
+<title>Contact | LRvdLinden Apps</title>
+<meta name="description" content="Vraag over een app, een idee voor een nieuwe app of info voor een artikel? Stuur Léon van der Linden een bericht via lrvdlinden.app.">
+<meta name="author" content="Léon van der Linden">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://lrvdlinden.app/contact">
+<meta name="theme-color" content="#F3F5F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1018" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LRvdLinden Apps">
+<meta property="og:url" content="https://lrvdlinden.app/contact">
+<meta property="og:title" content="Contact | LRvdLinden Apps">
+<meta property="og:description" content="Een vraag over een app of een idee voor een nieuwe? Stuur me een bericht.">
+<meta property="og:image" content="https://lrvdlinden.app/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="lrvdlinden.app: apps voor je buurt, je huis en je dag">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact | LRvdLinden Apps">
+<meta name="twitter:description" content="Een vraag over een app of een idee voor een nieuwe? Stuur me een bericht.">
+<meta name="twitter:image" content="https://lrvdlinden.app/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#F3F5F9;--surface:#FFFFFF;--ink:#121726;--muted:#5D6578;--line:#DDE2EC;
+  --accent:#2747E8;--accent-soft:#E6EBFF;--on-accent:#FFFFFF;--ok:#0F766E;
+  --bunq:#1C1C1C;--paypal:#003087;--paypal-2:#0070E0;
+  --f-display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --f-body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0D1018;--surface:#161B27;--ink:#E9ECF4;--muted:#98A0B3;--line:#262D3D;
+  --accent:#8A9DFF;--accent-soft:#1D2547;--on-accent:#0D1018;--ok:#5EC8B8;
+  --bunq:#000000;--paypal:#0B1F4D;--paypal-2:#3B8BEB;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0D1018;--surface:#161B27;--ink:#E9ECF4;--muted:#98A0B3;--line:#262D3D;
+  --accent:#8A9DFF;--accent-soft:#1D2547;--on-accent:#0D1018;--ok:#5EC8B8;
+  --bunq:#000000;--paypal:#0B1F4D;--paypal-2:#3B8BEB;color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+
+header.top{padding-block:24px 8px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:18px}
+.brand svg{width:36px;height:36px;display:block}
+.right{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.right nav{display:flex;gap:18px;font-size:14.5px;color:var(--muted)}
+.right nav a{text-decoration:none}
+.right nav a:hover{color:var(--ink)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;background:var(--surface)}
+.lang button{font:600 12.5px var(--f-body);letter-spacing:.04em;border:0;background:none;color:var(--muted);padding:5px 11px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+.hero{padding-block:52px 28px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero h1{font-size:clamp(40px,6.4vw,72px);line-height:.98;font-weight:800;letter-spacing:-.035em;margin-top:14px;overflow-wrap:break-word;min-width:0}
+.hero p{color:var(--muted);max-width:46ch;margin:0}
+
+.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;padding-block:20px 40px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;min-width:0}
+.card h2{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.card > p{color:var(--muted);margin:6px 0 0;font-size:15px}
+form{display:grid;gap:16px;margin-top:18px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label.f{display:grid;gap:6px;font-size:14px;font-weight:600}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],select,textarea{font:400 16px var(--f-body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-width:0}
+textarea{min-height:170px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+fieldset.topics{border:0;padding:0;margin:0;display:grid;gap:8px}
+fieldset.topics legend{font-size:14px;font-weight:600;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-block;font-size:14.5px;font-weight:500;padding:9px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .15s,background .15s}
+.chips input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.chips input:focus-visible + span{outline:2px solid var(--accent);outline-offset:3px}
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.send{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+button.go{font:700 16px var(--f-body);background:var(--accent);color:var(--on-accent);border:0;border-radius:99px;padding:13px 22px;cursor:pointer;transition:transform .12s ease-out}
+button.go:active{transform:scale(.97)}
+button.go:disabled{opacity:.55;cursor:default;transform:none}
+.note{font-size:13px;color:var(--muted)}
+.note a{color:var(--accent)}
+.msg{border-radius:16px;padding:14px 16px;font-size:15px}
+.msg.ok{background:var(--accent-soft);color:var(--ink)}
+.msg.bad{background:#FDE8E8;color:#7A1C1C}
+.side{display:grid;gap:14px}
+.side ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:14px}
+.side li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:start}
+.side .ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.side .ic svg{width:20px;height:20px}
+.side b{display:block;font-weight:600}
+.side span{color:var(--muted);font-size:14.5px}
+
+footer{padding-block:48px 40px;color:var(--muted);font-size:14px}
+footer .bar{border-top:1px solid var(--line);padding-top:22px}
+footer nav{display:flex;gap:18px}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:16px;padding-block:36px 16px}
+  .contact{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .card{padding:20px;border-radius:20px}
+  .row2{grid-template-columns:minmax(0,1fr)}
+  .right nav{display:none}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <div class="bar">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#121726"/><g fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"><path d="M132 146V370H232"/><path d="M292 370V146H340A62 62 0 0 1 340 270H292"/><path d="M338 270L390 370"/></g><circle cx="404" cy="126" r="34" fill="#4C6BFF" stroke="#121726" stroke-width="14"/></svg>
+      lrvdlinden.app
+    </a>
+    <div class="right">
+      <nav aria-label="Menu">
+        <a href="/#apps" data-t="navApps"></a>
+        <a href="/#homey">Homey</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Taal / Language">
+        <button type="button" data-lang="nl">NL</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <div class="eyebrow" data-t="eyebrow"></div>
+      <h1 data-t="h1"></h1>
+    </div>
+    <p data-t="intro"></p>
+  </section>
+
+  <section class="contact wrap">
+    <div class="card">
+      <h2 data-t="formTitle"></h2>
+      <div id="done" hidden></div>
+      <form id="form" action="/contact.php" method="post" novalidate>
+        <fieldset class="topics">
+          <legend data-t="topicLabel"></legend>
+          <div class="chips">
+            <label><input type="radio" name="topic" value="vraag" checked><span data-t="tVraag"></span></label>
+            <label><input type="radio" name="topic" value="idee"><span data-t="tIdee"></span></label>
+            <label><input type="radio" name="topic" value="info"><span data-t="tInfo"></span></label>
+            <label><input type="radio" name="topic" value="anders"><span data-t="tAnders"></span></label>
+          </div>
+        </fieldset>
+        <label class="f" id="appWrap"><span><span data-t="appLabel"></span> <small data-t="optional"></small></span>
+          <select name="app" id="app"><option value="" data-t="appNone"></option></select>
+        </label>
+        <div class="row2">
+          <label class="f"><span data-t="nameLabel"></span><input type="text" name="name" id="name" autocomplete="name" maxlength="100" required></label>
+          <label class="f"><span data-t="emailLabel"></span><input type="email" name="email" id="email" autocomplete="email" maxlength="200" required></label>
+        </div>
+        <label class="f"><span data-t="msgLabel"></span><textarea name="message" id="message" maxlength="5000" required></textarea></label>
+        <!-- Antispam: dit veld blijft leeg bij mensen -->
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="t" id="t" value="">
+        <input type="hidden" name="lang" id="langField" value="nl">
+        <div id="err" class="msg bad" role="alert" hidden></div>
+        <div class="send">
+          <button class="go" type="submit" id="send" data-t="send"></button>
+          <span class="note" data-t="privacy" data-html></span>
+        </div>
+      </form>
+    </div>
+
+    <aside class="card side">
+      <h2 data-t="sideTitle"></h2>
+      <ul>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg></span><div><b data-t="s1"></b><span data-t="s1s"></span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg></span><div><b data-t="s2"></b><span data-t="s2s"></span></div></li>
+        <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div><b data-t="s3"></b><span data-t="s3s"></span></div></li>
+      </ul>
+    </aside>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="bar">
+    <span>© lrvdlinden.app, Léon van der Linden uit Apeldoorn. Powered by <a href="https://pixelforges.nl" target="_blank" rel="noopener">PixelForges</a></span>
+    <nav>
+      <a href="/privacy">Privacy</a>
+      <a href="/donate" data-t="donate"></a>
+      <a href="/" data-t="back"></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const T = {
+  nl:{ navApps:"iOS-apps", eyebrow:"Contact", back:"Terug naar de apps", donate:"Doneren",
+    h1:"Vraag, idee of iets anders? Laat het weten.",
+    intro:"Heb je een vraag over een van mijn apps, een idee voor een nieuwe app of zoek je informatie? Stuur me een bericht, ik antwoord meestal binnen een paar dagen.",
+    formTitle:"Stuur een bericht", topicLabel:"Waar gaat het over?",
+    tVraag:"Vraag over een app", tIdee:"App-idee", tInfo:"App-informatie of pers", tAnders:"Anders",
+    appLabel:"Welke app?", optional:"(optioneel)", appNone:"Geen specifieke app",
+    nameLabel:"Je naam", emailLabel:"Je e-mailadres", msgLabel:"Je bericht",
+    send:"Versturen", sending:"Bezig met versturen…",
+    privacy:'Ik gebruik je gegevens alleen om je te antwoorden. Zie de <a href="/privacy">privacyverklaring</a>.',
+    sideTitle:"Waarvoor kun je me mailen?",
+    s1:"Vragen over een app", s1s:"Werkt iets niet zoals je verwacht, of wil je weten hoe iets werkt? Vertel welke app en wat je ziet.",
+    s2:"App-ideeën", s2s:"Mis je een app of een functie? Ik hoor graag waar je tegenaan loopt.",
+    s3:"Informatie en pers", s3s:"Schrijf je over een app of wil je afbeeldingen en gegevens? Ik stuur je wat je nodig hebt.",
+    ok:"<b>Bedankt voor je bericht!</b> Ik heb het ontvangen en antwoord zo snel mogelijk op het e-mailadres dat je opgaf.",
+    eMissing:"Vul je naam, een geldig e-mailadres en een bericht van minimaal 10 tekens in.",
+    eRate:"Je hebt al een paar berichten gestuurd. Probeer het over een uur opnieuw.",
+    eSend:"Versturen lukte niet. Probeer het later opnieuw.", eLinks:"Je bericht bevat te veel links." },
+  en:{ navApps:"iOS apps", eyebrow:"Contact", back:"Back to the apps", donate:"Donate",
+    h1:"Question, idea or something else? Get in touch.",
+    intro:"Got a question about one of my apps, an idea for a new app or looking for information? Send me a message, I usually reply within a few days.",
+    formTitle:"Send a message", topicLabel:"What is it about?",
+    tVraag:"Question about an app", tIdee:"App idea", tInfo:"App information or press", tAnders:"Other",
+    appLabel:"Which app?", optional:"(optional)", appNone:"No specific app",
+    nameLabel:"Your name", emailLabel:"Your email address", msgLabel:"Your message",
+    send:"Send", sending:"Sending…",
+    privacy:'I only use your details to reply to you. See the <a href="/privacy">privacy policy</a>.',
+    sideTitle:"What can you contact me about?",
+    s1:"Questions about an app", s1s:"Something not working as expected, or want to know how something works? Tell me which app and what you see.",
+    s2:"App ideas", s2s:"Missing an app or a feature? I'd love to hear what you run into.",
+    s3:"Information and press", s3s:"Writing about an app or need images and details? I'll send you what you need.",
+    ok:"<b>Thanks for your message!</b> I've received it and will reply as soon as possible to the email address you gave.",
+    eMissing:"Please enter your name, a valid email address and a message of at least 10 characters.",
+    eRate:"You've already sent a few messages. Please try again in an hour.",
+    eSend:"Sending failed. Please try again later.", eLinks:"Your message contains too many links." }
+};
+let lang = "nl";
+try { lang = localStorage.getItem("lr-lang") || (navigator.language||"nl").slice(0,2); } catch(e){}
+if (location.hash === "#en") lang = "en";
+if (!T[lang]) lang = "nl";
+const t = k => T[lang][k];
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+let APPS = [];
+
+function render(){
+  document.documentElement.lang = lang;
+  document.title = "Contact | LRvdLinden Apps";
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const v = t(el.dataset.t); if (v == null) return;
+    if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v;
+  });
+  $("#langField").value = lang;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  toggleApp();
+}
+function toggleApp(){
+  const topic = ($("input[name=topic]:checked") || {}).value;
+  $("#appWrap").hidden = topic === "idee" || topic === "anders";
+}
+function fillApps(){
+  const sel = $("#app"), cur = sel.value || params.get("app") || "";
+  sel.querySelectorAll("option[data-app]").forEach(o => o.remove());
+  for (const a of APPS) {
+    const o = document.createElement("option");
+    o.value = a.name; o.textContent = a.name + (a.section === "homey" ? " (Homey)" : ""); o.dataset.app = "1";
+    sel.appendChild(o);
+  }
+  const want = cur.toLowerCase();
+  const hit = APPS.find(a => a.name.toLowerCase() === want || a.id === want || a.slug === want);
+  if (hit) sel.value = hit.name;
+}
+const slug = s => String(s||"").normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+fetch("/apps.json", { cache:"no-store" }).then(r => r.json()).then(d => {
+  APPS = (d.apps || []).filter(a => !a.hidden).map(a => ({ id:a.id, name:a.name, section:a.section, slug:slug(a.name) }))
+    .sort((a, b) => a.name.localeCompare(b.name, "nl"));
+  fillApps();
+}).catch(() => {});
+
+$("#t").value = Date.now();
+if (params.get("onderwerp") && document.querySelector(`input[name=topic][value="${CSS.escape(params.get("onderwerp"))}"]`))
+  document.querySelector(`input[name=topic][value="${CSS.escape(params.get("onderwerp"))}"]`).checked = true;
+if (params.get("verzonden")) showDone();
+if (params.get("fout")) showErr(params.get("fout"));
+
+function showDone(){ $("#form").hidden = true; const d = $("#done"); d.hidden = false; d.className = "msg ok"; d.innerHTML = t("ok"); d.scrollIntoView({block:"nearest"}); }
+function showErr(code){
+  const e = $("#err"); e.hidden = false;
+  e.textContent = code === "rate_limited" ? t("eRate") : code === "too_many_links" ? t("eLinks")
+    : (code === "missing" || code === "bad_email" || code === "too_long") ? t("eMissing") : t("eSend");
+}
+
+document.addEventListener("click", e => {
+  const lb = e.target.closest("[data-lang]");
+  if (lb){ lang = lb.dataset.lang; try{localStorage.setItem("lr-lang",lang)}catch(_){} render(); }
+});
+document.addEventListener("change", e => { if (e.target.name === "topic") toggleApp(); });
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("#err").hidden = true;
+  const name = $("#name").value.trim(), email = $("#email").value.trim(), msg = $("#message").value.trim();
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || msg.length < 10) return showErr("missing");
+  const btn = $("#send"); btn.disabled = true; btn.textContent = t("sending");
+  try {
+    const fd = new FormData($("#form"));
+    if ($("#appWrap").hidden) fd.set("app", "");
+    const r = await fetch("/contact.php", { method:"POST", body:fd, headers:{ Accept:"application/json" } });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || "send_failed");
+    showDone();
+  } catch(err) { showErr(err.message); }
+  finally { btn.disabled = false; btn.textContent = t("send"); }
+});
+render();
+</script>
+</body>
+</html>

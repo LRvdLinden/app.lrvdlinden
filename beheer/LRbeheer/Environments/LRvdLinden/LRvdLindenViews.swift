@@ -48,6 +48,8 @@ struct LRvdLindenMain: View {
     @Bindable var store: LRvdLindenStore
     @State private var search = ""
     @State private var showLog = false
+    @State private var showInbox = false
+    @State private var inbox = LRInboxStore.shared
     @State private var showNew = false
     @State private var importing = false
     @State private var confirmDiscard = false
@@ -67,7 +69,13 @@ struct LRvdLindenMain: View {
                                        description: Text("Kies links een app om te bewerken, of maak een nieuwe aan."))
             }
         }
-        .task { if !store.loaded { await store.load() } }
+        .task {
+            if !store.loaded { await store.load() }
+            await inbox.load()
+            if inbox.openRequested { inbox.openRequested = false; showInbox = true }
+        }
+        .onChange(of: inbox.openRequested) { _, v in if v { inbox.openRequested = false; showInbox = true } }
+        .sheet(isPresented: $showInbox, onDismiss: { Task { await inbox.load() } }) { NavigationStack { LRInboxView() } }
         .toast($store.toast)
         .sheet(isPresented: $showLog) { NavigationStack { LRLogView(store: store) } }
         .sheet(isPresented: $showNew) { NavigationStack { LRNewAppSheet(store: store) } }
@@ -127,6 +135,12 @@ struct LRvdLindenMain: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
+            Button { showInbox = true } label: {
+                Label("Berichten", systemImage: inbox.counts.new > 0 ? "envelope.badge" : "envelope")
+            }
+            .badge(inbox.counts.new)
+        }
+        ToolbarItem(placement: .primaryAction) {
             Button { showNew = true } label: { Label("Nieuwe app", systemImage: "plus") }
                 .disabled(store.fetchingMode != nil)
         }
@@ -140,6 +154,7 @@ struct LRvdLindenMain: View {
                         Label(store.fetchingMode == "bijwerken" ? "Bezig…" : "Apps bijwerken", systemImage: "arrow.triangle.2.circlepath")
                     }
                     Button { showLog = true } label: { Label("Logboek", systemImage: "list.bullet.rectangle") }
+                    Button { showInbox = true } label: { Label("Berichten", systemImage: "envelope") }
                 }
                 .disabled(store.fetchingMode != nil)
                 Section("Bestand") {

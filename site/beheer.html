@@ -121,6 +121,29 @@ textarea{min-height:84px;resize:vertical}
 pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font:12px/1.5 var(--f-mono);max-height:320px;overflow:auto;white-space:pre-wrap;word-break:break-all}
 .muted{color:var(--muted);font-size:13px}
 .logbook{margin-bottom:16px}
+/* Berichten (contactformulier en postvak) */
+.inbox{margin-bottom:16px}
+.badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:700;margin-left:4px}
+.inboxgrid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:14px;align-items:start}
+.threads{display:grid;gap:6px;max-height:70vh;overflow:auto}
+.th{display:grid;gap:2px;text-align:left;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.th[aria-current="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.th .r1{display:flex;gap:8px;align-items:center}
+.th .r1 b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th .r1 time{font-size:12px;color:var(--muted);white-space:nowrap}
+.th .sub{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th.unread .r1 b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:middle}
+.thread{min-width:0}
+.thread h3{margin:0 0 2px;font-size:17px}
+.thread .meta{color:var(--muted);font-size:13px;margin-bottom:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bubble{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;background:var(--bg);max-width:760px}
+.bubble.out{background:var(--accent-soft);border-color:transparent;margin-left:auto}
+.bubble .who{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.bubble .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.replybox{display:grid;gap:8px;margin-top:12px}
+.replybox textarea{min-height:130px}
+.replybox .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media (max-width:820px){.inboxgrid{grid-template-columns:1fr}.threads{max-height:40vh}}
 .loghead{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;margin-bottom:12px}
 .loghead h2{font-size:18px;margin-right:auto}
 .logday{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 4px 6px;font-weight:600}
@@ -160,6 +183,7 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
       <button class="btn" type="button" id="btnFetch" data-mode="nieuw" title="Zoekt nieuwe apps in de App Store en de Homey App Store en vult beta-apps aan">Nieuwe apps ophalen</button>
       <button class="btn" type="button" id="btnUpdate" data-mode="bijwerken" title="Werkt versies, wat-is-nieuw, sterren, beoordelingen en Homey-details van alle apps bij">Apps bijwerken</button>
       <button class="btn" type="button" id="btnLog" aria-expanded="false" aria-controls="logbook">Logboek</button>
+      <button class="btn" type="button" id="btnInbox" aria-expanded="false" aria-controls="inbox">Berichten <span class="badge" id="inboxBadge" hidden></span></button>
       <details class="more">
         <summary class="btn">Meer</summary>
         <div class="menu">
@@ -199,6 +223,25 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
       <button class="btn small" type="button" id="btnLogClose" aria-label="Logboek sluiten">Sluiten</button>
     </div>
     <div id="logList"><p class="muted">Laden…</p></div>
+  </section>
+
+  <section class="panel inbox" id="inbox" hidden aria-labelledby="inboxTitle">
+    <div class="loghead">
+      <h2 id="inboxTitle">Berichten</h2>
+      <div class="seg" role="group" aria-label="Filter">
+        <label><input type="radio" name="inf" value="active" checked> Actief</label>
+        <label><input type="radio" name="inf" value="new"> Nieuw</label>
+        <label><input type="radio" name="inf" value="waiting"> Wacht op antwoord</label>
+        <label><input type="radio" name="inf" value="closed"> Afgehandeld</label>
+        <label><input type="radio" name="inf" value="all"> Alles</label>
+      </div>
+      <button class="btn small" type="button" id="btnInboxRefresh">Vernieuwen</button>
+      <button class="btn small" type="button" id="btnInboxClose" aria-label="Berichten sluiten">Sluiten</button>
+    </div>
+    <div class="inboxgrid">
+      <div class="threads" id="threads"><p class="muted">Laden…</p></div>
+      <div class="thread" id="thread"><p class="muted">Kies links een gesprek.</p></div>
+    </div>
   </section>
 
   <div class="layout">
@@ -434,6 +477,13 @@ document.addEventListener("click", e => {
   if (id === "btnPublish") return publish();
   if (id === "btnFetch" || id === "btnUpdate") return fetchStores(e.target.dataset.mode);
   if (id === "btnLog") return toggleLog();
+  if (id === "btnInbox") return toggleInbox();
+  if (id === "btnInboxClose") return toggleInbox(false);
+  if (id === "btnInboxRefresh") return loadInbox();
+  const thb = e.target.closest(".th");
+  if (thb) return openThread(thb.dataset.id);
+  if (id === "btnReply") return sendReply();
+  if (id === "btnClose" || id === "btnReopen") return setThreadStatus(id === "btnClose" ? "closed" : "open");
   if (id === "btnLogClose") return toggleLog(false);
   if (id === "btnLogRefresh") return loadLog();
   if (e.target.matches?.("[data-openlog]")) { e.preventDefault(); return toggleLog(true, e.target.dataset.openlog); }
@@ -518,6 +568,86 @@ function changedNames(){
   return [...changed, ...removed];
 }
 function showResult(kind, html){ $("#result").innerHTML = `<div class="result ${kind}">${html}</div>`; $("#result").scrollIntoView?.({block:"nearest"}); }
+// ---------- Berichten: contactformulier en postvak (inbox.php) ----------
+let INBOX = null, inboxFilter = "active", threadId = null, THREAD = null, replying = false;
+const TOPIC_LABEL = { vraag:"Vraag over een app", idee:"App-idee", info:"App-informatie of pers", anders:"Anders" };
+const STATUS_TAG = { new:`<span class="tag busy">Nieuw</span>`, open:`<span class="tag none">Open</span>`,
+  waiting:`<span class="tag ok">Beantwoord</span>`, closed:`<span class="tag none">Afgehandeld</span>` };
+const INBOX_ERR = { imap_not_configured:"Het postvak is nog niet ingesteld (IMAP_* secrets).", smtp_not_configured:"Versturen is nog niet ingesteld (SMTP_* secrets).",
+  imap_connect:"Kan het postvak niet bereiken.", smtp_connect:"Kan de mailserver niet bereiken.", bad_body:"Schrijf eerst een antwoord.", not_found:"Dit gesprek bestaat niet meer." };
+async function inboxApi(method, q, body){
+  const r = await fetch("inbox.php" + (q ? "?" + q : ""), { method, credentials:"same-origin", cache:"no-store",
+    headers:{ "X-LR-Beheer":"1", ...(body ? {"Content-Type":"application/json"} : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.ok) throw new Error(INBOX_ERR[d.error] || d.error || ("De server gaf HTTP " + r.status + "."));
+  return d;
+}
+function toggleInbox(show){
+  const box = $("#inbox");
+  show = show ?? box.hidden;
+  box.hidden = !show; $("#btnInbox").setAttribute("aria-expanded", show);
+  if (show) { box.scrollIntoView({block:"nearest", behavior:"smooth"}); loadInbox(); }
+}
+function inboxBadge(){
+  const n = INBOX ? INBOX.counts.new : 0, b = $("#inboxBadge");
+  b.hidden = !n; b.textContent = n;
+}
+async function loadInbox(quiet){
+  if (!INBOX && !quiet) $("#threads").innerHTML = `<p class="muted">Laden…</p>`;
+  try { INBOX = await inboxApi("GET", "action=list"); inboxBadge(); if (!quiet || !$("#inbox").hidden) renderThreads(); }
+  catch(err) { if (!quiet) $("#threads").innerHTML = `<div class="result bad"><b>Berichten laden mislukt.</b> ${esc(err.message)}</div>`; }
+}
+const dtFmt = new Intl.DateTimeFormat("nl-NL", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
+const when = s => { const d = new Date(s); return isNaN(d) ? "" : dtFmt.format(d); };
+function renderThreads(){
+  if (!INBOX) return;
+  const all = INBOX.threads || [];
+  const list = all.filter(t => inboxFilter === "all" ? true : inboxFilter === "active" ? t.status !== "closed" : t.status === inboxFilter);
+  $("#threads").innerHTML = list.length ? list.map(t => `<button type="button" class="th${t.unread ? " unread" : ""}" data-id="${esc(t.id)}" aria-current="${t.id === threadId}">
+      <span class="r1"><b>${esc(t.name || t.email)}</b><time>${esc(when(t.last))}</time></span>
+      <span class="sub">${esc(t.subject)}</span>
+      <span class="r1" style="gap:6px">${STATUS_TAG[t.status] || ""}${t.form ? `<span class="tag none">Formulier</span>` : ""}${t.count > 1 ? `<span class="muted" style="font-size:12px">${t.count} berichten</span>` : ""}</span>
+    </button>`).join("")
+    : `<p class="muted">${all.length ? "Geen gesprekken voor dit filter." : "Nog geen berichten. Berichten via lrvdlinden.app/contact en mail naar " + esc(INBOX.address || "het postvak") + " komen hier."}</p>`;
+}
+async function openThread(id){
+  threadId = id; THREAD = null; renderThreads();
+  $("#thread").innerHTML = `<p class="muted">Laden…</p>`;
+  try { THREAD = await inboxApi("GET", "action=thread&id=" + encodeURIComponent(id)); renderThread(); loadInbox(true); }
+  catch(err) { $("#thread").innerHTML = `<div class="result bad"><b>Gesprek laden mislukt.</b> ${esc(err.message)}</div>`; }
+}
+function renderThread(){
+  if (!THREAD) return;
+  const t = THREAD.thread, draft = $("#replyText") ? $("#replyText").value : "";
+  $("#thread").innerHTML = `<h3>${esc(t.subject)}</h3>
+    <div class="meta"><span>${esc(t.name ? t.name + " · " : "")}<a href="mailto:${esc(t.email)}">${esc(t.email)}</a></span>
+      ${t.topic ? `<span class="tag none">${esc(TOPIC_LABEL[t.topic] || t.topic)}</span>` : ""}${t.app ? `<span class="tag ok">${esc(t.app)}</span>` : ""}${STATUS_TAG[t.status] || ""}</div>
+    ${(THREAD.messages || []).map(m => `<div class="bubble ${m.dir}"><div class="who">${esc(m.dir === "out" ? "Jij" : (m.name || m.email))} · ${esc(when(m.date))}</div><div class="txt">${esc(m.body)}</div></div>`).join("")}
+    <div class="replybox">
+      <label for="replyText"><b>Antwoord aan ${esc(t.name || t.email)}</b></label>
+      <textarea id="replyText" placeholder="Schrijf je antwoord. Je handtekening komt er automatisch onder.">${esc(draft)}</textarea>
+      <div class="acts">
+        <button class="btn primary" type="button" id="btnReply" ${replying ? "disabled" : ""}>${replying ? "Bezig met versturen…" : "Versturen"}</button>
+        ${t.status === "closed" ? `<button class="btn" type="button" id="btnReopen">Heropenen</button>` : `<button class="btn" type="button" id="btnClose">Afhandelen</button>`}
+        <span class="muted" style="font-size:13px">Wordt verstuurd vanaf ${esc(INBOX && INBOX.address || "het postvak")}.</span>
+      </div>
+    </div>`;
+}
+async function sendReply(){
+  const body = ($("#replyText").value || "").trim();
+  if (!body) return toast("Schrijf eerst een antwoord");
+  replying = true; renderThread();
+  try { await inboxApi("POST", "", { action:"reply", id:threadId, body }); $("#replyText").value = ""; toast("Antwoord verstuurd"); replying = false; await openThread(threadId); }
+  catch(err) { replying = false; renderThread(); showResult("bad", `<b>Versturen mislukt.</b> ${esc(err.message)}`); }
+}
+async function setThreadStatus(status){
+  try { await inboxApi("POST", "", { action:"status", id:threadId, status }); toast(status === "closed" ? "Afgehandeld" : "Heropend"); await loadInbox(); if (THREAD) { THREAD.thread.status = status === "closed" ? "closed" : "open"; renderThread(); } }
+  catch(err) { showResult("bad", `<b>Mislukt.</b> ${esc(err.message)}`); }
+}
+document.addEventListener("change", e => { if (e.target.name === "inf") { inboxFilter = e.target.value; renderThreads(); } });
+// Bij openen: aantal nieuwe berichten op de knop; ?berichten of #berichten opent het paneel (link uit de pushmelding)
+setTimeout(() => { if (/[?#&]berichten/.test(location.search + location.hash)) toggleInbox(true); else loadInbox(true); }, 400);
+
 // ---------- Logboek: uitkomst van elke store-check ----------
 let LOG = null, logFilter = "all", logOpenId = null;
 const MODE_LABEL = { bijwerken:"Apps bijwerken", nieuw:"Nieuwe apps ophalen", alles:"Automatische check", toevoegen:"App toevoegen" };

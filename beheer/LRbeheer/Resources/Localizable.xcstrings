@@ -546,6 +546,22 @@
         }
       }
     },
+    "%lld berichten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld messages"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld berichten"
+          }
+        }
+      }
+    },
     "%lld dag(en) in een valuta zonder ECB-koers; niet meegeteld in euro.": {
       "localizations": {
         "en": {
@@ -2674,6 +2690,22 @@
         }
       }
     },
+    "Afhandelen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark as done"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afhandelen"
+          }
+        }
+      }
+    },
     "Afhandelen, heropenen of de melding meteen bewerken; een pushmelding bij elke nieuwe melding": {
       "localizations": {
         "en": {
@@ -3810,6 +3842,22 @@
         }
       }
     },
+    "Antwoord aan %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply to %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwoord aan %@"
+          }
+        }
+      }
+    },
     "Antwoord aan klant": {
       "localizations": {
         "en": {
@@ -3870,6 +3918,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antwoord versturen?"
+          }
+        }
+      }
+    },
+    "Antwoord verstuurd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply sent"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwoord verstuurd"
           }
         }
       }
@@ -4014,6 +4078,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "App toevoegen"
+          }
+        }
+      }
+    },
+    "App-idee": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App idea"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-idee"
+          }
+        }
+      }
+    },
+    "App-informatie of pers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App information or press"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App-informatie of pers"
           }
         }
       }
@@ -4962,6 +5058,38 @@
         }
       }
     },
+    "Berichten laden mislukt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading messages failed."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berichten laden mislukt."
+          }
+        }
+      }
+    },
+    "Berichten via lrvdlinden.app/contact en mail naar het postvak komen hier.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages via lrvdlinden.app/contact and email to the mailbox appear here."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berichten via lrvdlinden.app/contact en mail naar het postvak komen hier."
+          }
+        }
+      }
+    },
     "Bestaande app aangevuld met de gegevens van de link.": {
       "localizations": {
         "en": {
@@ -5326,6 +5454,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bezig met publiceren…"
+          }
+        }
+      }
+    },
+    "Bezig met versturen…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezig met versturen…"
           }
         }
       }
@@ -7682,6 +7826,22 @@
         }
       }
     },
+    "Dit gesprek bestaat niet meer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This conversation no longer exists."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit gesprek bestaat niet meer."
+          }
+        }
+      }
+    },
     "Dit kan niet worden teruggedraaid.": {
       "localizations": {
         "en": {
@@ -9522,6 +9682,22 @@
         }
       }
     },
+    "Formulier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Form"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formulier"
+          }
+        }
+      }
+    },
     "Foto": {
       "localizations": {
         "en": {
@@ -10114,6 +10290,22 @@
         }
       }
     },
+    "Geen gesprekken voor dit filter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No conversations for this filter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen gesprekken voor dit filter"
+          }
+        }
+      }
+    },
     "Geen huisstijl gevonden; kies zelf een kleur en logo.": {
       "localizations": {
         "en": {
@@ -10702,6 +10894,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gesprek"
+          }
+        }
+      }
+    },
+    "Gesprek laden mislukt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading the conversation failed."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesprek laden mislukt."
           }
         }
       }
@@ -11314,6 +11522,22 @@
         }
       }
     },
+    "Heropend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reopened"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heropend"
+          }
+        }
+      }
+    },
     "Heropenen": {
       "localizations": {
         "en": {
@@ -11518,6 +11742,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het e-mailadres onder Algemeen klopt niet."
+          }
+        }
+      }
+    },
+    "Het postvak is nog niet ingesteld (IMAP_* secrets).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The mailbox has not been set up yet (IMAP_* secrets)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het postvak is nog niet ingesteld (IMAP_* secrets)."
           }
         }
       }
@@ -12658,6 +12898,22 @@
         }
       }
     },
+    "Jij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jij"
+          }
+        }
+      }
+    },
     "Juiste plek": {
       "localizations": {
         "en": {
@@ -12766,6 +13022,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kaartontwerp van een cadeaukaart: foto of bestand kiezen, automatisch bijgesneden tot kaartverhouding"
+          }
+        }
+      }
+    },
+    "Kan de mailserver niet bereiken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't reach the mail server."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan de mailserver niet bereiken."
+          }
+        }
+      }
+    },
+    "Kan het postvak niet bereiken.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't reach the mailbox."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan het postvak niet bereiken."
           }
         }
       }
@@ -13630,6 +13918,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "LRvdLinden, PixelForges en Tunr via de centrale pushfunctie van LRbeheer. De schakelaars gelden voor dit apparaat."
+          }
+        }
+      }
+    },
+    "LRvdLinden: Berichten van het contactformulier op lrvdlinden.app/contact en het postvak, met antwoorden en een pushmelding bij een nieuw bericht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRvdLinden: Messages from the contact form on lrvdlinden.app/contact and the mailbox, with replies and a push notification for new messages"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LRvdLinden: Berichten van het contactformulier op lrvdlinden.app/contact en het postvak, met antwoorden en een pushmelding bij een nieuw bericht"
           }
         }
       }
@@ -15570,6 +15874,22 @@
         }
       }
     },
+    "Mislukt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mislukt."
+          }
+        }
+      }
+    },
     "Muziek": {
       "localizations": {
         "en": {
@@ -16126,6 +16446,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuw bericht"
+          }
+        }
+      }
+    },
+    "Nieuw bericht via het contactformulier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New message via the contact form"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw bericht via het contactformulier"
           }
         }
       }
@@ -17150,6 +17486,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog geen apparaten met meldingen."
+          }
+        }
+      }
+    },
+    "Nog geen berichten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No messages yet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen berichten"
           }
         }
       }
@@ -21442,6 +21794,38 @@
         }
       }
     },
+    "Schrijf eerst een antwoord.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a reply first."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrijf eerst een antwoord."
+          }
+        }
+      }
+    },
+    "Schrijf je antwoord. Je handtekening komt er automatisch onder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write your reply. Your signature is added automatically."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrijf je antwoord. Je handtekening komt er automatisch onder."
+          }
+        }
+      }
+    },
     "Script": {
       "localizations": {
         "en": {
@@ -24546,6 +24930,38 @@
         }
       }
     },
+    "Versturen is nog niet ingesteld (SMTP_* secrets).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending has not been set up yet (SMTP_* secrets)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versturen is nog niet ingesteld (SMTP_* secrets)."
+          }
+        }
+      }
+    },
+    "Versturen mislukt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending failed."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versturen mislukt."
+          }
+        }
+      }
+    },
     "Versturen naar %@": {
       "localizations": {
         "en": {
@@ -25342,6 +25758,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vraag"
+          }
+        }
+      }
+    },
+    "Vraag over een app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Question about an app"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vraag over een app"
           }
         }
       }
@@ -26398,6 +26830,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wordt bijgesneden tot kaartverhouding 1,586:1 en verkleind tot 640 x 404."
+          }
+        }
+      }
+    },
+    "Wordt verstuurd vanaf %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent from %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wordt verstuurd vanaf %@."
           }
         }
       }

@@ -38,7 +38,7 @@ def git_date(path):
 home_mod = max([last_date(a) for a in apps] + [git_date("site/index.html") or ""]) or today
 # (pad NL, pad EN of None, lastmod); NL en EN verwijzen naar elkaar met hreflang
 pages = [("", "en/" if os.path.isfile(os.path.join(out, "en", "index.html")) else None, home_mod)]
-for name in ("donate", "privacy"):  # nette URL's zonder .html
+for name in ("donate", "privacy", "contact"):  # nette URL's zonder .html
     if os.path.isfile(os.path.join(out, name + ".html")):
         pages.append((name, None, git_date(f"site/{name}.html") or today))
 # eigen app-pagina's (gemaakt door scripts/build_app_pages.py)

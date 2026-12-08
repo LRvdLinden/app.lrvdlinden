@@ -21,14 +21,26 @@ final class CentralPush {
     struct Prefs: Codable, Equatable {
         var lrvdlindenStore = true
         var lrvdlindenDeploy = true
+        var lrvdlindenContact = true
         var pixelforgesDeploy = true
         var pixelforgesContent = true
         var pixelforgesContact = true
         var tunrInstalls = true
         var tunrPresskit = true
 
+        init() {}
+
+        /// Ontbrekende soorten (opgeslagen door een oudere build) staan aan; bestaande keuzes blijven.
+        init(from d: Decoder) throws {
+            let c = try d.container(keyedBy: CodingKeys.self)
+            func v(_ k: CodingKeys) -> Bool { ((try? c.decodeIfPresent(Bool.self, forKey: k)) ?? nil) ?? true }
+            lrvdlindenStore = v(.lrvdlindenStore); lrvdlindenDeploy = v(.lrvdlindenDeploy); lrvdlindenContact = v(.lrvdlindenContact)
+            pixelforgesDeploy = v(.pixelforgesDeploy); pixelforgesContent = v(.pixelforgesContent); pixelforgesContact = v(.pixelforgesContact)
+            tunrInstalls = v(.tunrInstalls); tunrPresskit = v(.tunrPresskit)
+        }
+
         var params: [String: Any] {
-            ["lrvdlinden": ["store": lrvdlindenStore, "deploy": lrvdlindenDeploy],
+            ["lrvdlinden": ["store": lrvdlindenStore, "deploy": lrvdlindenDeploy, "contact": lrvdlindenContact],
              "pixelforges": ["deploy": pixelforgesDeploy, "content": pixelforgesContent, "contact": pixelforgesContact],
              "tunr": ["installs": tunrInstalls, "presskit": tunrPresskit]]
         }

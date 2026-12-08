@@ -98,6 +98,7 @@ Alles op basis van openbare gegevens of de eigen Tunr-database; de websites zelf
 | --- | --- | --- | --- |
 | LRvdLinden | `store` | `logs/store-check.json` en `site/apps.json` in de openbare repo | Store-check met wijzigingen (bv. "Weekdot: versie 1.0.3"), nieuwe app op de site |
 | LRvdLinden | `deploy` | GitHub Actions *Release site* | "lrvdlinden.app is bijgewerkt" / "Deploy mislukt" |
+| LRvdLinden | `contact` | actie `notify` vanuit `contact.php` (sleutel: HMAC van de gedeelde beheer-inlog, zie `siteNotifyKey`) | nieuw bericht via lrvdlinden.app/contact |
 | PixelForges | `deploy` | GitHub Actions *Release site* | idem voor pixelforges.nl |
 | PixelForges | `content` | commits op `site/content.json` | "Inhoud van pixelforges.nl gewijzigd" |
 | PixelForges | `contact` | actie `notify` (haak) | nieuwe aanvraag via het contactformulier |

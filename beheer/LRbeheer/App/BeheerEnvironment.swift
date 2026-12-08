@@ -144,7 +144,10 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
     /// Deeplink openen binnen de omgeving (nadat LRbeheer naar de omgeving is gewisseld).
     @MainActor func open(_ url: URL) {
         switch self {
-        case .lrvdlinden, .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .weekdot: break
+        case .lrvdlinden:
+            // lrbeheer://lrvdlinden/inbox (pushmelding van het contactformulier) of lrvdlinden.app/beheer?berichten
+            if url.path.contains("inbox") || url.query?.contains("berichten") == true { LRInboxStore.shared.openRequested = true }
+        case .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .weekdot: break
         case .bingr: BingrEnvironment.open(url)
         case .tunr: TunrEnvironment.open(url)
         case .pasr: PasrEnvironment.open(url)

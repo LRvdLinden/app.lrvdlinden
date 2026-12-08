@@ -11,7 +11,7 @@ export const DEFAULT_TOPIC = "app.lrvdlinden.lrbeheer";
 export const ENVS = ["lrvdlinden", "pixelforges", "tunr"] as const;
 export type Env = typeof ENVS[number];
 export const KINDS: Record<Env, readonly string[]> = {
-  lrvdlinden: ["store", "deploy"],
+  lrvdlinden: ["store", "deploy", "contact"],
   pixelforges: ["deploy", "content", "contact"],
   tunr: ["installs", "presskit"],
 };
@@ -236,6 +236,13 @@ export function presskitNotice(lastId: number, rows: { id: number; version: stri
     title: rows.length === 1 ? "Tunr-perskit gedownload" : `Tunr-perskit ${rows.length}× gedownload`,
     body: v ? `Versie ${v}` : "Perskit", url: "lrbeheer://tunr/overview",
   };
+}
+
+/** Sleutel waarmee een website zonder eigen notify-secret een melding mag sturen: HMAC van de gedeelde beheer-inlog
+ * (BEHEER_APP_PASSWORD, op de site BEHEER_PASSWORD) met de omgeving erin, als hex. Alleen voor die ene omgeving geldig. */
+export async function siteNotifyKey(password: string, env: string): Promise<string> {
+  if (!password) return "";
+  return [...(await hmac(password, `lrbeheer-notify:${env}`))].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 /** Melding van buitenaf (actie notify met LRBEHEER_NOTIFY_SECRET), bv. een optionele haak in het contactformulier. */

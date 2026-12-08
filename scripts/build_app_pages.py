@@ -9,6 +9,7 @@ import html
 import json
 import os
 import re
+import urllib.parse
 import sys
 from datetime import datetime, timezone
 
@@ -368,9 +369,11 @@ def page(a, c, others, lang):
     ld_s = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     alt = (f'<link rel="alternate" hreflang="nl" href="{url_nl}">\n<link rel="alternate" hreflang="en" href="{url_en}">\n'
            f'<link rel="alternate" hreflang="x-default" href="{url_nl}">') if has_en else ""
-    tx = {"nl": dict(apps="iOS-apps", donate="Doneren", all="Alle apps", support="Steun mijn apps",
+    tx = {"nl": dict(apps="iOS-apps", donate="Doneren", all="Alle apps", support="Steun mijn apps", contact="Contact",
+                     ask="Stel een vraag",
                      supportText="Al mijn apps zijn gratis en zonder advertenties. Met een kleine donatie help je ze online en up-to-date te houden."),
-          "en": dict(apps="iOS apps", donate="Donate", all="All apps", support="Support my apps",
+          "en": dict(apps="iOS apps", donate="Donate", all="All apps", support="Support my apps", contact="Contact",
+                     ask="Ask a question",
                      supportText="All my apps are free and ad-free. A small donation helps keep them online and up to date.")}[lang]
     switch = "" if not has_en else (
         f'<div class="lang" role="group" aria-label="Taal / Language">'
@@ -426,11 +429,11 @@ def page(a, c, others, lang):
 </header>
 <main>
 {body}
-<section class="wrap support"><p>{e(tx["supportText"])}</p><a class="btn primary" href="/donate">{e(tx["support"])}</a></section>
+<section class="wrap support"><p>{e(tx["supportText"])}</p><a class="btn primary" href="/donate">{e(tx["support"])}</a><a class="btn" href="/contact?app={e(urllib.parse.quote(a.get("name") or ""))}{"#en" if lang == "en" else ""}">{e(tx["ask"])}</a></section>
 </main>
 <footer class="wrap"><div class="bar">
   <span>© lrvdlinden.app, Léon van der Linden. Powered by <a href="https://pixelforges.nl" target="_blank" rel="noopener">PixelForges</a></span>
-  <nav><a href="{pre}/">{e(tx["all"])}</a><a href="/privacy">Privacy</a><a href="/donate">{e(tx["donate"])}</a></nav>
+  <nav><a href="{pre}/">{e(tx["all"])}</a><a href="/privacy">Privacy</a><a href="/donate">{e(tx["donate"])}</a><a href="/contact{"#en" if lang == "en" else ""}">{e(tx["contact"])}</a></nav>
 </div></footer>
 <script>try{{localStorage.setItem("lr-lang","{lang}")}}catch(e){{}}{JS}</script>
 </body>

@@ -1,7 +1,7 @@
 // deno test supabase/functions/lrbeheer/logic_test.ts
 import { assert, assertEquals } from "jsr:@std/assert@1";
 import {
-  apnsResult, b64u, cleanNotify, cleanPrefs, cleanRegister, contentNotice, defaultPrefs, deployNotices, hmac, installsNotice,
+  apnsResult, b64u, cleanNotify, siteNotifyKey, cleanPrefs, cleanRegister, contentNotice, defaultPrefs, deployNotices, hmac, installsNotice,
   newAppNotices, payload, readTunrToken, storeNotices, wants,
 } from "./logic.ts";
 
@@ -22,7 +22,7 @@ Deno.test("Tunr-token: geldig, verlopen, verkeerde sleutel", async () => {
 
 Deno.test("prefs: onbekend weg, ontbrekend aan", () => {
   const p = cleanPrefs({ lrvdlinden: { store: false, x: true }, foo: {} });
-  assertEquals(p.lrvdlinden, { store: false, deploy: true });
+  assertEquals(p.lrvdlinden, { store: false, deploy: true, contact: true });
   assertEquals(p.tunr, defaultPrefs().tunr);
   assert(!wants({ lrvdlinden: { store: false } }, "lrvdlinden", "store"));
   assert(wants({}, "pixelforges", "contact"));
@@ -319,4 +319,13 @@ Deno.test("Omzet: ECB-koersen en overzicht", () => {
   assertEquals(s.days.length, 30);
   assertEquals(s.days[29], { day: "2026-11-12", eur: 1.18, units: 2 });
   assertEquals(s.by_currency.EUR, { units: 3, proceeds: 1.77 });
+});
+
+Deno.test("siteNotifyKey: hex, per omgeving, leeg zonder wachtwoord", async () => {
+  const a = await siteNotifyKey("geheim", "lrvdlinden");
+  assertEquals(a.length, 64);
+  assertEquals(await siteNotifyKey("geheim", "lrvdlinden"), a);
+  assertEquals((await siteNotifyKey("geheim", "pixelforges")) === a, false);
+  assertEquals(await siteNotifyKey("", "lrvdlinden"), "");
+  assertEquals(typeof cleanNotify({ env: "lrvdlinden", kind: "contact", title: "t" }), "object");
 });
