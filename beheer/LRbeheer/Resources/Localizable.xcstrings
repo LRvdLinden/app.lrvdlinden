@@ -2402,6 +2402,22 @@
         }
       }
     },
+    "Actief 7 dagen · actief 30 dagen (apparaten met update-meldingen)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active 7 days · active 30 days (devices with update notifications)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actief 7 dagen · actief 30 dagen (apparaten met update-meldingen)"
+          }
+        }
+      }
+    },
     "Actief 7 dagen · actief 30 dagen · totaal": {
       "localizations": {
         "en": {
@@ -2414,6 +2430,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actief 7 dagen · actief 30 dagen · totaal"
+          }
+        }
+      }
+    },
+    "Actief in 30 dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active in 30 days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actief in 30 dagen"
+          }
+        }
+      }
+    },
+    "Actieve Apple-apparaten per versie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active Apple devices per version"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actieve Apple-apparaten per versie"
           }
         }
       }
@@ -2734,6 +2782,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afkoeltijd"
+          }
+        }
+      }
+    },
+    "Aflevering van update-meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delivery of update notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aflevering van update-meldingen"
           }
         }
       }
@@ -3426,6 +3490,22 @@
         }
       }
     },
+    "Alles (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All (%lld)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles (%lld)"
+          }
+        }
+      }
+    },
     "Alles gepubliceerd": {
       "localizations": {
         "en": {
@@ -3794,6 +3874,22 @@
         }
       }
     },
+    "Android: minimumversie met dringende melding en eigen notities per build. Meldingen voor jou (Meer → Meldingen) bij nieuwe feedback, reviews, een versie die live gaat, een nieuwe APK, fouten en het weekoverzicht, per soort aan of uit. Ook op het web: beheer.weekdot.com": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android: minimum version with an urgent notification and custom notes per build. Notifications for you (More → Notifications) on new feedback, reviews, a version going live, a new APK, errors and the weekly summary, on or off per kind. Also on the web: beheer.weekdot.com"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android: minimumversie met dringende melding en eigen notities per build. Meldingen voor jou (Meer → Meldingen) bij nieuwe feedback, reviews, een versie die live gaat, een nieuwe APK, fouten en het weekoverzicht, per soort aan of uit. Ook op het web: beheer.weekdot.com"
+          }
+        }
+      }
+    },
     "Annuleer": {
       "localizations": {
         "en": {
@@ -3938,6 +4034,22 @@
         }
       }
     },
+    "Antwoorden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwoorden"
+          }
+        }
+      }
+    },
     "Antwoorden komen in de inbox als ticket #%lld.": {
       "localizations": {
         "en": {
@@ -3950,6 +4062,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antwoorden komen in de inbox als ticket #%lld."
+          }
+        }
+      }
+    },
+    "Antwoorden…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reply…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwoorden…"
           }
         }
       }
@@ -6178,6 +6306,38 @@
         }
       }
     },
+    "Builds": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds"
+          }
+        }
+      }
+    },
+    "Builds onder deze versionCode krijgen een dringende update-melding (elke dag tot ze bijgewerkt zijn). 0 = uit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds below this versionCode get an urgent update notification (every day until updated). 0 = off."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds onder deze versionCode krijgen een dringende update-melding (elke dag tot ze bijgewerkt zijn). 0 = uit."
+          }
+        }
+      }
+    },
     "Builds ouder dan": {
       "localizations": {
         "en": {
@@ -6510,6 +6670,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Crashes"
+          }
+        }
+      }
+    },
+    "Crashlog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crash log"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crashlog"
           }
         }
       }
@@ -7698,6 +7874,22 @@
         }
       }
     },
+    "Direct": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct"
+          }
+        }
+      }
+    },
     "Direct live en opgeslagen in GitHub": {
       "localizations": {
         "en": {
@@ -8290,6 +8482,22 @@
         }
       }
     },
+    "Downloads, feedback, reviews en update-meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads, feedback, reviews and update notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads, feedback, reviews en update-meldingen"
+          }
+        }
+      }
+    },
     "Downloads, omzet en meldingen": {
       "localizations": {
         "en": {
@@ -8334,6 +8542,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dringend"
+          }
+        }
+      }
+    },
+    "Dringende tekst (EN)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgent text (EN)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dringende tekst (EN)"
+          }
+        }
+      }
+    },
+    "Dringende tekst (NL)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgent text (NL)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dringende tekst (NL)"
           }
         }
       }
@@ -9058,6 +9298,22 @@
         }
       }
     },
+    "Elke maandag vanaf 8:00 als melding.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Monday from 8:00 as a notification."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke maandag vanaf 8:00 als melding."
+          }
+        }
+      }
+    },
     "Elke melding die naar Apple ging, met het antwoord van Apple. We bewaren 7 dagen.": {
       "localizations": {
         "en": {
@@ -9342,6 +9598,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Events: %@, met %@ tickets, inclusief de gegevens van de aanmeldingen"
+          }
+        }
+      }
+    },
+    "Exporteren (CSV)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export (CSV)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exporteren (CSV)"
           }
         }
       }
@@ -9726,6 +9998,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foto en video"
+          }
+        }
+      }
+    },
+    "Fouten en verlopende builds": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errors and expiring builds"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fouten en verlopende builds"
           }
         }
       }
@@ -10226,6 +10514,22 @@
         }
       }
     },
+    "Geen cookies en geen IP-adressen; alleen de naam van de verwijzende site.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cookies and no IP addresses; only the name of the referring site."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen cookies en geen IP-adressen; alleen de naam van de verwijzende site."
+          }
+        }
+      }
+    },
     "Geen crashrapporten. Mooi zo.": {
       "localizations": {
         "en": {
@@ -10478,6 +10782,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen open aanvragen. Mooi zo."
+          }
+        }
+      }
+    },
+    "Geen open feedback": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No open feedback"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen open feedback"
           }
         }
       }
@@ -11230,6 +11550,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Groep"
+          }
+        }
+      }
+    },
+    "Groepen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groups"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groepen"
           }
         }
       }
@@ -14066,6 +14402,22 @@
         }
       }
     },
+    "Laatste meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Latest notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste meldingen"
+          }
+        }
+      }
+    },
     "Laatste rapporten": {
       "localizations": {
         "en": {
@@ -15634,6 +15986,22 @@
         }
       }
     },
+    "Meldingen toestaan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen toestaan"
+          }
+        }
+      }
+    },
     "Meldingen uit de app (toestel klopt niet of ontbreekt): opgelost, bekeken of verwijderen": {
       "localizations": {
         "en": {
@@ -15838,6 +16206,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Minimum build"
+          }
+        }
+      }
+    },
+    "Minimumversie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimum version"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimumversie"
           }
         }
       }
@@ -16802,6 +17186,38 @@
         }
       }
     },
+    "Nieuwe Android-installaties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Android installs"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe Android-installaties"
+          }
+        }
+      }
+    },
+    "Nieuwe Android-versie online": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Android version online"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe Android-versie online"
+          }
+        }
+      }
+    },
     "Nieuwe aanvraag via het contactformulier": {
       "localizations": {
         "en": {
@@ -17218,6 +17634,22 @@
         }
       }
     },
+    "Nieuwe onderdelen bij Weekdot: TestFlight-feedback en crashes (met screenshots en crashlog, af te vinken), reviews met sterren per land en antwoorden vanuit de app, TestFlight (builds met verloopdatum, testers en groepen) en een weekoverzicht met CSV-export": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New sections in Weekdot: TestFlight feedback and crashes (with screenshots and crash log, can be checked off), reviews with stars per country and replies from the app, TestFlight (builds with expiry date, testers and groups) and a weekly summary with CSV export"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe onderdelen bij Weekdot: TestFlight-feedback en crashes (met screenshots en crashlog, af te vinken), reviews met sterren per land en antwoorden vanuit de app, TestFlight (builds met verloopdatum, testers en groepen) en een weekoverzicht met CSV-export"
+          }
+        }
+      }
+    },
     "Nieuwe ondernemer": {
       "localizations": {
         "en": {
@@ -17246,6 +17678,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuwe review"
+          }
+        }
+      }
+    },
+    "Nieuwe reviews": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New reviews"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe reviews"
           }
         }
       }
@@ -18238,6 +18686,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nu ophalen uit App Store Connect"
+          }
+        }
+      }
+    },
+    "Nu versturen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send now"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu versturen"
           }
         }
       }
@@ -19394,6 +19858,22 @@
         }
       }
     },
+    "Open feedback": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open feedback"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open feedback"
+          }
+        }
+      }
+    },
     "Open meldingen": {
       "localizations": {
         "en": {
@@ -19614,6 +20094,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opgemaakt"
+          }
+        }
+      }
+    },
+    "Opgeruimd na 30 dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleaned up after 30 days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeruimd na 30 dagen"
           }
         }
       }
@@ -20050,6 +20546,22 @@
         }
       }
     },
+    "Overstap naar de nieuwste versie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to the latest version"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overstap naar de nieuwste versie"
+          }
+        }
+      }
+    },
     "Overzicht": {
       "localizations": {
         "en": {
@@ -20094,6 +20606,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Overzicht van Pasr: kaart iOS en Android met actieve toestellen per dag per platform (Pasr of Pasr Zakelijk), nieuwe installaties en de versies die in gebruik zijn"
+          }
+        }
+      }
+    },
+    "Overzicht: hoeveel actieve apparaten al op de nieuwste versie zitten (iPhone/iPad, Mac en Android), actieve Apple-apparaten per versie, aflevering van update-meldingen en opgeruimde tokens, en paginaweergaven van weekdot.com zonder cookies": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview: how many active devices are already on the latest version (iPhone/iPad, Mac and Android), active Apple devices per version, delivery of update notifications and cleaned-up tokens, and page views of weekdot.com without cookies"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overzicht: hoeveel actieve apparaten al op de nieuwste versie zitten (iPhone/iPad, Mac en Android), actieve Apple-apparaten per versie, aflevering van update-meldingen en opgeruimde tokens, en paginaweergaven van weekdot.com zonder cookies"
           }
         }
       }
@@ -20190,6 +20718,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pagina's"
+          }
+        }
+      }
+    },
+    "Pagina's en conversie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages and conversion"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina's en conversie"
+          }
+        }
+      }
+    },
+    "Paginaweergaven": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page views"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paginaweergaven"
           }
         }
       }
@@ -20610,6 +21170,22 @@
         }
       }
     },
+    "Per dag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per day"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per dag"
+          }
+        }
+      }
+    },
     "Per platform": {
       "localizations": {
         "en": {
@@ -20686,6 +21262,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Periode"
+          }
+        }
+      }
+    },
+    "Periode: %lld dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Period: %lld days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Periode: %lld dagen"
           }
         }
       }
@@ -21634,6 +22226,22 @@
         }
       }
     },
+    "Reviews zonder antwoord": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviews without reply"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviews zonder antwoord"
+          }
+        }
+      }
+    },
     "Roepnaam": {
       "localizations": {
         "en": {
@@ -22050,6 +22658,22 @@
         }
       }
     },
+    "Soorten meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kinds of notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soorten meldingen"
+          }
+        }
+      }
+    },
     "Sport": {
       "localizations": {
         "en": {
@@ -22382,6 +23006,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stempels per dag (30 dagen), medewerkers van de zaak met intrekken, en de log met wie wanneer welke stempel gaf"
+          }
+        }
+      }
+    },
+    "Sterren per land": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stars per country"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sterren per land"
           }
         }
       }
@@ -23026,6 +23666,38 @@
         }
       }
     },
+    "TestFlight-feedback": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TestFlight feedback"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TestFlight-feedback"
+          }
+        }
+      }
+    },
+    "TestFlight-feedback en crashes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TestFlight feedback and crashes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TestFlight-feedback en crashes"
+          }
+        }
+      }
+    },
     "Testadres (jijzelf)": {
       "localizations": {
         "en": {
@@ -23038,6 +23710,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Testadres (jijzelf)"
+          }
+        }
+      }
+    },
+    "Testers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testers"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testers"
           }
         }
       }
@@ -24050,6 +24738,22 @@
         }
       }
     },
+    "Uitgeschakeld (app verwijderd)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disabled (app removed)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitgeschakeld (app verwijderd)"
+          }
+        }
+      }
+    },
     "Uitlichten (lime rand en knop)": {
       "localizations": {
         "en": {
@@ -24866,6 +25570,22 @@
         }
       }
     },
+    "Versie live in de App Store": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version live in the App Store"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versie live in de App Store"
+          }
+        }
+      }
+    },
     "Versie verwijderen": {
       "localizations": {
         "en": {
@@ -25374,6 +26094,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verwijderklaar"
+          }
+        }
+      }
+    },
+    "Verwijzers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Referrers"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijzers"
           }
         }
       }
@@ -26114,6 +26850,22 @@
         }
       }
     },
+    "Wat is er nieuw voor build %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new for build %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wat is er nieuw voor build %lld"
+          }
+        }
+      }
+    },
     "Wat is nieuw": {
       "localizations": {
         "en": {
@@ -26306,6 +27058,86 @@
         }
       }
     },
+    "Weekdot-beheer stuurt meldingen naar dit apparaat via beheer.weekdot.com.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot admin sends notifications to this device via beheer.weekdot.com."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot-beheer stuurt meldingen naar dit apparaat via beheer.weekdot.com."
+          }
+        }
+      }
+    },
+    "Weekdot: feedback, reviews en meer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot: feedback, reviews and more"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot: feedback, reviews en meer"
+          }
+        }
+      }
+    },
+    "Weekoverzicht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly summary"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekoverzicht"
+          }
+        }
+      }
+    },
+    "Weekoverzicht %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly summary %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekoverzicht %@"
+          }
+        }
+      }
+    },
+    "Weekoverzicht (maandag)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly summary (Monday)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekoverzicht (maandag)"
+          }
+        }
+      }
+    },
     "Weer": {
       "localizations": {
         "en": {
@@ -26366,6 +27198,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weergave"
+          }
+        }
+      }
+    },
+    "Weergaven · downloadkliks · conversie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Views · download clicks · conversion"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weergaven · downloadkliks · conversie"
           }
         }
       }
@@ -27918,6 +28766,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "uit"
+          }
+        }
+      }
+    },
+    "verlopen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "expired"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verlopen"
           }
         }
       }

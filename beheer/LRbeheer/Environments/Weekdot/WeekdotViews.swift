@@ -46,10 +46,11 @@ struct WeekdotMain: View {
     @Bindable var store: WeekdotStore
     @State private var section: Section = .overview
     @State private var confirmSignOut = false
+    @State private var showNotifications = false
     @Environment(\.openURL) private var openURL
 
     enum Section: String, CaseIterable, Identifiable {
-        case overview, appStore, android, website, updates
+        case overview, appStore, android, website, updates, feedback, reviews, testflight, report
         var id: String { rawValue }
         var title: LocalizedStringKey {
             switch self {
@@ -58,6 +59,23 @@ struct WeekdotMain: View {
             case .android: "Android"
             case .website: "Website"
             case .updates: "Updates"
+            case .feedback: "Feedback"
+            case .reviews: "Reviews"
+            case .testflight: "TestFlight"
+            case .report: "Weekoverzicht"
+            }
+        }
+        var symbol: String {
+            switch self {
+            case .overview: "square.grid.2x2"
+            case .appStore: "apple.logo"
+            case .android: "arrow.down.app"
+            case .website: "globe"
+            case .updates: "bell.badge"
+            case .feedback: "exclamationmark.bubble"
+            case .reviews: "star"
+            case .testflight: "airplane"
+            case .report: "calendar.badge.clock"
             }
         }
     }
@@ -66,10 +84,26 @@ struct WeekdotMain: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Picker("Onderdeel", selection: $section) {
-                        ForEach(Section.allCases) { s in Text(s.title).tag(s) }
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 8) {
+                            ForEach(Section.allCases) { s in
+                                Button { section = s } label: {
+                                    HStack(spacing: 5) {
+                                        Label(s.title, systemImage: s.symbol)
+                                        if let n = badge(s), n > 0 {
+                                            Text(verbatim: "\(n)").font(.caption2.bold()).padding(.horizontal, 5).padding(.vertical, 1)
+                                                .background(section == s ? Color.white.opacity(0.3) : WeekdotPalette.brand.opacity(0.2), in: Capsule())
+                                        }
+                                    }
+                                    .font(.subheadline.weight(.semibold))
+                                    .padding(.horizontal, 12).padding(.vertical, 7)
+                                    .foregroundStyle(section == s ? Color.white : Color.primary)
+                                    .background(section == s ? WeekdotPalette.brand : Color.secondary.opacity(0.12), in: Capsule())
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
                     }
-                    .pickerStyle(.segmented)
 
                     if let e = store.error {
                         Label(e, systemImage: "exclamationmark.triangle.fill")
@@ -80,11 +114,26 @@ struct WeekdotMain: View {
 
                     if let o = store.overview {
                         switch section {
-                        case .overview: WeekdotOverviewView(overview: o)
-                        case .appStore: WeekdotAppStoreView(overview: o)
-                        case .android: WeekdotAndroidView(store: store, overview: o)
-                        case .website: WeekdotWebsiteView(overview: o)
-                        case .updates: WeekdotUpdatesView(store: store)
+                        case .overview:
+                            if let x = store.extras { WeekdotCountsTiles(extras: x) }
+                            WeekdotOverviewView(overview: o)
+                            if let x = store.extras { WeekdotAdoptionCard(extras: x) }
+                        case .appStore:
+                            WeekdotAppStoreView(overview: o)
+                            if let x = store.extras { WeekdotAppleVersionsCard(extras: x) }
+                        case .android:
+                            WeekdotAndroidView(store: store, overview: o)
+                            if o.android.versionCode > 0 { WeekdotAndroidMinimumCard(store: store, current: o.android) }
+                        case .website:
+                            if let w = store.extras?.website { WeekdotPageviewsCard(website: w) }
+                            WeekdotWebsiteView(overview: o)
+                        case .updates:
+                            if let d = store.extras?.delivery { WeekdotDeliveryCard(delivery: d) }
+                            WeekdotUpdatesView(store: store)
+                        case .feedback: WeekdotFeedbackView(store: store)
+                        case .reviews: WeekdotReviewsView(store: store)
+                        case .testflight: WeekdotTestflightView(store: store)
+                        case .report: WeekdotReportView(store: store)
                         }
                     } else if store.loading {
                         ProgressView().frame(maxWidth: .infinity).padding(.top, 60)
@@ -102,10 +151,22 @@ struct WeekdotMain: View {
             .navigationTitle("Weekdot")
             .toolbar { toolbar }
             .task { if store.overview == nil { await store.load() } }
+            .task { _ = try? await store.registerPush() }
+            .onAppear { if let r = store.requestedSection { section = r; store.requestedSection = nil } }
+            .onChange(of: store.requestedSection) { _, r in if let r { section = r; store.requestedSection = nil } }
+            .sheet(isPresented: $showNotifications) { WeekdotNotificationsView(store: store) }
             .onChange(of: store.days) { _, _ in Task { await store.load() } }
             .confirmationDialog("Uitloggen bij Weekdot?", isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button("Uitloggen", role: .destructive) { store.signOut() }
             }
+        }
+    }
+
+    private func badge(_ s: Section) -> Int? {
+        switch s {
+        case .feedback: store.extras?.counts?.openFeedback
+        case .reviews: store.extras?.counts?.unansweredReviews
+        default: nil
         }
     }
 
@@ -124,6 +185,7 @@ struct WeekdotMain: View {
                 }
                 Divider()
                 Button { Task { await store.syncNow() } } label: { Label("Nu ophalen uit App Store Connect", systemImage: "arrow.down.circle") }
+                Button { showNotifications = true } label: { Label("Meldingen", systemImage: "bell.badge") }
                 Button { openURL(WeekdotStore.web) } label: { Label("Web-beheer openen", systemImage: "safari") }
                 Button { openURL(WeekdotStore.site) } label: { Label(String("weekdot.com"), systemImage: "globe") }
                 Divider()

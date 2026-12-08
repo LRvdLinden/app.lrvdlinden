@@ -36,6 +36,10 @@ final class WeekdotStore {
     private(set) var session: Session?
     private(set) var overview: WeekdotOverview?
     private(set) var apple: WeekdotApple?
+    /// Uitbreidingen 1.1 (overstap, aflevering, website, tellers); leeg bij een oudere server.
+    var extras: WeekdotExtras?
+    /// Onderdeel dat een melding of link wil openen.
+    var requestedSection: WeekdotMain.Section?
     private(set) var loading = false
     var days = 30
     var error: String?
@@ -66,6 +70,7 @@ final class WeekdotStore {
         session = nil
         overview = nil
         apple = nil
+        extras = nil
     }
 
     // MARK: laden
@@ -84,6 +89,7 @@ final class WeekdotStore {
             overview = ov
             apple = ap
             error = nil
+            extras = try? await get("/beheer/overview?days=\(days)")
         } catch Failure.unauthorized {
             signOut()
         } catch is CancellationError {
@@ -156,17 +162,17 @@ final class WeekdotStore {
 
     // MARK: netwerk
 
-    private func get<T: Decodable>(_ path: String) async throws -> T {
+    func get<T: Decodable>(_ path: String) async throws -> T {
         let data = try await request(path)
         do { return try JSONDecoder().decode(T.self, from: data) } catch { throw Failure.decode }
     }
 
-    private func post<T: Decodable>(_ path: String, _ body: [String: Any]) async throws -> T {
+    func post<T: Decodable>(_ path: String, _ body: [String: Any]) async throws -> T {
         let data = try await request(path, method: "POST", body: body)
         do { return try JSONDecoder().decode(T.self, from: data) } catch { throw Failure.decode }
     }
 
-    private func request(_ path: String, method: String = "GET", body: [String: Any]? = nil, auth: Bool = true) async throws -> Data {
+    func request(_ path: String, method: String = "GET", body: [String: Any]? = nil, auth: Bool = true) async throws -> Data {
         guard let url = URL(string: Self.api.absoluteString + path) else { throw Failure.network }
         var req = URLRequest(url: url, timeoutInterval: 60)
         req.httpMethod = method

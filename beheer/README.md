@@ -358,7 +358,15 @@ gezet door de workflow *Weekdot beheer* in app.lrvdlinden.secrets).
 | Website: downloadkliks per platform, per dag en per pagina/taal (`/api/track`) | ✓ | ✓ |
 | Update-meldingen Apple: live versie per platform (iOS en macOS apart), laatst gemeld, wacht op versturen, schakelaar automatisch, nu controleren, handmatig versturen, apparaten, testmelding, antwoord van Apple | ✓ | ✓ |
 | Status: APNs, App Store Connect, laatste ophaalronde, laatste dag van App Store Connect | deels (in Updates) | ✓ |
-| Pushmelding naar LRbeheer | nog niet (voorstel: melding als een nieuwe versie live is en verstuurd is, en bij een fout van App Store Connect) | – |
+| Overstap naar de nieuwste versie: aandeel actieve apparaten (30 dagen) op de nieuwste versie voor iPhone/iPad, Mac en Android; actieve Apple-apparaten per versie (7/30 dagen) | ✓ | ✓ |
+| Aflevering van update-meldingen (90 dagen): gelukt, mislukt met reden, uitgeschakeld, dode tokens na 30 dagen opgeruimd | ✓ | ✓ |
+| TestFlight-feedback en crashes (App Store Connect): screenshots, apparaat, build, e-mail, crashlog, afvinken als afgehandeld | ✓ | ✓ |
+| Reviews: sterren per land (nl, be, us, gb, de), verdeling, reviews met antwoord geven, wijzigen of verwijderen | ✓ | ✓ |
+| TestFlight: builds met verloopdatum (waarschuwing 7 dagen vooraf), testers en groepen met openbare link | ✓ | ✓ |
+| Android: minimumversie met dringende tekst (dagelijkse melding in de app) en eigen notities per build | ✓ | ✓ |
+| Website: paginaweergaven zonder cookies per dag en pagina, conversie naar downloadklik, verwijzers en talen | ✓ | ✓ |
+| Weekoverzicht (maandag 08:00, melding en optioneel e-mail via `REPORT_EMAIL`) en CSV-export (per dag, App Store Connect, Android, pagina's, reviews, feedback) | ✓ (delen) | ✓ (download) |
+| Meldingen voor de beheerder (eigen APNs van beheer.weekdot.com, `lrenv: weekdot`): feedback, review, live, android, error, report; per soort aan/uit en testmelding | ✓ (Meer → Meldingen) | ✓ (Status: laatste meldingen) |
 
 ## Standaarden van LRvdLinden-apps
 

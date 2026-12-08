@@ -21,6 +21,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             BingrEnvironment.didRegister(deviceToken: deviceToken)
             PasrEnvironment.didRegister(deviceToken: deviceToken)
             P2000Environment.didRegister(deviceToken: deviceToken)
+            WeekdotStore.shared.didRegister(deviceToken: deviceToken)
             CentralPush.shared.didRegister(deviceToken: deviceToken)
         }
     }

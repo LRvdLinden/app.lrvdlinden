@@ -39,7 +39,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .noodpakket: "Downloads, Android-builds en berichten aan gebruikers"
         case .pairr: "Downloads, omzet en meldingen"
         case .heli112: "Status, toestellen, meldingen en push"
-        case .weekdot: "Downloads per platform, Android-versie en update-meldingen"
+        case .weekdot: "Downloads, feedback, reviews en update-meldingen"
         }
     }
 
@@ -147,7 +147,8 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .lrvdlinden:
             // lrbeheer://lrvdlinden/inbox (pushmelding van het contactformulier) of lrvdlinden.app/beheer?berichten
             if url.path.contains("inbox") || url.query?.contains("berichten") == true { LRInboxStore.shared.openRequested = true }
-        case .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .weekdot: break
+        case .pixelforges, .bekendr, .noodpakket, .pairr, .heli112: break
+        case .weekdot: WeekdotStore.shared.openLink(url)
         case .bingr: BingrEnvironment.open(url)
         case .tunr: TunrEnvironment.open(url)
         case .pasr: PasrEnvironment.open(url)

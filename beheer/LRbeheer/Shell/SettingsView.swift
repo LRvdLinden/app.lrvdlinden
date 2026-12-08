@@ -92,6 +92,11 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Weekdot: feedback, reviews en meer") {
+                    Label("Nieuwe onderdelen bij Weekdot: TestFlight-feedback en crashes (met screenshots en crashlog, af te vinken), reviews met sterren per land en antwoorden vanuit de app, TestFlight (builds met verloopdatum, testers en groepen) en een weekoverzicht met CSV-export", systemImage: "star.bubble")
+                    Label("Overzicht: hoeveel actieve apparaten al op de nieuwste versie zitten (iPhone/iPad, Mac en Android), actieve Apple-apparaten per versie, aflevering van update-meldingen en opgeruimde tokens, en paginaweergaven van weekdot.com zonder cookies", systemImage: "chart.bar")
+                    Label("Android: minimumversie met dringende melding en eigen notities per build. Meldingen voor jou (Meer → Meldingen) bij nieuwe feedback, reviews, een versie die live gaat, een nieuwe APK, fouten en het weekoverzicht, per soort aan of uit. Ook op het web: beheer.weekdot.com", systemImage: "bell.badge")
+                }
                 Section("Nieuw: Weekdot") {
                     Label("Nieuwe omgeving Weekdot (beheer.weekdot.com): downloads per platform (iPhone, iPad, Mac, Apple Watch uit App Store Connect en Android-downloadkliks op weekdot.com), per versie, per land en per dag, en actieve Android-installaties per versie", systemImage: "calendar")
                     Label("Huidige Android-versie instellen (melding met downloadlink in de Android-app) en update-meldingen voor iPhone/iPad en Mac apart zodra een nieuwe versie live is in de App Store, met schakelaar, handmatig versturen, testmelding en het antwoord van Apple. Ook op het web: beheer.weekdot.com", systemImage: "bell.badge")
