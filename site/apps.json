@@ -25,7 +25,8 @@
                     "en": "img/promo-jigglr-en.webp"
                 },
                 "show": true
-            }
+            },
+            "featured": true
         },
         {
             "id": "app-lrvdlinden-bekendr",
