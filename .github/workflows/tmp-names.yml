@@ -1,9 +1,0 @@
-name: tmp-names
-on: workflow_dispatch
-jobs:
-  n:
-    runs-on: ubuntu-24.04
-    steps:
-      - env:
-          ALL: ${{ toJSON(secrets) }}
-        run: echo "$ALL" | jq -r 'keys[]' | grep -iE 'imap|smtp|mail' | sed 's/^/NAME: /'
