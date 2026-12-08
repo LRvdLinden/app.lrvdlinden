@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: BingrTV") {
+                    Label("Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL, beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series", systemImage: "play.tv")
+                    Label("Daaronder de bekijkcijfers: kijktijd en sessies per dag, per scherm (Live TV of Series), per platform, per apparaat en per video, voor 7, 30, 90 of 365 dagen of alles. Anoniem, zonder account of IP. Ook op het web: beheer.bingr.online, tab BingrTV", systemImage: "chart.bar")
+                }
                 Section("Weekdot: feedback, reviews en meer") {
                     Label("Weekdot-updates: de Homey-wekker laat zien hoeveel Apple-apparaten met Homey elk uur een stille push krijgen, zodat gewijzigde afspraken sneller op Homey staan", systemImage: "house")
                     Label("Nieuwe onderdelen bij Weekdot: TestFlight-feedback en crashes (met screenshots en crashlog, af te vinken), reviews met sterren per land en antwoorden vanuit de app, TestFlight (builds met verloopdatum, testers en groepen) en een weekoverzicht met CSV-export", systemImage: "star.bubble")
