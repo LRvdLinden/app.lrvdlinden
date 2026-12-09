@@ -17,9 +17,20 @@ struct BingrTVItem: Identifiable, Hashable {
     let plays: Int
     let seconds: Int
     let createdAt: Date?
+    /// build 228: serie (nil = losse video), seizoen, aflevering en waar de video getoond wordt
+    let seriesId: String?
+    let season: Int
+    let episode: Int
+    let showLive: Bool
+    let showSeries: Bool
 
     init(_ j: JSON) {
         id = j["id"].text ?? ""
+        seriesId = j["seriesId"].text
+        season = j["season"].int ?? 1
+        episode = j["episode"].int ?? 1
+        showLive = j["showLive"].bool ?? true
+        showSeries = j["showSeries"].bool ?? true
         title = j["title"].text ?? ""
         description = j["description"].text ?? ""
         video = j["video"].text ?? ""
@@ -34,11 +45,64 @@ struct BingrTVItem: Identifiable, Hashable {
     }
 }
 
+/// Serie van BingrTV (build 228): eigen titel, beschrijving, 16:9-cover en optionele 2:3-poster; de video's eronder zijn afleveringen.
+struct BingrTVSeries: Identifiable, Hashable {
+    let id: String
+    let title: String
+    let description: String
+    let cover: String
+    let poster: String?
+    let visible: Bool
+    let sort: Int
+    let episodes: Int
+    let createdAt: Date?
+
+    init(_ j: JSON) {
+        id = j["id"].text ?? ""
+        title = j["title"].text ?? ""
+        description = j["description"].text ?? ""
+        cover = j["cover"].text ?? ""
+        poster = j["poster"].text
+        visible = j["visible"].bool ?? true
+        sort = j["sort"].int ?? 100
+        episodes = j["episodes"].int ?? 0
+        createdAt = j["createdAt"].date
+    }
+}
+
+/// Waar een video getoond wordt.
+enum BingrTVPlacement: String, CaseIterable, Identifiable {
+    case both, live, series
+
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .both: return String(localized: "Beide")
+        case .live: return String(localized: "Live TV")
+        case .series: return String(localized: "Series")
+        }
+    }
+
+    init(live: Bool, series: Bool) {
+        if live && !series { self = .live } else if series && !live { self = .series } else { self = .both }
+    }
+
+    var showLive: Bool { self != .series }
+    var showSeries: Bool { self != .live }
+}
+
 struct BingrTVList {
     let items: [BingrTVItem]
+    let series: [BingrTVSeries]
 
     init(_ j: JSON) {
         items = j["items"].array.map(BingrTVItem.init).filter { !$0.id.isEmpty }
+        series = j["series"].array.map(BingrTVSeries.init).filter { !$0.id.isEmpty }
+    }
+
+    func seriesTitle(_ id: String?) -> String? {
+        guard let id else { return nil }
+        return series.first(where: { $0.id == id })?.title
     }
 }
 
@@ -69,8 +133,12 @@ struct BingrTVCheck {
     let cover: BingrTVFileCheck?
     let videoHd: BingrTVFileCheck?
     let poster: BingrTVFileCheck?
+    let seriesCover: BingrTVFileCheck?
+    let seriesPoster: BingrTVFileCheck?
 
     init(_ j: JSON) {
+        seriesCover = BingrTVFileCheck(j["seriesCover"])
+        seriesPoster = BingrTVFileCheck(j["seriesPoster"])
         video = BingrTVFileCheck(j["video"])
         cover = BingrTVFileCheck(j["cover"])
         videoHd = BingrTVFileCheck(j["videoHd"])

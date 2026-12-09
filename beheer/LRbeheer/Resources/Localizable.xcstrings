@@ -2882,6 +2882,22 @@
         }
       }
     },
+    "Aflevering": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Episode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aflevering"
+          }
+        }
+      }
+    },
     "Aflevering van update-meldingen": {
       "localizations": {
         "en": {
@@ -2894,6 +2910,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aflevering van update-meldingen"
+          }
+        }
+      }
+    },
+    "Aflevering: een heel getal van 1 tot 9999.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Episode: a whole number from 1 to 9999."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aflevering: een heel getal van 1 tot 9999."
           }
         }
       }
@@ -6946,6 +6978,22 @@
         }
       }
     },
+    "Cover-URL (16:9, jpg, png of webp)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover URL (16:9, jpg, png or webp)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover-URL (16:9, jpg, png of webp)"
+          }
+        }
+      }
+    },
     "Cover-URL (jpg, png of webp)": {
       "localizations": {
         "en": {
@@ -8226,6 +8274,22 @@
         }
       }
     },
+    "Die serie bestaat niet (meer).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That series does not exist (any more)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die serie bestaat niet (meer)."
+          }
+        }
+      }
+    },
     "Die zich ooit meldden": {
       "localizations": {
         "en": {
@@ -9298,6 +9362,22 @@
         }
       }
     },
+    "Een serie bundelt video's als afleveringen; in Series verschijnt één kaart per serie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A series groups videos as episodes; Series shows one card per series"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een serie bundelt video's als afleveringen; in Series verschijnt één kaart per serie"
+          }
+        }
+      }
+    },
     "Een stille push wekt Weekdot zodat gewijzigde afspraken sneller op Homey staan.": {
       "localizations": {
         "en": {
@@ -9742,6 +9822,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elke melding die naar Apple ging, met het antwoord van Apple. We bewaren 7 dagen."
+          }
+        }
+      }
+    },
+    "Elke video is een zender in Live TV en/of een aflevering in Series; tik om te bewerken of te verplaatsen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each video is a channel in Live TV and/or an episode in Series; tap to edit or move"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke video is een zender in Live TV en/of een aflevering in Series; tik om te bewerken of te verplaatsen"
           }
         }
       }
@@ -10750,6 +10846,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gedeelde Pasrs"
+          }
+        }
+      }
+    },
+    "Geen (losse video)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None (single video)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen (losse video)"
           }
         }
       }
@@ -12962,6 +13074,22 @@
         }
       }
     },
+    "In Live TV is elke video een extra tv-programma. In Series hoort een video bij een serie als aflevering; zonder serie blijft het een losse serie met één aflevering. Laat Aflevering leeg voor het volgende vrije nummer in dat seizoen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Live TV every video is an extra TV channel. In Series a video belongs to a series as an episode; without a series it stays a single series with one episode. Leave Episode empty for the next free number in that season."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Live TV is elke video een extra tv-programma. In Series hoort een video bij een serie als aflevering; zonder serie blijft het een losse serie met één aflevering. Laat Aflevering leeg voor het volgende vrije nummer in dat seizoen."
+          }
+        }
+      }
+    },
     "In de Inbox zie je welke mails al zijn beantwoord": {
       "localizations": {
         "en": {
@@ -14050,6 +14178,22 @@
         }
       }
     },
+    "Kies minstens één plek: Live TV of Series.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose at least one place: Live TV or Series."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies minstens één plek: Live TV of Series."
+          }
+        }
+      }
+    },
     "Kijktijd": {
       "localizations": {
         "en": {
@@ -14830,6 +14974,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Laag"
+          }
+        }
+      }
+    },
+    "Laagste volgorde staat bovenaan. Een verborgen serie verdwijnt uit Series; de video's blijven in Live TV als ze daar getoond worden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lowest order is at the top. A hidden series disappears from Series; its videos stay in Live TV if they are shown there."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laagste volgorde staat bovenaan. Een verborgen serie verdwijnt uit Series; de video's blijven in Live TV als ze daar getoond worden."
           }
         }
       }
@@ -17474,6 +17634,22 @@
         }
       }
     },
+    "Nieuw in BingrTV: series met afleveringen. Maak een serie (titel, beschrijving, cover 16:9, optionele poster 2:3) en plaats video's eronder als aflevering (seizoen en aflevering; leeg = volgende vrije nummer)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New in BingrTV: series with episodes. Create a series (title, description, 16:9 cover, optional 2:3 poster) and place videos under it as episodes (season and episode; empty = next free number)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw in BingrTV: series met afleveringen. Maak een serie (titel, beschrijving, cover 16:9, optionele poster 2:3) en plaats video's eronder als aflevering (seizoen en aflevering; leeg = volgende vrije nummer)"
+          }
+        }
+      }
+    },
     "Nieuw onderdeel App-update (Instellingen van Bingr): verplichte update per groep Apple en Android met een schakelaar, een minimum build (knop Nieuwste) en een optionele link; aanzetten vraagt een bevestiging": {
       "localizations": {
         "en": {
@@ -18914,6 +19090,22 @@
         }
       }
     },
+    "Nog geen series. Kies + en dan Serie opvoeren.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No series yet. Tap + and then Add series."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen series. Kies + en dan Serie opvoeren."
+          }
+        }
+      }
+    },
     "Nog geen uitnodigingen.": {
       "localizations": {
         "en": {
@@ -19646,6 +19838,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Onbekende fout."
+          }
+        }
+      }
+    },
+    "Onbekende serie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown series"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onbekende serie"
           }
         }
       }
@@ -21938,6 +22146,22 @@
         }
       }
     },
+    "Per video kies je Waar tonen: Live TV, Series of Beide. Bestaande video's zijn te bewerken en naar een serie te verplaatsen of weer los te maken; de lijst toont serie · S1 E2 en een label. Ook op het web: beheer.bingr.online, tab BingrTV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per video you choose Show in: Live TV, Series or Both. Existing videos can be edited and moved into a series or detached again; the list shows series · S1 E2 and a label. Also on the web: beheer.bingr.online, tab BingrTV"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per video kies je Waar tonen: Live TV, Series of Beide. Bestaande video's zijn te bewerken en naar een serie te verplaatsen of weer los te maken; de lijst toont serie · S1 E2 en een label. Ook op het web: beheer.bingr.online, tab BingrTV"
+          }
+        }
+      }
+    },
     "Per zaak Bewerken en Nieuwe stempelkaart: live voorbeeld zoals op pasr.nl/zakelijk, Huisstijl ophalen van de website, QR-code, link en flyer, publiceren of offline halen": {
       "localizations": {
         "en": {
@@ -22030,6 +22254,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plaats"
+          }
+        }
+      }
+    },
+    "Plaatsing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placement"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plaatsing"
           }
         }
       }
@@ -23198,6 +23438,150 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sectie"
+          }
+        }
+      }
+    },
+    "Seizoen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seizoen"
+          }
+        }
+      }
+    },
+    "Seizoen: een heel getal van 1 tot 99.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Season: a whole number from 1 to 99."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seizoen: een heel getal van 1 tot 99."
+          }
+        }
+      }
+    },
+    "Serie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Series"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie"
+          }
+        }
+      }
+    },
+    "Serie \"%@\" verwijderen? De video's blijven los over.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete series \"%@\"? The videos stay as single videos."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie \"%@\" verwijderen? De video's blijven los over."
+          }
+        }
+      }
+    },
+    "Serie bewerken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit series"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie bewerken"
+          }
+        }
+      }
+    },
+    "Serie opgeslagen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Series saved."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie opgeslagen."
+          }
+        }
+      }
+    },
+    "Serie opgevoerd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Series added."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie opgevoerd."
+          }
+        }
+      }
+    },
+    "Serie opvoeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add series"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie opvoeren"
+          }
+        }
+      }
+    },
+    "Serie verwijderd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Series deleted."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serie verwijderd."
           }
         }
       }
@@ -26898,6 +27282,22 @@
         }
       }
     },
+    "Verwijdert alleen de serie. De video's blijven bestaan als losse video's.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletes only the series. The videos remain as single videos."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijdert alleen de serie. De video's blijven bestaan als losse video's."
+          }
+        }
+      }
+    },
     "Verwijdert de video en zijn bekijkcijfers. De bestanden op de hosting blijven staan.": {
       "localizations": {
         "en": {
@@ -27378,6 +27778,22 @@
         }
       }
     },
+    "Volledige adressen van bingrtv.bingr.online. De serie toont de poster (2:3) als die er is, anders de cover.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full addresses on bingrtv.bingr.online. The series shows the poster (2:3) if there is one, otherwise the cover."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volledige adressen van bingrtv.bingr.online. De serie toont de poster (2:3) als die er is, anders de cover."
+          }
+        }
+      }
+    },
     "Voor de prijs": {
       "localizations": {
         "en": {
@@ -27678,6 +28094,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vult naam, omschrijving en afbeelding automatisch in."
+          }
+        }
+      }
+    },
+    "Waar tonen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waar tonen"
           }
         }
       }
@@ -29214,6 +29646,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "afgelopen"
+          }
+        }
+      }
+    },
+    "aflevering": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "episode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aflevering"
+          }
+        }
+      }
+    },
+    "afleveringen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "episodes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "afleveringen"
           }
         }
       }

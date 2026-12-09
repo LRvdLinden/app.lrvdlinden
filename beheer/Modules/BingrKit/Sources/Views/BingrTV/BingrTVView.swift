@@ -13,10 +13,16 @@ struct BingrTVView: View {
     @State private var error: String?
     @State private var statsError: String?
     @State private var editing: EditTarget?
+    @State private var editingSeries: SeriesTarget?
 
     struct EditTarget: Identifiable {
         let id = UUID()
         let item: BingrTVItem?
+    }
+
+    struct SeriesTarget: Identifiable {
+        let id = UUID()
+        let item: BingrTVSeries?
     }
 
     private var period: BingrTVPeriod { BingrTVPeriod(rawValue: periodRaw) ?? .d30 }
@@ -25,6 +31,7 @@ struct BingrTVView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if let error { NoticeBanner(text: error) }
+                seriesCard
                 itemsCard
                 analytics
             }
@@ -34,12 +41,20 @@ struct BingrTVView: View {
         .navigationTitle("BingrTV")
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
-                Button { editing = EditTarget(item: nil) } label: { Label("Video opvoeren", systemImage: "plus") }
+                Menu {
+                    Button { editing = EditTarget(item: nil) } label: { Label("Video opvoeren", systemImage: "film") }
+                    Button { editingSeries = SeriesTarget(item: nil) } label: { Label("Serie opvoeren", systemImage: "rectangle.stack") }
+                } label: { Label("Opvoeren", systemImage: "plus") }
             }
         }
         .sheet(item: $editing) { t in
             NavigationStack {
-                BingrTVEditView(item: t.item) { await loadList() }
+                BingrTVEditView(item: t.item, series: list?.series ?? []) { await loadList() }
+            }
+        }
+        .sheet(item: $editingSeries) { t in
+            NavigationStack {
+                BingrTVSeriesEditView(item: t.item) { await loadList() }
             }
         }
         .refreshableCommand { await loadList(); await loadStats() }
@@ -47,11 +62,49 @@ struct BingrTVView: View {
         .task(id: periodRaw) { await loadStats() }
     }
 
+    // MARK: series
+
+    private var seriesCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            CardHeader(title: String(localized: "Series"), subtitle: String(localized: "Een serie bundelt video's als afleveringen; in Series verschijnt één kaart per serie"))
+            if let l = list {
+                if l.series.isEmpty {
+                    EmptyText(text: String(localized: "Nog geen series. Kies + en dan Serie opvoeren."))
+                }
+                ForEach(l.series) { s in
+                    Button { editingSeries = SeriesTarget(item: s) } label: { seriesRow(s) }
+                        .buttonStyle(.plain)
+                    if s.id != l.series.last?.id { Divider().overlay(Color.white.opacity(0.08)) }
+                }
+            } else if error == nil {
+                ProgressView().frame(maxWidth: .infinity)
+            }
+        }
+        .card()
+    }
+
+    private func seriesRow(_ s: BingrTVSeries) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text(s.title).font(.subheadline.weight(.semibold)).lineLimit(2).multilineTextAlignment(.leading)
+                HStack(spacing: 6) {
+                    Chip(text: s.visible ? String(localized: "Zichtbaar") : String(localized: "Verborgen"), tone: s.visible ? .good : .warn)
+                    Text("volgorde \(s.sort)").font(.caption).foregroundStyle(Color.textSecondary)
+                }
+                Text(Fmt.plural(s.episodes, String(localized: "aflevering"), String(localized: "afleveringen")))
+                    .font(.caption).foregroundStyle(Color.textDim)
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Color.textDim)
+        }
+        .contentShape(Rectangle())
+    }
+
     // MARK: video's
 
     private var itemsCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            CardHeader(title: String(localized: "Video's"), subtitle: String(localized: "Verschijnen in Live TV (één kanaal per video) en Series (één serie per video)"))
+            CardHeader(title: String(localized: "Video's"), subtitle: String(localized: "Elke video is een zender in Live TV en/of een aflevering in Series; tik om te bewerken of te verplaatsen"))
             if let l = list {
                 if l.items.isEmpty {
                     EmptyText(text: String(localized: "Nog geen video's. Tik op + om er een op te voeren."))
@@ -74,8 +127,12 @@ struct BingrTVView: View {
                 Text(it.title).font(.subheadline.weight(.semibold)).lineLimit(2).multilineTextAlignment(.leading)
                 HStack(spacing: 6) {
                     Chip(text: it.visible ? String(localized: "Zichtbaar") : String(localized: "Verborgen"), tone: it.visible ? .good : .warn)
+                    Chip(text: BingrTVPlacement(live: it.showLive, series: it.showSeries).title, tone: .neutral)
                     if it.videoHd != nil { Chip(text: "1080p") }
                     Text("volgorde \(it.sort)").font(.caption).foregroundStyle(Color.textSecondary)
+                }
+                if let line = seriesLine(it) {
+                    Text(line).font(.caption).foregroundStyle(Color.textSecondary).lineLimit(1)
                 }
                 Text("\(Fmt.plural(it.plays, String(localized: "sessie"), String(localized: "sessies"))) · \(Fmt.duration(seconds: it.seconds))")
                     .font(.caption).foregroundStyle(Color.textDim)
@@ -84,6 +141,13 @@ struct BingrTVView: View {
             Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(Color.textDim)
         }
         .contentShape(Rectangle())
+    }
+
+    /// "Serienaam · S1 E2" voor een video in een serie, anders nil.
+    private func seriesLine(_ it: BingrTVItem) -> String? {
+        guard let sid = it.seriesId else { return nil }
+        let name: String = list?.seriesTitle(sid) ?? String(localized: "Onbekende serie")
+        return "\(name) · S\(it.season) E\(it.episode)"
     }
 
     // MARK: analytics

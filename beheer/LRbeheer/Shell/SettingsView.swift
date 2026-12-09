@@ -93,6 +93,8 @@ struct WhatsNewView: View {
         NavigationStack {
             List {
                 Section("Bingr: BingrTV") {
+                    Label("Nieuw in BingrTV: series met afleveringen. Maak een serie (titel, beschrijving, cover 16:9, optionele poster 2:3) en plaats video's eronder als aflevering (seizoen en aflevering; leeg = volgende vrije nummer)", systemImage: "rectangle.stack")
+                    Label("Per video kies je Waar tonen: Live TV, Series of Beide. Bestaande video's zijn te bewerken en naar een serie te verplaatsen of weer los te maken; de lijst toont serie · S1 E2 en een label. Ook op het web: beheer.bingr.online, tab BingrTV", systemImage: "arrow.left.arrow.right")
                     Label("Nieuw onderdeel BingrTV (Apps en server): eigen video's van Bingr opvoeren (titel, mp4-URL, cover-URL, optioneel een 1080p-URL en een poster-URL (2:3, voor Series), beschrijving, zichtbaar en volgorde), met een knop Controleer links, bewerken, verbergen en verwijderen. De video's verschijnen in de apps bij Live TV en Series", systemImage: "play.tv")
                     Label("Daaronder de bekijkcijfers: kijktijd en sessies per dag, per scherm (Live TV of Series), per platform, per apparaat en per video, voor 7, 30, 90 of 365 dagen of alles. Anoniem, zonder account of IP. Ook op het web: beheer.bingr.online, tab BingrTV", systemImage: "chart.bar")
                 }
