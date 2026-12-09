@@ -84,18 +84,18 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "shot-nl-01.webp": "d95ef18e98ac20576280c399a2f1644b2db54c0f",
-  "shot-nl-02.webp": "f7c5f360da098cfba4a97aab20dec6f67af5c61a",
-  "shot-nl-03.webp": "3b0ff54e361238e49bfd5cc1a49edcb9f1bb3429",
-  "shot-nl-04.webp": "d9c093204126119d432c5be21392d2ba85b9f509",
-  "shot-nl-05.webp": "63d57a3bb4617881ec1ee108b6cdf037f5bcf119",
-  "shot-nl-06.webp": "bdf9ec96d8f2309d0d6919d369cff6692639dcdc",
-  "shot-en-01.webp": "1890b037e9dfaea24a0572f270ede3f743978e7b",
-  "shot-en-02.webp": "0097f5d8fdb1da4d1b88ceb5319b809d67520aea",
-  "shot-en-03.webp": "c7e8adf716c4e47b7a91773481360c27170eee73",
-  "shot-en-04.webp": "464a8ddc9aabae245b58abf29b0d50e89e98ea70",
-  "shot-en-05.webp": "40369a8865032cea29fbd852b8c79e397a985de4",
-  "shot-en-06.webp": "26eee6c82d237c3896cfbbe3bc11cc761c599596",
+  "shot-nl-01.webp": "75eb318ebb1d62bc1636465cd58e0358248dd27f",
+  "shot-nl-02.webp": "bceccb0010e969dcaee9f1aa42235898d7162a25",
+  "shot-nl-03.webp": "79d5f3502cd9fc4f9ca5c6ee18b7511201365763",
+  "shot-nl-04.webp": "4ea0a814095f9bf530984b4193fe9abffde92b5c",
+  "shot-nl-05.webp": "b128f8f3350386837037909456cab4a119ac4dd0",
+  "shot-nl-06.webp": "ed1e91104e24322228d80f578d1f7465bf62ada3",
+  "shot-en-01.webp": "75eb318ebb1d62bc1636465cd58e0358248dd27f",
+  "shot-en-02.webp": "bceccb0010e969dcaee9f1aa42235898d7162a25",
+  "shot-en-03.webp": "79d5f3502cd9fc4f9ca5c6ee18b7511201365763",
+  "shot-en-04.webp": "4ea0a814095f9bf530984b4193fe9abffde92b5c",
+  "shot-en-05.webp": "b128f8f3350386837037909456cab4a119ac4dd0",
+  "shot-en-06.webp": "ed1e91104e24322228d80f578d1f7465bf62ada3",
   "text-nl-description": "d0d18fe7d51d478d56573215fa282e37edd658e1",
   "text-nl-promotional_text": "eb6ec94258ddfa39142a4e176a9e157f260e4706",
   "text-nl-subtitle": "45574155c7c85cf034f90e5e723ddec1320f2d66",
@@ -108,6 +108,7 @@
  },
  "folder": "BingrTrack",
  "source": "BingrTrack/AppStore/2026-12-04-3",
+ "shotsFrom": "appstore",
  "promo": {
   "en": "promo-en.webp"
  }
