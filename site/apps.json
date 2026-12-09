@@ -2380,6 +2380,65 @@
             }
         },
         {
+            "id": "docr-document-scanning",
+            "name": "Docr: Document Scanning",
+            "section": "ios",
+            "status": "live",
+            "description": {
+                "nl": "Docr zet papier om in een doorzoekbare PDF. Scan documenten, bonnen, ID-kaarten en visitekaartjes, en bewerk de scans daarna met een handtekening, markeringen of zwarte vlakken.",
+                "en": "Docr turns paper into a searchable PDF. Scan documents, receipts, ID cards and business cards, then sign, highlight or redact the scans and export them as PDF, JPG, text, Word or PowerPoint."
+            },
+            "links": {
+                "appstore": "https://apps.apple.com/us/app/docr-document-scanning/id6844955220"
+            },
+            "history": [
+                {
+                    "version": "1.0.0",
+                    "date": "2026-12-09",
+                    "notes": {}
+                }
+            ],
+            "added": "2026-12-09",
+            "category": "productivity",
+            "platforms": [
+                "iPhone",
+                "iPad"
+            ],
+            "icon": "img/docr-document-scanning.png",
+            "subtitle": {
+                "nl": "Documentscanner",
+                "en": "Document scanner"
+            },
+            "reviews": 0,
+            "size": "2,6 MB",
+            "languages": "NL + 9",
+            "storeShots": {
+                "nl": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4a/3a/ff/4a3aff5a-49dc-7b8b-b52a-c664673a0e0d/01_documenten_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/64/38/38/64383802-18bf-1ebe-00cf-ce2e720d057d/02_scannen_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f5/21/59/f5215951-614c-e4ea-c07c-7b2b115afaac/03_zoeken_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/74/c1/74/74c174cc-e6c7-c67d-26e7-23581ace6e80/04_bewerken_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/f6/86/edf6863d-3267-df73-ef6d-b2fd17406560/05_delen_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/82/9d/6a/829d6ae5-13f2-9060-b164-6cd8e6fa6dc8/06_mappen_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "en": [
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e9/66/5f/e9665fb4-f040-668e-c597-0f8e17d6c815/01_documenten_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/09/1a/dc/091adc32-7a99-a177-08c2-c9d5024f59f0/02_scannen_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b7/cc/c6/b7ccc660-85b6-d93c-920f-4a1decbb3c19/03_zoeken_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5c/e1/41/5ce14112-ba7a-4d06-71d3-c684594e43bd/04_bewerken_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9a/5a/74/9a5a7443-f607-979a-d45b-72c3e8070eb8/05_delen_1206x2622.png/1290x2796bb.jpg",
+                    "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9c/c7/a3/9cc7a34c-c3f0-90cf-3cfb-59414b39e462/06_mappen_1206x2622.png/1290x2796bb.jpg"
+                ],
+                "date": "2026-12-09"
+            },
+            "storeText": {
+                "en": "Docr turns paper into a searchable PDF. Scan documents, receipts, ID cards, business cards, whiteboards and books, and find every word again later. Everything other scanner apps sell as a paid extra is simply included in Docr: free, with no account and no ads.\n\nSCANNING\n• Automatic edge detection and straightening\n• Six filters: original, auto, grayscale, black & white, whiteboard and photo\n• Reduce creases and shadows\n• Adjust crop and rotation afterwards\n• ID card: front and back together on one A4 page\n• Save a business card straight to Contacts\n• Import photos and PDFs, also from other apps via the share sheet\n\nTEXT\n• Text recognition (OCR) on your device, in many languages\n• Searchable PDFs and search across all your scans\n• Copy text and have it read aloud\n• Smart file names from the first line or the date\n\nPDF EDITING\n• Sign with a saved signature\n• Type on forms\n• Highlight and draw with your finger or Apple Pencil\n• Redact: the text underneath is really removed\n• Rotate, reorder, split and merge pages\n• Add scans to an existing document\n\nORGANISE AND SHARE\n• Folders with colour and icon, tags and favourites\n• Reminders, for example for an expiring ID card or warranty\n• Export as PDF, JPG, text, Word or PowerPoint\n• See the PDF size before sharing, with three compression levels\n• Workflows: one tap to a fixed email address, a folder or Files\n\nPRIVACY\n• No account, no ads and no trackers\n• Text recognition happens on your device\n• Sync between iPhone and iPad through your own iCloud\n• Lock the app with Face ID and protect PDFs with a password\n\nDocr is available in English, Dutch, German, French, Spanish, Italian, Swedish, Norwegian, Danish and Polish. Made by LRvdLinden; more apps by the developer at lrvdlinden.app.",
+                "promo_en": "Scan documents, receipts and ID cards into searchable PDFs. Sign, redact and export to Word. Completely free, with no account and no ads.",
+                "nl": "Docr maakt van papier een doorzoekbare PDF. Scan documenten, bonnen, ID-kaarten, visitekaartjes, whiteboards en boeken, en vind later elk woord terug. Alles wat andere scanner-apps als betaalde extra aanbieden, zit in Docr gewoon in: gratis, zonder account en zonder reclame.\n\nSCANNEN\n• Automatische randdetectie en rechtzetten\n• Zes filters: origineel, auto, grijstinten, zwart-wit, whiteboard en foto\n• Kreukels en schaduwen verminderen\n• Uitsnede en draaien achteraf aanpassen\n• ID-kaart: voor- en achterkant samen op één A4\n• Visitekaartje direct als contact bewaren\n• Foto’s en PDF’s importeren, ook vanuit andere apps via de deelknop\n\nTEKST\n• Tekstherkenning (OCR) op je toestel, ook in het Nederlands\n• Doorzoekbare PDF’s en zoeken in al je scans\n• Tekst kopiëren en laten voorlezen\n• Slimme bestandsnaam op basis van de eerste regel of de datum\n\nPDF BEWERKEN\n• Ondertekenen met een bewaarde handtekening\n• Tekst typen op formulieren\n• Markeren en tekenen met je vinger of Apple Pencil\n• Zwart maken: de tekst eronder wordt echt verwijderd\n• Pagina’s draaien, ordenen, splitsen en samenvoegen\n• Scans toevoegen aan een bestaand document\n\nORDENEN EN DELEN\n• Mappen met kleur en icoon, tags en favorieten\n• Herinneringen, bijvoorbeeld voor een verlopen ID-kaart of garantie\n• Exporteren als PDF, JPG, tekst, Word of PowerPoint\n• Vooraf zien hoe groot de PDF wordt, met drie compressieniveaus\n• Workflows: met één tik naar een vast mailadres, een map of Bestanden\n\nPRIVACY\n• Geen account, geen reclame en geen trackers\n• Tekstherkenning gebeurt op je toestel\n• Synchroniseren via je eigen iCloud tussen iPhone en iPad\n• App vergrendelen met Face ID en PDF’s beveiligen met een wachtwoord\n\nDocr is gemaakt door LRvdLinden. Meer apps van de ontwikkelaar vind je op lrvdlinden.app.",
+                "promo_nl": "Scan documenten, bonnen en ID-kaarten naar doorzoekbare PDF’s. Onderteken, maak zwart en exporteer naar Word. Helemaal gratis, zonder account en zonder reclame."
+            }
+        },
+        {
             "id": "homey-appstoreconnect",
             "name": "App Store Connect",
             "section": "homey",
