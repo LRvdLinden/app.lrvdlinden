@@ -1906,5 +1906,19 @@
   "Kies minstens één plek: Live TV of Series.": "Choose at least one place: Live TV or Series.",
   "Nieuw in BingrTV: series met afleveringen. Maak een serie (titel, beschrijving, cover 16:9, optionele poster 2:3) en plaats video's eronder als aflevering (seizoen en aflevering; leeg = volgende vrije nummer)": "New in BingrTV: series with episodes. Create a series (title, description, 16:9 cover, optional 2:3 poster) and place videos under it as episodes (season and episode; empty = next free number)",
   "Per video kies je Waar tonen: Live TV, Series of Beide. Bestaande video's zijn te bewerken en naar een serie te verplaatsen of weer los te maken; de lijst toont serie · S1 E2 en een label. Ook op het web: beheer.bingr.online, tab BingrTV": "Per video you choose Show in: Live TV, Series or Both. Existing videos can be edited and moved into a series or detached again; the list shows series · S1 E2 and a label. Also on the web: beheer.bingr.online, tab BingrTV",
-  "Serie \"%@\" verwijderen? De video's blijven los over.": "Delete series \"%@\"? The videos stay as single videos."
+  "Serie \"%@\" verwijderen? De video's blijven los over.": "Delete series \"%@\"? The videos stay as single videos.",
+  "Geen poster": "No poster",
+  "Geen cover": "No cover",
+  "Niet te laden": "Cannot load",
+  "Poster 2:3": "Poster 2:3",
+  "Cover 16:9": "Cover 16:9",
+  "Per serie poster en cover, met de afleveringen eronder; tik om te bewerken": "Per series the poster and cover, with the episodes below; tap to edit",
+  "Nog geen afleveringen. Verplaats een video hierheen via Wijzig.": "No episodes yet. Move a video here via Edit.",
+  "Losse video's": "Standalone videos",
+  "Video's die niet in een serie zitten; per video kies je Live TV, Series of beide": "Videos that are not in a series; per video you choose Live TV, Series or both",
+  "Alle video's zitten in een serie.": "All videos are in a series.",
+  "Losse video": "Standalone video",
+  "%@ · %@ · volgorde %lld": "%1$@ · %2$@ · order %3$lld",
+  "Bingr: BingrTV met afbeeldingen": "Bingr: BingrTV with images",
+  "BingrTV is opnieuw ingedeeld: per serie een kaart met poster (2:3) en cover (16:9), de afleveringen (op seizoen en aflevering) ingesprongen eronder en daarna een blok Losse video's. Ook op het web: beheer.bingr.online, tab BingrTV": "BingrTV has a new layout: per series a card with poster (2:3) and cover (16:9), the episodes (by season and episode) indented below it and then a block of standalone videos. Also on the web: beheer.bingr.online, tab BingrTV"
 }

@@ -466,6 +466,22 @@
         }
       }
     },
+    "%@ · %@ · volgorde %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$@ · order %3$lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@ · volgorde %lld"
+          }
+        }
+      }
+    },
     "%@ · %lld/%lld aangemeld · %lld binnen · %lld wachtlijst · %lld afgemeld": {
       "localizations": {
         "en": {
@@ -3330,6 +3346,22 @@
         }
       }
     },
+    "Alle video's zitten in een serie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All videos are in a series."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle video's zitten in een serie."
+          }
+        }
+      }
+    },
     "Alleen Nederlands": {
       "localizations": {
         "en": {
@@ -6178,6 +6210,22 @@
         }
       }
     },
+    "Bingr: BingrTV met afbeeldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: BingrTV with images"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bingr: BingrTV met afbeeldingen"
+          }
+        }
+      }
+    },
     "Bingr: BingrTrack bij Downloads": {
       "localizations": {
         "en": {
@@ -6398,6 +6446,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "BingrTV is nog niet ingericht op de server (BINGRTV_KEY en het schema; workflow Backend in iptv-ios-appletv)."
+          }
+        }
+      }
+    },
+    "BingrTV is opnieuw ingedeeld: per serie een kaart met poster (2:3) en cover (16:9), de afleveringen (op seizoen en aflevering) ingesprongen eronder en daarna een blok Losse video's. Ook op het web: beheer.bingr.online, tab BingrTV": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BingrTV has a new layout: per series a card with poster (2:3) and cover (16:9), the episodes (by season and episode) indented below it and then a block of standalone videos. Also on the web: beheer.bingr.online, tab BingrTV"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BingrTV is opnieuw ingedeeld: per serie een kaart met poster (2:3) en cover (16:9), de afleveringen (op seizoen en aflevering) ingesprongen eronder en daarna een blok Losse video's. Ook op het web: beheer.bingr.online, tab BingrTV"
           }
         }
       }
@@ -6974,6 +7038,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cover"
+          }
+        }
+      }
+    },
+    "Cover 16:9": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover 16:9"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover 16:9"
           }
         }
       }
@@ -11058,6 +11138,22 @@
         }
       }
     },
+    "Geen cover": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cover"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen cover"
+          }
+        }
+      }
+    },
     "Geen crashrapporten. Mooi zo.": {
       "localizations": {
         "en": {
@@ -11374,6 +11470,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen plan"
+          }
+        }
+      }
+    },
+    "Geen poster": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No poster"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen poster"
           }
         }
       }
@@ -16066,6 +16178,38 @@
         }
       }
     },
+    "Losse video": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standalone video"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losse video"
+          }
+        }
+      }
+    },
+    "Losse video's": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standalone videos"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Losse video's"
+          }
+        }
+      }
+    },
     "Maak": {
       "localizations": {
         "en": {
@@ -17458,6 +17602,22 @@
         }
       }
     },
+    "Niet te laden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot load"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet te laden"
+          }
+        }
+      }
+    },
     "Niet tonen op de Engelse versie van de site": {
       "localizations": {
         "en": {
@@ -18718,6 +18878,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog geen Android-installaties gemeld."
+          }
+        }
+      }
+    },
+    "Nog geen afleveringen. Verplaats een video hierheen via Wijzig.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No episodes yet. Move a video here via Edit."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen afleveringen. Verplaats een video hierheen via Wijzig."
           }
         }
       }
@@ -22098,6 +22274,22 @@
         }
       }
     },
+    "Per serie poster en cover, met de afleveringen eronder; tik om te bewerken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per series the poster and cover, with the episodes below; tap to edit"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per serie poster en cover, met de afleveringen eronder; tik om te bewerken"
+          }
+        }
+      }
+    },
     "Per uitgenodigde zaak de status: uitgenodigd, doet mee, geweigerd of ingetrokken; ook uitnodigingen per e-mail of link": {
       "localizations": {
         "en": {
@@ -22382,6 +22574,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Poster"
+          }
+        }
+      }
+    },
+    "Poster 2:3": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster 2:3"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poster 2:3"
           }
         }
       }
@@ -27518,6 +27726,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video's"
+          }
+        }
+      }
+    },
+    "Video's die niet in een serie zitten; per video kies je Live TV, Series of beide": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videos that are not in a series; per video you choose Live TV, Series or both"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video's die niet in een serie zitten; per video kies je Live TV, Series of beide"
           }
         }
       }

@@ -92,6 +92,9 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Bingr: BingrTV met afbeeldingen") {
+                    Label("BingrTV is opnieuw ingedeeld: per serie een kaart met poster (2:3) en cover (16:9), de afleveringen (op seizoen en aflevering) ingesprongen eronder en daarna een blok Losse video's. Ook op het web: beheer.bingr.online, tab BingrTV", systemImage: "photo.on.rectangle")
+                }
                 Section("Bingr: BingrTV") {
                     Label("Nieuw in BingrTV: series met afleveringen. Maak een serie (titel, beschrijving, cover 16:9, optionele poster 2:3) en plaats video's eronder als aflevering (seizoen en aflevering; leeg = volgende vrije nummer)", systemImage: "rectangle.stack")
                     Label("Per video kies je Waar tonen: Live TV, Series of Beide. Bestaande video's zijn te bewerken en naar een serie te verplaatsen of weer los te maken; de lijst toont serie · S1 E2 en een label. Ook op het web: beheer.bingr.online, tab BingrTV", systemImage: "arrow.left.arrow.right")
