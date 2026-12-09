@@ -22,6 +22,16 @@
     "src": "shot-nl-04.webp",
     "w": 540,
     "h": 1174
+   },
+   {
+    "src": "shot-nl-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-06.webp",
+    "w": 540,
+    "h": 1174
    }
   ],
   "en": [
@@ -44,6 +54,16 @@
     "src": "shot-en-04.webp",
     "w": 540,
     "h": 1174
+   },
+   {
+    "src": "shot-en-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-06.webp",
+    "w": 540,
+    "h": 1174
    }
   ]
  },
@@ -53,14 +73,18 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "shot-nl-01.webp": "9c41954b0ef8a0e29dfae4dcfae43cfad347ff26",
-  "shot-nl-02.webp": "06449ec07f5af896ea4d2a1928e48973b548b36c",
-  "shot-nl-03.webp": "b3018a9657b97cbea67bfc0505cc30d72446c7c4",
-  "shot-nl-04.webp": "cec8a5f553977496002258b07a196bd34fc5e956",
-  "shot-en-01.webp": "9c41954b0ef8a0e29dfae4dcfae43cfad347ff26",
-  "shot-en-02.webp": "06449ec07f5af896ea4d2a1928e48973b548b36c",
-  "shot-en-03.webp": "b3018a9657b97cbea67bfc0505cc30d72446c7c4",
-  "shot-en-04.webp": "cec8a5f553977496002258b07a196bd34fc5e956",
+  "shot-nl-01.webp": "27daeae153d218026f219c0b60fb545cb8a8faa5",
+  "shot-nl-02.webp": "c647bd2f7780fec26eaa84a9a3ec014ebcaf390c",
+  "shot-nl-03.webp": "b9f86bc0d3c51e2ef827c2b4db8f0d02ab9f30d3",
+  "shot-nl-04.webp": "53498de8bc0d8473bd91262b01880cda431b4d9d",
+  "shot-nl-05.webp": "09e42d8aa0bf284e47d74e121bb551a3c069009b",
+  "shot-nl-06.webp": "7642d2d6c009b4855e0e700d6b17aeb7845c96a8",
+  "shot-en-01.webp": "27daeae153d218026f219c0b60fb545cb8a8faa5",
+  "shot-en-02.webp": "c647bd2f7780fec26eaa84a9a3ec014ebcaf390c",
+  "shot-en-03.webp": "b9f86bc0d3c51e2ef827c2b4db8f0d02ab9f30d3",
+  "shot-en-04.webp": "53498de8bc0d8473bd91262b01880cda431b4d9d",
+  "shot-en-05.webp": "09e42d8aa0bf284e47d74e121bb551a3c069009b",
+  "shot-en-06.webp": "7642d2d6c009b4855e0e700d6b17aeb7845c96a8",
   "og-nl.jpg": "gen:6070182f933cde287e0ebf2617895d68e6157740",
   "og-en.jpg": "gen:09c63e6d57fb30a75f23de42dd9b5c97e05ef50f"
  },
