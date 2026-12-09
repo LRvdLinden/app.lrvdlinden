@@ -1,0 +1,92 @@
+{
+ "slug": "docr-document-scanning",
+ "id": "docr-document-scanning",
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-06.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-06.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ]
+ },
+ "text": {},
+ "og": {
+  "nl": "og-nl.jpg",
+  "en": "og-en.jpg"
+ },
+ "sources": {
+  "shot-nl-01.webp": "06a313c5e9b934488e4839827190f21b37e56f85",
+  "shot-nl-02.webp": "787981ddbd84a106c08575f98481733d0251b90d",
+  "shot-nl-03.webp": "c01a20c86cf5b8021e5cdca30d19fa15276d2f19",
+  "shot-nl-04.webp": "219f08b5641ba877fc3f1a478929442cacb4858d",
+  "shot-nl-05.webp": "169937d830262a722cc43df2d5e99009652f963e",
+  "shot-nl-06.webp": "ad7b5cd1f2afc561925459196fe49e4258c58482",
+  "shot-en-01.webp": "6af384c237b65e10dabf4db34050f8558f112376",
+  "shot-en-02.webp": "8b704d1f6d11a7cf381b52d9cbb34f625c31099f",
+  "shot-en-03.webp": "7f42dfca798bb0149c8f48c8ea34bf022c00866a",
+  "shot-en-04.webp": "f7caa1df5c08ca7b20ba6a78269fd3217646e53f",
+  "shot-en-05.webp": "5e9f20da94e569fd8fa68480832986be1d142687",
+  "shot-en-06.webp": "836b5c3e64252ecd9bd5494a0a11c50f9eeeed79",
+  "og-nl.jpg": "gen:822a148a22fb40a2e18e5869309f1dc09dffc5c6",
+  "og-en.jpg": "gen:0346e70e8042b5a5a6488a9ee4d7a0935e2ff31a"
+ },
+ "shotsFrom": "appstore"
+}
