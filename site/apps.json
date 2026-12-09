@@ -2389,7 +2389,8 @@
                 "en": "Docr turns paper into a searchable PDF. Scan documents, receipts, ID cards and business cards, then edit the scans with a signature, highlights or black boxes."
             },
             "links": {
-                "appstore": "https://apps.apple.com/us/app/docr-document-scanning/id6844955220"
+                "appstore": "https://apps.apple.com/us/app/docr-document-scanning/id6844955220",
+                "website": "https://docr.lrvdlinden.app"
             },
             "history": [
                 {
