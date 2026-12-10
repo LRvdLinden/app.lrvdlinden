@@ -5922,6 +5922,22 @@
         }
       }
     },
+    "Bij Downloads van Tunr twee nieuwe onderdelen: Wear OS (APK van de smartwatch-app) en Wear OS (Google Play) (Android App Bundle voor de Play Console), met dezelfde knoppen als Android (kortgeldige downloadlink, oudere builds)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two new items under Tunr's Downloads: Wear OS (APK of the smartwatch app) and Wear OS (Google Play) (Android App Bundle for the Play Console), with the same buttons as Android (short-lived download link, older builds)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bij Downloads van Tunr twee nieuwe onderdelen: Wear OS (APK van de smartwatch-app) en Wear OS (Google Play) (Android App Bundle voor de Play Console), met dezelfde knoppen als Android (kortgeldige downloadlink, oudere builds)"
+          }
+        }
+      }
+    },
     "Bij een nieuwe app kies je meteen of hij alleen Nederlands is: dan worden er geen Engelse teksten gemaakt": {
       "localizations": {
         "en": {
@@ -24194,6 +24210,22 @@
         }
       }
     },
+    "Statistieken: Wear OS telt mee als platform en als type apparaat, met een eigen horloge-icoon. Ook op het web: beheer.tunr.online": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics: Wear OS counts as a platform and as a device type, with its own watch icon. Also on the web: beheer.tunr.online"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistieken: Wear OS telt mee als platform en als type apparaat, met een eigen horloge-icoon. Ook op het web: beheer.tunr.online"
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "en": {
@@ -25950,6 +25982,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trek omlaag om opnieuw te laden."
+          }
+        }
+      }
+    },
+    "Tunr: Wear OS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunr: Wear OS"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tunr: Wear OS"
           }
         }
       }

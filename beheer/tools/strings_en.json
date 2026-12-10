@@ -1920,5 +1920,8 @@
   "Losse video": "Standalone video",
   "%@ · %@ · volgorde %lld": "%1$@ · %2$@ · order %3$lld",
   "Bingr: BingrTV met afbeeldingen": "Bingr: BingrTV with images",
-  "BingrTV is opnieuw ingedeeld: per serie een kaart met poster (2:3) en cover (16:9), de afleveringen (op seizoen en aflevering) ingesprongen eronder en daarna een blok Losse video's. Ook op het web: beheer.bingr.online, tab BingrTV": "BingrTV has a new layout: per series a card with poster (2:3) and cover (16:9), the episodes (by season and episode) indented below it and then a block of standalone videos. Also on the web: beheer.bingr.online, tab BingrTV"
+  "BingrTV is opnieuw ingedeeld: per serie een kaart met poster (2:3) en cover (16:9), de afleveringen (op seizoen en aflevering) ingesprongen eronder en daarna een blok Losse video's. Ook op het web: beheer.bingr.online, tab BingrTV": "BingrTV has a new layout: per series a card with poster (2:3) and cover (16:9), the episodes (by season and episode) indented below it and then a block of standalone videos. Also on the web: beheer.bingr.online, tab BingrTV",
+  "Bij Downloads van Tunr twee nieuwe onderdelen: Wear OS (APK van de smartwatch-app) en Wear OS (Google Play) (Android App Bundle voor de Play Console), met dezelfde knoppen als Android (kortgeldige downloadlink, oudere builds)": "Two new items under Tunr's Downloads: Wear OS (APK of the smartwatch app) and Wear OS (Google Play) (Android App Bundle for the Play Console), with the same buttons as Android (short-lived download link, older builds)",
+  "Statistieken: Wear OS telt mee als platform en als type apparaat, met een eigen horloge-icoon. Ook op het web: beheer.tunr.online": "Statistics: Wear OS counts as a platform and as a device type, with its own watch icon. Also on the web: beheer.tunr.online",
+  "Tunr: Wear OS": "Tunr: Wear OS"
 }

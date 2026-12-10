@@ -139,6 +139,7 @@ enum Fmt {
         case "watchos": return "Apple Watch"
         case "android": return "Android"
         case "androidtv": return "Android TV"
+        case "wearos": return "Wear OS"
         case "windows": return "Windows"
         case "web": return "Web"
         case "": return L("Onbekend")
@@ -155,6 +156,7 @@ enum Fmt {
         case "watchos": return "applewatch"
         case "android": return "smartphone"
         case "androidtv": return "tv"
+        case "wearos": return "watch.analog"
         case "windows": return "pc"
         case "web": return "globe"
         default: return "questionmark.circle"
@@ -182,6 +184,7 @@ enum Fmt {
         case "Android-telefoon": return "smartphone"
         case "Android-tablet": return "ipad.landscape"
         case "Android TV", "Google TV", "Fire TV": return "tv"
+        case "Wear OS": return "watch.analog"
         case "Browser": return "globe"
         default: return "questionmark.circle"
         }

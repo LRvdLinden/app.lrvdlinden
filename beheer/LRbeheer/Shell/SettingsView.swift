@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Tunr: Wear OS") {
+                    Label("Bij Downloads van Tunr twee nieuwe onderdelen: Wear OS (APK van de smartwatch-app) en Wear OS (Google Play) (Android App Bundle voor de Play Console), met dezelfde knoppen als Android (kortgeldige downloadlink, oudere builds)", systemImage: "watch.analog")
+                    Label("Statistieken: Wear OS telt mee als platform en als type apparaat, met een eigen horloge-icoon. Ook op het web: beheer.tunr.online", systemImage: "chart.bar")
+                }
                 Section("Bingr: BingrTV met afbeeldingen") {
                     Label("BingrTV is opnieuw ingedeeld: per serie een kaart met poster (2:3) en cover (16:9), de afleveringen (op seizoen en aflevering) ingesprongen eronder en daarna een blok Losse video's. Ook op het web: beheer.bingr.online, tab BingrTV", systemImage: "photo.on.rectangle")
                 }

@@ -369,9 +369,10 @@ struct BuildLinkResponse: Decodable {
     let expires: FlexValue?
 }
 
-/// De platforms op de tab Downloads (play = Google Play, Android App Bundle; windows = Windows-installer).
+/// De platforms op de tab Downloads (play = Google Play, Android App Bundle; wear = Wear OS-APK;
+/// wearplay = Wear OS-App Bundle voor Google Play; windows = Windows-installer).
 enum BuildPlatform: String, CaseIterable, Identifiable {
-    case apple, android, play, windows, beheer
+    case apple, android, play, wear, wearplay, windows, beheer
 
     var id: String { rawValue }
 
@@ -380,6 +381,8 @@ enum BuildPlatform: String, CaseIterable, Identifiable {
         case .apple: return L("Apple")
         case .android: return L("Android")
         case .play: return "Google Play"
+        case .wear: return "Wear OS"
+        case .wearplay: return L("Wear OS (Google Play)")
         case .windows: return "Windows"
         case .beheer: return "BeheerTunr"
         }
@@ -390,6 +393,8 @@ enum BuildPlatform: String, CaseIterable, Identifiable {
         case .apple: return L("Xcode-project (zip) voor iPhone, iPad, Mac, Apple TV, Apple Watch en CarPlay")
         case .android: return L("APK voor telefoon, tablet, Android TV en Android Auto")
         case .play: return L("Android App Bundle (.aab) voor de Play Console")
+        case .wear: return L("APK voor de smartwatch-app voor Wear OS")
+        case .wearplay: return L("Android App Bundle (.aab) van de Wear OS-app voor de Play Console")
         case .windows: return L("Installer (.exe) voor de desktop-app voor Windows")
         case .beheer: return L("Xcode-project (zip) van deze beheer-app")
         }
@@ -400,6 +405,8 @@ enum BuildPlatform: String, CaseIterable, Identifiable {
         case .apple: return "apple.logo"
         case .android: return "smartphone"
         case .play: return "play.rectangle"
+        case .wear: return "watch.analog"
+        case .wearplay: return "watch.analog"
         case .windows: return "pc"
         case .beheer: return "gauge.with.dots.needle.67percent"
         }

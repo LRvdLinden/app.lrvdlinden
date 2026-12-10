@@ -164,6 +164,7 @@ originele code.
 | "Nog niet ingericht", inloggen, Overal uitloggen, vergrendeling na 5 min | ✓ originele code |
 | Overzicht (statistieken per periode, Insights-grafiek, perskit) | ✓ |
 | Downloads (builds, kortgeldige links; Bingr ook BingrTrack (Android, platform `track`) met openbare testlink `dl.php?app=track`) | ✓ |
+| **Wear OS** (LRbeheer build 102, ook in BeheerTunr build 7 en het web-beheer): Downloads met de platforms `wear` (APK, Wear OS) en `wearplay` (AAB, Wear OS (Google Play)), volgorde Apple, Android, Google Play, Wear OS, Wear OS (Google Play), Windows, BeheerTunr; statistieken met platform `wearos` (Wear OS, ook als type apparaat, symbool `watch.analog`) | ✓ (Downloads en Overzicht) |
 | Instellingen (nl/en-teksten) | ✓ (`Tunr.strings`) |
 | Pushmeldingen | **nieuw**: installaties en perskit via de centrale functie |
 | Mac (native) met menubalk | Mac-app van LRbeheer (Catalyst) met eigen menubalk; de Tunr-specifieke menu-items (⌘R) niet |
