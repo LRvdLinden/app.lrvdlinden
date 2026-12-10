@@ -514,6 +514,17 @@
             },
             "history": [
                 {
+                    "version": "1.0.10",
+                    "date": "2026-12-09",
+                    "notes": {
+                        "en": "What's new in Weekdot\n\n• Alerts per calendar: choose in Settings › Notifications › Weekdot Alerts which calendars Weekdot alerts you for, or switch it right in the calendar itself. All calendars are on by default, new ones too.\n• Date & Clock widget: today's date and the time with seconds, with your next events. Also on the Lock Screen.\n• Choose 24-hour or 12-hour time (AM/PM) in Settings › More › Time, for the whole app and the widgets.\n• Homey: events you create with a Flow in Homey are added by Weekdot to the calendar you choose.\n• Update notification: when a new version of Weekdot is in the App Store, you get a notification.\n• New: a link to rate Weekdot, under About Weekdot.\n\nWe're continuously improving Weekdot to make managing your calendar easier and more enjoyable.",
+                        "nl": "Wat is er nieuw in Weekdot\n\n• Waarschuwingen per agenda: kies in Instellingen › Meldingen › Weekdot-waarschuwingen voor welke agenda's Weekdot je waarschuwt, of schakel het direct in de agenda zelf in. Alle agenda's staan standaard aan, ook nieuwe.\n• Datum- en klokwidget: de datum van vandaag en de tijd met seconden, samen met je volgende afspraken. Ook op het vergrendelscherm.\n• Kies een 24-uursklok of 12-uursklok (AM/PM) in Instellingen › Meer › Tijd, voor de hele app en de widgets.\n• Homey: afspraken die je met een Flow in Homey maakt, voegt Weekdot toe aan de agenda die je kiest.\n• Updatemelding: wanneer een nieuwe versie van Weekdot in de App Store staat, krijg je een melding.\n• Nieuw: een link om Weekdot te beoordelen, onder Over Weekdot.\n\nWe verbeteren Weekdot voortdurend om je agenda makkelijker en leuker te beheren."
+                    },
+                    "_src": {
+                        "en": "What's new in Weekdot\n\n• Alerts per calendar: choose in Settings › Notifications › Weekdot Alerts which calendars Weekdot alerts you for, or switch it right in the calendar itself. All calendars are on by default, new ones too.\n• Date & Clock widget: today's date and the time with seconds, with your next events. Also on the Lock Screen.\n• Choose 24-hour or 12-hour time (AM/PM) in Settings › More › Time, for the whole app and the widgets.\n• Homey: events you create with a Flow in Homey are added by Weekdot to the calendar you choose.\n• Update notification: when a new version of Weekdot is in the App Store, you get a notification.\n• New: a link to rate Weekdot, under About Weekdot.\n\nWe're continuously improving Weekdot to make managing your calendar easier and more enjoyable."
+                    }
+                },
+                {
                     "version": "1.0.9",
                     "date": "2026-12-09",
                     "notes": {
@@ -684,7 +695,7 @@
                 "en": "Live TV, movies and series from your own IPTV subscription or media server. Supports Xtream Codes, M3U, MAC Portal, Plex, Jellyfin, Emby, Stremio, NAS over SMB and XMLTV. With a TV guide, profiles, Multiview for up to four streams and sync across your devices."
             },
             "rating": 5.0,
-            "reviews": 5,
+            "reviews": 6,
             "size": "121,4 MB",
             "languages": "NL + 10",
             "links": {
@@ -2153,7 +2164,7 @@
             "languages": "NL",
             "chart": {
                 "nl": {
-                    "rank": 49,
+                    "rank": 52,
                     "genre": "Nieuws"
                 }
             },
