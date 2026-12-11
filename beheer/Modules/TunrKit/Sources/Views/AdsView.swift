@@ -227,7 +227,7 @@ struct AdStateBadge: View {
     }
 }
 
-/// Voorbeeld in de verhouding van de plek, bijgesneden zoals in de apps, met het label "Advertentie".
+/// Voorbeeld in de verhouding van de plek, bijgesneden zoals in de apps (zonder label, net als in de apps).
 struct AdPreview: View {
     let url: String
     let ratio: CGFloat
@@ -250,14 +250,6 @@ struct AdPreview: View {
                 }
             }
             .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(alignment: .topLeading) {
-                Text(L("Advertentie"))
-                    .font(.system(size: 10, weight: .heavy))
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 6).padding(.vertical, 2)
-                    .background(.black.opacity(0.65), in: RoundedRectangle(cornerRadius: 5))
-                    .padding(6)
-            }
             .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(BeheerTheme.stroke))
     }
 }
