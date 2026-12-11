@@ -1,3 +1,4 @@
+import Charts
 import ImageIO
 import PhotosUI
 import SwiftUI
@@ -12,6 +13,7 @@ struct AdsView: View {
     @State private var error: String?
     @State private var editing: AdDraft?
     @State private var deleting: AdItem?
+    @State private var statsFor: AdItem?
 
     var body: some View {
         ScrollView {
@@ -21,10 +23,17 @@ struct AdsView: View {
                     .foregroundStyle(BeheerTheme.secondary)
                 if let error { NoticeBanner(text: error) }
                 if let data {
+                    if !data.ads.isEmpty {
+                        VStack(alignment: .leading, spacing: 12) {
+                            SectionHeader(title: L("Alle advertenties"), subtitle: L("Weergaven en kliks van alle advertenties samen"))
+                            AdStatsChart(adID: nil)
+                        }
+                        .card()
+                    }
                     ForEach(data.spots) { spot in
                         spotCard(spot, data.ads.filter { $0.spot == spot.key })
                     }
-                    Text(L("Een klik telt anoniem (dag en advertentie, geen IP). Meerdere actieve advertenties op een plek: de app kiest er per keer één."))
+                    Text(L("Weergaven en kliks tellen anoniem (dag en advertentie, geen IP); een weergave hoogstens 1× per 10 minuten per app. Meerdere actieve advertenties op een plek: de app kiest er per keer één."))
                         .font(.caption)
                         .foregroundStyle(BeheerTheme.dim)
                 } else if error == nil {
@@ -54,6 +63,24 @@ struct AdsView: View {
         .sheet(item: $editing) { draft in
             AdEditor(draft: draft, spots: data?.spots ?? AdSpot.defaults) { await load() }
                 .environmentObject(session)
+        }
+        .sheet(item: $statsFor) { ad in
+            NavigationStack {
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 12) {
+                        AdPreview(url: ad.imageURL, ratio: (data?.spots.first { $0.key == ad.spot } ?? AdSpot.defaults[0]).ratio)
+                        AdStatsChart(adID: ad.id)
+                    }
+                    .padding(BeheerTheme.edge)
+                }
+                .screenBackground()
+                .navigationTitle(ad.title.isEmpty ? L("Statistieken") : ad.title)
+                .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("Klaar")) { statsFor = nil } } }
+            }
+            .environmentObject(session)
+            #if os(macOS)
+            .frame(minWidth: 640, minHeight: 560)
+            #endif
         }
         .confirmationDialog(L("Advertentie verwijderen?"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                             titleVisibility: .visible, presenting: deleting) { ad in
@@ -108,13 +135,34 @@ struct AdsView: View {
                 AdStateBadge(state: ad.state)
             }
             Text(verbatim: ad.linkURL).font(.caption).foregroundStyle(BeheerTheme.secondary).lineLimit(2).textSelection(.enabled)
-            Text(verbatim: "\(AdFormat.range(ad)) · " + String(format: L("%@ kliks · %@ in 30 dagen"), Fmt.num(ad.clicksTotal), Fmt.num(ad.clicks30d)))
-                .font(.caption).foregroundStyle(BeheerTheme.dim)
+            Text(verbatim: AdFormat.range(ad)).font(.caption).foregroundStyle(BeheerTheme.dim)
+            HStack(spacing: 6) {
+                numberTile(L("Vandaag"), ad.clicksToday, ad.viewsToday)
+                numberTile(L("7 dagen"), ad.clicks7d, ad.views7d)
+                numberTile(L("30 dagen"), ad.clicks30d, ad.views30d)
+                numberTile(L("Totaal"), ad.clicksTotal, ad.viewsTotal)
+            }
+            .padding(.top, 4)
         }
+    }
+
+    private func numberTile(_ label: String, _ clicks: Int, _ views: Int) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(.caption2.weight(.semibold)).foregroundStyle(BeheerTheme.dim)
+            Text(String(format: L("%@ kliks"), Fmt.num(clicks))).font(.caption.weight(.bold)).foregroundStyle(.white)
+            Text(String(format: L("%@× getoond"), Fmt.num(views))).font(.caption2).foregroundStyle(BeheerTheme.secondary)
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+        .padding(.horizontal, 8).padding(.vertical, 6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+        .accessibilityElement(children: .combine)
     }
 
     private func actions(_ ad: AdItem, _ spot: AdSpot) -> some View {
         HStack(spacing: 8) {
+            Button(L("Statistieken")) { statsFor = ad }.buttonStyle(.secondary)
             Button(L("Bewerken")) { editing = AdDraft(ad: ad, spot: spot) }.buttonStyle(.secondary)
             Button(L("Verwijderen")) { deleting = ad }.buttonStyle(.secondary)
         }
@@ -291,7 +339,7 @@ struct AdEditor: View {
                 } header: {
                     Text(L("Afbeelding"))
                 } footer: {
-                    Text(L("PNG, JPEG, GIF (ook bewegend) of WebP, max. 3 MB. Een foto in een ander formaat wordt JPEG."))
+                    Text(L("PNG, JPEG, GIF (ook bewegend) of WebP, max. 10 MB. Een foto in een ander formaat wordt JPEG."))
                 }
                 Section {
                     TextField(L("Link bij tikken (https)"), text: $draft.link)
@@ -381,11 +429,11 @@ struct AdEditor: View {
     /// blijft bewegen); een ander beeldformaat (bv. HEIC uit Foto's) wordt eerst JPEG.
     private func uploadData(_ raw: Data?, name: String) async {
         guard let raw, !raw.isEmpty, let (data, type) = AdUpload.prepare(raw) else {
-            upload = (L("Kies een PNG, JPEG, GIF of WebP van maximaal 3 MB."), true)
+            upload = (L("Kies een PNG, JPEG, GIF of WebP van maximaal 10 MB."), true)
             return
         }
         guard data.count <= AdUpload.maxBytes else {
-            upload = (L("Het bestand is groter dan 3 MB."), true)
+            upload = (L("Het bestand is groter dan 10 MB."), true)
             return
         }
         uploading = true
@@ -444,7 +492,7 @@ struct AdUploadResponse: Decodable {
 
 /// Bestandssoort herkennen aan de eerste bytes; onbekende beeldformaten omzetten naar JPEG.
 enum AdUpload {
-    static let maxBytes = 3 * 1024 * 1024
+    static let maxBytes = 10 * 1024 * 1024
 
     static func sniff(_ d: Data) -> String? {
         let b = [UInt8](d.prefix(12))
@@ -464,5 +512,85 @@ enum AdUpload {
         CGImageDestinationAddImage(dest, img, [kCGImageDestinationLossyCompressionQuality: 0.88] as CFDictionary)
         guard CGImageDestinationFinalize(dest) else { return nil }
         return (out as Data, "image/jpeg")
+    }
+}
+
+/// Grafiek per dag (actie `ad_stats`): weergaven als staafjes, kliks als lijn; periode Week · Maand · Kwartaal · Jaar.
+/// `adID` nil = alle advertenties samen.
+struct AdStatsChart: View {
+    @EnvironmentObject private var session: Session
+    let adID: String?
+    @State private var days = 30
+    @State private var data: AdStatsResponse?
+    @State private var error: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Picker(L("Periode"), selection: $days) {
+                Text(L("Week")).tag(7)
+                Text(L("Maand")).tag(30)
+                Text(L("Kwartaal")).tag(90)
+                Text(L("Jaar")).tag(365)
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            if let error { NoticeBanner(text: error) }
+            if let data {
+                let s = data.summary
+                HStack(spacing: 16) {
+                    stat(L("Weergaven"), Fmt.num(s?.views ?? 0), Color(hex: 0x22D3EE))
+                    stat(L("Kliks"), Fmt.num(s?.clicks ?? 0), BeheerTheme.accent)
+                    stat(L("Klikratio"), Fmt.decimal(s?.ctr ?? 0) + "%", nil)
+                }
+                let maxV = max(1, data.perDay.map(\.views).max() ?? 1)
+                let maxC = max(1, data.perDay.map(\.clicks).max() ?? 1)
+                // kliks op dezelfde hoogte als de weergaven geschaald (eigen as rechts)
+                let k = Double(maxV) / Double(maxC)
+                Chart {
+                    ForEach(data.perDay) { d in
+                        BarMark(x: .value(L("Dag"), d.date, unit: .day), y: .value(L("Weergaven"), d.views))
+                            .foregroundStyle(Color(hex: 0x22D3EE).opacity(0.55))
+                    }
+                    ForEach(data.perDay) { d in
+                        LineMark(x: .value(L("Dag"), d.date, unit: .day), y: .value(L("Kliks"), Double(d.clicks) * k))
+                            .foregroundStyle(BeheerTheme.accent)
+                            .interpolationMethod(.monotone)
+                    }
+                }
+                .chartYAxis {
+                    AxisMarks(position: .leading)
+                    AxisMarks(position: .trailing, values: .automatic(desiredCount: 3)) { v in
+                        AxisValueLabel {
+                            if let y = v.as(Double.self) { Text(Fmt.num(Int((y / k).rounded()))).foregroundStyle(BeheerTheme.accent) }
+                        }
+                    }
+                }
+                .frame(height: 200)
+            } else if error == nil {
+                ProgressView().frame(maxWidth: .infinity, minHeight: 200)
+            }
+        }
+        .task(id: days) { await load() }
+    }
+
+    private func stat(_ label: String, _ value: String, _ color: Color?) -> some View {
+        HStack(spacing: 6) {
+            if let color { RoundedRectangle(cornerRadius: 2).fill(color).frame(width: 9, height: 9) }
+            Text(label).font(.caption).foregroundStyle(BeheerTheme.secondary)
+            Text(value).font(.subheadline.weight(.bold)).foregroundStyle(.white).monospacedDigit()
+        }
+    }
+
+    private func load() async {
+        do {
+            var p: [String: Any] = ["days": days]
+            if let adID { p["id"] = adID }
+            data = try await session.call("ad_stats", p, as: AdStatsResponse.self)
+            error = nil
+        } catch {
+            if error is CancellationError { return }
+            if let e = error as? APIError, e.isUnauthorized { return }
+            self.error = (error as? APIError)?.errorDescription ?? L("Er ging iets mis.")
+        }
     }
 }

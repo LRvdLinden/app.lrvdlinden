@@ -465,11 +465,18 @@ struct AdItem: Decodable, Identifiable, Hashable {
     let endsOn: String?
     let clicksTotal: Int
     let clicks30d: Int
+    let clicks7d: Int
+    let clicksToday: Int
+    let viewsTotal: Int
+    let views30d: Int
+    let views7d: Int
+    let viewsToday: Int
 
     enum CodingKeys: String, CodingKey {
         case id, spot, title, active
         case imageURL = "image_url", linkURL = "link_url", startsOn = "starts_on", endsOn = "ends_on"
-        case clicksTotal = "clicks_total", clicks30d = "clicks_30d"
+        case clicksTotal = "clicks_total", clicks30d = "clicks_30d", clicks7d = "clicks_7d", clicksToday = "clicks_today"
+        case viewsTotal = "views_total", views30d = "views_30d", views7d = "views_7d", viewsToday = "views_today"
     }
     init(from d: Decoder) throws {
         let c = try d.container(keyedBy: CodingKeys.self)
@@ -483,6 +490,9 @@ struct AdItem: Decodable, Identifiable, Hashable {
         endsOn = try? c.decodeIfPresent(String.self, forKey: .endsOn)
         clicksTotal = Int((try? c.decode(FlexValue.self, forKey: .clicksTotal))?.number ?? 0)
         clicks30d = Int((try? c.decode(FlexValue.self, forKey: .clicks30d))?.number ?? 0)
+        func n(_ k: CodingKeys) -> Int { Int((try? c.decode(FlexValue.self, forKey: k))?.number ?? 0) }
+        clicks7d = n(.clicks7d); clicksToday = n(.clicksToday)
+        viewsTotal = n(.viewsTotal); views30d = n(.views30d); views7d = n(.views7d); viewsToday = n(.viewsToday)
     }
 
     enum State { case on, off, scheduled, expired }
@@ -510,4 +520,28 @@ struct AdsResponse: Decodable {
 struct AdSaveResponse: Decodable {
     let ok: Bool?
     let id: String?
+}
+
+/// Antwoord van `ad_stats`: per dag weergaven en kliks.
+struct AdStatsResponse: Decodable {
+    struct Day: Decodable, Identifiable {
+        let day: String
+        let clicks: Int
+        let views: Int
+        var id: String { day }
+        var date: Date { Fmt.parseDay(day) ?? Date() }
+    }
+    struct Summary: Decodable {
+        let clicks: Int
+        let views: Int
+        let ctr: Double
+    }
+    let perDay: [Day]
+    let summary: Summary?
+    enum CodingKeys: String, CodingKey { case perDay = "per_day", summary }
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        perDay = (try? c.decode([Day].self, forKey: .perDay)) ?? []
+        summary = try? c.decode(Summary.self, forKey: .summary)
+    }
 }

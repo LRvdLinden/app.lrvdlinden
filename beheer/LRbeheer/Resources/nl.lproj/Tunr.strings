@@ -137,13 +137,16 @@
 "Android App Bundle (.aab) van de Wear OS-app voor de Play Console" = "Android App Bundle (.aab) van de Wear OS-app voor de Play Console";
 
 /* Advertenties */
-"%@ kliks · %@ in 30 dagen" = "%@ kliks · %@ in 30 dagen";
+"%@ kliks" = "%@ kliks";
 "%@ t/m %@" = "%@ t/m %@";
+"%@× getoond" = "%@× getoond";
+"7 dagen" = "7 dagen";
 "Advertentie" = "Advertentie";
 "Advertentie bewerken" = "Advertentie bewerken";
 "Advertentie verwijderen?" = "Advertentie verwijderen?";
 "Advertenties" = "Advertenties";
 "Afbeelding" = "Afbeelding";
+"Alle advertenties" = "Alle advertenties";
 "Altijd" = "Altijd";
 "Banners in de Tunr-apps (iPhone, iPad, Mac, Android, Windows en de webspeler). Upload een afbeelding (PNG, JPEG, GIF of WebP) of plak een URL, plus een link; de afbeelding moet het formaat van de plek hebben." = "Banners in de Tunr-apps (iPhone, iPad, Mac, Android, Windows en de webspeler). Upload een afbeelding (PNG, JPEG, GIF of WebP) of plak een URL, plus een link; de afbeelding moet het formaat van de plek hebben.";
 "Bestand kiezen" = "Bestand kiezen";
@@ -153,17 +156,18 @@
 "Bovenaan het scherm Ontdek" = "Bovenaan het scherm Ontdek";
 "Controleer de datums (einde niet vóór het begin)." = "Controleer de datums (einde niet vóór het begin).";
 "De afbeelding laadt niet. Controleer de URL (https, openbaar)." = "De afbeelding laadt niet. Controleer de URL (https, openbaar).";
-"Een klik telt anoniem (dag en advertentie, geen IP). Meerdere actieve advertenties op een plek: de app kiest er per keer één." = "Een klik telt anoniem (dag en advertentie, geen IP). Meerdere actieve advertenties op een plek: de app kiest er per keer één.";
 "Formaat klopt: %@ px." = "Formaat klopt: %@ px.";
 "Formaat: %@ px (%@) · liefst ≤ 300 kB, een GIF ≤ 1 MB" = "Formaat: %@ px (%@) · liefst ≤ 300 kB, een GIF ≤ 1 MB";
 "Foto" = "Foto";
 "Geen advertenties op deze plek; de plek is dan onzichtbaar in de apps." = "Geen advertenties op deze plek; de plek is dan onzichtbaar in de apps.";
 "Gepland" = "Gepland";
 "Geüpload: %@ (%@)" = "Geüpload: %@ (%@)";
-"Het bestand is groter dan 3 MB." = "Het bestand is groter dan 3 MB.";
+"Het bestand is groter dan 10 MB." = "Het bestand is groter dan 10 MB.";
 "In de speler, boven Vergelijkbare zenders" = "In de speler, boven Vergelijkbare zenders";
-"Kies een PNG, JPEG, GIF of WebP van maximaal 3 MB." = "Kies een PNG, JPEG, GIF of WebP van maximaal 3 MB.";
+"Kies een PNG, JPEG, GIF of WebP van maximaal 10 MB." = "Kies een PNG, JPEG, GIF of WebP van maximaal 10 MB.";
 "Kies een plek." = "Kies een plek.";
+"Klikratio" = "Klikratio";
+"Kliks" = "Kliks";
 "Let op: %@ px is kleiner dan %@ px en kan wazig worden." = "Let op: %@ px is kleiner dan %@ px en kan wazig worden.";
 "Let op: de afbeelding is %@ px; deze plek verwacht %@ px. Hij wordt bijgesneden." = "Let op: de afbeelding is %@ px; deze plek verwacht %@ px. Hij wordt bijgesneden.";
 "Link bij tikken (https)" = "Link bij tikken (https)";
@@ -172,9 +176,10 @@
 "Nog geen afbeelding" = "Nog geen afbeelding";
 "Ontdek" = "Ontdek";
 "Opslaan" = "Opslaan";
-"PNG, JPEG, GIF (ook bewegend) of WebP, max. 3 MB. Een foto in een ander formaat wordt JPEG." = "PNG, JPEG, GIF (ook bewegend) of WebP, max. 3 MB. Een foto in een ander formaat wordt JPEG.";
+"PNG, JPEG, GIF (ook bewegend) of WebP, max. 10 MB. Een foto in een ander formaat wordt JPEG." = "PNG, JPEG, GIF (ook bewegend) of WebP, max. 10 MB. Een foto in een ander formaat wordt JPEG.";
 "Plek" = "Plek";
 "Speler" = "Speler";
+"Statistieken" = "Statistieken";
 "Titel (ook voor schermlezers)" = "Titel (ook voor schermlezers)";
 "Tot en met" = "Tot en met";
 "Uit" = "Uit";
@@ -182,11 +187,15 @@
 "Uploaden is mislukt. Probeer het opnieuw." = "Uploaden is mislukt. Probeer het opnieuw.";
 "Uploaden… %@" = "Uploaden… %@";
 "Vanaf" = "Vanaf";
+"Vandaag" = "Vandaag";
 "Verlopen" = "Verlopen";
 "Verwijderen" = "Verwijderen";
 "Voorbeeld" = "Voorbeeld";
 "Vul een geldige afbeeldings-URL in die met https:// begint." = "Vul een geldige afbeeldings-URL in die met https:// begint.";
 "Vul een geldige link in die met https:// begint." = "Vul een geldige link in die met https:// begint.";
+"Weergaven" = "Weergaven";
+"Weergaven en kliks tellen anoniem (dag en advertentie, geen IP); een weergave hoogstens 1× per 10 minuten per app. Meerdere actieve advertenties op een plek: de app kiest er per keer één." = "Weergaven en kliks tellen anoniem (dag en advertentie, geen IP); een weergave hoogstens 1× per 10 minuten per app. Meerdere actieve advertenties op een plek: de app kiest er per keer één.";
+"Weergaven en kliks van alle advertenties samen" = "Weergaven en kliks van alle advertenties samen";
 "of plak een afbeeldings-URL (https)" = "of plak een afbeeldings-URL (https)";
 "t/m %@" = "t/m %@";
 "vanaf %@" = "vanaf %@";

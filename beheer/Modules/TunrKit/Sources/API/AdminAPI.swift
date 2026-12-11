@@ -23,8 +23,8 @@ struct APIError: Error, LocalizedError, Equatable {
         case "bad_link_url": return L("Vul een geldige link in die met https:// begint.")
         case "bad_date": return L("Controleer de datums (einde niet vóór het begin).")
         case "too_many": return L("Maximaal 60 advertenties. Verwijder eerst een oude.")
-        case "bad_type", "bad_size": return L("Kies een PNG, JPEG, GIF of WebP van maximaal 3 MB.")
-        case "too_large": return L("Het bestand is groter dan 3 MB.")
+        case "bad_type", "bad_size": return L("Kies een PNG, JPEG, GIF of WebP van maximaal 10 MB.")
+        case "too_large": return L("Het bestand is groter dan 10 MB.")
         default:
             if status == 429 { return L("Te veel pogingen. Probeer het over 15 minuten opnieuw.") }
             return String(format: L("Er ging iets mis op de server (%@)."), code)
