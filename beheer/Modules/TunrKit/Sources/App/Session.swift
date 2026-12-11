@@ -4,13 +4,14 @@ import SwiftUI
 
 /// Onderdelen van de app (tabs op de iPhone, zijbalk op iPad en Mac).
 enum AppSection: String, CaseIterable, Identifiable, Hashable {
-    case overview, downloads, settings
+    case overview, ads, downloads, settings
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .overview: return L("Overzicht")
+        case .ads: return L("Advertenties")
         case .downloads: return L("Downloads")
         case .settings: return L("Instellingen")
         }
@@ -19,6 +20,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
     var icon: String {
         switch self {
         case .overview: return "chart.xyaxis.line"
+        case .ads: return "rectangle.badge.plus"
         case .downloads: return "arrow.down.circle"
         case .settings: return "gearshape"
         }

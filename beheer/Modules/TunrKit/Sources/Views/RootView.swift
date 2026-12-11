@@ -65,7 +65,7 @@ struct RootView: View {
     }
 }
 
-/// iPhone: tabbalk met Overzicht, Downloads en Instellingen.
+/// iPhone: tabbalk met Overzicht, Advertenties, Downloads en Instellingen.
 struct TabLayout: View {
     @EnvironmentObject private var session: Session
 
@@ -120,6 +120,7 @@ struct SectionContent: View {
     var body: some View {
         switch section {
         case .overview: OverviewView()
+        case .ads: AdsView()
         case .downloads: DownloadsView()
         case .settings: SettingsView()
         }

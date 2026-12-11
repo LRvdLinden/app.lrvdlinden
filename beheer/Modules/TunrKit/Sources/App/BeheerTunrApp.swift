@@ -41,7 +41,7 @@ struct BeheerTunrApp: App {
 }
 
 #if os(macOS)
-/// Menubalk op de Mac: menu Beheer met Vernieuwen (⌘R) en de onderdelen (⌘1 … ⌘3); geen Nieuw venster.
+/// Menubalk op de Mac: menu Beheer met Vernieuwen (⌘R) en de onderdelen (⌘1 … ⌘4); geen Nieuw venster.
 struct BeheerCommands: Commands {
     let session: Session
 
@@ -54,10 +54,12 @@ struct BeheerCommands: Commands {
             Divider()
             Button(AppSection.overview.title) { onMain { $0.section = .overview } }
                 .keyboardShortcut("1", modifiers: .command)
-            Button(AppSection.downloads.title) { onMain { $0.section = .downloads } }
+            Button(AppSection.ads.title) { onMain { $0.section = .ads } }
                 .keyboardShortcut("2", modifiers: .command)
-            Button(AppSection.settings.title) { onMain { $0.section = .settings } }
+            Button(AppSection.downloads.title) { onMain { $0.section = .downloads } }
                 .keyboardShortcut("3", modifiers: .command)
+            Button(AppSection.settings.title) { onMain { $0.section = .settings } }
+                .keyboardShortcut("4", modifiers: .command)
         }
 
         CommandGroup(replacing: .help) {

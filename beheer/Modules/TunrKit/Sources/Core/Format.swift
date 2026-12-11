@@ -85,6 +85,24 @@ enum Fmt {
         return f.string(from: NSNumber(value: v)) ?? String(v)
     }
 
+    /// `yyyy-MM-dd` in UTC (zoals de server; voor advertenties).
+    static func isoDay(_ d: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: d)
+    }
+
+    /// `yyyy-MM-dd` van de gekozen kalenderdag (DatePicker, lokale tijd).
+    static func isoLocalDay(_ d: Date) -> String {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone.current
+        f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: d)
+    }
+
     /// `yyyy-MM-dd` als lokale middernacht (voor de grafiek).
     static func parseDay(_ s: String) -> Date? {
         let f = DateFormatter()

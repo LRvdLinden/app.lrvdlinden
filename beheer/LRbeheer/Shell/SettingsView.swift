@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Tunr: advertenties") {
+                    Label("Nieuw onderdeel Advertenties bij Tunr: banners in de Tunr-apps op drie plekken met een vast formaat (Ontdek 1200 × 300, Speler 1200 × 200, Bibliotheek 1200 × 300). Upload een PNG, JPEG, GIF (ook bewegend) of WebP (uit Foto's of als bestand) of plak een afbeeldings-URL, plus een link; met voorbeeld en controle van het formaat", systemImage: "rectangle.badge.plus")
+                    Label("Per advertentie een looptijd (vanaf, tot en met), aan/uit en het aantal kliks (totaal en 30 dagen). Ook op het web: beheer.tunr.online, tab Advertenties", systemImage: "cursorarrow.click")
+                }
                 Section("Tunr: Wear OS") {
                     Label("Bij Downloads van Tunr twee nieuwe onderdelen: Wear OS (APK van de smartwatch-app) en Wear OS (Google Play) (Android App Bundle voor de Play Console), met dezelfde knoppen als Android (kortgeldige downloadlink, oudere builds)", systemImage: "watch.analog")
                     Label("Statistieken: Wear OS telt mee als platform en als type apparaat, met een eigen horloge-icoon. Ook op het web: beheer.tunr.online", systemImage: "chart.bar")

@@ -412,3 +412,102 @@ enum BuildPlatform: String, CaseIterable, Identifiable {
         }
     }
 }
+
+// MARK: advertenties (ads_list, ad_save, ad_delete)
+
+struct AdSpot: Decodable, Identifiable, Hashable {
+    let key: String
+    let w: Int
+    let h: Int
+    var id: String { key }
+
+    var ratio: CGFloat { h > 0 ? CGFloat(w) / CGFloat(h) : 4 }
+    /// "4 : 1"
+    var ratioText: String {
+        func gcd(_ a: Int, _ b: Int) -> Int { b == 0 ? max(a, 1) : gcd(b, a % b) }
+        let g = gcd(w, h)
+        return "\(w / g) : \(h / g)"
+    }
+    var title: String {
+        switch key {
+        case "discover": return L("Ontdek")
+        case "player": return L("Speler")
+        case "library": return L("Bibliotheek")
+        default: return key
+        }
+    }
+    var place: String {
+        switch key {
+        case "discover": return L("Bovenaan het scherm Ontdek")
+        case "player": return L("In de speler, boven Vergelijkbare zenders")
+        case "library": return L("Bovenaan de Bibliotheek")
+        default: return ""
+        }
+    }
+    /// "1200 × 300 px · 4 : 1"
+    var format: String { "\(w) × \(h) px · \(ratioText)" }
+
+    /// Zelfde plekken als de server (docs/CONTRACT.md), voor als de lijst nog niet geladen is.
+    static let defaults: [AdSpot] = [
+        AdSpot(key: "discover", w: 1200, h: 300), AdSpot(key: "player", w: 1200, h: 200), AdSpot(key: "library", w: 1200, h: 300),
+    ]
+    init(key: String, w: Int, h: Int) { self.key = key; self.w = w; self.h = h }
+}
+
+struct AdItem: Decodable, Identifiable, Hashable {
+    let id: String
+    let spot: String
+    let title: String
+    let imageURL: String
+    let linkURL: String
+    let active: Bool
+    let startsOn: String?
+    let endsOn: String?
+    let clicksTotal: Int
+    let clicks30d: Int
+
+    enum CodingKeys: String, CodingKey {
+        case id, spot, title, active
+        case imageURL = "image_url", linkURL = "link_url", startsOn = "starts_on", endsOn = "ends_on"
+        case clicksTotal = "clicks_total", clicks30d = "clicks_30d"
+    }
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        spot = (try? c.decode(String.self, forKey: .spot)) ?? ""
+        title = (try? c.decode(String.self, forKey: .title)) ?? ""
+        imageURL = (try? c.decode(String.self, forKey: .imageURL)) ?? ""
+        linkURL = (try? c.decode(String.self, forKey: .linkURL)) ?? ""
+        active = (try? c.decode(Bool.self, forKey: .active)) ?? false
+        startsOn = try? c.decodeIfPresent(String.self, forKey: .startsOn)
+        endsOn = try? c.decodeIfPresent(String.self, forKey: .endsOn)
+        clicksTotal = Int((try? c.decode(FlexValue.self, forKey: .clicksTotal))?.number ?? 0)
+        clicks30d = Int((try? c.decode(FlexValue.self, forKey: .clicks30d))?.number ?? 0)
+    }
+
+    enum State { case on, off, scheduled, expired }
+    var state: State {
+        guard active else { return .off }
+        let today = Fmt.isoDay(Date())
+        if let s = startsOn, s.prefix(10) > today { return .scheduled }
+        if let e = endsOn, e.prefix(10) < today { return .expired }
+        return .on
+    }
+}
+
+struct AdsResponse: Decodable {
+    let spots: [AdSpot]
+    let ads: [AdItem]
+    init(from d: Decoder) throws {
+        let c = try d.container(keyedBy: CodingKeys.self)
+        let s = (try? c.decode([AdSpot].self, forKey: .spots)) ?? []
+        spots = s.isEmpty ? AdSpot.defaults : s
+        ads = (try? c.decode([AdItem].self, forKey: .ads)) ?? []
+    }
+    enum CodingKeys: String, CodingKey { case spots, ads }
+}
+
+struct AdSaveResponse: Decodable {
+    let ok: Bool?
+    let id: String?
+}
