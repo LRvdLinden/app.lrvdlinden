@@ -438,7 +438,7 @@ struct AdSpot: Decodable, Identifiable, Hashable {
     }
     var place: String {
         switch key {
-        case "discover": return L("Bovenaan het scherm Ontdek")
+        case "discover": return L("Op Ontdek, onder Verder luisteren")
         case "player": return L("In de speler, boven Vergelijkbare zenders")
         case "library": return L("Bovenaan de Bibliotheek")
         default: return ""

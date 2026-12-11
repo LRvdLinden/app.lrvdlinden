@@ -153,7 +153,6 @@
 "Bewerken" = "Edit";
 "Bibliotheek" = "Library";
 "Bovenaan de Bibliotheek" = "At the top of the Library";
-"Bovenaan het scherm Ontdek" = "At the top of Discover";
 "Controleer de datums (einde niet vóór het begin)." = "Check the dates (end not before start).";
 "De afbeelding laadt niet. Controleer de URL (https, openbaar)." = "The image doesn't load. Check the URL (https, public).";
 "Formaat klopt: %@ px." = "Size is right: %@ px.";
@@ -175,6 +174,7 @@
 "Nieuwe advertentie" = "New ad";
 "Nog geen afbeelding" = "No image yet";
 "Ontdek" = "Discover";
+"Op Ontdek, onder Verder luisteren" = "On Discover, below Continue listening";
 "Opslaan" = "Save";
 "PNG, JPEG, GIF (ook bewegend) of WebP, max. 10 MB. Een foto in een ander formaat wordt JPEG." = "PNG, JPEG, GIF (animated too) or WebP, max 10 MB. A photo in another format becomes JPEG.";
 "Plek" = "Spot";

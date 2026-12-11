@@ -153,7 +153,6 @@
 "Bewerken" = "Bewerken";
 "Bibliotheek" = "Bibliotheek";
 "Bovenaan de Bibliotheek" = "Bovenaan de Bibliotheek";
-"Bovenaan het scherm Ontdek" = "Bovenaan het scherm Ontdek";
 "Controleer de datums (einde niet vóór het begin)." = "Controleer de datums (einde niet vóór het begin).";
 "De afbeelding laadt niet. Controleer de URL (https, openbaar)." = "De afbeelding laadt niet. Controleer de URL (https, openbaar).";
 "Formaat klopt: %@ px." = "Formaat klopt: %@ px.";
@@ -175,6 +174,7 @@
 "Nieuwe advertentie" = "Nieuwe advertentie";
 "Nog geen afbeelding" = "Nog geen afbeelding";
 "Ontdek" = "Ontdek";
+"Op Ontdek, onder Verder luisteren" = "Op Ontdek, onder Verder luisteren";
 "Opslaan" = "Opslaan";
 "PNG, JPEG, GIF (ook bewegend) of WebP, max. 10 MB. Een foto in een ander formaat wordt JPEG." = "PNG, JPEG, GIF (ook bewegend) of WebP, max. 10 MB. Een foto in een ander formaat wordt JPEG.";
 "Plek" = "Plek";
