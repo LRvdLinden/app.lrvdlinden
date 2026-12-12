@@ -1940,7 +1940,6 @@
             "name": "VlagDagen BE",
             "section": "ios",
             "status": "live",
-            "icon": "img/vlagdagen-be.webp",
             "category": "lifestyle",
             "platforms": [
                 "iPhone"
