@@ -190,6 +190,45 @@ create or replace function public.lrbeheer_noodpakket_fetched(ids bigint[]) retu
 $$;
 revoke all on function public.lrbeheer_noodpakket_fetched(bigint[]) from public, anon, authenticated;
 
+-- Standr: apparaten voor update-meldingen (iPhone/iPad met APNs-token; Android haalt zelf op met standr_messages).
+-- Alleen een willekeurig apparaatnummer, het pushtoken en de appversie/build; geen account of persoonsgegevens.
+create table if not exists public.lrbeheer_standr_devices (
+  device_id text primary key,
+  platform text not null check (platform in ('ios','ipados','android')),
+  apns_token text,
+  sandbox boolean not null default false,
+  app_version text not null default '',
+  build int not null default 0,
+  created_at timestamptz not null default now(),
+  last_seen timestamptz not null default now()
+);
+create index if not exists lrbeheer_standr_devices_token on public.lrbeheer_standr_devices(apns_token);
+
+-- Standr: update-meldingen (automatisch bij een nieuwe versie) en berichten vanuit het beheer
+create table if not exists public.lrbeheer_standr_messages (
+  id bigserial primary key,
+  at timestamptz not null default now(),
+  kind text not null default 'message' check (kind in ('update','message')),
+  platform text not null default 'all' check (platform in ('all','ios','android')),
+  title text not null,
+  body text not null default '',
+  url text not null default '',
+  version text not null default '',
+  build int not null default 0,
+  sent_ios int not null default 0,
+  failed_ios int not null default 0,
+  fetched_android int not null default 0,
+  errors jsonb not null default '{}'::jsonb,
+  cancelled boolean not null default false
+);
+create index if not exists lrbeheer_standr_messages_at on public.lrbeheer_standr_messages(at);
+
+create or replace function public.lrbeheer_standr_fetched(ids bigint[]) returns void language sql security definer as $$
+  update public.lrbeheer_standr_messages set fetched_android = fetched_android + 1 where id = any(ids);
+$$;
+revoke all on function public.lrbeheer_standr_fetched(bigint[]) from public, anon, authenticated;
+grant execute on function public.lrbeheer_standr_fetched(bigint[]) to service_role;
+
 alter table public.lrbeheer_devices enable row level security;
 alter table public.lrbeheer_state enable row level security;
 alter table public.lrbeheer_events enable row level security;
@@ -203,10 +242,13 @@ alter table public.lrbeheer_revenue enable row level security;
 alter table public.lrbeheer_standr_daily enable row level security;
 alter table public.lrbeheer_standr_visitors enable row level security;
 alter table public.lrbeheer_standr_apple enable row level security;
+alter table public.lrbeheer_standr_devices enable row level security;
+alter table public.lrbeheer_standr_messages enable row level security;
 -- geen policies: alleen de functie (service role) leest en schrijft
 revoke all on table public.lrbeheer_devices, public.lrbeheer_state, public.lrbeheer_events, public.lrbeheer_bekendr_daily, public.lrbeheer_bekendr_feedback,
   public.lrbeheer_noodpakket_daily, public.lrbeheer_noodpakket_devices, public.lrbeheer_noodpakket_messages, public.lrbeheer_pairr_daily,
-  public.lrbeheer_revenue, public.lrbeheer_standr_daily, public.lrbeheer_standr_visitors, public.lrbeheer_standr_apple
+  public.lrbeheer_revenue, public.lrbeheer_standr_daily, public.lrbeheer_standr_visitors, public.lrbeheer_standr_apple,
+  public.lrbeheer_standr_devices, public.lrbeheer_standr_messages
   from anon, authenticated;
 
 -- Geschiedenis 90 dagen bewaren
@@ -218,6 +260,9 @@ create or replace function public.lrbeheer_cleanup() returns void language sql s
   -- Standr: bezoekershashes alleen van vandaag; tellers 3 jaar
   delete from public.lrbeheer_standr_visitors where day < (now() at time zone 'Europe/Amsterdam')::date;
   delete from public.lrbeheer_standr_daily where day < now() - interval '3 years';
+  -- Standr: apparaten die 120 dagen niets lieten horen, meldingen ouder dan een jaar
+  delete from public.lrbeheer_standr_devices where last_seen < now() - interval '120 days';
+  delete from public.lrbeheer_standr_messages where at < now() - interval '365 days';
 $$;
 
 -- Cron: elke 5 minuten de functie aanroepen (pg_cron + pg_net). Vervang <PROJECT_REF> en <LRBEHEER_CRON_SECRET>

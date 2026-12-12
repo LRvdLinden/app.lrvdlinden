@@ -416,3 +416,71 @@ Deno.test("Standr: standr.json", () => {
     { version: "1.0.0", code: 8, size: 10, sha256: "a".repeat(64), date: "2026-12-12" });
   assertEquals(apkInfo({ code: 1 }), null);
 });
+
+import {
+  cleanStandrMessage, cleanStandrRegister, compareVersions, newestReadyVersion, standrNeedsUpdate, standrPayload, standrTargets, standrUpdateText,
+} from "./logic.ts";
+
+Deno.test("Standr: versies vergelijken", () => {
+  assertEquals(compareVersions("1.0.10", "1.0.9"), 1);
+  assertEquals(compareVersions("1.0", "1.0.0"), 0);
+  assertEquals(compareVersions("1.2.0", "1.10.0"), -1);
+  assertEquals(compareVersions("", "1.0.0"), -1);
+});
+
+Deno.test("Standr: wie heeft de update nodig", () => {
+  assert(standrNeedsUpdate({ app_version: "1.0.0", build: 9 }, { version: "1.0.0", build: 10 }));
+  assert(!standrNeedsUpdate({ app_version: "1.0.0", build: 10 }, { version: "1.0.0", build: 10 }));
+  assert(!standrNeedsUpdate({ app_version: "1.1.0", build: 3 }, { version: "1.0.5", build: 40 }));
+  assert(standrNeedsUpdate({ app_version: "", build: 0 }, { version: "1.0.1", build: 2 }));
+});
+
+Deno.test("Standr: doelgroep per platform en versie", () => {
+  const upd = { platform: "android", kind: "update", version: "1.0.0", build: 11 };
+  assert(standrTargets(upd, { platform: "android", app_version: "1.0.0", build: 10 }));
+  assert(!standrTargets(upd, { platform: "android", app_version: "1.0.0", build: 11 }));
+  assert(!standrTargets(upd, { platform: "ios", app_version: "1.0.0", build: 1 }));
+  const msg = { platform: "all", kind: "message", version: "", build: 0 };
+  assert(standrTargets(msg, { platform: "ipados", app_version: "9.9", build: 99 }));
+  assert(!standrTargets({ ...msg, platform: "ios" }, { platform: "android", app_version: "", build: 0 }));
+});
+
+Deno.test("Standr: tekst en payload van de update-melding", () => {
+  const t = standrUpdateText("1.0.1", 12);
+  assertEquals(t.title, "Nieuwe versie van Standr");
+  assertEquals(t.body, "Versie 1.0.1 (12) staat klaar. Tik om bij te werken.");
+  const p = standrPayload({ id: 5, kind: "update", ...t, url: "https://apps.apple.com/app/id123" }) as Record<string, unknown>;
+  assertEquals((p.aps as { alert: { title: string } }).alert.title, t.title);
+  assertEquals(p.kind, "update");
+  assertEquals(p.url, "https://apps.apple.com/app/id123");
+});
+
+Deno.test("Standr: aanmelden en berichten controleren", () => {
+  const ok = cleanStandrRegister({ device_id: "ABCDEF12-3456", platform: "ios", apns_token: "ab".repeat(32), sandbox: true, app_version: "1.0.0", build: 3 });
+  assert(typeof ok !== "string");
+  assertEquals(cleanStandrRegister({ device_id: "x", platform: "ios" }), "bad_device_id");
+  assertEquals(cleanStandrRegister({ device_id: "ABCDEF12-3456", platform: "ios", apns_token: "zz" }), "bad_apns_token");
+  const a = cleanStandrRegister({ device_id: "ABCDEF12-3456", platform: "android", build: "x" });
+  assert(typeof a !== "string" && a.build === 0 && a.apns_token === null);
+  assertEquals(cleanStandrMessage({ title: "Hi", body: "" }), "bad_title");
+  assertEquals(cleanStandrMessage({ title: "Hallo daar", body: "x", url: "http://x.nl" }), "bad_url");
+  const m = cleanStandrMessage({ title: "Hallo daar", body: "x", platform: "android" });
+  assert(typeof m !== "string" && m.platform === "android");
+});
+
+Deno.test("Standr: nieuwste App Store-versie (READY_FOR_DISTRIBUTION)", () => {
+  const raw = {
+    data: [
+      { id: "v1", attributes: { versionString: "1.0.0", appVersionState: "READY_FOR_DISTRIBUTION", platform: "IOS" }, relationships: { build: { data: { id: "b1" } } } },
+      { id: "v2", attributes: { versionString: "1.0.2", appVersionState: "WAITING_FOR_REVIEW", platform: "IOS" }, relationships: { build: { data: { id: "b3" } } } },
+      { id: "v3", attributes: { versionString: "1.0.1", appStoreState: "READY_FOR_SALE", platform: "IOS" }, relationships: { build: { data: { id: "b2" } } } },
+    ],
+    included: [
+      { type: "builds", id: "b1", attributes: { version: "1" } },
+      { type: "builds", id: "b2", attributes: { version: "7" } },
+      { type: "builds", id: "b3", attributes: { version: "9" } },
+    ],
+  };
+  assertEquals(newestReadyVersion(raw), { version: "1.0.1", build: 7, id: "v3" });
+  assertEquals(newestReadyVersion({ data: [] }), null);
+});

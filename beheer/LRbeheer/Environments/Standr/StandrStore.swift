@@ -23,6 +23,7 @@ final class StandrStore {
     enum Failure: LocalizedError {
         case unauthorized, notConfigured, network, decode
         case server(Int)
+        case message(String)
 
         var errorDescription: String? {
             switch self {
@@ -31,12 +32,17 @@ final class StandrStore {
             case .network: String(localized: "Geen verbinding met de server.")
             case .decode: String(localized: "Onverwacht antwoord van de server.")
             case let .server(s): String(format: String(localized: "De server gaf HTTP %lld."), s)
+            case let .message(m): m
             }
         }
     }
 
     private(set) var session: Session?
     private(set) var stats: StandrStats?
+    /// Update-meldingen: apparaten, versies, automatische meldingen en geschiedenis (standr_push_overview).
+    private(set) var push: StandrPush?
+    private(set) var pushLoading = false
+    private(set) var sending = false
     private(set) var loading = false
     var error: String?
 
@@ -61,6 +67,7 @@ final class StandrStore {
         Keychain.delete(Self.account)
         session = nil
         stats = nil
+        push = nil
     }
 
     func load() async {
@@ -83,6 +90,114 @@ final class StandrStore {
         } catch is CancellationError {
         } catch {
             self.error = error.localizedDescription
+        }
+    }
+
+    // MARK: update-meldingen
+
+    private var decoder: JSONDecoder {
+        let d = JSONDecoder()
+        d.keyDecodingStrategy = .convertFromSnakeCase
+        return d
+    }
+
+    func loadPush() async {
+        guard let s = session, isSignedIn, !pushLoading else { return }
+        pushLoading = true
+        defer { pushLoading = false }
+        do {
+            push = try decoder.decode(StandrPush.self, from: try await raw(["action": "standr_push_overview"], token: s.token))
+            error = nil
+        } catch Failure.unauthorized {
+            signOut()
+        } catch is DecodingError {
+            error = Failure.decode.localizedDescription
+        } catch is CancellationError {
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    /// Automatische update-meldingen aan of uit per platform.
+    func setAuto(apple: Bool? = nil, android: Bool? = nil) async {
+        guard let s = session, isSignedIn else { return }
+        var body: [String: Any] = ["action": "standr_push_settings"]
+        if let apple { body["auto_apple"] = apple }
+        if let android { body["auto_android"] = android }
+        do {
+            _ = try await raw(body, token: s.token)
+            await loadPush()
+        } catch Failure.unauthorized {
+            signOut()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    /// De update-melding als test naar de apparaten met LRbeheer.
+    func sendTest() async throws -> String {
+        guard let s = session, isSignedIn else { throw Failure.unauthorized }
+        sending = true
+        defer { sending = false }
+        let o = try object(try await raw(["action": "standr_push_test"], token: s.token))
+        let line = String(format: String(localized: "Testmelding verstuurd naar %lld apparaten met LRbeheer."), (o["sent"] as? Int) ?? 0)
+        return Self.explain(o["errors"] as? [String: Int]).map { line + "\n" + $0 } ?? line
+    }
+
+    /// Handmatig bericht aan gebruikers (iPhone/iPad direct, Android haalt het op).
+    func send(title: String, body text: String, link: String, platform: String) async throws -> String {
+        guard let s = session, isSignedIn else { throw Failure.unauthorized }
+        sending = true
+        defer { sending = false }
+        let body: [String: Any] = [
+            "action": "standr_send", "title": title.trimmingCharacters(in: .whitespacesAndNewlines),
+            "body": text.trimmingCharacters(in: .whitespacesAndNewlines),
+            "url": link.trimmingCharacters(in: .whitespaces), "platform": platform,
+        ]
+        let data: Data
+        do { data = try await raw(body, token: s.token) } catch Failure.server(409) {
+            throw Failure.message(String(localized: "Dit bericht is net al verstuurd."))
+        } catch Failure.server(400) {
+            throw Failure.message(String(localized: "Het bericht klopt niet: titel 3 tot 80 tekens, tekst hoogstens 400, link met https://."))
+        }
+        let o = try object(data)
+        await loadPush()
+        if ((o["failed_ios"] as? Int) ?? 0) > 0, let why = Self.explain(o["errors"] as? [String: Int]) { return why }
+        let ios = (o["sent_ios"] as? Int) ?? 0
+        return platform == "android"
+            ? String(localized: "Verstuurd. Android-toestellen halen het bericht meestal binnen een kwartier op.")
+            : String(format: String(localized: "Verstuurd naar %lld iPhones en iPads. Android haalt het zelf op."), ios)
+    }
+
+    func cancel(_ m: StandrPush.Message) async {
+        guard let s = session, isSignedIn else { return }
+        do {
+            _ = try await raw(["action": "standr_message_cancel", "id": m.id], token: s.token)
+            await loadPush()
+        } catch Failure.unauthorized {
+            signOut()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
+    private func object(_ data: Data) throws -> [String: Any] {
+        guard let o = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw Failure.decode }
+        return o
+    }
+
+    /// Uitleg bij de reden waarom APNs een melding weigerde (nil als er geen fout was).
+    static func explain(_ errors: [String: Int]?) -> String? {
+        guard let errors, let code = errors.max(by: { $0.value < $1.value })?.key else { return nil }
+        return switch code {
+        case "apns_BadDeviceToken": String(localized: "Het pushtoken past niet bij deze omgeving (Xcode-build of TestFlight).")
+        case "apns_TopicDisallowed", "apns_BadTopic", "apns_DeviceTokenNotForTopic":
+            String(localized: "De APNs-sleutel of het token hoort niet bij app.lrvdlinden.standr.")
+        case "apns_InvalidProviderToken", "apns_bad_key": String(localized: "De APNs-sleutel of het Team ID klopt niet. Controleer de secrets en start LRbeheer push.")
+        case "apns_Unregistered", "apns_410": String(localized: "Dit apparaat is niet meer aangemeld; de app is verwijderd of meldingen staan uit.")
+        case "apns_unreachable": String(localized: "APNs was niet bereikbaar. Probeer het zo opnieuw.")
+        case "no_device": String(localized: "Dat apparaat is niet aangemeld voor meldingen.")
+        default: String(format: String(localized: "APNs weigerde de melding (%@)."), code)
         }
     }
 
@@ -197,5 +312,87 @@ struct StandrStats: Decodable {
         let f = ISO8601DateFormatter()
         f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         return f.date(from: s) ?? ISO8601DateFormatter().date(from: s)
+    }
+}
+
+/// Antwoord van standr_push_overview.
+struct StandrPush: Decodable {
+    let devices: Devices
+    let versions: [Version]
+    let auto: Auto
+    let apple: Apple
+    let android: Android
+    let messages: [Message]
+
+    struct Devices: Decodable {
+        let ios: Int
+        let ipados: Int
+        let android30d: Int
+        var apple: Int { ios + ipados }
+    }
+
+    struct Version: Decodable, Identifiable {
+        let key: String
+        let ios: Int
+        let android: Int
+        var id: String { key }
+    }
+
+    struct Auto: Decodable {
+        let apple: Bool
+        let android: Bool
+    }
+
+    struct Apple: Decodable {
+        let keyConfigured: Bool
+        let salesConfigured: Bool
+        let seen: Seen?
+        let notified: String?
+
+        struct Seen: Decodable {
+            let version: String?
+            let build: Int?
+            let appleId: String?
+        }
+    }
+
+    struct Android: Decodable {
+        let seen: Seen?
+        let notified: Int?
+
+        struct Seen: Decodable {
+            let version: String
+            let code: Int
+        }
+    }
+
+    struct Message: Decodable, Identifiable {
+        let id: Int
+        let at: String
+        let kind: String
+        let platform: String
+        let title: String
+        let body: String
+        let url: String
+        let version: String
+        let build: Int
+        let sentIos: Int
+        let failedIos: Int
+        let fetchedAndroid: Int
+        let errors: [String: Int]?
+        let cancelled: Bool
+
+        var date: Date? {
+            let f = ISO8601DateFormatter()
+            f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+            return f.date(from: at) ?? ISO8601DateFormatter().date(from: at)
+        }
+        var audience: String {
+            switch platform {
+            case "ios": String(localized: "iPhone en iPad")
+            case "android": String(localized: "Android")
+            default: String(localized: "Alle apparaten")
+            }
+        }
     }
 }

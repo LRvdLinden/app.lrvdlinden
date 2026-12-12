@@ -99,10 +99,34 @@ enum StandrRange: Int, CaseIterable, Identifiable {
 struct StandrMain: View {
     @Bindable var store: StandrStore
     @State private var confirmSignOut = false
+    @State private var section = Part.overview
     @Environment(\.openURL) private var openURL
+
+    enum Part: Hashable { case overview, push }
 
     var body: some View {
         NavigationStack {
+            VStack(spacing: 0) {
+                Picker("Onderdeel", selection: $section) {
+                    Text("Overzicht").tag(Part.overview)
+                    Text("Meldingen").tag(Part.push)
+                }
+                .pickerStyle(.segmented)
+                .padding(.horizontal, 16).padding(.vertical, 8)
+                .frame(maxWidth: 520)
+                if section == .overview { overview } else { StandrPushView(store: store) }
+            }
+            .background(Theme.bg)
+            .navigationTitle("Standr")
+            .toolbar { toolbar }
+            .task { if store.stats == nil { await store.load() } }
+            .confirmationDialog("Uitloggen bij Standr?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+                Button("Uitloggen", role: .destructive) { store.signOut() }
+            }
+        }
+    }
+
+    private var overview: some View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if let e = store.error {
@@ -126,19 +150,12 @@ struct StandrMain: View {
             }
             .refreshable { await store.load() }
             .background(Theme.bg)
-            .navigationTitle("Standr")
-            .toolbar { toolbar }
-            .task { if store.stats == nil { await store.load() } }
-            .confirmationDialog("Uitloggen bij Standr?", isPresented: $confirmSignOut, titleVisibility: .visible) {
-                Button("Uitloggen", role: .destructive) { store.signOut() }
-            }
-        }
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .primaryAction) {
-            Button { Task { await store.load() } } label: { Label("Vernieuwen", systemImage: "arrow.clockwise") }
-                .disabled(store.loading)
+            Button { Task { if section == .push { await store.loadPush() } else { await store.load() } } } label: { Label("Vernieuwen", systemImage: "arrow.clockwise") }
+                .disabled(store.loading || store.pushLoading)
         }
         ToolbarItem(placement: .secondaryAction) {
             Menu {
@@ -487,14 +504,176 @@ struct StandrAppleCard: View {
                 if let d = apple.lastDay.flatMap({ BekendrStats.dayFormatter.date(from: $0) }) {
                     Text("Laatste dag van App Store Connect: \(d.formatted(date: .abbreviated, time: .omitted))")
                         .font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Text("App Store Connect is gekoppeld. Zolang Standr nog niet in de App Store staat, zijn er geen downloads.")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
             } else {
-                Text("App Store Connect is nog niet gekoppeld; downloads verschijnen hier zodra de sleutel is ingesteld en Standr in de App Store staat.")
+                Text("De App Store Connect-sleutel of het vendornummer ontbreekt op de server (LRBEHEER_ASC_* via LRbeheer push); daarom zijn er geen downloads.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .lrCard()
+    }
+}
+
+// MARK: meldingen
+
+/// Update-meldingen en berichten aan gebruikers: bereik, versies in gebruik, automatisch aan/uit, test, handmatig bericht, geschiedenis.
+struct StandrPushView: View {
+    @Bindable var store: StandrStore
+    @State private var title = ""
+    @State private var text = ""
+    @State private var link = ""
+    @State private var platform = "all"
+    @State private var confirm = false
+    @State private var result: String?
+    @State private var failure: String?
+
+    private var linkOK: Bool { link.isEmpty || link.lowercased().hasPrefix("https://") }
+    private var valid: Bool {
+        let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        return (3...80).contains(t.count) && text.count <= 400 && linkOK
+    }
+
+    var body: some View {
+        Form {
+            if let e = store.error {
+                Label(e, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.bad)
+            }
+            if let p = store.push {
+                Section("Bereik") {
+                    LabeledContent("iPhone met meldingen", value: p.devices.ios.formatted())
+                    LabeledContent("iPad met meldingen", value: p.devices.ipados.formatted())
+                    LabeledContent("Android actief (30 dagen)", value: p.devices.android30d.formatted())
+                }
+                if !p.versions.isEmpty {
+                    Section("Versies in gebruik") {
+                        ForEach(p.versions) { v in
+                            LabeledContent {
+                                Text(verbatim: "iOS \(v.ios) · Android \(v.android)").monospacedDigit()
+                            } label: { Text(verbatim: v.key) }
+                        }
+                    }
+                }
+                Section {
+                    Toggle("Bij een nieuwe App Store-versie", isOn: Binding(get: { p.auto.apple }, set: { v in Task { await store.setAuto(apple: v) } }))
+                    Toggle("Bij een nieuwe APK", isOn: Binding(get: { p.auto.android }, set: { v in Task { await store.setAuto(android: v) } }))
+                    LabeledContent("App Store nu", value: appleState(p.apple))
+                    LabeledContent("APK nu", value: p.android.seen.map { "\($0.version) (\($0.code))" } ?? "–")
+                    Button {
+                        Task { await run { try await store.sendTest() } }
+                    } label: { Label("Testmelding naar mijn LRbeheer", systemImage: "iphone.radiowaves.left.and.right") }
+                        .disabled(store.sending)
+                } header: {
+                    Text("Automatische update-meldingen")
+                } footer: {
+                    Text("Elk uur kijkt de server of er een nieuwe versie is: in de App Store (Ready for Distribution) of een nieuwe APK op de site. Gebruikers met een oudere versie krijgen dan „Nieuwe versie van Standr”, met een tik naar de App Store of direct de APK. De eerste keer onthoudt de server alleen de huidige versie.")
+                }
+            } else if store.pushLoading {
+                ProgressView().frame(maxWidth: .infinity)
+            }
+
+            Section {
+                TextField("Titel", text: $title, axis: .vertical)
+                TextField("Tekst", text: $text, axis: .vertical).lineLimit(3...8)
+                TextField("Link (optioneel, https://)", text: $link)
+                    .keyboardType(.URL).textInputAutocapitalization(.never).autocorrectionDisabled()
+                Picker("Apparaten", selection: $platform) {
+                    Text("Alle apparaten").tag("all")
+                    Text("iPhone en iPad").tag("ios")
+                    Text(verbatim: "Android").tag("android")
+                }
+                Button { confirm = true } label: {
+                    HStack {
+                        if store.sending { ProgressView() }
+                        Label("Versturen", systemImage: "paperplane.fill").bold()
+                    }
+                }
+                .disabled(!valid || store.sending)
+            } header: {
+                Text("Bericht aan gebruikers")
+            } footer: {
+                HStack {
+                    Text("Titel \(title.count)/80 · tekst \(text.count)/400")
+                    if !linkOK { Text("· link moet met https:// beginnen").foregroundStyle(Theme.bad) }
+                }
+            }
+            if let result { Label(result, systemImage: "checkmark.circle.fill").foregroundStyle(Theme.good) }
+            if let failure { Label(failure, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.bad) }
+
+            Section("Geschiedenis") {
+                let list = store.push?.messages ?? []
+                if list.isEmpty { Text("Nog geen meldingen verstuurd.").foregroundStyle(.secondary) }
+                ForEach(list) { m in
+                    row(m)
+                        .swipeActions(edge: .trailing) {
+                            if !m.cancelled {
+                                Button(role: .destructive) { Task { await store.cancel(m) } } label: { Label("Intrekken", systemImage: "arrow.uturn.backward") }
+                            }
+                        }
+                }
+            }
+        }
+        .scrollContentBackground(.hidden)
+        .background(Theme.bg)
+        .refreshable { await store.loadPush() }
+        .task { if store.push == nil { await store.loadPush() } }
+        .confirmationDialog("Bericht versturen?", isPresented: $confirm, titleVisibility: .visible) {
+            Button("Versturen") {
+                Task {
+                    await run { try await store.send(title: title, body: text, link: link, platform: platform) }
+                    if failure == nil { title = ""; text = ""; link = "" }
+                }
+            }
+        } message: {
+            Text("\(title)\n\niPhone en iPad krijgen direct een pushmelding; dat kan niet worden teruggedraaid.")
+        }
+        .sensoryFeedback(.success, trigger: result)
+    }
+
+    private func appleState(_ a: StandrPush.Apple) -> String {
+        if !a.keyConfigured { return String(localized: "sleutel ontbreekt") }
+        if let v = a.seen?.version { return "\(v) (\(a.seen?.build ?? 0))" }
+        return String(localized: "nog niet in de App Store")
+    }
+
+    private func row(_ m: StandrPush.Message) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Image(systemName: m.kind == "update" ? "arrow.down.app" : "text.bubble").foregroundStyle(.secondary)
+                Text(verbatim: m.title).font(.subheadline.weight(.semibold)).strikethrough(m.cancelled)
+                Spacer()
+                if m.cancelled { Text("Ingetrokken").font(.caption.weight(.semibold)).foregroundStyle(Theme.build) }
+            }
+            if !m.body.isEmpty { Text(verbatim: m.body).font(.callout).foregroundStyle(.secondary).lineLimit(3) }
+            HStack(spacing: 6) {
+                if let d = m.date { Text(d.formatted(date: .abbreviated, time: .shortened)) }
+                Text(verbatim: "· \(m.audience)")
+            }
+            .font(.caption).foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                if m.platform != "android" {
+                    Label { Text(verbatim: m.sentIos.formatted()) } icon: { Image(systemName: "iphone") }.help("Afgeleverd op iPhone en iPad")
+                    if m.failedIos > 0 {
+                        Label { Text(verbatim: m.failedIos.formatted()) } icon: { Image(systemName: "xmark.circle") }.foregroundStyle(Theme.bad)
+                    }
+                }
+                if m.platform != "ios" {
+                    Label { Text(verbatim: m.fetchedAndroid.formatted()) } icon: { Image(systemName: "apps.iphone") }.help("Opgehaald door Android")
+                }
+            }
+            .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+            if m.failedIos > 0, let why = StandrStore.explain(m.errors) { Text(why).font(.caption).foregroundStyle(Theme.bad) }
+        }
+        .padding(.vertical, 2)
+    }
+
+    private func run(_ f: () async throws -> String) async {
+        result = nil
+        failure = nil
+        do { result = try await f() } catch { failure = error.localizedDescription }
     }
 }
 

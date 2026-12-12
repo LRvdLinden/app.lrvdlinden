@@ -215,6 +215,28 @@ functie. De browser mag alleen vanaf Origin `https://standr.lrvdlinden.app` (COR
 Live zetten: dezelfde workflow *LRbeheer push* (past `schema.sql` toe: nieuwe tabellen en een functie, en deployt
 `lrbeheer`). Daarna de website met `assets/stats.js` uploaden; tot die tijd telt er niets.
 
+### Standr: update-meldingen aan gebruikers (acties `standr_register`, `standr_unregister`, `standr_messages`)
+
+Zoals bij A-Alerts en Bingr krijgen gebruikers een melding als er een nieuwe versie is.
+
+- **iPhone en iPad** melden zich aan met `standr_register` (apparaatnummer, APNs-token, sandbox, versie, build) en af met
+  `standr_unregister`. Meldingen gaan via APNs met topic `app.lrvdlinden.standr` (`STANDR_APNS_TOPIC` om te overschrijven),
+  met dezelfde APNs-sleutel als de rest; bij `BadDeviceToken` nog één poging in de andere omgeving.
+- **Android** haalt berichten zelf op met `standr_messages` (`after` = hoogste id dat het al kent; de eerste keer met
+  `after: 0` komen er geen oude berichten, alleen `latest`). Dat telt meteen als "actief" voor het beheer.
+- **Elk uur (cron, stap `standr_update`)**: is `code` in `standr.json` op de site hoger dan de vorige keer → een
+  update-melding voor Android (tik = direct de APK). Staat er in App Store Connect een nieuwere versie op
+  `READY_FOR_DISTRIBUTION` (app op bundle-id `app.lrvdlinden.standr` of `ASC_STANDR_APPLE_ID`) → APNs naar iPhone en iPad
+  (tik = App Store). Alleen apparaten met een oudere versie of build krijgen de melding. De eerste keer onthoudt de
+  server alleen de huidige versie. Aan/uit per platform via `standr_push_settings` (state `standr_auto_apple`/`_android`).
+  Voor versies is alleen de App Store Connect-sleutel nodig (`ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`), geen vendornummer.
+- **Beheer** (token scope `standr`): `standr_push_overview`, `standr_push_settings`, `standr_push_test` (naar LRbeheer of
+  één apparaat), `standr_send` (handmatig bericht, niet twee keer hetzelfde binnen 10 minuten), `standr_message_cancel`.
+- Tabellen `lrbeheer_standr_devices` (alleen apparaatnummer, token, versie en build) en `lrbeheer_standr_messages`;
+  apparaten die 120 dagen niets lieten horen verdwijnen via `lrbeheer_cleanup`.
+
+Live zetten: workflow *LRbeheer push* (schema en functie). Geen nieuwe secrets nodig.
+
 ## Eén beheer-inlog voor alle omgevingen
 
 Alle beheeromgevingen gebruiken dezelfde gebruikersnaam en hetzelfde wachtwoord: `BEHEER_APP_USER` en

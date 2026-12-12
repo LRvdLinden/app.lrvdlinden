@@ -24,6 +24,17 @@
 //   Standr-beheer (ook vanuit de browser op https://standr.lrvdlinden.app/beheer/):
 //     {action: "standr_login", user, password} → token (12 uur), met de gedeelde beheer-inlog
 //     {action: "standr_stats"} → bezoekers, paginaweergaven, verwijzers, apparaten, APK- en App Store-klikken, Apple-downloads
+//     {action: "standr_push_overview"} → apparaten met meldingen, versies in gebruik, automatische update-meldingen, geschiedenis
+//     {action: "standr_push_settings", auto_apple?, auto_android?} → automatische update-meldingen aan/uit per platform
+//     {action: "standr_push_test", device_id?} → de update-melding als test naar LRbeheer (of naar één Standr-apparaat)
+//     {action: "standr_send", title, body, url?, platform: all|ios|android} → handmatig bericht aan gebruikers
+//     {action: "standr_message_cancel", id} → bericht intrekken (Android haalt het dan niet meer op)
+//   Standr-app (zonder account, zonder Origin):
+//     {action: "standr_register", device_id, platform: ios|ipados, apns_token, sandbox, app_version, build}
+//     {action: "standr_unregister", device_id}
+//     {action: "standr_messages", device_id, platform: "android", app_version, build, after} → {messages, latest}
+//   Cron: elk uur nieuwe versie? APK (standr.json, code hoger) → Android-melding; App Store (READY_FOR_DISTRIBUTION)
+//     → APNs naar iPhone en iPad. De eerste keer alleen onthouden, geen melding.
 //   Standr-website (Origin https://standr.lrvdlinden.app, zonder cookies, Content-Type text/plain):
 //     {action: "standr_hit", kind: view|apk|appstore, path, ref?} → 204; alleen tellers, geen IP of user-agent bewaard
 //   Noodpakket-app (zonder account, zonder Origin):
@@ -56,6 +67,8 @@ import {
   parseEcbRates, parseSalesRevenue, revenueSummary, type RevenueDbRow, type SalesMatch, toEur,
   siteNotifyKey,
   apkInfo, cleanStandrHit, STANDR_MAX_HITS, STANDR_ORIGIN, standrSalt, standrSummary, type StandrRow, visitorHash,
+  cleanStandrMessage, cleanStandrRegister, newestReadyVersion, STANDR_APK_URL, STANDR_BUNDLE, STANDR_MESSAGE_DAYS, STANDR_TOPIC,
+  type StandrMessage, standrPayload, standrTargets, standrUpdateText,
 } from "./logic.ts";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
@@ -81,7 +94,7 @@ const WEB_ACTIONS: Record<string, (a: string) => boolean> = {
   [BEKENDR_ORIGIN]: (a) => a.startsWith("bekendr_") && a !== "bekendr_feedback",
   [NOODPAKKET_ORIGIN]: (a) => ["noodpakket_login", "noodpakket_stats", "noodpakket_send", "noodpakket_message_delete"].includes(a),
   [PAIRR_ORIGIN]: (a) => a === "pairr_login" || a === "pairr_stats",
-  [STANDR_ORIGIN]: (a) => a === "standr_login" || a === "standr_stats" || a === "standr_hit",
+  [STANDR_ORIGIN]: (a) => ["standr_login", "standr_stats", "standr_hit", ...STANDR_ADMIN].includes(a),
 };
 
 async function sameSecret(given: string | null, expected: string): Promise<boolean> {
@@ -376,6 +389,177 @@ async function standrStats() {
   };
 }
 
+// ---- Standr: update-meldingen ----
+const STANDR_ADMIN = ["standr_push_overview", "standr_push_settings", "standr_push_test", "standr_send", "standr_message_cancel"];
+const standrTopic = () => env("STANDR_APNS_TOPIC") || STANDR_TOPIC;
+/** Sleutel voor de App Store Connect-API (voor versies is geen vendornummer nodig). */
+const ascKeyConfigured = () => !!(env("ASC_KEY_ID") && env("ASC_ISSUER_ID") && env("ASC_KEY_P8"));
+
+async function ascGet(path: string, jwt: string): Promise<unknown> {
+  const r = await fetch(`https://api.appstoreconnect.apple.com${path}`, { headers: { Authorization: `Bearer ${jwt}` }, signal: AbortSignal.timeout(20000) });
+  if (!r.ok) { await r.body?.cancel().catch(() => {}); throw new Error(`App Store Connect HTTP ${r.status}`); }
+  return await r.json();
+}
+
+/** Apple-id van Standr: ASC_STANDR_APPLE_ID, of opzoeken op bundle-id (onthouden). null = de app staat (nog) niet in App Store Connect. */
+async function standrAppleId(jwt: string): Promise<string | null> {
+  if (env("ASC_STANDR_APPLE_ID")) return env("ASC_STANDR_APPLE_ID");
+  const known = await getState<string>("standr_apple_id");
+  if (known) return known;
+  const d = await ascGet(`/v1/apps?filter[bundleId]=${encodeURIComponent(STANDR_BUNDLE)}&limit=1`, jwt) as { data?: { id?: string }[] };
+  const id = d.data?.[0]?.id ?? null;
+  if (id) await setState("standr_apple_id", id);
+  return id;
+}
+
+/** Nieuwste versie in de App Store (READY_FOR_DISTRIBUTION), of null. */
+async function standrAppStoreVersion(): Promise<{ version: string; build: number; appleId: string } | null> {
+  if (!ascKeyConfigured()) return null;
+  const jwt = await ascJwt(await importApnsKey(env("ASC_KEY_P8")), env("ASC_KEY_ID"), env("ASC_ISSUER_ID"), Math.floor(Date.now() / 1000));
+  const appleId = await standrAppleId(jwt);
+  if (!appleId) return null;
+  const raw = await ascGet(`/v1/apps/${appleId}/appStoreVersions?filter[platform]=IOS&include=build&fields[builds]=version&limit=20`, jwt);
+  const v = newestReadyVersion(raw);
+  return v ? { version: v.version, build: v.build, appleId } : null;
+}
+
+/** Eén Standr-melding naar APNs, met een tweede poging in de andere omgeving (sandbox/productie) bij BadDeviceToken. */
+async function standrApns(d: { device_id: string; apns_token: string; sandbox: boolean }, body: unknown, collapse: string) {
+  const r = await apnsSend(d.apns_token, d.sandbox, body, collapse, standrTopic());
+  if (r.ok || r.error !== "apns_BadDeviceToken") return r;
+  const other = await apnsSend(d.apns_token, !d.sandbox, body, collapse, standrTopic());
+  if (other.ok) await db.from("lrbeheer_standr_devices").update({ sandbox: !d.sandbox }).eq("device_id", d.device_id);
+  return other.ok ? other : r;
+}
+
+type StandrMsgRow = { kind: "update" | "message"; platform: string; title: string; body: string; url: string; version: string; build: number };
+
+/** Bericht opslaan en meteen naar iPhone en iPad sturen; Android haalt het zelf op (standr_messages). */
+async function standrDeliver(m: StandrMsgRow) {
+  const { data: row, error } = await db.from("lrbeheer_standr_messages").insert(m).select("id").single();
+  if (error || !row) throw new Error(error?.message ?? "insert");
+  const id = Number(row.id);
+  let sent = 0, failed = 0;
+  const errors: Record<string, number> = {};
+  if (m.platform !== "android") {
+    const gone: string[] = [];
+    for (let from = 0; ; from += 500) {
+      const { data, error: e } = await db.from("lrbeheer_standr_devices").select("device_id, apns_token, sandbox, platform, app_version, build")
+        .neq("platform", "android").not("apns_token", "is", null).order("device_id").range(from, from + 499);
+      if (e) throw new Error(e.message);
+      const devs = (data ?? []) as { device_id: string; apns_token: string; sandbox: boolean; platform: string; app_version: string; build: number }[];
+      for (let i = 0; i < devs.length; i += 50) {
+        const chunk = devs.slice(i, i + 50).filter((d) => standrTargets(m, d));
+        const res = await Promise.all(chunk.map(async (d) => ({ d, r: await standrApns(d, standrPayload({ id, ...m }), `standr-${id}`) })));
+        for (const { d, r } of res) {
+          if (r.ok) sent++;
+          else { failed++; errors[r.error] = (errors[r.error] ?? 0) + 1; if (r.invalid) gone.push(d.device_id); }
+        }
+      }
+      if (devs.length < 500) break;
+    }
+    if (gone.length) await db.from("lrbeheer_standr_devices").delete().in("device_id", gone);
+  }
+  await db.from("lrbeheer_standr_messages").update({ sent_ios: sent, failed_ios: failed, errors }).eq("id", id);
+  await db.from("lrbeheer_events").insert({ env: "standr", kind: m.kind, title: m.title, body: m.body, url: m.url, sent });
+  if (failed) console.warn("standr APNs:", JSON.stringify(errors));
+  return { id, sent_ios: sent, failed_ios: failed, errors };
+}
+
+const standrAuto = async (k: "apple" | "android") => (await getState<boolean>(`standr_auto_${k}`)) !== false;
+
+/** Cron (elk uur): nieuwe APK of nieuwe App Store-versie → update-melding. De eerste keer alleen onthouden. */
+async function standrUpdateCheck() {
+  // Android: standr.json op de site
+  const apk = apkInfo(await getJSON(`${STANDR_ORIGIN}/download/standr.json?t=${Date.now()}`));
+  if (apk) {
+    const last = await getState<number>("standr_apk_notified");
+    if (last === null) await setState("standr_apk_notified", apk.code);
+    else if (apk.code > last) {
+      await setState("standr_apk_notified", apk.code);
+      if (await standrAuto("android")) {
+        const t = standrUpdateText(apk.version, apk.code);
+        await standrDeliver({ kind: "update", platform: "android", ...t, url: STANDR_APK_URL, version: apk.version, build: apk.code });
+      }
+    }
+    await setState("standr_apk_seen", { version: apk.version, code: apk.code, at: new Date().toISOString() });
+  }
+  // Apple: App Store Connect
+  const v = await standrAppStoreVersion();
+  if (v) {
+    const key = `${v.version} (${v.build})`;
+    const last = await getState<string>("standr_apple_notified");
+    if (last === null) await setState("standr_apple_notified", key);
+    else if (last !== key) {
+      await setState("standr_apple_notified", key);
+      if (await standrAuto("apple")) {
+        const t = standrUpdateText(v.version, v.build);
+        await standrDeliver({ kind: "update", platform: "ios", ...t, url: `https://apps.apple.com/app/id${v.appleId}`, version: v.version, build: v.build });
+      }
+    }
+    await setState("standr_apple_seen", { version: v.version, build: v.build, apple_id: v.appleId, at: new Date().toISOString() });
+  } else {
+    await setState("standr_apple_seen", { version: null, configured: ascKeyConfigured(), at: new Date().toISOString() });
+  }
+}
+
+async function standrPushOverview() {
+  const t = "lrbeheer_standr_devices";
+  const head = { count: "exact" as const, head: true };
+  const n = (r: { count: number | null }) => r.count ?? 0;
+  const since = new Date(Date.now() - 30 * 86400_000).toISOString();
+  const { data: devs, error } = await db.from(t).select("platform, app_version, build, last_seen").limit(20000);
+  if (error) throw new Error(error.message);
+  const versions: Record<string, { key: string; ios: number; android: number }> = {};
+  for (const d of (devs ?? []) as { platform: string; app_version: string; build: number; last_seen: string }[]) {
+    const android = d.platform === "android";
+    if (android && d.last_seen < since) continue;
+    const key = d.app_version ? `${d.app_version} (${d.build})` : "onbekend";
+    versions[key] ??= { key, ios: 0, android: 0 };
+    versions[key][android ? "android" : "ios"]++;
+  }
+  const { data: msgs } = await db.from("lrbeheer_standr_messages")
+    .select("id, at, kind, platform, title, body, url, version, build, sent_ios, failed_ios, fetched_android, errors, cancelled")
+    .order("id", { ascending: false }).limit(30);
+  return {
+    ok: true,
+    devices: {
+      ios: n(await db.from(t).select("device_id", head).eq("platform", "ios")),
+      ipados: n(await db.from(t).select("device_id", head).eq("platform", "ipados")),
+      android_30d: n(await db.from(t).select("device_id", head).eq("platform", "android").gte("last_seen", since)),
+    },
+    versions: Object.values(versions).sort((a, b) => (b.ios + b.android) - (a.ios + a.android)).slice(0, 20),
+    auto: { apple: await standrAuto("apple"), android: await standrAuto("android") },
+    apple: { key_configured: ascKeyConfigured(), sales_configured: ascConfigured(), seen: await getState<unknown>("standr_apple_seen"), notified: await getState<string>("standr_apple_notified") },
+    android: { seen: await getState<unknown>("standr_apk_seen"), notified: await getState<number>("standr_apk_notified") },
+    messages: msgs ?? [],
+  };
+}
+
+/** Testmelding: de update-tekst naar de LRbeheer-apparaten, of naar één Standr-apparaat. */
+async function standrPushTest(deviceId: string | null) {
+  const apk = await getState<{ version: string; code: number }>("standr_apk_seen");
+  const t = standrUpdateText(apk?.version ?? "1.0.0", apk?.code ?? 1);
+  let sent = 0, failed = 0;
+  const errors: Record<string, number> = {};
+  if (deviceId) {
+    const { data } = await db.from("lrbeheer_standr_devices").select("device_id, apns_token, sandbox").eq("device_id", deviceId).maybeSingle();
+    if (!data?.apns_token) return { test: true, sent: 0, failed: 0, errors: { no_device: 1 } };
+    const r = await standrApns(data as { device_id: string; apns_token: string; sandbox: boolean }, standrPayload({ id: 0, kind: "update", title: `Test: ${t.title}`, body: t.body, url: "" }), "standr-test");
+    return r.ok ? { test: true, sent: 1, failed: 0, errors } : { test: true, sent: 0, failed: 1, errors: { [r.error]: 1 } };
+  }
+  const { data, error } = await db.from("lrbeheer_devices").select("device_id, token, sandbox").limit(50);
+  if (error) throw new Error(error.message);
+  for (const d of (data ?? []) as Device[]) {
+    const r = await apnsSend(d.token, d.sandbox, {
+      aps: { alert: { title: `Test: ${t.title}`, body: t.body }, sound: "default", "thread-id": "standr" },
+      lrenv: "standr", kind: "update", url: "lrbeheer://standr",
+    }, "standr-test");
+    if (r.ok) sent++; else { failed++; errors[r.error] = (errors[r.error] ?? 0) + 1; }
+  }
+  return { test: true, sent, failed, errors };
+}
+
 // ---- Noodpakket ----
 async function noodpakketSecret(): Promise<string> {
   if (env("NOODPAKKET_TOKEN_SECRET")) return env("NOODPAKKET_TOKEN_SECRET");
@@ -610,13 +794,21 @@ async function cron(forceBekendr = false) {
     await setState("standr_hour", stamp);
     await syncDownloads(STANDR_DL, day);
   });
+  // Standr: nieuwe versie op Android of in de App Store → update-melding (elk uur)
+  await step("standr_update", async () => {
+    const { day, hour } = amsterdam(new Date());
+    const stamp = `${day}T${hour}`;
+    if (!forceBekendr && (await getState<string>("standr_update_hour")) === stamp) return;
+    await setState("standr_update_hour", stamp);
+    await standrUpdateCheck();
+  });
 
   const res = await deliver(notices);
   if (errors.length) console.error("lrbeheer", "cron", errors.join("; "));
   const bekendr = errors.find((e) => e.startsWith("bekendr:"))?.slice(9).trim() ?? "ok";
   const noodpakket = errors.find((e) => e.startsWith("noodpakket:"))?.slice(12).trim() ?? "ok";
   const pairr = errors.find((e) => e.startsWith("pairr:"))?.slice(7).trim() ?? "ok";
-  const standr = errors.find((e) => e.startsWith("standr:"))?.slice(8).trim() ?? "ok";
+  const standr = errors.find((e) => e.startsWith("standr:") || e.startsWith("standr_update:")) ?? "ok";
   return { notices: notices.length, ...res, errors: errors.length, bekendr, noodpakket, pairr, standr };
 }
 
@@ -808,6 +1000,80 @@ Deno.serve(async (req) => {
     if (action === "standr_stats") {
       if (!(await readScopedToken(await standrSecret(), "standr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);
       return json(await standrStats(), 200, cors);
+    }
+    if (STANDR_ADMIN.includes(action)) {
+      if (!(await readScopedToken(await standrSecret(), "standr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);
+      if (action === "standr_push_overview") return json(await standrPushOverview(), 200, cors);
+      if (action === "standr_push_settings") {
+        for (const k of ["apple", "android"] as const) {
+          const v = body[`auto_${k}`];
+          if (typeof v === "boolean") await setState(`standr_auto_${k}`, v);
+        }
+        return json({ ok: true, auto: { apple: await standrAuto("apple"), android: await standrAuto("android") } }, 200, cors);
+      }
+      if (action === "standr_push_test") {
+        const id = typeof body.device_id === "string" && /^[A-Za-z0-9-]{8,64}$/.test(body.device_id) ? body.device_id : null;
+        return json({ ok: true, ...(await standrPushTest(id)) }, 200, cors);
+      }
+      if (action === "standr_send") {
+        const m = cleanStandrMessage(body);
+        if (typeof m === "string") return json({ error: m }, 400, cors);
+        // niet per ongeluk twee keer hetzelfde bericht binnen 10 minuten
+        const since = new Date(Date.now() - 10 * 60_000).toISOString();
+        const { count } = await db.from("lrbeheer_standr_messages").select("id", { count: "exact", head: true })
+          .eq("title", m.title).eq("body", m.body).gte("at", since);
+        if ((count ?? 0) > 0) return json({ error: "duplicate" }, 409, cors);
+        const msg: StandrMessage = m;
+        return json({ ok: true, ...(await standrDeliver({ kind: "message", ...msg, version: "", build: 0 })) }, 200, cors);
+      }
+      const id = Number(body.id);
+      if (!Number.isInteger(id) || id <= 0) return json({ error: "bad_id" }, 400, cors);
+      const { error } = await db.from("lrbeheer_standr_messages").update({ cancelled: true }).eq("id", id);
+      if (error) throw new Error(error.message);
+      return json({ ok: true }, 200, cors);
+    }
+    if (action === "standr_register") {
+      const d = cleanStandrRegister(body);
+      if (typeof d === "string") return json({ error: d }, 400);
+      if (d.platform === "android") return json({ error: "bad_platform" }, 400);
+      const now = new Date().toISOString();
+      const { error } = await db.from("lrbeheer_standr_devices").upsert({ ...d, last_seen: now });
+      if (error) throw new Error(error.message);
+      if (d.apns_token) await db.from("lrbeheer_standr_devices").delete().eq("apns_token", d.apns_token).neq("device_id", d.device_id);
+      return json({ ok: true });
+    }
+    if (action === "standr_unregister") {
+      const id = typeof body.device_id === "string" ? body.device_id : "";
+      if (!/^[A-Za-z0-9-]{8,64}$/.test(id)) return json({ error: "bad_device_id" }, 400);
+      await db.from("lrbeheer_standr_devices").delete().eq("device_id", id);
+      return json({ ok: true });
+    }
+    if (action === "standr_messages") {
+      const d = cleanStandrRegister({ ...body, platform: "android" });
+      if (typeof d === "string") return json({ error: d }, 400);
+      const now = new Date().toISOString();
+      await db.from("lrbeheer_standr_devices").upsert({ ...d, last_seen: now });
+      const after = Number.isInteger(body.after) && (body.after as number) >= 0 ? body.after as number : 0;
+      // eerste keer ophalen: geen oude berichten tonen, alleen onthouden waar we zijn
+      if (after === 0) {
+        const { data: top } = await db.from("lrbeheer_standr_messages").select("id").order("id", { ascending: false }).limit(1);
+        return json({ ok: true, messages: [], latest: Number(top?.[0]?.id ?? 0) });
+      }
+      const since = new Date(Date.now() - STANDR_MESSAGE_DAYS * 86400_000).toISOString();
+      const { data, error } = await db.from("lrbeheer_standr_messages")
+        .select("id, at, kind, platform, title, body, url, version, build").eq("cancelled", false).gte("at", since).gt("id", after)
+        .in("platform", ["android", "all"]).order("id", { ascending: true }).limit(20);
+      if (error) throw new Error(error.message);
+      const rows = (data ?? []) as { id: number; at: string; kind: string; platform: string; title: string; body: string; url: string; version: string; build: number }[];
+      const mine = rows.filter((m) => standrTargets(m, d));
+      const { data: top } = await db.from("lrbeheer_standr_messages").select("id").order("id", { ascending: false }).limit(1);
+      const latest = Math.max(after, Number(top?.[0]?.id ?? 0));
+      if (mine.length) await db.rpc("lrbeheer_standr_fetched", { ids: mine.map((m) => m.id) });
+      return json({
+        ok: true,
+        messages: mine.slice(-5).map(({ id, at, kind, title, body, url, version, build }) => ({ id, kind, title, body, url, version, build, created_at: at })),
+        latest,
+      });
     }
 
     if (action === "cron") {

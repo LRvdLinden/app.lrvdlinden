@@ -92,6 +92,11 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Standr: meldingen") {
+                    Label("Nieuw tab Meldingen bij Standr: hoeveel iPhones en iPads meldingen aan hebben, actieve Android-installaties (30 dagen) en de versies in gebruik", systemImage: "bell.badge")
+                    Label("Automatische update-melding aan gebruikers zodra een nieuwe versie in de App Store staat (Ready for Distribution) of er een nieuwe APK is, aan/uit per platform, met testmelding", systemImage: "arrow.down.app")
+                    Label("Handmatig een bericht sturen aan alle apparaten, iPhone en iPad of Android, met geschiedenis en intrekken. Ook op het web: standr.lrvdlinden.app/beheer", systemImage: "paperplane")
+                }
                 Section("Standr") {
                     Label("Nieuwe omgeving Standr, met dezelfde beheer-inlog", systemImage: "app.badge")
                     Label("Bezoekers van standr.lrvdlinden.app (vandaag, 7 en 30 dagen), paginaweergaven, APK-downloads en klikken op de App Store-knop, met grafiek per dag (Week, Maand, Kwartaal, Jaar)", systemImage: "chart.bar.xaxis")

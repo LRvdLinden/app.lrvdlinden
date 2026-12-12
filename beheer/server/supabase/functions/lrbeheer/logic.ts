@@ -813,3 +813,132 @@ export function apkInfo(raw: unknown): { version: string; code: number; size: nu
     date: typeof o.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.date) ? o.date : "",
   };
 }
+
+// ---- Standr: update-meldingen en berichten aan gebruikers ----
+// De apps melden zich aan met standr_register (iPhone/iPad, APNs) of halen berichten op met standr_messages (Android).
+// Er gaat niets anders mee dan een willekeurig apparaatnummer, het pushtoken en de appversie en build.
+
+export const STANDR_TOPIC = "app.lrvdlinden.standr";
+export const STANDR_BUNDLE = "app.lrvdlinden.standr";
+export const STANDR_APK_URL = "https://standr.lrvdlinden.app/download/standr.apk";
+export const STANDR_PLATFORMS = ["ios", "ipados", "android"] as const;
+export const STANDR_TARGETS = ["all", "ios", "android"] as const;
+/** Zo lang haalt Android een bericht nog op (dagen). */
+export const STANDR_MESSAGE_DAYS = 14;
+
+export type StandrPushDevice = { device_id: string; platform: string; apns_token: string | null; sandbox: boolean; app_version: string; build: number };
+
+/** Aanmelding van een iPhone of iPad (met APNs-token) of een Android-toestel (zonder token). */
+export function cleanStandrRegister(b: Record<string, unknown>): StandrPushDevice | string {
+  const id = typeof b.device_id === "string" && /^[A-Za-z0-9-]{8,64}$/.test(b.device_id) ? b.device_id : null;
+  if (!id) return "bad_device_id";
+  if (!(STANDR_PLATFORMS as readonly unknown[]).includes(b.platform)) return "bad_platform";
+  const platform = b.platform as string;
+  let apns: string | null = null;
+  if (platform !== "android") {
+    const t = typeof b.apns_token === "string" ? b.apns_token.trim() : "";
+    if (!/^[0-9a-fA-F]{64,200}$/.test(t) || t.length % 2) return "bad_apns_token";
+    apns = t.toLowerCase();
+  }
+  if (b.sandbox !== undefined && typeof b.sandbox !== "boolean") return "bad_sandbox";
+  const build = Number(b.build);
+  const version = typeof b.app_version === "string" ? b.app_version.trim().slice(0, 20) : "";
+  return {
+    device_id: id, platform, apns_token: apns, sandbox: b.sandbox === true,
+    app_version: /^[0-9A-Za-z.\- ]*$/.test(version) ? version : "",
+    build: Number.isInteger(build) && build >= 0 && build < 1e7 ? build : 0,
+  };
+}
+
+/** Versies vergelijken als getallen per deel: 1.0.10 > 1.0.9. Negatief = a ouder dan b. */
+export function compareVersions(a: string, b: string): number {
+  const pa = String(a ?? "").split(/[.\s-]/).map((x) => parseInt(x, 10) || 0);
+  const pb = String(b ?? "").split(/[.\s-]/).map((x) => parseInt(x, 10) || 0);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const d = (pa[i] ?? 0) - (pb[i] ?? 0);
+    if (d) return d < 0 ? -1 : 1;
+  }
+  return 0;
+}
+
+/** Heeft dit apparaat de nieuwe versie nog niet? (versie lager, of zelfde versie met een lager buildnummer) */
+export function standrNeedsUpdate(dev: { app_version: string; build: number }, msg: { version: string; build: number }): boolean {
+  if (!msg.version && !msg.build) return true;
+  if (!dev.app_version && !dev.build) return true;
+  const c = compareVersions(dev.app_version, msg.version);
+  if (c !== 0) return c < 0;
+  return (dev.build || 0) < (msg.build || 0);
+}
+
+/** Tekst van de update-melding (zelfde op iOS en Android). */
+export function standrUpdateText(version: string, build: number): { title: string; body: string } {
+  return { title: "Nieuwe versie van Standr", body: `Versie ${version} (${build}) staat klaar. Tik om bij te werken.` };
+}
+
+/** Hoort een apparaat bij de doelgroep van een bericht, en heeft het (bij een update) de nieuwe versie nog niet? */
+export function standrTargets(
+  msg: { platform: string; kind: string; version: string; build: number },
+  dev: { platform: string; app_version: string; build: number },
+): boolean {
+  const android = dev.platform === "android";
+  const platOk = msg.platform === "all" || (msg.platform === "android" ? android : !android);
+  if (!platOk) return false;
+  return msg.kind !== "update" || standrNeedsUpdate(dev, msg);
+}
+
+/** APNs-payload voor Standr; een tik opent de link (App Store bij een update). */
+export function standrPayload(m: { id: number; kind: string; title: string; body: string; url: string }) {
+  return {
+    aps: { alert: { title: clip(m.title, 120), body: clip(m.body, 240) }, sound: "default", "thread-id": "standr" },
+    kind: m.kind,
+    standr_message: m.id,
+    ...(m.url ? { url: m.url } : {}),
+  };
+}
+
+export type StandrMessage = { title: string; body: string; url: string; platform: string };
+
+/** Handmatig bericht uit het beheer: titel 3–80 tekens, tekst max. 400, https-link optioneel, platform all/ios/android. */
+export function cleanStandrMessage(b: Record<string, unknown>): StandrMessage | string {
+  const title = clipText(b.title, 200);
+  const body = clipText(b.body, 2000);
+  if (title.length < 3 || title.length > 80) return "bad_title";
+  if (body.length > 400) return "bad_body";
+  const platform = (STANDR_TARGETS as readonly unknown[]).includes(b.platform) ? b.platform as string : "all";
+  let url = clipText(b.url, 300);
+  if (url) {
+    try {
+      const u = new URL(url);
+      if (u.protocol !== "https:") return "bad_url";
+      url = u.toString();
+    } catch { return "bad_url"; }
+  }
+  return { title, body, url, platform };
+}
+
+/**
+ * Nieuwste versie die in de App Store staat uit /v1/apps/{id}/appStoreVersions?include=build:
+ * appVersionState READY_FOR_DISTRIBUTION (of het oudere appStoreState READY_FOR_SALE), met het buildnummer erbij.
+ */
+export function newestReadyVersion(raw: unknown): { version: string; build: number; id: string } | null {
+  if (!raw || typeof raw !== "object") return null;
+  const o = raw as { data?: unknown; included?: unknown };
+  const data = Array.isArray(o.data) ? o.data : [];
+  const included = Array.isArray(o.included) ? o.included : [];
+  const builds = new Map<string, number>();
+  for (const x of included as { type?: string; id?: string; attributes?: { version?: unknown } }[]) {
+    if (x?.type === "builds" && typeof x.id === "string") builds.set(x.id, parseInt(String(x.attributes?.version ?? ""), 10) || 0);
+  }
+  let best: { version: string; build: number; id: string } | null = null;
+  for (const v of data as { id?: string; attributes?: Record<string, unknown>; relationships?: { build?: { data?: { id?: string } | null } } }[]) {
+    const a = v?.attributes ?? {};
+    const ready = a.appVersionState === "READY_FOR_DISTRIBUTION" || a.appStoreState === "READY_FOR_SALE";
+    if (!ready || (a.platform && a.platform !== "IOS")) continue;
+    const version = typeof a.versionString === "string" ? a.versionString.slice(0, 20) : "";
+    if (!version) continue;
+    const bid = v.relationships?.build?.data?.id;
+    const cand = { version, build: bid ? builds.get(bid) ?? 0 : 0, id: String(v.id ?? "") };
+    if (!best || compareVersions(cand.version, best.version) > 0) best = cand;
+  }
+  return best;
+}

@@ -82,6 +82,22 @@
         }
       }
     },
+    "%@\n\niPhone en iPad krijgen direct een pushmelding; dat kan niet worden teruggedraaid.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n\niPhone and iPad get a push notification right away; this cannot be undone."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@\n\niPhone en iPad krijgen direct een pushmelding; dat kan niet worden teruggedraaid."
+          }
+        }
+      }
+    },
     "%@ %@": {
       "localizations": {
         "en": {
@@ -1726,6 +1742,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "A-Alerts: toestel zoeken"
+          }
+        }
+      }
+    },
+    "APK nu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APK now"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "APK nu"
           }
         }
       }
@@ -3970,6 +4002,22 @@
         }
       }
     },
+    "Android actief (30 dagen)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android active (30 days)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android actief (30 dagen)"
+          }
+        }
+      }
+    },
     "Android-builds": {
       "localizations": {
         "en": {
@@ -4386,6 +4434,22 @@
         }
       }
     },
+    "App Store Connect is gekoppeld. Zolang Standr nog niet in de App Store staat, zijn er geen downloads.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store Connect is connected. As long as Standr is not in the App Store yet, there are no downloads."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store Connect is gekoppeld. Zolang Standr nog niet in de App Store staat, zijn er geen downloads."
+          }
+        }
+      }
+    },
     "App Store Connect is nog niet gekoppeld. Start 112Heli push in app.lrvdlinden.secrets.": {
       "localizations": {
         "en": {
@@ -4462,6 +4526,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "App Store Connect niet gekoppeld"
+          }
+        }
+      }
+    },
+    "App Store nu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store now"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store nu"
           }
         }
       }
@@ -4914,6 +4994,38 @@
         }
       }
     },
+    "Automatische update-melding aan gebruikers zodra een nieuwe versie in de App Store staat (Ready for Distribution) of er een nieuwe APK is, aan/uit per platform, met testmelding": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic update notification to users as soon as a new version is in the App Store (Ready for Distribution) or there is a new APK, on/off per platform, with a test notification"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatische update-melding aan gebruikers zodra een nieuwe versie in de App Store staat (Ready for Distribution) of er een nieuwe APK is, aan/uit per platform, met testmelding"
+          }
+        }
+      }
+    },
+    "Automatische update-meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic update notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatische update-meldingen"
+          }
+        }
+      }
+    },
     "BCC: %lld adressen": {
       "localizations": {
         "en": {
@@ -5330,6 +5442,22 @@
         }
       }
     },
+    "Bereik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reach"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereik"
+          }
+        }
+      }
+    },
     "Bereik (ongeveer)": {
       "localizations": {
         "en": {
@@ -5406,6 +5534,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bericht"
+          }
+        }
+      }
+    },
+    "Bericht aan gebruikers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message to users"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht aan gebruikers"
           }
         }
       }
@@ -6142,6 +6286,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bij Downloads van Tunr twee nieuwe onderdelen: Wear OS (APK van de smartwatch-app) en Wear OS (Google Play) (Android App Bundle voor de Play Console), met dezelfde knoppen als Android (kortgeldige downloadlink, oudere builds)"
+          }
+        }
+      }
+    },
+    "Bij een nieuwe APK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On a new APK"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bij een nieuwe APK"
+          }
+        }
+      }
+    },
+    "Bij een nieuwe App Store-versie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On a new App Store version"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bij een nieuwe App Store-versie"
           }
         }
       }
@@ -7538,6 +7714,22 @@
         }
       }
     },
+    "Dat apparaat is niet aangemeld voor meldingen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That device is not registered for notifications."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat apparaat is niet aangemeld voor meldingen."
+          }
+        }
+      }
+    },
     "Database (MySQL)": {
       "localizations": {
         "en": {
@@ -7662,6 +7854,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "De APNs-sleutel of het Team ID klopt niet. Controleer APN_KEY_ID, APN_P8_CERT en TEAM_ID en start LRbeheer push."
+          }
+        }
+      }
+    },
+    "De APNs-sleutel of het Team ID klopt niet. Controleer de secrets en start LRbeheer push.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The APNs key or Team ID is wrong. Check the secrets and run LRbeheer push."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De APNs-sleutel of het Team ID klopt niet. Controleer de secrets en start LRbeheer push."
+          }
+        }
+      }
+    },
+    "De APNs-sleutel of het token hoort niet bij app.lrvdlinden.standr.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The APNs key or token does not belong to app.lrvdlinden.standr."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De APNs-sleutel of het token hoort niet bij app.lrvdlinden.standr."
+          }
+        }
+      }
+    },
+    "De App Store Connect-sleutel of het vendornummer ontbreekt op de server (LRBEHEER_ASC_* via LRbeheer push); daarom zijn er geen downloads.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The App Store Connect key or vendor number is missing on the server (LRBEHEER_ASC_* via LRbeheer push), so there are no downloads."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De App Store Connect-sleutel of het vendornummer ontbreekt op de server (LRBEHEER_ASC_* via LRbeheer push); daarom zijn er geen downloads."
           }
         }
       }
@@ -8766,6 +9006,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dit apparaat is niet meer aangemeld; de app is verwijderd of Berichten staat uit."
+          }
+        }
+      }
+    },
+    "Dit apparaat is niet meer aangemeld; de app is verwijderd of meldingen staan uit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device is no longer registered; the app was removed or notifications are off."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit apparaat is niet meer aangemeld; de app is verwijderd of meldingen staan uit."
           }
         }
       }
@@ -10158,6 +10414,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Einde"
+          }
+        }
+      }
+    },
+    "Elk uur kijkt de server of er een nieuwe versie is: in de App Store (Ready for Distribution) of een nieuwe APK op de site. Gebruikers met een oudere versie krijgen dan „Nieuwe versie van Standr”, met een tik naar de App Store of direct de APK. De eerste keer onthoudt de server alleen de huidige versie.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every hour the server checks for a new version: in the App Store (Ready for Distribution) or a new APK on the site. Users with an older version then get “Nieuwe versie van Standr”, opening the App Store or the APK directly. The first time the server only remembers the current version."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elk uur kijkt de server of er een nieuwe versie is: in de App Store (Ready for Distribution) of een nieuwe APK op de site. Gebruikers met een oudere versie krijgen dan „Nieuwe versie van Standr”, met een tik naar de App Store of direct de APK. De eerste keer onthoudt de server alleen de huidige versie."
           }
         }
       }
@@ -12690,6 +12962,22 @@
         }
       }
     },
+    "Handmatig een bericht sturen aan alle apparaten, iPhone en iPad of Android, met geschiedenis en intrekken. Ook op het web: standr.lrvdlinden.app/beheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send a message manually to all devices, iPhone and iPad or Android, with history and withdrawing. Also on the web: standr.lrvdlinden.app/beheer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Handmatig een bericht sturen aan alle apparaten, iPhone en iPad of Android, met geschiedenis en intrekken. Ook op het web: standr.lrvdlinden.app/beheer"
+          }
+        }
+      }
+    },
     "Handtekening Team Pasr Zakelijk toevoegen": {
       "localizations": {
         "en": {
@@ -13074,6 +13362,22 @@
         }
       }
     },
+    "Het bericht klopt niet: titel 3 tot 80 tekens, tekst hoogstens 400, link met https://.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message is invalid: title 3 to 80 characters, text at most 400, link with https://."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het bericht klopt niet: titel 3 tot 80 tekens, tekst hoogstens 400, link met https://."
+          }
+        }
+      }
+    },
     "Het duurt langer dan 10 minuten. Kijk op GitHub bij Actions → Store-check.": {
       "localizations": {
         "en": {
@@ -13134,6 +13438,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het pushtoken hoort bij een andere app dan app.lrvdlinden.noodpakket."
+          }
+        }
+      }
+    },
+    "Het pushtoken past niet bij deze omgeving (Xcode-build of TestFlight).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The push token does not match this environment (Xcode build or TestFlight)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het pushtoken past niet bij deze omgeving (Xcode-build of TestFlight)."
           }
         }
       }
@@ -18558,6 +18878,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuw pushbericht"
+          }
+        }
+      }
+    },
+    "Nieuw tab Meldingen bij Standr: hoeveel iPhones en iPads meldingen aan hebben, actieve Android-installaties (30 dagen) en de versies in gebruik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Notifications tab in Standr: how many iPhones and iPads have notifications on, active Android installs (30 days) and the versions in use"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw tab Meldingen bij Standr: hoeveel iPhones en iPads meldingen aan hebben, actieve Android-installaties (30 dagen) en de versies in gebruik"
           }
         }
       }
@@ -24802,6 +25138,22 @@
         }
       }
     },
+    "Standr: meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standr: notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standr: meldingen"
+          }
+        }
+      }
+    },
     "Start": {
       "localizations": {
         "en": {
@@ -25950,6 +26302,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Testmelding"
+          }
+        }
+      }
+    },
+    "Testmelding naar mijn LRbeheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test notification to my LRbeheer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testmelding naar mijn LRbeheer"
           }
         }
       }
@@ -27778,6 +28146,22 @@
         }
       }
     },
+    "Versies in gebruik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versions in use"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versies in gebruik"
+          }
+        }
+      }
+    },
     "Versturen": {
       "localizations": {
         "en": {
@@ -27886,6 +28270,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verstuurd naar %lld apparaten."
+          }
+        }
+      }
+    },
+    "Verstuurd naar %lld iPhones en iPads. Android haalt het zelf op.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to %lld iPhones and iPads. Android fetches it itself."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuurd naar %lld iPhones en iPads. Android haalt het zelf op."
           }
         }
       }
@@ -31010,6 +31410,22 @@
         }
       }
     },
+    "iOS %lld · Android %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %1$lld · Android %2$lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS %lld · Android %lld"
+          }
+        }
+      }
+    },
     "iOS & andere platformen": {
       "localizations": {
         "en": {
@@ -31022,6 +31438,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS & andere platformen"
+          }
+        }
+      }
+    },
+    "iPad met meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad with notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPad met meldingen"
           }
         }
       }
@@ -31102,6 +31534,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone en iPad krijgen direct een pushmelding. Android haalt nieuwe berichten zelf op, meestal binnen een kwartier. Gebruik berichten alleen voor wat er echt toe doet, zoals een oproep om je pakket na te lopen."
+          }
+        }
+      }
+    },
+    "iPhone met meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone with notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone met meldingen"
           }
         }
       }
@@ -31282,6 +31730,22 @@
         }
       }
     },
+    "nog niet in de App Store": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not in the App Store yet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nog niet in de App Store"
+          }
+        }
+      }
+    },
     "nu": {
       "localizations": {
         "en": {
@@ -31390,6 +31854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "sinds %@"
+          }
+        }
+      }
+    },
+    "sleutel ontbreekt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "key missing"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sleutel ontbreekt"
           }
         }
       }

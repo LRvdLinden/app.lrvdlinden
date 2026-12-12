@@ -326,8 +326,8 @@ door Léon zelf geüpload naar zijn hosting) praten met de centrale functie `lrb
 ### standr.lrvdlinden.app/beheer → Standr (nieuw, native)
 
 Standr heeft geen eigen server. App en web-beheer (`web/beheer/` van de website, door Léon zelf geüpload naar zijn
-hosting) praten met de centrale functie `lrbeheer` (acties `standr_login` en `standr_stats`; de website telt zelf met
-`standr_hit`; zie `server/README.md`).
+hosting) praten met de centrale functie `lrbeheer` (acties `standr_login`, `standr_stats` en `standr_push_*`/`standr_send`; de
+website telt zelf met `standr_hit`; de Standr-apps melden zich met `standr_register` / `standr_messages`; zie `server/README.md`).
 
 | Onderdeel | In LRbeheer | Web-beheer |
 | --- | --- | --- |
@@ -338,6 +338,9 @@ hosting) praten met de centrale functie `lrbeheer` (acties `standr_login` en `st
 | Apparaten: telefoon, tablet, computer (unieke bezoekers, 30 dagen) | ✓ (ring) | ✓ |
 | Android: versie, buildnummer, datum en grootte van de APK op de site (standr.json), downloads vandaag/7/30/365 | ✓ | ✓ |
 | App Store Connect: downloads per apparaat en per dag (zodra Standr in de App Store staat) | ✓ | ✓ |
+| Meldingen: iPhone/iPad met meldingen, actieve Android-installaties (30 d), versies in gebruik | ✓ (tab Meldingen) | ✓ (tab Meldingen) |
+| Automatische update-melding aan gebruikers bij een nieuwe App Store-versie (Ready for Distribution) of een nieuwe APK, aan/uit per platform | ✓ | ✓ |
+| Testmelding naar LRbeheer, handmatig bericht (alle apparaten, iPhone en iPad of Android), geschiedenis met ontvangers, intrekken | ✓ | ✓ |
 | Pushmelding naar LRbeheer | nog niet (voorstel: dagelijks om 20:00 bezoekers en APK-downloads van die dag) | – |
 
 ### 112heli.lrvdlinden.app/beheer → 112Heli (nieuw, native)
