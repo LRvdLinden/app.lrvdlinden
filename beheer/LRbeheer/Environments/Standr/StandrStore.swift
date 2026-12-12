@@ -501,6 +501,12 @@ struct StandrPush: Decodable {
         let ipados: Int
         let android30d: Int
         var apple: Int { ios + ipados }
+
+        // convertFromSnakeCase maakt van "android_30d" "android30D" (cijfer start een woord): sleutels los zoeken.
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: StandrLooseKey.self)
+            ios = c.int("ios"); ipados = c.int("ipados"); android30d = c.int("android30d")
+        }
     }
 
     struct Version: Decodable, Identifiable {
@@ -705,7 +711,13 @@ struct StandrAccounts: Decodable {
         let all: Int
         let confirmed: Int
         let new7d: Int
-        let blocked: Int // new_7d → new7d via convertFromSnakeCase
+        let blocked: Int
+
+        // "new_7d" wordt met convertFromSnakeCase "new7D": sleutels los zoeken.
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: StandrLooseKey.self)
+            all = c.int("all"); confirmed = c.int("confirmed"); new7d = c.int("new7d"); blocked = c.int("blocked")
+        }
     }
 
     struct Account: Decodable, Identifiable, Hashable {
@@ -730,5 +742,25 @@ struct StandrAccounts: Decodable {
             default: "–"
             }
         }
+    }
+}
+
+
+/// Sleutel voor JSON waarvan de naam na convertFromSnakeCase niet voorspelbaar is (cijfers in de naam).
+struct StandrLooseKey: CodingKey {
+    let stringValue: String
+    var intValue: Int? { nil }
+    init?(stringValue: String) { self.stringValue = stringValue }
+    init?(intValue: Int) { nil }
+}
+
+extension KeyedDecodingContainer where K == StandrLooseKey {
+    /// Getal bij een sleutel, hoofdletters en underscores genegeerd; 0 als hij ontbreekt.
+    func int(_ name: String) -> Int {
+        let want = name.lowercased().replacingOccurrences(of: "_", with: "")
+        guard let key = allKeys.first(where: { $0.stringValue.lowercased().replacingOccurrences(of: "_", with: "") == want }) else { return 0 }
+        if let i = try? decode(Int.self, forKey: key) { return i }
+        if let d = try? decode(Double.self, forKey: key) { return Int(d) }
+        return 0
     }
 }
