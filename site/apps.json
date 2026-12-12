@@ -73,7 +73,7 @@
             "size": "2,2 MB",
             "languages": "NL",
             "nlOnly": true,
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "storeShots": {
                 "nl": [
@@ -353,7 +353,7 @@
             "nlOnly": true,
             "added": "2026-11-08",
             "size": "27,2 MB",
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 2,
             "featured": true,
             "storeShots": {
@@ -499,8 +499,8 @@
             "size": "18,3 MB",
             "nlOnly": true,
             "added": "2026-11-02",
-            "rating": 5,
-            "reviews": 3,
+            "rating": 4.8,
+            "reviews": 4,
             "featured": true,
             "storeShots": {
                 "nl": [
@@ -735,8 +735,8 @@
                 "nl": "Live tv, films en series uit je eigen IPTV-abonnement of mediaserver. Ondersteunt Xtream Codes, M3U, MAC Portal, Plex, Jellyfin, Emby, Stremio, NAS via SMB en XMLTV. Met tv-gids, profielen, Multiview tot vier streams en synchronisatie tussen je apparaten.",
                 "en": "Live TV, movies and series from your own IPTV subscription or media server. Supports Xtream Codes, M3U, MAC Portal, Plex, Jellyfin, Emby, Stremio, NAS over SMB and XMLTV. With a TV guide, profiles, Multiview for up to four streams and sync across your devices."
             },
-            "rating": 5,
-            "reviews": 6,
+            "rating": 4.9,
+            "reviews": 7,
             "size": "121,4 MB",
             "languages": "NL + 10",
             "links": {
@@ -998,7 +998,7 @@
                     }
                 }
             ],
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 3,
             "promo": {
                 "image": {
@@ -1260,7 +1260,7 @@
                 "nl": "Evenementen en activiteiten in Park Zuidbroek: kinderevents, festivals, thema-avonden en kerstmarkten in Apeldoorn.",
                 "en": "Events and activities in Park Zuidbroek: kids' events, festivals, theme nights and Christmas markets in Apeldoorn."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "size": "23,1 MB",
             "languages": "EN",
@@ -1318,7 +1318,7 @@
                 "nl": "Doorzoek wereldwijd onderzeese kabels met gedetailleerde netwerk- en providerprofielen.",
                 "en": "Browse submarine cables worldwide with detailed network and provider profiles."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 16,
             "size": "15,3 MB",
             "languages": "EN",
@@ -1984,7 +1984,7 @@
                     "nl": "app-content/vlagdagen-be/promo-nl.webp"
                 }
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1
         },
         {
@@ -2001,7 +2001,7 @@
                 "nl": "Leer schaken op een eenvoudige manier. Met dark mode en verschillende bordthema's.",
                 "en": "Learn chess the easy way. With dark mode and several board themes."
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 5,
             "size": "1,7 MB",
             "languages": "NL + 3",
@@ -2118,7 +2118,7 @@
             "added": "2026-11-13",
             "size": "2,9 MB",
             "languages": "NL + 1",
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "storeShots": {
                 "nl": [
@@ -2208,7 +2208,7 @@
                     "genre": "Nieuws"
                 }
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "storeShots": {
                 "nl": [
@@ -2299,7 +2299,7 @@
                     "nl": "app-content/pasr-zakelijk/promo-nl.webp"
                 }
             },
-            "rating": 5,
+            "rating": 5.0,
             "reviews": 1,
             "storeShots": {
                 "nl": [
@@ -2333,6 +2333,17 @@
                 "website": "https://track.bingr.online"
             },
             "history": [
+                {
+                    "version": "1.0.2",
+                    "date": "2026-12-12",
+                    "notes": {
+                        "en": "We’re making Bingr Track easier to use, so you can spend less time deciding and more time watching.\n\nKeep track of what you’ve seen, save movies and shows to your watchlist, and pick up where you left off in your favorite series.",
+                        "nl": "We maken Bingr Track makkelijker te gebruiken, zodat je minder tijd kwijt bent aan kiezen en meer tijd hebt om te kijken.\n\nHoud bij wat je al hebt gezien, sla films en series op in je kijklijst en pak je favoriete serie waar je was gebleven."
+                    },
+                    "_src": {
+                        "en": "We’re making Bingr Track easier to use, so you can spend less time deciding and more time watching.\n\nKeep track of what you’ve seen, save movies and shows to your watchlist, and pick up where you left off in your favorite series."
+                    }
+                },
                 {
                     "version": "1.0.1",
                     "date": "2026-12-09",
@@ -2382,7 +2393,7 @@
                     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e4/81/99/e4819972-3c2a-62c5-491e-7da0ac091862/05_lijsten_1206x2622.png/1290x2796bb.jpg",
                     "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/48/7a/60/487a60e8-9c3e-e8d2-b47f-612be549f0f4/06_beoordelingen_1206x2622.png/1290x2796bb.jpg"
                 ],
-                "date": "2026-12-09"
+                "date": "2026-12-12"
             },
             "storeText": {
                 "en": "BingrTrack is the companion to Bingr for iPhone and iPad. You watch in Bingr; BingrTrack keeps track of what you watch, shows what’s new and what you still want to see. Everything you follow, in one place.\n\nYou sign in with your Bingr account and pick your Bingr profile. Trakt is optional: you link it once in the Bingr app (My Bingr, Trakt) and BingrTrack uses that link automatically. Without a Trakt link you can still look around, discover titles, view ratings and keep a watchlist: it is saved as My List in your Bingr account and stays in sync with Bingr. Other personal Trakt data stays empty until you link Trakt.\n\nWHAT BINGRTRACK DOES\n• Today: continue watching, start watching, your calendar and recommendations\n• Calendar: a week strip with episodes airing this week, with watched checkmarks\n• Discover: trending, releases and anticipated, for shows and movies\n• Lists: watchlist, history, library, your own and shared lists; your watchlist and My List in Bingr stay in sync\n• Ratings from Trakt, IMDb, TMDB and Rotten Tomatoes on a title page, also per season and episode\n• “Watched in Bingr”: see what you have already watched in Bingr; BingrTrack never changes Bingr\n• Open titles in Bingr with one tap\n• Face ID can optionally be used to restore your session\n• 11 languages: English, Dutch, German, French, Spanish, Italian, Portuguese, Turkish, Polish, Arabic and Simplified Chinese\n\nPLEASE NOTE\nBingrTrack needs a Bingr account and does not play anything itself. Linking Trakt is a Lifetime feature of Bingr. There are no ads and no in-app purchases.\n\nTitle information and images come from Trakt and TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. BingrTrack is not affiliated with or endorsed by Trakt or TMDB.\n\nPRIVACY\nNo ads, no tracking and no analytics. More at bingr.online/privacy.html.\n\nNeed help? Visit support.bingr.online.\n\nBingrTrack is an app by PixelForges. Find more apps from the developer at lrvdlinden.app.",
@@ -2401,7 +2412,7 @@
                 },
                 "show": true
             },
-            "rating": 5
+            "rating": 5.0
         },
         {
             "id": "splitr-bon-delen",
@@ -3714,7 +3725,7 @@
             "links": {
                 "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.lifeliner/"
             },
-            "rating": 5,
+            "rating": 5.0,
             "history": [
                 {
                     "version": "6.1.3",
@@ -4017,7 +4028,7 @@
             "links": {
                 "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.knmi-weerwaarschuwing/"
             },
-            "rating": 5,
+            "rating": 5.0,
             "history": [
                 {
                     "version": "4.3.5",
