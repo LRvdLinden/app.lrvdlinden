@@ -101,6 +101,21 @@ final class StandrStore {
         return d
     }
 
+    /// Een 401 op een meldingen-actie hoeft niet te betekenen dat de sessie verlopen is: staat die actie nog niet op de
+    /// server (functie nog niet gedeployd), dan antwoordt lrbeheer ook "unauthorized". Controleer daarom eerst of de
+    /// sessie nog werkt met standr_stats; alleen als dat ook 401 geeft, uitloggen.
+    private func handlePushUnauthorized() async {
+        guard let s = session, isSignedIn else { signOut(); return }
+        do {
+            _ = try await raw(["action": "standr_stats"], token: s.token)
+            error = String(localized: "De meldingen staan nog niet live op de server. Start de workflow ‘LRbeheer push’ en probeer het opnieuw.")
+        } catch Failure.unauthorized {
+            signOut()
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
+
     func loadPush() async {
         guard let s = session, isSignedIn, !pushLoading else { return }
         pushLoading = true
@@ -109,7 +124,7 @@ final class StandrStore {
             push = try decoder.decode(StandrPush.self, from: try await raw(["action": "standr_push_overview"], token: s.token))
             error = nil
         } catch Failure.unauthorized {
-            signOut()
+            await handlePushUnauthorized()
         } catch is DecodingError {
             error = Failure.decode.localizedDescription
         } catch is CancellationError {
@@ -128,7 +143,7 @@ final class StandrStore {
             _ = try await raw(body, token: s.token)
             await loadPush()
         } catch Failure.unauthorized {
-            signOut()
+            await handlePushUnauthorized()
         } catch {
             self.error = error.localizedDescription
         }
@@ -139,7 +154,12 @@ final class StandrStore {
         guard let s = session, isSignedIn else { throw Failure.unauthorized }
         sending = true
         defer { sending = false }
-        let o = try object(try await raw(["action": "standr_push_test"], token: s.token))
+        let data: Data
+        do { data = try await raw(["action": "standr_push_test"], token: s.token) } catch Failure.unauthorized {
+            await handlePushUnauthorized()
+            throw Failure.message(error ?? String(localized: "De meldingen staan nog niet live op de server."))
+        }
+        let o = try object(data)
         let line = String(format: String(localized: "Testmelding verstuurd naar %lld apparaten met LRbeheer."), (o["sent"] as? Int) ?? 0)
         return Self.explain(o["errors"] as? [String: Int]).map { line + "\n" + $0 } ?? line
     }
@@ -155,7 +175,10 @@ final class StandrStore {
             "url": link.trimmingCharacters(in: .whitespaces), "platform": platform,
         ]
         let data: Data
-        do { data = try await raw(body, token: s.token) } catch Failure.server(409) {
+        do { data = try await raw(body, token: s.token) } catch Failure.unauthorized {
+            await handlePushUnauthorized()
+            throw Failure.message(error ?? String(localized: "De meldingen staan nog niet live op de server."))
+        } catch Failure.server(409) {
             throw Failure.message(String(localized: "Dit bericht is net al verstuurd."))
         } catch Failure.server(400) {
             throw Failure.message(String(localized: "Het bericht klopt niet: titel 3 tot 80 tekens, tekst hoogstens 400, link met https://."))
@@ -175,7 +198,7 @@ final class StandrStore {
             _ = try await raw(["action": "standr_message_cancel", "id": m.id], token: s.token)
             await loadPush()
         } catch Failure.unauthorized {
-            signOut()
+            await handlePushUnauthorized()
         } catch {
             self.error = error.localizedDescription
         }

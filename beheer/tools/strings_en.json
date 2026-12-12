@@ -2001,5 +2001,7 @@
   "wijzigingen": "changes",
   "wordt verstuurd": "being sent",
   "· %lld ongeldig": "· %lld invalid",
-  "· link moet met https:// beginnen": "· link must start with https://"
+  "· link moet met https:// beginnen": "· link must start with https://",
+  "De meldingen staan nog niet live op de server. Start de workflow ‘LRbeheer push’ en probeer het opnieuw.": "Notifications aren't live on the server yet. Run the ‘LRbeheer push’ workflow and try again.",
+  "De meldingen staan nog niet live op de server.": "Notifications aren't live on the server yet."
 }

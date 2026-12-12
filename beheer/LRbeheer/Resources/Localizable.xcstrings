@@ -8210,6 +8210,38 @@
         }
       }
     },
+    "De meldingen staan nog niet live op de server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications aren't live on the server yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De meldingen staan nog niet live op de server."
+          }
+        }
+      }
+    },
+    "De meldingen staan nog niet live op de server. Start de workflow ‘LRbeheer push’ en probeer het opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications aren't live on the server yet. Run the ‘LRbeheer push’ workflow and try again."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De meldingen staan nog niet live op de server. Start de workflow ‘LRbeheer push’ en probeer het opnieuw."
+          }
+        }
+      }
+    },
     "De mp4-URL moet een adres op bingrtv.bingr.online zijn (zonder .. of \\).": {
       "localizations": {
         "en": {
