@@ -56,17 +56,13 @@ struct EnvironmentBar: View {
 
             Spacer(minLength: 0)
 
-            // snelle wissel: de andere omgevingen als kleine icoontjes (iPad en brede schermen)
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 6) {
-                    ForEach(BeheerEnvironment.allCases.filter { $0 != env }) { e in
-                        Button { model.switchTo(e) } label: { EnvironmentIcon(env: e, size: 26) }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(Text(verbatim: e.name))
-                    }
-                }
-                EmptyView()
+            // Geen rij met alle omgevingsiconen meer: die werd te breed en duwde de hele omgeving buiten het scherm.
+            // Wisselen gaat via de kiezer links (en op de Mac via het menu Omgeving met ⌘-toetsen).
+            Button { model.switchTo(nil) } label: {
+                Image(systemName: "square.grid.2x2").font(.body.weight(.medium)).frame(width: 34, height: 34)
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Overzicht")
 
             Button { model.showSettings = true } label: {
                 Image(systemName: "gearshape").font(.body.weight(.medium)).frame(width: 34, height: 34)
@@ -76,6 +72,7 @@ struct EnvironmentBar: View {
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
+        .frame(maxWidth: .infinity)
         .background(.bar, ignoresSafeAreaEdges: .top)
         .overlay(alignment: .bottom) { Rectangle().fill(env.color.opacity(0.7)).frame(height: 1.5) }
     }
