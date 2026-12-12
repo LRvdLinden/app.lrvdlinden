@@ -61,7 +61,7 @@ botst er niets. Alleen een klein, openbaar `…Environment`-type per module (`Mo
 
 **Bron van waarheid.** Sinds 6 november 2026 wordt het beheer van alle apps **hier** bijgewerkt, in
 `Modules/<App>Kit/Sources/`. Zolang de losse beheerapps (bingr-beheer/ios, tunr-beheer/apple,
-app.lrvdlinden.pasr/beheer/apple, p2000-apeldoorn/beheer) nog in gebruik zijn, krijgen die dezelfde wijziging met de
+app.lrvdlinden.pasr/beheer/apple, p2000-apeldoorn/beheer, app.lrvdlinden.standr/beheer/apple) nog in gebruik zijn, krijgen die dezelfde wijziging met de
 hand. Het web-beheer van elke omgeving blijft bestaan en wordt bij elke nieuwe functie ook bijgewerkt; alleen de
 app is verhuisd. Werkafspraken: `CLAUDE.md` en de skill `/beheer`. De serverkant (API's, Edge Functions, worker)
 blijft in die repo's; LRbeheer gebruikt die direct.
@@ -328,6 +328,10 @@ door Léon zelf geüpload naar zijn hosting) praten met de centrale functie `lrb
 Standr heeft geen eigen server. App en web-beheer (`web/beheer/` van de website, door Léon zelf geüpload naar zijn
 hosting) praten met de centrale functie `lrbeheer` (acties `standr_login`, `standr_stats` en `standr_push_*`/`standr_send`; de
 website telt zelf met `standr_hit`; de Standr-apps melden zich met `standr_register` / `standr_messages`; zie `server/README.md`).
+
+Daarnaast is er de losse app **StandrBeheer** (iPhone, iPad en Mac, bundle-id `app.lrvdlinden.standr.beheer`) in
+`app.lrvdlinden.standr/beheer/apple/`, met dezelfde Overzicht- en Meldingen-tabs: `StandrStore.swift` en `StandrViews.swift`
+zijn overgenomen uit `LRbeheer/Environments/Standr/`. Een wijziging aan het Standr-beheer gaat in beide apps (en het web-beheer).
 
 | Onderdeel | In LRbeheer | Web-beheer |
 | --- | --- | --- |
