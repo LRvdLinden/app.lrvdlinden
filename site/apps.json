@@ -2,36 +2,6 @@
     "_uitleg": "Pas dit bestand aan om apps toe te voegen, platformen te wijzigen of de status te veranderen. status: live | beta | dev. section: ios | homey. featured: true zet een live app bovenaan in 'Nieuw en onderweg'. Makkelijker: open beheer.html.",
     "apps": [
         {
-            "id": "app-lrvdlinden-standr",
-            "name": "Standr",
-            "section": "ios",
-            "status": "live",
-            "featured": true,
-            "added": "2026-12-12",
-            "category": "utilities",
-            "platforms": [
-                "iPhone",
-                "iPad",
-                "Apple Watch",
-                "Android",
-                "Web"
-            ],
-            "description": {
-                "nl": "",
-                "en": ""
-            },
-            "links": [],
-            "history": [],
-            "icon": "img/app-lrvdlinden-standr.webp",
-            "nlOnly": true,
-            "promo": {
-                "image": {
-                    "nl": "img/promo-app-lrvdlinden-standr-nl.webp"
-                },
-                "show": true
-            }
-        },
-        {
             "id": "jigglr",
             "name": "Jigglr: Mouse Mover",
             "section": "ios",
