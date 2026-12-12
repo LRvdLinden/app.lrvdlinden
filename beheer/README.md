@@ -89,7 +89,7 @@ originele code.
 
 - **Splash** (±1 s, geen netwerk) → **vergrendeling** met Face ID (Instellingen → *Vergrendelen met Face ID*) →
   **overzicht** met de omgevingen in vaste volgorde: LRvdLinden, PixelForges, Bingr, Tunr, Pasr, P2000 Apeldoorn, Bekendr,
-  Noodpakket, Pairr, 112Heli, Weekdot, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
+  Noodpakket, Pairr, 112Heli, Weekdot, Standr, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
 - **Wisselen**: bovenin elke omgeving staat de omgevingskiezer (logo + naam + ⌄, en op brede schermen de andere logo's).
   Eén tik wisselt direct, zonder terug naar het overzicht. De actieve omgeving is altijd zichtbaar (naam, logo en een
   lijn in de kleur van de omgeving).
@@ -322,6 +322,23 @@ door Léon zelf geüpload naar zijn hosting) praten met de centrale functie `lrb
 | Omzet: opbrengst na Apple (totaal, deze maand, verkochte exemplaren, per valuta) en grafiek per dag, omgerekend naar euro met de ECB-koers | ✓ | ✓ |
 | Open meldingen van gebruikers (GitHub Issues): aantal, titel, datum, reacties, labels, openen op GitHub | ✓ | ✓ |
 | Pushmelding naar LRbeheer | nog niet (voorstel: melding bij een nieuwe melding op GitHub en dagelijks overzicht van nieuwe downloads) | – |
+
+### standr.lrvdlinden.app/beheer → Standr (nieuw, native)
+
+Standr heeft geen eigen server. App en web-beheer (`web/beheer/` van de website, door Léon zelf geüpload naar zijn
+hosting) praten met de centrale functie `lrbeheer` (acties `standr_login` en `standr_stats`; de website telt zelf met
+`standr_hit`; zie `server/README.md`).
+
+| Onderdeel | In LRbeheer | Web-beheer |
+| --- | --- | --- |
+| Inloggen met de gedeelde beheer-inlog (token 12 uur), doet mee met *Eén inlog* | ✓ (sleutelhanger) | ✓ (alleen dit tabblad) |
+| Kerncijfers: bezoekers vandaag, 7, 30 en 365 dagen, paginaweergaven, APK-downloads, App Store (klikken of downloads) | ✓ | ✓ |
+| Grafiek per dag in Homey Insights-stijl: bezoekers, weergaven, APK, App Store; Week, Maand, Kwartaal, Jaar; selectie | ✓ (Swift Charts) | ✓ (SVG) |
+| Populairste pagina's en verwijzende sites (30 dagen) | ✓ | ✓ |
+| Apparaten: telefoon, tablet, computer (unieke bezoekers, 30 dagen) | ✓ (ring) | ✓ |
+| Android: versie, buildnummer, datum en grootte van de APK op de site (standr.json), downloads vandaag/7/30/365 | ✓ | ✓ |
+| App Store Connect: downloads per apparaat en per dag (zodra Standr in de App Store staat) | ✓ | ✓ |
+| Pushmelding naar LRbeheer | nog niet (voorstel: dagelijks om 20:00 bezoekers en APK-downloads van die dag) | – |
 
 ### 112heli.lrvdlinden.app/beheer → 112Heli (nieuw, native)
 

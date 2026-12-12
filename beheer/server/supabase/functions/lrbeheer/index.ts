@@ -21,6 +21,11 @@
 //   Pairr-beheer (ook vanuit de browser op https://pairr.lrvdlinden.app/beheer/):
 //     {action: "pairr_login", user, password} → token (12 uur), met de gedeelde beheer-inlog
 //     {action: "pairr_stats"} → downloads Apple (per apparaat, per dag), omzet (opbrengst in euro) en open meldingen
+//   Standr-beheer (ook vanuit de browser op https://standr.lrvdlinden.app/beheer/):
+//     {action: "standr_login", user, password} → token (12 uur), met de gedeelde beheer-inlog
+//     {action: "standr_stats"} → bezoekers, paginaweergaven, verwijzers, apparaten, APK- en App Store-klikken, Apple-downloads
+//   Standr-website (Origin https://standr.lrvdlinden.app, zonder cookies, Content-Type text/plain):
+//     {action: "standr_hit", kind: view|apk|appstore, path, ref?} → 204; alleen tellers, geen IP of user-agent bewaard
 //   Noodpakket-app (zonder account, zonder Origin):
 //     {action: "noodpakket_register", device_id, platform: ios|ipados, apns_token, sandbox, lang, app_version}
 //     {action: "noodpakket_unregister", device_id}
@@ -34,6 +39,8 @@
 // Noodpakket: dezelfde inlog, APNs-sleutel en App Store Connect-sleutel; optioneel ASC_NOODPAKKET_APPLE_ID,
 // NOODPAKKET_TOKEN_SECRET en NOODPAKKET_APNS_TOPIC (standaard app.lrvdlinden.noodpakket).
 // Pairr: dezelfde inlog en App Store Connect-sleutel; optioneel ASC_PAIRR_APPLE_ID, ASC_PAIRR_SKU en PAIRR_TOKEN_SECRET.
+// Standr: dezelfde inlog en App Store Connect-sleutel; optioneel ASC_STANDR_APPLE_ID en STANDR_TOKEN_SECRET. Het dagzout
+// voor unieke bezoekers is afgeleid van LRBEHEER_CRON_SECRET (of STANDR_TOKEN_SECRET) en de datum; het wordt niet bewaard.
 // Omzet (Pairr is betaald): opbrengst per dag en valuta uit dezelfde verkoopoverzichten, omgerekend met de ECB-koers.
 // Nooit tokens, sleutels of apparaat-id's loggen.
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -48,6 +55,7 @@ import {
   openIssues, PAIRR_ORIGIN, PAIRR_REPO,
   parseEcbRates, parseSalesRevenue, revenueSummary, type RevenueDbRow, type SalesMatch, toEur,
   siteNotifyKey,
+  apkInfo, cleanStandrHit, STANDR_MAX_HITS, STANDR_ORIGIN, standrSalt, standrSummary, type StandrRow, visitorHash,
 } from "./logic.ts";
 
 const env = (k: string) => Deno.env.get(k) ?? "";
@@ -60,7 +68,7 @@ const db = createClient(env("SUPABASE_URL"), env("SUPABASE_SERVICE_ROLE_KEY"), {
 const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...extra } });
 
-/** CORS alleen voor de web-beheren van Bekendr, Noodpakket en Pairr, elk alleen voor de eigen beheer-acties. */
+/** CORS alleen voor de web-beheren van Bekendr, Noodpakket, Pairr en Standr, elk alleen voor de eigen acties. */
 const corsFor = (origin: string) => ({
   "Access-Control-Allow-Origin": origin,
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -73,6 +81,7 @@ const WEB_ACTIONS: Record<string, (a: string) => boolean> = {
   [BEKENDR_ORIGIN]: (a) => a.startsWith("bekendr_") && a !== "bekendr_feedback",
   [NOODPAKKET_ORIGIN]: (a) => ["noodpakket_login", "noodpakket_stats", "noodpakket_send", "noodpakket_message_delete"].includes(a),
   [PAIRR_ORIGIN]: (a) => a === "pairr_login" || a === "pairr_stats",
+  [STANDR_ORIGIN]: (a) => a === "standr_login" || a === "standr_stats" || a === "standr_hit",
 };
 
 async function sameSecret(given: string | null, expected: string): Promise<boolean> {
@@ -162,6 +171,7 @@ const bekendrMatch = (): SalesMatch => env("ASC_BEKENDR_APPLE_ID") ? { appleId: 
 /** Pairr heet in de store "Pairr: …": match op SKU (app.lrvdlinden.pairr) of op een titel die met "Pairr:" begint. */
 const pairrMatch = (): SalesMatch => env("ASC_PAIRR_APPLE_ID") ? { appleId: env("ASC_PAIRR_APPLE_ID") }
   : { title: "Pairr", sku: env("ASC_PAIRR_SKU") || "app.lrvdlinden.pairr" };
+const standrMatch = (): SalesMatch => env("ASC_STANDR_APPLE_ID") ? { appleId: env("ASC_STANDR_APPLE_ID") } : { title: "Standr" };
 const noodpakketMatch = (): SalesMatch => env("ASC_NOODPAKKET_APPLE_ID") ? { appleId: env("ASC_NOODPAKKET_APPLE_ID") } : { title: "Noodpakket" };
 
 /** Eén dag uit de verkoopoverzichten (tab-gescheiden), of null als er (nog) geen overzicht is. */
@@ -201,6 +211,9 @@ const BEKENDR_DL: DownloadSource = {
 };
 const PAIRR_DL: DownloadSource = {
   name: "pairr", table: "lrbeheer_pairr_daily", androidKey: "", appleKey: "pairr_apple_days", match: pairrMatch, revenue: "pairr",
+};
+const STANDR_DL: DownloadSource = {
+  name: "standr", table: "lrbeheer_standr_apple", androidKey: "", appleKey: "standr_apple_days", match: standrMatch,
 };
 const NOODPAKKET_DL: DownloadSource = {
   name: "noodpakket", table: "lrbeheer_noodpakket_daily", androidKey: "noodpakket_android", appleKey: "noodpakket_apple_days",
@@ -308,6 +321,58 @@ async function pairrStats() {
     days: sum.days.map(({ android: _a, ...d }) => d),
     issues: { available: githubOk, open: issues.length, items: issues, url: `https://github.com/${PAIRR_REPO}/issues` },
     revenue: revenueSummary((rev ?? []) as RevenueDbRow[], today),
+  };
+}
+
+// ---- Standr ----
+async function standrSecret(): Promise<string> {
+  if (env("STANDR_TOKEN_SECRET")) return env("STANDR_TOKEN_SECRET");
+  const base = env("LRBEHEER_CRON_SECRET");
+  if (!base) return "";
+  return [...await hmac(base, "standr-token")].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Eén tel van de website. Het IP-adres en de browser gaan alleen in een hash van vandaag; niets ervan wordt bewaard. */
+async function standrHit(req: Request, body: Record<string, unknown>): Promise<boolean> {
+  const ua = (req.headers.get("user-agent") ?? "").slice(0, 400);
+  const hit = cleanStandrHit(body, ua);
+  if (typeof hit === "string") return false;
+  const secret = await standrSecret();
+  if (!secret) return false;
+  const { day } = amsterdam(new Date());
+  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || req.headers.get("x-real-ip") || "";
+  const hash = await visitorHash(await standrSalt(secret, day), ip, ua);
+  const { data, error } = await db.rpc("lrbeheer_standr_hit", {
+    p_day: day, p_kind: hit.kind, p_path: hit.path, p_ref: hit.ref, p_device: hit.device, p_hash: hash, p_max: STANDR_MAX_HITS,
+  });
+  if (error) throw new Error(error.message);
+  return data === true;
+}
+
+async function standrStats() {
+  const { day: today } = amsterdam(new Date());
+  const since = new Date(Date.parse(`${today}T00:00:00Z`) - 400 * 86400_000).toISOString().slice(0, 10);
+  const rows: StandrRow[] = [];
+  for (let from = 0; ; from += 10000) {
+    const { data, error } = await db.from("lrbeheer_standr_daily").select("day, kind, dim, key, units").gte("day", since)
+      .order("day").order("kind").order("dim").order("key").range(from, from + 9999);
+    if (error) throw new Error(error.message);
+    rows.push(...((data ?? []) as StandrRow[]));
+    if ((data ?? []).length < 10000) break;
+  }
+  const { data: apple, error: ae } = await db.from("lrbeheer_standr_apple").select("day, source, device, kind, units").gte("day", since).limit(20000);
+  if (ae) throw new Error(ae.message);
+  let apk: ReturnType<typeof apkInfo> = null;
+  try { apk = apkInfo(await getJSON(`${STANDR_ORIGIN}/download/standr.json?t=${Date.now()}`)); } catch { /* site niet bereikbaar */ }
+  const { data: st } = await db.from("lrbeheer_state").select("updated_at").eq("key", "standr_synced").maybeSingle();
+  const sum = bekendrSummary((apple ?? []) as DailyRow[], today);
+  return {
+    ok: true,
+    today,
+    synced_at: st?.updated_at ?? null,
+    site: standrSummary(rows, today),
+    apple: { configured: ascConfigured(), ...sum.apple, days: sum.days.map(({ day, iPhone, iPad, Mac, other }) => ({ day, iPhone, iPad, Mac, other })) },
+    apk,
   };
 }
 
@@ -537,12 +602,22 @@ async function cron(forceBekendr = false) {
     await syncDownloads(PAIRR_DL, day);
   });
 
+  // Standr: Apple-downloads (elk uur; de website telt zelf via standr_hit)
+  await step("standr", async () => {
+    const { day, hour } = amsterdam(new Date());
+    const stamp = `${day}T${hour}`;
+    if (!forceBekendr && (await getState<string>("standr_hour")) === stamp) return;
+    await setState("standr_hour", stamp);
+    await syncDownloads(STANDR_DL, day);
+  });
+
   const res = await deliver(notices);
   if (errors.length) console.error("lrbeheer", "cron", errors.join("; "));
   const bekendr = errors.find((e) => e.startsWith("bekendr:"))?.slice(9).trim() ?? "ok";
   const noodpakket = errors.find((e) => e.startsWith("noodpakket:"))?.slice(12).trim() ?? "ok";
   const pairr = errors.find((e) => e.startsWith("pairr:"))?.slice(7).trim() ?? "ok";
-  return { notices: notices.length, ...res, errors: errors.length, bekendr, noodpakket, pairr };
+  const standr = errors.find((e) => e.startsWith("standr:"))?.slice(8).trim() ?? "ok";
+  return { notices: notices.length, ...res, errors: errors.length, bekendr, noodpakket, pairr, standr };
 }
 
 Deno.serve(async (req) => {
@@ -710,6 +785,29 @@ Deno.serve(async (req) => {
     if (action === "pairr_stats") {
       if (!(await readScopedToken(await pairrSecret(), "pairr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);
       return json(await pairrStats(), 200, cors);
+    }
+
+    // ---- Standr ----
+    if (action === "standr_hit") {
+      if (!web || origin !== STANDR_ORIGIN) return json({ error: "forbidden" }, 403);
+      try { await standrHit(req, body); } catch (e) { console.error("lrbeheer", "standr_hit", e instanceof Error ? e.name : "fout"); }
+      return new Response(null, { status: 204, headers: { ...cors, "Cache-Control": "no-store" } });
+    }
+    if (action === "standr_login") {
+      const user = typeof body.user === "string" ? body.user.trim() : "";
+      const pass = typeof body.password === "string" ? body.password : "";
+      const secret = await standrSecret();
+      const okUser = await sameSecret(user, env("BEHEER_APP_USER"));
+      const okPass = await sameSecret(pass, env("BEHEER_APP_PASSWORD"));
+      if (!secret || !okUser || !okPass) {
+        await new Promise((r) => setTimeout(r, 700));
+        return json({ error: secret ? "unauthorized" : "not_configured" }, secret ? 401 : 503, cors);
+      }
+      return json({ ok: true, ...(await makeScopedToken(secret, "standr")) }, 200, cors);
+    }
+    if (action === "standr_stats") {
+      if (!(await readScopedToken(await standrSecret(), "standr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);
+      return json(await standrStats(), 200, cors);
     }
 
     if (action === "cron") {

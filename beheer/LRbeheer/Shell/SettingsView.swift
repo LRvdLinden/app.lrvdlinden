@@ -92,6 +92,13 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Standr") {
+                    Label("Nieuwe omgeving Standr, met dezelfde beheer-inlog", systemImage: "app.badge")
+                    Label("Bezoekers van standr.lrvdlinden.app (vandaag, 7 en 30 dagen), paginaweergaven, APK-downloads en klikken op de App Store-knop, met grafiek per dag (Week, Maand, Kwartaal, Jaar)", systemImage: "chart.bar.xaxis")
+                    Label("Populairste pagina's, verwijzende sites en soort apparaat; de site telt anoniem en zonder cookies", systemImage: "list.number")
+                    Label("Android: de versie van de APK op de site, en downloads uit App Store Connect zodra Standr in de App Store staat", systemImage: "arrow.down.circle")
+                    Label("Ook op het web: standr.lrvdlinden.app/beheer", systemImage: "safari")
+                }
                 Section("Tunr: advertenties") {
                     Label("Nieuw onderdeel Advertenties bij Tunr: banners in de Tunr-apps op drie plekken met een vast formaat (Ontdek 1200 × 300, Speler 1200 × 200, Bibliotheek 1200 × 300). Upload een PNG, JPEG, GIF (ook bewegend) of WebP (uit Foto's of als bestand) of plak een afbeeldings-URL, plus een link; met voorbeeld en controle van het formaat", systemImage: "rectangle.badge.plus")
                     Label("Per advertentie een looptijd (vanaf, tot en met) en aan/uit. Uploaden tot 10 MB", systemImage: "calendar")

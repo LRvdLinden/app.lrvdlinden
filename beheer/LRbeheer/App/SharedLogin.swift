@@ -88,6 +88,8 @@ final class SharedLogin {
                 Task { await Heli112Store.shared.load() }
             case .weekdot: try await WeekdotStore.shared.signIn(user: user, password: password)
                 Task { await WeekdotStore.shared.load() }
+            case .standr: try await StandrStore.shared.signIn(user: user, password: password)
+                Task { await StandrStore.shared.load() }
             }
             return .ok
         } catch {

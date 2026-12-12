@@ -178,6 +178,38 @@
         }
       }
     },
+    "%@ in 7 dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in 7 days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in 7 dagen"
+          }
+        }
+      }
+    },
+    "%@ in een jaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in a year"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ in een jaar"
+          }
+        }
+      }
+    },
     "%@ is toegevoegd bovenaan je portfolio. Controleer de labels en tekst en publiceer daarna.": {
       "localizations": {
         "en": {
@@ -1390,6 +1422,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "30 dagen"
+          }
+        }
+      }
+    },
+    "30 dagen, %@ vandaag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days, %@ today"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 dagen, %@ vandaag"
           }
         }
       }
@@ -4018,6 +4066,38 @@
         }
       }
     },
+    "Android-pagina": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android page"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android-pagina"
+          }
+        }
+      }
+    },
+    "Android: de versie van de APK op de site, en downloads uit App Store Connect zodra Standr in de App Store staat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android: the APK version on the site, and downloads from App Store Connect once Standr is in the App Store"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android: de versie van de APK op de site, en downloads uit App Store Connect zodra Standr in de App Store staat"
+          }
+        }
+      }
+    },
     "Android: downloads van de APK, totaal en per versie": {
       "localizations": {
         "en": {
@@ -4290,6 +4370,22 @@
         }
       }
     },
+    "App Store Connect bijgewerkt %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store Connect updated %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store Connect bijgewerkt %@"
+          }
+        }
+      }
+    },
     "App Store Connect is nog niet gekoppeld. Start 112Heli push in app.lrvdlinden.secrets.": {
       "localizations": {
         "en": {
@@ -4338,6 +4434,22 @@
         }
       }
     },
+    "App Store Connect is nog niet gekoppeld; downloads verschijnen hier zodra de sleutel is ingesteld en Standr in de App Store staat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store Connect isn't connected yet; downloads will appear here once the key is set and Standr is in the App Store."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store Connect is nog niet gekoppeld; downloads verschijnen hier zodra de sleutel is ingesteld en Standr in de App Store staat."
+          }
+        }
+      }
+    },
     "App Store Connect niet gekoppeld": {
       "localizations": {
         "en": {
@@ -4366,6 +4478,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "App Store-gegevens"
+          }
+        }
+      }
+    },
+    "App Store-klikken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store clicks"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store-klikken"
           }
         }
       }
@@ -5906,6 +6034,86 @@
         }
       }
     },
+    "Bezoekers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visitors"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezoekers"
+          }
+        }
+      }
+    },
+    "Bezoekers 30 dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visitors 30 days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezoekers 30 dagen"
+          }
+        }
+      }
+    },
+    "Bezoekers van standr.lrvdlinden.app (vandaag, 7 en 30 dagen), paginaweergaven, APK-downloads en klikken op de App Store-knop, met grafiek per dag (Week, Maand, Kwartaal, Jaar)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visitors to standr.lrvdlinden.app (today, 7 and 30 days), page views, APK downloads and App Store button clicks, with a daily chart (Week, Month, Quarter, Year)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezoekers van standr.lrvdlinden.app (vandaag, 7 en 30 dagen), paginaweergaven, APK-downloads en klikken op de App Store-knop, met grafiek per dag (Week, Maand, Kwartaal, Jaar)"
+          }
+        }
+      }
+    },
+    "Bezoekers vandaag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visitors today"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezoekers vandaag"
+          }
+        }
+      }
+    },
+    "Bezoekers, Android-downloads en App Store": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visitors, Android downloads and App Store"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezoekers, Android-downloads en App Store"
+          }
+        }
+      }
+    },
     "Bij A-Alerts-bronnen staat nu ook Verkeer (NDW, Koyeb): je ziet of de verkeersservice werkt en krijgt een pushmelding als hij langer dan 30 minuten geen gegevens geeft": {
       "localizations": {
         "en": {
@@ -6706,6 +6914,22 @@
         }
       }
     },
+    "Builds op GitHub": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds on GitHub"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Builds op GitHub"
+          }
+        }
+      }
+    },
     "Builds ouder dan": {
       "localizations": {
         "en": {
@@ -6910,6 +7134,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Commissie en koersen"
+          }
+        }
+      }
+    },
+    "Computer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
           }
         }
       }
@@ -8018,6 +8258,22 @@
         }
       }
     },
+    "De website telt anoniem en zonder cookies: geen IP-adressen, geen volgen over dagen heen. Een bezoeker is uniek per dag.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The website counts anonymously and without cookies: no IP addresses, no tracking across days. A visitor is unique per day."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De website telt anoniem en zonder cookies: geen IP-adressen, geen volgen over dagen heen. Een bezoeker is uniek per dag."
+          }
+        }
+      }
+    },
     "De zaak is nu nog goedgekeurd en wordt direct geblokkeerd.": {
       "localizations": {
         "en": {
@@ -8462,6 +8718,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Direct live en opgeslagen in GitHub"
+          }
+        }
+      }
+    },
+    "Direct of onbekend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct or unknown"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct of onbekend"
           }
         }
       }
@@ -9022,6 +9294,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Downloads van de APK per release. De site (noodpakket.lrvdlinden.app/download/android/) geeft altijd de nieuwste door."
+          }
+        }
+      }
+    },
+    "Downloads vandaag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads today"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads vandaag"
           }
         }
       }
@@ -10690,6 +10978,22 @@
         }
       }
     },
+    "Gebouwd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Built"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebouwd"
+          }
+        }
+      }
+    },
     "Gebruikers": {
       "localizations": {
         "en": {
@@ -10942,6 +11246,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gedeelde Pasrs"
+          }
+        }
+      }
+    },
+    "Gedownload vanaf: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloaded from: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedownload vanaf: %@"
           }
         }
       }
@@ -11858,6 +12178,22 @@
         }
       }
     },
+    "Geselecteerd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geselecteerd"
+          }
+        }
+      }
+    },
     "Gesloten": {
       "localizations": {
         "en": {
@@ -12638,6 +12974,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het Pairr-beheer is nog niet ingesteld op de server."
+          }
+        }
+      }
+    },
+    "Het Standr-beheer is nog niet ingesteld op de server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standr admin hasn't been set up on the server yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het Standr-beheer is nog niet ingesteld op de server."
           }
         }
       }
@@ -13794,6 +14146,22 @@
         }
       }
     },
+    "J": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Y"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J"
+          }
+        }
+      }
+    },
     "JSON gekopieerd": {
       "localizations": {
         "en": {
@@ -13822,6 +14190,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ja"
+          }
+        }
+      }
+    },
+    "Jaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaar"
           }
         }
       }
@@ -13982,6 +14366,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Juiste plek"
+          }
+        }
+      }
+    },
+    "K": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Q"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "K"
           }
         }
       }
@@ -14562,6 +14962,38 @@
         }
       }
     },
+    "Klikken op de App Store-knop (30 dagen)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Store button clicks (30 days)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klikken op de App Store-knop (30 dagen)"
+          }
+        }
+      }
+    },
+    "Klikken op de knop (30 dagen)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Button clicks (30 days)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klikken op de knop (30 dagen)"
+          }
+        }
+      }
+    },
     "Kliks": {
       "localizations": {
         "en": {
@@ -14974,6 +15406,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "KvK-nummer"
+          }
+        }
+      }
+    },
+    "Kwartaal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quarter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kwartaal"
           }
         }
       }
@@ -16226,6 +16674,22 @@
         }
       }
     },
+    "M": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "M"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "M"
+          }
+        }
+      }
+    },
     "Maak": {
       "localizations": {
         "en": {
@@ -16270,6 +16734,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Maakt een bevestigd account met drie voorbeeldkaarten en een gedeelde Pasr “Gezin” met twee kaarten."
+          }
+        }
+      }
+    },
+    "Maand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maand"
           }
         }
       }
@@ -16718,6 +17198,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meest voorkomende fouten"
+          }
+        }
+      }
+    },
+    "Meetwaarde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metric"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meetwaarde"
           }
         }
       }
@@ -18594,6 +19090,22 @@
         }
       }
     },
+    "Nieuwe omgeving Standr, met dezelfde beheer-inlog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New environment Standr, with the same admin sign-in"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe omgeving Standr, met dezelfde beheer-inlog"
+          }
+        }
+      }
+    },
     "Nieuwe omgeving Weekdot (beheer.weekdot.com): downloads per platform (iPhone, iPad, Mac, Apple Watch uit App Store Connect en Android-downloadkliks op weekdot.com), per versie, per land en per dag, en actieve Android-installaties per versie": {
       "localizations": {
         "en": {
@@ -19470,6 +19982,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog niets gedeeld."
+          }
+        }
+      }
+    },
+    "Nog niets geteld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing counted yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niets geteld."
           }
         }
       }
@@ -20802,6 +21330,22 @@
         }
       }
     },
+    "Ook op het web: standr.lrvdlinden.app/beheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Also on the web: standr.lrvdlinden.app/beheer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ook op het web: standr.lrvdlinden.app/beheer"
+          }
+        }
+      }
+    },
     "Op weekdot.com": {
       "localizations": {
         "en": {
@@ -21810,6 +22354,22 @@
         }
       }
     },
+    "Paginaweergaven, 30 dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page views, 30 days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paginaweergaven, 30 dagen"
+          }
+        }
+      }
+    },
     "Pairr beheer": {
       "localizations": {
         "en": {
@@ -22542,6 +23102,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Politie"
+          }
+        }
+      }
+    },
+    "Populairste pagina's": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most popular pages"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Populairste pagina's"
+          }
+        }
+      }
+    },
+    "Populairste pagina's, verwijzende sites en soort apparaat; de site telt anoniem en zonder cookies": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most popular pages, referring sites and device type; the site counts anonymously and without cookies"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Populairste pagina's, verwijzende sites en soort apparaat; de site telt anoniem en zonder cookies"
           }
         }
       }
@@ -24194,6 +24786,22 @@
         }
       }
     },
+    "Standr beheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standr admin"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standr beheer"
+          }
+        }
+      }
+    },
     "Start": {
       "localizations": {
         "en": {
@@ -24770,6 +25378,22 @@
         }
       }
     },
+    "Tablet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablet"
+          }
+        }
+      }
+    },
     "Talen": {
       "localizations": {
         "en": {
@@ -24974,6 +25598,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Telefoons, tablets en Android TV. De knop in de popup opent de APK-download."
+          }
+        }
+      }
+    },
+    "Telt een tik op de downloadknop van de APK op de site (sinds de teller er is).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts a tap on the APK download button on the site (since the counter was added)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telt een tik op de downloadknop van de APK op de site (sinds de teller er is)."
           }
         }
       }
@@ -25938,6 +26578,22 @@
         }
       }
     },
+    "Trek omlaag om de bezoekers en downloads op te halen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull down to load the visitors and downloads."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trek omlaag om de bezoekers en downloads op te halen."
+          }
+        }
+      }
+    },
     "Trek omlaag om de downloads op te halen.": {
       "localizations": {
         "en": {
@@ -26274,6 +26930,22 @@
         }
       }
     },
+    "Uitloggen bij Standr?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out of Standr?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitloggen bij Standr?"
+          }
+        }
+      }
+    },
     "Uitloggen bij Weekdot?": {
       "localizations": {
         "en": {
@@ -26382,6 +27054,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uitslag Alles in orde of Aandacht nodig, met de lijst van problemen en de misgelopen betalingen (soort, kort kenmerk, bedrag en tijd)"
+          }
+        }
+      }
+    },
+    "Unieke bezoekers per dag, laatste 30 dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unique visitors per day, last 30 days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unieke bezoekers per dag, laatste 30 dagen"
           }
         }
       }
@@ -27022,6 +27710,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versie live in de App Store"
+          }
+        }
+      }
+    },
+    "Versie op de site": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version on the site"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versie op de site"
           }
         }
       }
@@ -28370,6 +29074,38 @@
         }
       }
     },
+    "W": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W"
+          }
+        }
+      }
+    },
+    "Waar bezoekers vandaan komen, 30 dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where visitors come from, 30 days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waar bezoekers vandaan komen, 30 dagen"
+          }
+        }
+      }
+    },
     "Waar tonen": {
       "localizations": {
         "en": {
@@ -28782,6 +29518,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Website, pakketten, portfolio en reviews"
+          }
+        }
+      }
+    },
+    "Week": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Week"
           }
         }
       }
@@ -30638,6 +31390,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "sinds %@"
+          }
+        }
+      }
+    },
+    "standr.json op de site was niet bereikbaar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "standr.json on the site couldn't be reached."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "standr.json op de site was niet bereikbaar."
           }
         }
       }

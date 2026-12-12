@@ -685,3 +685,131 @@ export function openIssues(raw: unknown, max = 20): Issue[] {
   }
   return out.sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, max);
 }
+
+// ---- Standr: bezoekers van standr.lrvdlinden.app, APK-downloads en App Store ----
+// Standr heeft geen eigen server. De website telt anoniem en zonder cookies (standr_hit): alleen tellers per dag, per
+// pagina, per verwijzende site (alleen de hostnaam) en per soort apparaat. Unieke bezoekers per dag via een hash van
+// IP-adres + browser met een zout dat elke dag wisselt en nergens wordt bewaard; de hashes staan alleen in
+// lrbeheer_standr_visitors en gaan de volgende dag weg. Nooit een IP-adres, user-agent of volledige URL opslaan.
+// Het beheer (LRbeheer en standr.lrvdlinden.app/beheer/) gebruikt standr_login / standr_stats (scope "standr", 12 uur).
+export const STANDR_ORIGIN = "https://standr.lrvdlinden.app";
+export const STANDR_HOSTS = ["standr.lrvdlinden.app", "www.standr.lrvdlinden.app"] as const;
+export const STANDR_KINDS = ["view", "apk", "appstore"] as const;
+export type StandrKind = typeof STANDR_KINDS[number];
+export const STANDR_DEVICES = ["mobile", "tablet", "desktop"] as const;
+export type StandrDevice = typeof STANDR_DEVICES[number];
+/** Zo vaak telt één bezoeker per dag mee; daarboven negeren (herladen, scripts). */
+export const STANDR_MAX_HITS = 300;
+
+const BOT = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|quora link|whatsapp|telegrambot|discordbot|preview|headless|phantom|lighthouse|pagespeed|gtmetrix|pingdom|uptime|monitor|curl|wget|python|httpx|okhttp|go-http|java\/|axios|node-fetch|scrapy|semrush|ahrefs|mj12|petal|yandex|baidu|duckduckbot|applebot|google-inspectiontool/i;
+
+export function isBot(ua: string): boolean {
+  return !ua || ua.length < 20 || BOT.test(ua);
+}
+
+export function deviceClass(ua: string): StandrDevice {
+  if (/ipad|tablet|kindle|silk|playbook/i.test(ua) || (/android/i.test(ua) && !/mobile/i.test(ua))) return "tablet";
+  if (/mobi|iphone|ipod|android|windows phone/i.test(ua)) return "mobile";
+  return "desktop";
+}
+
+/** Pad zonder query en hash, alleen veilige tekens, hoogstens 120 tekens; leeg = ongeldig. */
+export function cleanPath(v: unknown): string {
+  if (typeof v !== "string" || !v.startsWith("/") || v.length > 300) return "";
+  let p = v.split(/[?#]/)[0];
+  try { p = decodeURI(p); } catch { return ""; }
+  p = p.replace(/\/index\.html?$/i, "/").replace(/\/{2,}/g, "/");
+  if (!/^\/[A-Za-z0-9/_.\-]*$/.test(p) || p.length > 120) return "";
+  if (p !== "/" && !p.endsWith("/") && !/\.[a-z0-9]{2,5}$/i.test(p)) p += "/";
+  return p.toLowerCase();
+}
+
+/** Alleen de hostnaam van de verwijzer; leeg bij geen verwijzer of de eigen site. */
+export function refHost(v: unknown): string {
+  if (typeof v !== "string" || !v || v.length > 500) return "";
+  let h = "";
+  try { const u = new URL(v); if (u.protocol !== "https:" && u.protocol !== "http:") return ""; h = u.hostname.toLowerCase(); } catch { return ""; }
+  h = h.replace(/^www\./, "").replace(/^m\./, "").replace(/^l\./, "").replace(/^lm\./, "");
+  if (!h || (STANDR_HOSTS as readonly string[]).some((x) => x.replace(/^www\./, "") === h) || h.length > 80 || !/^[a-z0-9.-]+$/.test(h)) return "";
+  if (/^(.+\.)?google\.[a-z.]+$/.test(h)) return "google";
+  return h;
+}
+
+export type StandrHit = { kind: StandrKind; path: string; ref: string; device: StandrDevice };
+
+/** Een tel van de website controleren. Bots en vreemde invoer worden geweigerd (string = reden). */
+export function cleanStandrHit(b: Record<string, unknown>, ua: string): StandrHit | string {
+  if (isBot(ua)) return "bot";
+  if (!(STANDR_KINDS as readonly unknown[]).includes(b.kind)) return "bad_kind";
+  const path = cleanPath(b.path);
+  if (!path) return "bad_path";
+  return { kind: b.kind as StandrKind, path, ref: b.kind === "view" ? refHost(b.ref) : "", device: deviceClass(ua) };
+}
+
+/** Dagelijks wisselend zout: afgeleid van een geheim en de datum, nooit opgeslagen. */
+export async function standrSalt(secret: string, day: string): Promise<string> {
+  return b64u(await hmac(secret, `standr-salt|${day}`));
+}
+
+/** Anonieme bezoeker voor één dag: 16 bytes van HMAC(zout, IP|browser). */
+export async function visitorHash(salt: string, ip: string, ua: string): Promise<string> {
+  return [...(await hmac(salt, `${ip}|${ua}`)).slice(0, 16)].map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+export type StandrRow = { day: string; kind: string; dim: string; key: string; units: number };
+
+/**
+ * Samenvatting voor het beheer: per dag (laatste `days` dagen) bezoekers, weergaven, APK en App Store; totalen voor
+ * vandaag, 7, 30 en 365 dagen; en top-pagina's, verwijzers en apparaten over 30 dagen.
+ */
+export function standrSummary(rows: StandrRow[], today: string, days = 400) {
+  const t = Date.parse(`${today}T00:00:00Z`);
+  const perDay = new Map<string, { day: string; visitors: number; views: number; apk: number; appstore: number }>();
+  for (let i = days - 1; i >= 0; i--) {
+    const d = new Date(t - i * 86400_000).toISOString().slice(0, 10);
+    perDay.set(d, { day: d, visitors: 0, views: 0, apk: 0, appstore: 0 });
+  }
+  const since30 = new Date(t - 29 * 86400_000).toISOString().slice(0, 10);
+  const pages: Record<string, number> = {}, refs: Record<string, number> = {}, devices: Record<string, number> = {};
+  const apkPages: Record<string, number> = {};
+  for (const r of rows) {
+    const u = Number(r.units) || 0;
+    const p = perDay.get(r.day);
+    if (r.dim === "total" && p) {
+      if (r.kind === "visitor") p.visitors += u;
+      else if (r.kind === "view") p.views += u;
+      else if (r.kind === "apk") p.apk += u;
+      else if (r.kind === "appstore") p.appstore += u;
+    }
+    if (r.day < since30) continue;
+    if (r.kind === "view" && r.dim === "path") pages[r.key] = (pages[r.key] ?? 0) + u;
+    if (r.kind === "view" && r.dim === "ref") refs[r.key || "direct"] = (refs[r.key || "direct"] ?? 0) + u;
+    if (r.kind === "visitor" && r.dim === "device") devices[r.key] = (devices[r.key] ?? 0) + u;
+    if (r.kind === "apk" && r.dim === "path") apkPages[r.key] = (apkPages[r.key] ?? 0) + u;
+  }
+  const list = [...perDay.values()];
+  const sum = (n: number, k: "visitors" | "views" | "apk" | "appstore") => list.slice(-n).reduce((s, d) => s + d[k], 0);
+  const top = (o: Record<string, number>, max = 10) =>
+    Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, max).map(([key, count]) => ({ key, count }));
+  const totals = (k: "visitors" | "views" | "apk" | "appstore") => ({ today: sum(1, k), d7: sum(7, k), d30: sum(30, k), d365: sum(365, k) });
+  return {
+    totals: { visitors: totals("visitors"), views: totals("views"), apk: totals("apk"), appstore: totals("appstore") },
+    days: list,
+    pages: top(pages),
+    referrers: top(refs),
+    devices: STANDR_DEVICES.map((d) => ({ key: d, count: devices[d] ?? 0 })),
+    apk_pages: top(apkPages, 5),
+  };
+}
+
+/** standr.json van de site (versie van de APK); alleen bekende velden. */
+export function apkInfo(raw: unknown): { version: string; code: number; size: number; sha256: string; date: string } | null {
+  if (!raw || typeof raw !== "object") return null;
+  const o = raw as Record<string, unknown>;
+  if (typeof o.version !== "string" || !Number.isFinite(Number(o.code))) return null;
+  return {
+    version: o.version.slice(0, 20), code: Number(o.code), size: Number(o.size) || 0,
+    sha256: typeof o.sha256 === "string" && /^[0-9a-f]{64}$/i.test(o.sha256) ? o.sha256.toLowerCase() : "",
+    date: typeof o.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.date) ? o.date : "",
+  };
+}

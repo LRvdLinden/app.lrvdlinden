@@ -55,6 +55,7 @@ struct LRbeheerCommands: Commands {
             Link("pairr.lrvdlinden.app/beheer", destination: URL(string: "https://pairr.lrvdlinden.app/beheer/")!)
             Link("112heli.lrvdlinden.app/beheer", destination: URL(string: "https://112heli.lrvdlinden.app/beheer/")!)
             Link("beheer.weekdot.com", destination: URL(string: "https://beheer.weekdot.com/")!)
+            Link("standr.lrvdlinden.app/beheer", destination: URL(string: "https://standr.lrvdlinden.app/beheer/")!)
         }
     }
 }

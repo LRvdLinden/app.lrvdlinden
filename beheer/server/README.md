@@ -191,6 +191,30 @@ gebruikt deze functie (CORS alleen voor die Origin en alleen voor deze twee acti
 
 Live zetten: dezelfde workflow *LRbeheer push* (past `schema.sql` toe en deployt `lrbeheer`).
 
+## Standr: bezoekers van de website en downloads (acties `standr_login`, `standr_stats`, `standr_hit`)
+
+Standr heeft geen eigen server; het beheer in LRbeheer en op `https://standr.lrvdlinden.app/beheer/` gebruikt deze
+functie. De browser mag alleen vanaf Origin `https://standr.lrvdlinden.app` (CORS) en alleen deze drie acties.
+
+- **Inloggen**: `standr_login` met `BEHEER_APP_USER` / `BEHEER_APP_PASSWORD` → token van 12 uur (scope `standr`),
+  ondertekend met `STANDR_TOKEN_SECRET` of een sleutel afgeleid van `LRBEHEER_CRON_SECRET`. Geen nieuwe secrets nodig.
+- **Tellen op de website** (`standr_hit`, `assets/stats.js` op elke pagina, `fetch` met `keepalive` en `text/plain`
+  zodat er geen preflight is): `kind` `view` (pagina), `apk` (downloadknop van de APK) of `appstore` (App Store-knop),
+  `path` en bij een paginaweergave de verwijzer. Antwoord altijd 204. De functie bewaart **alleen tellers per dag**
+  (tabel `lrbeheer_standr_daily`: totaal, per pagina, per verwijzende site (alleen de hostnaam) en per soort apparaat).
+  Unieke bezoekers per dag: HMAC van IP-adres + browser met een zout dat elke dag wisselt en niet wordt bewaard
+  (afgeleid van het tokengeheim en de datum); de hash staat alleen in `lrbeheer_standr_visitors` en gaat de volgende
+  dag weg. Nooit een IP-adres, user-agent of volledige URL in de database of de logs. Bots (user-agent) tellen niet
+  mee, en één bezoeker telt hoogstens 300 keer per dag. Functie `lrbeheer_standr_hit` doet een tel in één transactie.
+- **Elk uur** (in de cron): verkoopoverzichten van App Store Connect (titel "Standr", of `ASC_STANDR_APPLE_ID`),
+  tabel `lrbeheer_standr_apple` (zelfde vorm als Pairr). Zolang Standr niet in de App Store staat, blijft die leeg.
+- **`standr_stats`**: totalen (vandaag, 7, 30 en 365 dagen) voor bezoekers, weergaven, APK en App Store, per dag
+  (400 dagen), top-pagina's, verwijzers en apparaten (30 dagen), Apple-downloads en de versie van de APK uit
+  `https://standr.lrvdlinden.app/download/standr.json`.
+
+Live zetten: dezelfde workflow *LRbeheer push* (past `schema.sql` toe: nieuwe tabellen en een functie, en deployt
+`lrbeheer`). Daarna de website met `assets/stats.js` uploaden; tot die tijd telt er niets.
+
 ## Eén beheer-inlog voor alle omgevingen
 
 Alle beheeromgevingen gebruiken dezelfde gebruikersnaam en hetzelfde wachtwoord: `BEHEER_APP_USER` en

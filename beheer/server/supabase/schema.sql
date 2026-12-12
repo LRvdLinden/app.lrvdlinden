@@ -79,6 +79,65 @@ create table if not exists public.lrbeheer_pairr_daily (
   primary key (day, source, device, kind)
 );
 
+-- Standr: tellers van de website standr.lrvdlinden.app (anoniem, zonder cookies) en Apple-downloads.
+-- lrbeheer_standr_daily: per dag en soort (visitor/view/apk/appstore) een totaal (dim 'total', key '') en uitsplitsingen
+-- per pagina (dim 'path'), verwijzende site (dim 'ref', alleen de hostnaam, '' = direct) en apparaat (dim 'device').
+create table if not exists public.lrbeheer_standr_daily (
+  day date not null,
+  kind text not null check (kind in ('visitor','view','apk','appstore')),
+  dim text not null check (dim in ('total','path','ref','device')),
+  key text not null default '' check (char_length(key) <= 120),
+  units int not null default 0,
+  primary key (day, kind, dim, key)
+);
+-- Unieke bezoekers: alleen een hash (dagelijks wisselend zout, niet opgeslagen) van vandaag; oudere dagen gaan weg.
+create table if not exists public.lrbeheer_standr_visitors (
+  day date not null,
+  hash text not null check (char_length(hash) = 32),
+  hits int not null default 1,
+  primary key (day, hash)
+);
+-- Apple-downloads van Standr (App Store Connect; zelfde vorm als Bekendr/Pairr)
+create table if not exists public.lrbeheer_standr_apple (
+  day date not null,
+  source text not null check (source in ('apple','android')),
+  device text not null,
+  kind text not null default 'download' check (kind in ('download','redownload','update')),
+  units int not null default 0,
+  primary key (day, source, device, kind)
+);
+
+-- Eén tel van de website, in één transactie. Geeft false als de bezoeker vandaag al te vaak telde.
+create or replace function public.lrbeheer_standr_hit(p_day date, p_kind text, p_path text, p_ref text, p_device text, p_hash text, p_max int)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare
+  v_hits int;
+  v_new boolean;
+begin
+  delete from lrbeheer_standr_visitors where day < p_day;
+  insert into lrbeheer_standr_visitors as v (day, hash) values (p_day, p_hash)
+    on conflict (day, hash) do update set hits = v.hits + 1
+    returning v.hits, (xmax = 0) into v_hits, v_new;
+  if v_hits > p_max then return false; end if;
+  if v_new then
+    insert into lrbeheer_standr_daily as d values (p_day, 'visitor', 'total', '', 1)
+      on conflict (day, kind, dim, key) do update set units = d.units + 1;
+    insert into lrbeheer_standr_daily as d values (p_day, 'visitor', 'device', p_device, 1)
+      on conflict (day, kind, dim, key) do update set units = d.units + 1;
+  end if;
+  insert into lrbeheer_standr_daily as d values (p_day, p_kind, 'total', '', 1)
+    on conflict (day, kind, dim, key) do update set units = d.units + 1;
+  insert into lrbeheer_standr_daily as d values (p_day, p_kind, 'path', p_path, 1)
+    on conflict (day, kind, dim, key) do update set units = d.units + 1;
+  if p_kind = 'view' then
+    insert into lrbeheer_standr_daily as d values (p_day, 'view', 'ref', p_ref, 1)
+      on conflict (day, kind, dim, key) do update set units = d.units + 1;
+  end if;
+  return true;
+end $$;
+revoke all on function public.lrbeheer_standr_hit(date, text, text, text, text, text, int) from public, anon, authenticated;
+grant execute on function public.lrbeheer_standr_hit(date, text, text, text, text, text, int) to service_role;
+
 -- Omzet van betaalde apps (nu Pairr): opbrengst per dag en valuta uit de verkoopoverzichten van App Store Connect
 -- (Units × Developer Proceeds, terugbetalingen negatief), met een omrekening naar euro tegen de ECB-koers van de dag
 -- waarop de functie het overzicht ophaalde. Apple betaalt later definitief uit in euro; dit is een schatting.
@@ -141,10 +200,13 @@ alter table public.lrbeheer_noodpakket_devices enable row level security;
 alter table public.lrbeheer_noodpakket_messages enable row level security;
 alter table public.lrbeheer_pairr_daily enable row level security;
 alter table public.lrbeheer_revenue enable row level security;
+alter table public.lrbeheer_standr_daily enable row level security;
+alter table public.lrbeheer_standr_visitors enable row level security;
+alter table public.lrbeheer_standr_apple enable row level security;
 -- geen policies: alleen de functie (service role) leest en schrijft
 revoke all on table public.lrbeheer_devices, public.lrbeheer_state, public.lrbeheer_events, public.lrbeheer_bekendr_daily, public.lrbeheer_bekendr_feedback,
   public.lrbeheer_noodpakket_daily, public.lrbeheer_noodpakket_devices, public.lrbeheer_noodpakket_messages, public.lrbeheer_pairr_daily,
-  public.lrbeheer_revenue
+  public.lrbeheer_revenue, public.lrbeheer_standr_daily, public.lrbeheer_standr_visitors, public.lrbeheer_standr_apple
   from anon, authenticated;
 
 -- Geschiedenis 90 dagen bewaren
@@ -153,6 +215,9 @@ create or replace function public.lrbeheer_cleanup() returns void language sql s
   -- Noodpakket: apparaten die een half jaar niets van zich lieten horen, en berichten ouder dan een jaar
   delete from public.lrbeheer_noodpakket_devices where last_seen < now() - interval '180 days';
   delete from public.lrbeheer_noodpakket_messages where at < now() - interval '365 days';
+  -- Standr: bezoekershashes alleen van vandaag; tellers 3 jaar
+  delete from public.lrbeheer_standr_visitors where day < (now() at time zone 'Europe/Amsterdam')::date;
+  delete from public.lrbeheer_standr_daily where day < now() - interval '3 years';
 $$;
 
 -- Cron: elke 5 minuten de functie aanroepen (pg_cron + pg_net). Vervang <PROJECT_REF> en <LRBEHEER_CRON_SECRET>

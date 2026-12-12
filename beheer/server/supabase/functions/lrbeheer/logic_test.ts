@@ -329,3 +329,90 @@ Deno.test("siteNotifyKey: hex, per omgeving, leeg zonder wachtwoord", async () =
   assertEquals(await siteNotifyKey("", "lrvdlinden"), "");
   assertEquals(typeof cleanNotify({ env: "lrvdlinden", kind: "contact", title: "t" }), "object");
 });
+
+// ---- Standr ----
+import {
+  apkInfo, cleanPath, cleanStandrHit, deviceClass, isBot, refHost, standrSalt, standrSummary, visitorHash,
+} from "./logic.ts";
+
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
+const IPAD = "Mozilla/5.0 (iPad; CPU OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1";
+const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15";
+const PIXEL = "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
+
+Deno.test("Standr: bots en apparaten", () => {
+  assert(isBot("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"));
+  assert(isBot("curl/8.4.0"));
+  assert(isBot(""));
+  assert(!isBot(IPHONE));
+  assertEquals(deviceClass(IPHONE), "mobile");
+  assertEquals(deviceClass(PIXEL), "mobile");
+  assertEquals(deviceClass(IPAD), "tablet");
+  assertEquals(deviceClass(MAC), "desktop");
+});
+
+Deno.test("Standr: pad en verwijzer opschonen", () => {
+  assertEquals(cleanPath("/"), "/");
+  assertEquals(cleanPath("/privacy?x=1#cookies"), "/privacy/");
+  assertEquals(cleanPath("/Android/index.html"), "/android/");
+  assertEquals(cleanPath("/download/standr.apk"), "/download/standr.apk");
+  assertEquals(cleanPath("https://evil.example/"), "");
+  assertEquals(cleanPath("/<script>"), "");
+  assertEquals(cleanPath("/" + "a".repeat(200)), "");
+  assertEquals(refHost("https://www.google.nl/search?q=standr"), "google");
+  assertEquals(refHost("https://standr.lrvdlinden.app/privacy/"), "");
+  assertEquals(refHost("https://l.facebook.com/l.php?u=x"), "facebook.com");
+  assertEquals(refHost("javascript:alert(1)"), "");
+  assertEquals(refHost(""), "");
+});
+
+Deno.test("Standr: tel controleren", () => {
+  assertEquals(cleanStandrHit({ kind: "view", path: "/", ref: "https://tweakers.net/x" }, IPHONE), { kind: "view", path: "/", ref: "tweakers.net", device: "mobile" });
+  assertEquals(cleanStandrHit({ kind: "apk", path: "/android/", ref: "https://x.nl" }, MAC), { kind: "apk", path: "/android/", ref: "", device: "desktop" });
+  assertEquals(cleanStandrHit({ kind: "hack", path: "/" }, IPHONE), "bad_kind");
+  assertEquals(cleanStandrHit({ kind: "view", path: "x" }, IPHONE), "bad_path");
+  assertEquals(cleanStandrHit({ kind: "view", path: "/" }, "Googlebot/2.1"), "bot");
+});
+
+Deno.test("Standr: bezoekershash wisselt per dag en bevat geen IP", async () => {
+  const a = await visitorHash(await standrSalt("geheim", "2026-12-12"), "203.0.113.5", IPHONE);
+  const b = await visitorHash(await standrSalt("geheim", "2026-12-12"), "203.0.113.5", IPHONE);
+  const c = await visitorHash(await standrSalt("geheim", "2026-12-13"), "203.0.113.5", IPHONE);
+  assertEquals(a, b);
+  assert(a !== c);
+  assertEquals(a.length, 32);
+  assert(!a.includes("203"));
+});
+
+Deno.test("Standr: samenvatting", () => {
+  const rows = [
+    { day: "2026-12-12", kind: "visitor", dim: "total", key: "", units: 5 },
+    { day: "2026-12-12", kind: "view", dim: "total", key: "", units: 9 },
+    { day: "2026-12-12", kind: "view", dim: "path", key: "/", units: 6 },
+    { day: "2026-12-12", kind: "view", dim: "path", key: "/android/", units: 3 },
+    { day: "2026-12-12", kind: "view", dim: "ref", key: "", units: 7 },
+    { day: "2026-12-12", kind: "view", dim: "ref", key: "google", units: 2 },
+    { day: "2026-12-12", kind: "visitor", dim: "device", key: "mobile", units: 4 },
+    { day: "2026-12-12", kind: "visitor", dim: "device", key: "desktop", units: 1 },
+    { day: "2026-12-12", kind: "apk", dim: "total", key: "", units: 2 },
+    { day: "2026-12-12", kind: "apk", dim: "path", key: "/android/", units: 2 },
+    { day: "2026-12-06", kind: "visitor", dim: "total", key: "", units: 3 },
+    { day: "2026-10-01", kind: "visitor", dim: "total", key: "", units: 10 },
+    { day: "2026-10-01", kind: "view", dim: "path", key: "/oud/", units: 10 },
+  ];
+  const s = standrSummary(rows, "2026-12-12");
+  assertEquals(s.totals.visitors, { today: 5, d7: 8, d30: 8, d365: 18 });
+  assertEquals(s.totals.views.today, 9);
+  assertEquals(s.totals.apk.d30, 2);
+  assertEquals(s.pages, [{ key: "/", count: 6 }, { key: "/android/", count: 3 }]);
+  assertEquals(s.referrers[0], { key: "direct", count: 7 });
+  assertEquals(s.devices, [{ key: "mobile", count: 4 }, { key: "tablet", count: 0 }, { key: "desktop", count: 1 }]);
+  assertEquals(s.days.length, 400);
+  assertEquals(s.days.at(-1), { day: "2026-12-12", visitors: 5, views: 9, apk: 2, appstore: 0 });
+});
+
+Deno.test("Standr: standr.json", () => {
+  assertEquals(apkInfo({ version: "1.0.0", code: 8, size: 10, sha256: "A".repeat(64), date: "2026-12-12" }),
+    { version: "1.0.0", code: 8, size: 10, sha256: "a".repeat(64), date: "2026-12-12" });
+  assertEquals(apkInfo({ code: 1 }), null);
+});
