@@ -528,3 +528,84 @@ Deno.test("copyCatalogYear: nieuw jaar, bestaande overslaan, filter per voorzien
   const other = { ...water, year: 2027, id: "water:vitens-nv:2027" };
   assertEquals(copyCatalogYear([water, other], 2026, 2027, new Set(["water:vitens-nv:2027"])).length, 0);
 });
+
+import {
+  accountNoticeText, accountTotals, accountView, cleanStandrBeheerRegister, ENVS, filterAccounts, isBlocked, isUuid, KINDS,
+  newAccountsSince, recoverError, type StandrUser,
+} from "./logic.ts";
+
+const NOW = Date.parse("2026-12-12T12:00:00Z");
+const U = (n: number, extra: Partial<StandrUser> = {}): StandrUser => ({
+  id: `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
+  email: `persoon${n}@voorbeeld.test`,
+  created_at: new Date(NOW - n * 86400000).toISOString(),
+  ...extra,
+});
+
+Deno.test("standr: omgeving en soort account", () => {
+  assert((ENVS as readonly string[]).includes("standr"));
+  assertEquals(KINDS.standr, ["account"]);
+});
+
+Deno.test("accounts: weergave, blokkade en totalen", () => {
+  const a = U(1, { user_metadata: { name: "Anna", app: "ios" }, email_confirmed_at: "2026-12-11T10:00:00Z" });
+  const v = accountView(a);
+  assertEquals(v.first_name, "Anna");
+  assertEquals(v.app, "ios");
+  assertEquals(v.confirmed, true);
+  assertEquals(accountView(U(2, { user_metadata: { first_name: "Bob", app: "evil" } })).app, "");
+  assert(isBlocked(U(3, { banned_until: "2126-01-01T00:00:00Z" }), NOW));
+  assert(!isBlocked(U(3, { banned_until: "2020-01-01T00:00:00Z" }), NOW));
+  assert(!isBlocked(U(3, { banned_until: null }), NOW));
+  const t = accountTotals([a, U(10), U(3, { banned_until: "2126-01-01T00:00:00Z" })], NOW);
+  assertEquals(t, { all: 3, confirmed: 1, new_7d: 2, blocked: 1 });
+});
+
+Deno.test("accounts: zoeken, filteren en pagina's", () => {
+  const users = Array.from({ length: 30 }, (_, i) => U(i + 1, i === 4 ? { user_metadata: { first_name: "Zoë" } } : {}));
+  const all = filterAccounts(users, "", "all", 1, NOW);
+  assertEquals(all.count, 30);
+  assertEquals(all.pages, 2);
+  assertEquals(all.accounts.length, 25);
+  assertEquals(all.accounts[0].email, "persoon1@voorbeeld.test"); // nieuwste eerst
+  assertEquals(filterAccounts(users, "", "all", 2, NOW).accounts.length, 5);
+  assertEquals(filterAccounts(users, "zoë", "all", 1, NOW).count, 1);
+  assertEquals(filterAccounts(users, "PERSOON12@", "all", 1, NOW).count, 1);
+  assertEquals(filterAccounts(users, "", "unconfirmed", 1, NOW).count, 30);
+  assertEquals(filterAccounts(users, "", "blocked", 1, NOW).count, 0);
+  assertEquals(filterAccounts(users, "", "raar", 1, NOW).filter, "all");
+});
+
+Deno.test("accounts: nieuwe accounts en meldingstekst", () => {
+  const users = [U(1), U(2), U(3)];
+  const first = newAccountsSince(users, null);
+  assertEquals(first.fresh, 0); // eerste keer alleen onthouden
+  assertEquals(first.newest, users[0].created_at);
+  assertEquals(newAccountsSince(users, users[2].created_at!).fresh, 2);
+  assertEquals(newAccountsSince(users, users[0].created_at!).fresh, 0);
+  const one = accountNoticeText(1, 12);
+  assertEquals(one.title, "Nieuw Standr-account");
+  assertEquals(one.body, "Er is een nieuw account aangemaakt (totaal 12).");
+  assert(!one.body.includes("@"));
+  assertEquals(accountNoticeText(3, 15).body, "Er zijn 3 nieuwe accounts aangemaakt (totaal 15).");
+});
+
+Deno.test("accounts: id, registratie StandrBeheer en resetfouten", () => {
+  assert(isUuid("00000000-0000-4000-8000-000000000001"));
+  assert(!isUuid("1; drop table"));
+  assert(!isUuid(42));
+  const tok = "ab".repeat(32);
+  const ok = cleanStandrBeheerRegister({ device_id: "device-1234", apns_token: tok.toUpperCase(), platform: "macos", sandbox: true, kinds: { account: false, x: true } });
+  assert(typeof ok !== "string");
+  if (typeof ok !== "string") {
+    assertEquals(ok.token, tok);
+    assertEquals(ok.kinds, { account: false });
+    assertEquals(ok.sandbox, true);
+  }
+  assertEquals(cleanStandrBeheerRegister({ device_id: "x", apns_token: tok, platform: "ios" }), "bad_device_id");
+  assertEquals(cleanStandrBeheerRegister({ device_id: "device-1234", apns_token: "zz", platform: "ios" }), "bad_apns_token");
+  assertEquals(cleanStandrBeheerRegister({ device_id: "device-1234", apns_token: tok, platform: "android" }), "bad_platform");
+  assertEquals(recoverError(429, ""), "rate_limited");
+  assertEquals(recoverError(500, '{"msg":"Error sending recovery email"}'), "smtp_missing");
+  assertEquals(recoverError(400, '{"msg":"bad"}'), "reset_failed");
+});

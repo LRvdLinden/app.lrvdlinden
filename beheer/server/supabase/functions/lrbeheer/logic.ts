@@ -8,12 +8,13 @@ const enc = new TextEncoder();
 export const TOKEN_SCOPE = "admin";
 export const MAX_TOKEN = 400;
 export const DEFAULT_TOPIC = "app.lrvdlinden.lrbeheer";
-export const ENVS = ["lrvdlinden", "pixelforges", "tunr"] as const;
+export const ENVS = ["lrvdlinden", "pixelforges", "tunr", "standr"] as const;
 export type Env = typeof ENVS[number];
 export const KINDS: Record<Env, readonly string[]> = {
   lrvdlinden: ["store", "deploy", "contact"],
   pixelforges: ["deploy", "content", "contact"],
   tunr: ["installs", "presskit"],
+  standr: ["account"],
 };
 export type Prefs = Record<Env, Record<string, boolean>>;
 export const PLATFORMS = ["ios", "ipados", "macos"] as const;
@@ -1014,4 +1015,113 @@ export function copyCatalogYear(rows: CatalogRow[], from: number, to: number, ex
     .filter((r) => r.year === from && (!utility || r.utility === utility))
     .map((r) => ({ ...r, year: to, id: catalogId(r.utility, r.name, to) }))
     .filter((r) => !existingIds.has(r.id) && !taken.has(`${r.utility}|${r.name.toLowerCase()}`));
+}
+
+
+// ---- Standr: accounts in het beheer (Auth-admin-API van het Standr-project; service role alleen in deze functie) ----
+
+export type StandrUser = {
+  id: string; email?: string | null; created_at?: string | null; email_confirmed_at?: string | null;
+  last_sign_in_at?: string | null; banned_until?: string | null; user_metadata?: Record<string, unknown> | null;
+};
+export type StandrAccount = {
+  id: string; email: string; first_name: string; app: string; created_at: string | null; confirmed: boolean;
+  confirmed_at: string | null; last_sign_in_at: string | null; blocked: boolean; banned_until: string | null;
+};
+export const ACCOUNT_FILTERS = ["all", "unconfirmed", "blocked", "active30"] as const;
+export type AccountFilter = typeof ACCOUNT_FILTERS[number];
+export const ACCOUNT_PAGE = 25;
+
+export const isUuid = (v: unknown): v is string =>
+  typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+
+/** Geblokkeerd = banned_until in de toekomst. */
+export function isBlocked(u: StandrUser, nowMs = Date.now()): boolean {
+  const t = u.banned_until ? Date.parse(u.banned_until) : NaN;
+  return Number.isFinite(t) && t > nowMs;
+}
+
+export function accountView(u: StandrUser, nowMs = Date.now()): StandrAccount {
+  const m = (u.user_metadata ?? {}) as Record<string, unknown>;
+  const name = typeof m.first_name === "string" ? m.first_name : typeof m.name === "string" ? m.name : "";
+  const app = typeof m.app === "string" && ["ios", "android", "web"].includes(m.app) ? m.app : "";
+  return {
+    id: u.id, email: u.email ?? "", first_name: clip(name.trim(), 60), app,
+    created_at: u.created_at ?? null, confirmed: !!u.email_confirmed_at, confirmed_at: u.email_confirmed_at ?? null,
+    last_sign_in_at: u.last_sign_in_at ?? null, blocked: isBlocked(u, nowMs), banned_until: u.banned_until ?? null,
+  };
+}
+
+export function accountTotals(users: StandrUser[], nowMs = Date.now()) {
+  const week = nowMs - 7 * 86400_000;
+  return {
+    all: users.length,
+    confirmed: users.filter((u) => !!u.email_confirmed_at).length,
+    new_7d: users.filter((u) => u.created_at && Date.parse(u.created_at) >= week).length,
+    blocked: users.filter((u) => isBlocked(u, nowMs)).length,
+  };
+}
+
+/** Zoeken (e-mail of voornaam), filter, nieuwste eerst, pagina's van ACCOUNT_PAGE. */
+export function filterAccounts(users: StandrUser[], search: unknown, filter: unknown, page: unknown, nowMs = Date.now()) {
+  const q = typeof search === "string" ? search.trim().toLowerCase().slice(0, 80) : "";
+  const f: AccountFilter = (ACCOUNT_FILTERS as readonly unknown[]).includes(filter) ? filter as AccountFilter : "all";
+  const month = nowMs - 30 * 86400_000;
+  const list = users.map((u) => accountView(u, nowMs)).filter((a) => {
+    if (q && !a.email.toLowerCase().includes(q) && !a.first_name.toLowerCase().includes(q)) return false;
+    if (f === "unconfirmed") return !a.confirmed;
+    if (f === "blocked") return a.blocked;
+    if (f === "active30") return !!a.last_sign_in_at && Date.parse(a.last_sign_in_at) >= month;
+    return true;
+  }).sort((a, b) => (Date.parse(b.created_at ?? "") || 0) - (Date.parse(a.created_at ?? "") || 0));
+  const pages = Math.max(1, Math.ceil(list.length / ACCOUNT_PAGE));
+  const p = Math.min(Math.max(1, Number.isInteger(page) ? page as number : 1), pages);
+  return { filter: f, page: p, pages, count: list.length, accounts: list.slice((p - 1) * ACCOUNT_PAGE, p * ACCOUNT_PAGE) };
+}
+
+/** Nieuwe accounts sinds de vorige controle. Zonder eerdere stand: alleen onthouden (geen melding bij de eerste keer). */
+export function newAccountsSince(users: StandrUser[], seen: string | null): { fresh: number; newest: string | null } {
+  const times = users.map((u) => u.created_at ?? "").filter((t) => Number.isFinite(Date.parse(t)));
+  const newest = times.length ? times.reduce((a, b) => (Date.parse(a) >= Date.parse(b) ? a : b)) : seen;
+  if (!seen) return { fresh: 0, newest };
+  const s = Date.parse(seen);
+  return { fresh: times.filter((t) => Date.parse(t) > s).length, newest };
+}
+
+/** Tekst van de melding, zonder e-mailadressen of namen. */
+export function accountNoticeText(fresh: number, total: number): { title: string; body: string } {
+  return {
+    title: "Nieuw Standr-account",
+    body: fresh === 1
+      ? `Er is een nieuw account aangemaakt (totaal ${total}).`
+      : `Er zijn ${fresh} nieuwe accounts aangemaakt (totaal ${total}).`,
+  };
+}
+
+/** Aanmelden van StandrBeheer voor pushmeldingen. */
+export const STANDRBEHEER_KINDS = ["account"] as const;
+export function cleanStandrBeheerRegister(b: Record<string, unknown>):
+  { device_id: string; token: string; sandbox: boolean; platform: string; kinds: Record<string, boolean> } | string {
+  const id = typeof b.device_id === "string" && /^[A-Za-z0-9_-]{8,80}$/.test(b.device_id) ? b.device_id : null;
+  if (!id) return "bad_device_id";
+  const t = typeof b.apns_token === "string" ? b.apns_token.trim() : "";
+  if (!/^[0-9a-fA-F]{64,200}$/.test(t) || t.length % 2) return "bad_apns_token";
+  if (!(PLATFORMS as readonly unknown[]).includes(b.platform)) return "bad_platform";
+  if (b.sandbox !== undefined && typeof b.sandbox !== "boolean") return "bad_sandbox";
+  const kinds: Record<string, boolean> = Object.fromEntries(STANDRBEHEER_KINDS.map((k) => [k, true]));
+  if (b.kinds && typeof b.kinds === "object" && !Array.isArray(b.kinds)) {
+    for (const k of STANDRBEHEER_KINDS) {
+      const v = (b.kinds as Record<string, unknown>)[k];
+      if (typeof v === "boolean") kinds[k] = v;
+    }
+  }
+  return { device_id: id, token: t.toLowerCase(), sandbox: b.sandbox === true, platform: b.platform as string, kinds };
+}
+
+/** Fout van /auth/v1/recover vertalen: geen eigen SMTP → smtp_missing. */
+export function recoverError(status: number, text: string): string {
+  const t = text.toLowerCase();
+  if (status === 429 || t.includes("rate limit")) return "rate_limited";
+  if (t.includes("not authorized") || t.includes("sending") || t.includes("smtp") || status >= 500) return "smtp_missing";
+  return "reset_failed";
 }

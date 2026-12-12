@@ -14,6 +14,17 @@ create table if not exists public.lrbeheer_devices (
 );
 create index if not exists lrbeheer_devices_token on public.lrbeheer_devices(token);
 
+-- StandrBeheer-apparaten (eigen app, topic app.lrvdlinden.standr.beheer): melding bij nieuwe Standr-accounts
+create table if not exists public.lrbeheer_standrbeheer_devices (
+  device_id text primary key,
+  token text not null,
+  sandbox boolean not null default false,
+  platform text not null default 'ios',
+  kinds jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+create index if not exists lrbeheer_standrbeheer_devices_token on public.lrbeheer_standrbeheer_devices(token);
+
 create table if not exists public.lrbeheer_state (
   key text primary key,
   value jsonb,
@@ -230,6 +241,7 @@ revoke all on function public.lrbeheer_standr_fetched(bigint[]) from public, ano
 grant execute on function public.lrbeheer_standr_fetched(bigint[]) to service_role;
 
 alter table public.lrbeheer_devices enable row level security;
+alter table public.lrbeheer_standrbeheer_devices enable row level security;
 alter table public.lrbeheer_state enable row level security;
 alter table public.lrbeheer_events enable row level security;
 alter table public.lrbeheer_bekendr_daily enable row level security;

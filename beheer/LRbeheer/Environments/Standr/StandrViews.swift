@@ -102,7 +102,7 @@ struct StandrMain: View {
     @State private var section = Part.overview
     @Environment(\.openURL) private var openURL
 
-    enum Part: Hashable { case overview, push, catalog }
+    enum Part: Hashable { case overview, push, catalog, accounts }
 
     var body: some View {
         NavigationStack {
@@ -111,6 +111,7 @@ struct StandrMain: View {
                     Text("Overzicht").tag(Part.overview)
                     Text("Meldingen").tag(Part.push)
                     Text("Tarieven").tag(Part.catalog)
+                    Text("Accounts").tag(Part.accounts)
                 }
                 .pickerStyle(.segmented)
                 .padding(.horizontal, 16).padding(.vertical, 8)
@@ -119,16 +120,27 @@ struct StandrMain: View {
                 case .overview: overview
                 case .push: StandrPushView(store: store)
                 case .catalog: StandrCatalogView(store: store)
+                case .accounts: StandrAccountsView(store: store)
                 }
             }
             .background(Theme.bg)
             .navigationTitle("Standr")
             .toolbar { toolbar }
             .task { if store.stats == nil { await store.load() } }
+            .onAppear { openAccountsIfRequested() }
+            .onChange(of: store.openAccounts) { _, _ in openAccountsIfRequested() }
             .confirmationDialog("Uitloggen bij Standr?", isPresented: $confirmSignOut, titleVisibility: .visible) {
                 Button("Uitloggen", role: .destructive) { store.signOut() }
             }
         }
+    }
+
+    /// Pushmelding "Nieuw Standr-account" → tab Accounts.
+    private func openAccountsIfRequested() {
+        guard store.openAccounts else { return }
+        store.openAccounts = false
+        section = .accounts
+        Task { await store.loadAccounts() }
     }
 
     private var overview: some View {
@@ -165,10 +177,11 @@ struct StandrMain: View {
                     case .overview: await store.load()
                     case .push: await store.loadPush()
                     case .catalog: await store.loadCatalog()
+                    case .accounts: await store.loadAccounts()
                     }
                 }
             } label: { Label("Vernieuwen", systemImage: "arrow.clockwise") }
-                .disabled(store.loading || store.pushLoading || store.catalogLoading)
+                .disabled(store.loading || store.pushLoading || store.catalogLoading || store.accountsLoading)
         }
         ToolbarItem(placement: .secondaryAction) {
             Menu {

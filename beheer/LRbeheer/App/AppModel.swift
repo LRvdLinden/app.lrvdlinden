@@ -77,7 +77,7 @@ final class AppModel {
         switchTo(env)
         if url.scheme?.lowercased() == "lrbeheer" {
             // lrbeheer://<omgeving>/<rest> → de eigen link van de omgeving
-            if let inner = Self.innerURL(url, env) { env.open(inner) } else if env == .lrvdlinden { env.open(url) }
+            if let inner = Self.innerURL(url, env) { env.open(inner) } else if env == .lrvdlinden || env == .standr { env.open(url) }
         } else {
             env.open(url)
         }

@@ -92,6 +92,11 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Standr: accounts") {
+                    Label("Nieuw tab Accounts bij Standr: totalen, zoeken op e-mail of naam, filters (onbevestigd, geblokkeerd, actief 30 dagen) en per account e-mail, voornaam, aangemaakt, bevestigd en laatst ingelogd", systemImage: "person.2")
+                    Label("Per account: wachtwoord-reset sturen, blokkeren of deblokkeren en verwijderen (typ het e-mailadres ter bevestiging). Ook op het web", systemImage: "person.crop.circle.badge.xmark")
+                    Label("Pushmelding Nieuw Standr-account, aan of uit in Instellingen → Meldingen", systemImage: "bell.badge")
+                }
                 Section("Standr: tarieven") {
                     Label("Nieuw tab Tarieven bij Standr: de tarieven die de apps ophalen, per voorziening en jaar bekijken en aanpassen, leverancier toevoegen, jaar kopiëren en aan of uit zetten. Ook op het web", systemImage: "eurosign.circle")
                 }
@@ -524,6 +529,7 @@ struct NotificationSettingsView: View {
                     Toggle(isOn: $c.prefs.pixelforgesContact) { envLabel(.pixelforges, "Nieuwe aanvraag via het contactformulier") }
                     Toggle(isOn: $c.prefs.tunrInstalls) { envLabel(.tunr, "Nieuwe installaties (dagelijks overzicht)") }
                     Toggle(isOn: $c.prefs.tunrPresskit) { envLabel(.tunr, "Perskit gedownload") }
+                    Toggle(isOn: $c.prefs.standrAccount) { envLabel(.standr, "Nieuw Standr-account") }
                 }
                 .disabled(!central.canRegister || central.permission != .allowed)
                 Button {

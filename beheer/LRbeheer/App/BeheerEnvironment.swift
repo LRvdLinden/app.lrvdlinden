@@ -154,7 +154,10 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .lrvdlinden:
             // lrbeheer://lrvdlinden/inbox (pushmelding van het contactformulier) of lrvdlinden.app/beheer?berichten
             if url.path.contains("inbox") || url.query?.contains("berichten") == true { LRInboxStore.shared.openRequested = true }
-        case .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .standr: break
+        case .standr:
+            // lrbeheer://standr/accounts (pushmelding bij een nieuw Standr-account)
+            if url.path.contains("accounts") || url.host == "accounts" { StandrStore.shared.openAccounts = true }
+        case .pixelforges, .bekendr, .noodpakket, .pairr, .heli112: break
         case .weekdot: WeekdotStore.shared.openLink(url)
         case .bingr: BingrEnvironment.open(url)
         case .tunr: TunrEnvironment.open(url)

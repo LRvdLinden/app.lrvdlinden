@@ -23,6 +23,8 @@ final class StandrStore {
     enum Failure: LocalizedError {
         case unauthorized, notConfigured, network, decode
         case server(Int)
+        /// Foutcode van de server ({"error": "…"}) bij een account-actie.
+        case serverError(Int, String)
         case message(String)
 
         var errorDescription: String? {
@@ -32,6 +34,7 @@ final class StandrStore {
             case .network: String(localized: "Geen verbinding met de server.")
             case .decode: String(localized: "Onverwacht antwoord van de server.")
             case let .server(s): String(format: String(localized: "De server gaf HTTP %lld."), s)
+        case let .serverError(_, code): StandrStore.accountMessage(code)
             case let .message(m): m
             }
         }
@@ -46,6 +49,12 @@ final class StandrStore {
     private(set) var catalog: StandrCatalog?
     private(set) var catalogLoading = false
     var catalogError: String?
+    /// Accounts van Standr (standr_accounts_list): e-mail, voornaam en status, met totalen.
+    private(set) var accounts: StandrAccounts?
+    private(set) var accountsLoading = false
+    var accountsError: String?
+    /// Gezet door een pushmelding (lrbeheer://standr/accounts): de tab Accounts openen.
+    var openAccounts = false
     private(set) var sending = false
     private(set) var loading = false
     var error: String?
@@ -74,6 +83,8 @@ final class StandrStore {
         push = nil
         catalog = nil
         catalogError = nil
+        accounts = nil
+        accountsError = nil
     }
 
     func load() async {
@@ -289,6 +300,74 @@ final class StandrStore {
         }
     }
 
+    // MARK: accounts
+
+    private static let accountsNotLinked = String(localized: "De accounts zijn nog niet gekoppeld aan het Standr-project. Start de workflow ‘LRbeheer push’ en probeer het opnieuw.")
+
+    /// Accounts ophalen met zoekterm, filter (all, unconfirmed, blocked, active30) en pagina.
+    func loadAccounts(search: String = "", filter: String = "all", page: Int = 1) async {
+        guard let s = session, isSignedIn, !accountsLoading else { return }
+        accountsLoading = true
+        defer { accountsLoading = false }
+        let body: [String: Any] = ["action": "standr_accounts_list", "search": search.trimmingCharacters(in: .whitespaces),
+                                   "filter": filter, "page": page]
+        do {
+            accounts = try decoder.decode(StandrAccounts.self, from: try await raw(body, token: s.token))
+            accountsError = nil
+        } catch Failure.unauthorized {
+            await handlePushUnauthorized()
+            accountsError = error
+        } catch Failure.notConfigured {
+            accountsError = Self.accountsNotLinked
+        } catch is DecodingError {
+            accountsError = Failure.decode.localizedDescription
+        } catch is CancellationError {
+        } catch {
+            accountsError = error.localizedDescription
+        }
+    }
+
+    /// Account blokkeren of deblokkeren. Blokkeren: inloggen lukt niet meer; een al open sessie stopt binnen een uur.
+    func setBlocked(_ a: StandrAccounts.Account, _ blocked: Bool) async throws {
+        try await accountCall(["action": "standr_account_block", "id": a.id, "blocked": blocked])
+    }
+
+    /// Mail met een link om zelf een nieuw wachtwoord te kiezen. Het beheer stelt nooit zelf een wachtwoord in.
+    func sendReset(_ a: StandrAccounts.Account) async throws {
+        try await accountCall(["action": "standr_account_reset", "id": a.id])
+    }
+
+    /// Account en alle gegevens verwijderen; `confirm` moet het e-mailadres zijn (de server controleert dat ook).
+    func deleteAccount(_ a: StandrAccounts.Account, confirm: String) async throws {
+        try await accountCall(["action": "standr_account_delete", "id": a.id, "confirm": confirm.trimmingCharacters(in: .whitespaces)])
+    }
+
+    @discardableResult
+    private func accountCall(_ body: [String: Any]) async throws -> Data {
+        guard let s = session, isSignedIn else { throw Failure.unauthorized }
+        do {
+            return try await raw(body, token: s.token)
+        } catch Failure.unauthorized {
+            await handlePushUnauthorized()
+            throw Failure.message(error ?? Failure.unauthorized.localizedDescription)
+        } catch Failure.notConfigured {
+            throw Failure.message(Self.accountsNotLinked)
+        } catch let Failure.serverError(_, code) {
+            throw Failure.message(Self.accountMessage(code))
+        }
+    }
+
+    nonisolated static func accountMessage(_ code: String) -> String {
+        switch code {
+        case "smtp_missing": String(localized: "Er kan nog geen mail worden verstuurd: stel eerst SMTP in bij het Standr-project.")
+        case "rate_limited": String(localized: "Er is net al een mail verstuurd. Probeer het over een minuut opnieuw.")
+        case "confirm_mismatch": String(localized: "Het e-mailadres klopt niet; het account is niet verwijderd.")
+        case "not_found": String(localized: "Dit account bestaat niet meer.")
+        case "no_email": String(localized: "Dit account heeft geen e-mailadres.")
+        default: String(format: String(localized: "Dat lukte niet (%@)."), code)
+        }
+    }
+
     // MARK: netwerk
 
     private func raw(_ body: [String: Any], token: String?) async throws -> Data {
@@ -308,7 +387,12 @@ final class StandrStore {
         case 200..<300: return data
         case 401: throw Failure.unauthorized
         case 503: throw Failure.notConfigured
-        case let s: throw Failure.server(s)
+        case let s:
+            if (body["action"] as? String)?.hasPrefix("standr_account") == true,
+               let o = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let code = o["error"] as? String {
+                throw Failure.serverError(s, code)
+            }
+            throw Failure.server(s)
         }
     }
 }
@@ -604,5 +688,47 @@ enum AnyJSON: Decodable, Hashable {
         else if let s = try? c.decode(String.self) { self = .string(s) }
         else if let a = try? c.decode([AnyJSON].self) { self = .array(a) }
         else { self = .object((try? c.decode([String: AnyJSON].self)) ?? [:]) }
+    }
+}
+
+
+/// Antwoord van standr_accounts_list.
+struct StandrAccounts: Decodable {
+    let totals: Totals
+    let filter: String
+    let page: Int
+    let pages: Int
+    let count: Int
+    let accounts: [Account]
+
+    struct Totals: Decodable {
+        let all: Int
+        let confirmed: Int
+        let new7d: Int
+        let blocked: Int // new_7d → new7d via convertFromSnakeCase
+    }
+
+    struct Account: Decodable, Identifiable, Hashable {
+        let id: String
+        let email: String
+        let firstName: String
+        let app: String
+        let createdAt: String?
+        let confirmed: Bool
+        let confirmedAt: String?
+        let lastSignInAt: String?
+        let blocked: Bool
+        let readings: Int?
+
+        var created: Date? { createdAt.flatMap(StandrCatalog.parseDate) }
+        var lastSignIn: Date? { lastSignInAt.flatMap(StandrCatalog.parseDate) }
+        var platform: String {
+            switch app {
+            case "ios": String("iOS")
+            case "android": String("Android")
+            case "web": String(localized: "Website")
+            default: "–"
+            }
+        }
     }
 }

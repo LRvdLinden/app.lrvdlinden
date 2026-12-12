@@ -326,11 +326,11 @@ door Léon zelf geüpload naar zijn hosting) praten met de centrale functie `lrb
 ### standr.lrvdlinden.app/beheer → Standr (nieuw, native)
 
 Standr heeft geen eigen server. App en web-beheer (`web/beheer/` van de website, door Léon zelf geüpload naar zijn
-hosting) praten met de centrale functie `lrbeheer` (acties `standr_login`, `standr_stats` en `standr_push_*`/`standr_send`; de
+hosting) praten met de centrale functie `lrbeheer` (acties `standr_login`, `standr_stats`, `standr_push_*`/`standr_send`, `standr_catalog_*` en `standr_account*`; de
 website telt zelf met `standr_hit`; de Standr-apps melden zich met `standr_register` / `standr_messages`; zie `server/README.md`).
 
 Daarnaast is er de losse app **StandrBeheer** (iPhone, iPad en Mac, bundle-id `app.lrvdlinden.standr.beheer`) in
-`app.lrvdlinden.standr/beheer/apple/`, met dezelfde Overzicht- en Meldingen-tabs (de tab Tarieven volgt nog): `StandrStore.swift` en `StandrViews.swift`
+`app.lrvdlinden.standr/beheer/apple/`, met dezelfde tabs Overzicht, Meldingen, Tarieven en Accounts, plus een eigen pushmelding bij een nieuw account: `StandrStore.swift` en `StandrViews.swift`
 zijn overgenomen uit `LRbeheer/Environments/Standr/`. Een wijziging aan het Standr-beheer gaat in beide apps (en het web-beheer).
 
 | Onderdeel | In LRbeheer | Web-beheer |
@@ -346,7 +346,9 @@ zijn overgenomen uit `LRbeheer/Environments/Standr/`. Een wijziging aan het Stan
 | Automatische update-melding aan gebruikers bij een nieuwe App Store-versie (Ready for Distribution) of een nieuwe APK, aan/uit per platform | ✓ | ✓ |
 | Testmelding naar LRbeheer, handmatig bericht (alle apparaten, iPhone en iPad of Android), geschiedenis met ontvangers, intrekken | ✓ | ✓ |
 | Tarieven: catalogus van het Standr-project (`standr_catalog`) per voorziening en jaar, tarief bewerken, leverancier toevoegen, jaar kopiëren, aan/uit (nooit verwijderen); eigen tarieven van gebruikers blijven staan | ✓ (tab Tarieven) | ✓ (tab Tarieven) |
-| Pushmelding naar LRbeheer | nog niet (voorstel: dagelijks om 20:00 bezoekers en APK-downloads van die dag) | – |
+| Accounts: totalen (alle, bevestigd, nieuw 7 d, geblokkeerd), zoeken op e-mail of voornaam, filter (alle, onbevestigd, geblokkeerd, actief 30 d), lijst met e-mail, voornaam, aangemaakt, bevestigd, laatst ingelogd, geblokkeerd en aantal meterstanden | ✓ (tab Accounts) | ✓ (tab Accounts) |
+| Account: wachtwoord-reset sturen (mail met link; het beheer stelt nooit een wachtwoord in), blokkeren/deblokkeren (ban; open sessie stopt binnen een uur), verwijderen met het e-mailadres als bevestiging (alle gegevens gaan mee) | ✓ | ✓ |
+| Pushmelding naar LRbeheer: *Nieuw Standr-account* (binnen ±5 minuten, zonder e-mailadres; schakelaar in Instellingen → Meldingen) | ✓ | – |
 
 ### 112heli.lrvdlinden.app/beheer → 112Heli (nieuw, native)
 

@@ -642,6 +642,22 @@
         }
       }
     },
+    "%lld accounts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld accounts"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld accounts"
+          }
+        }
+      }
+    },
     "%lld adressen": {
       "localizations": {
         "en": {
@@ -1970,6 +1986,22 @@
         }
       }
     },
+    "Aangemaakt via": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created via"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aangemaakt via"
+          }
+        }
+      }
+    },
     "Aangemeld": {
       "localizations": {
         "en": {
@@ -2370,6 +2402,22 @@
         }
       }
     },
+    "Account": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
     "Account bevestigen en eigenaar maken": {
       "localizations": {
         "en": {
@@ -2402,6 +2450,70 @@
         }
       }
     },
+    "Account blokkeren?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block account?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account blokkeren?"
+          }
+        }
+      }
+    },
+    "Account deblokkeren?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unblock account?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account deblokkeren?"
+          }
+        }
+      }
+    },
+    "Account geblokkeerd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account blocked."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account geblokkeerd."
+          }
+        }
+      }
+    },
+    "Account gedeblokkeerd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account unblocked."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account gedeblokkeerd."
+          }
+        }
+      }
+    },
     "Account verwijderd": {
       "localizations": {
         "en": {
@@ -2414,6 +2526,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Account verwijderd"
+          }
+        }
+      }
+    },
+    "Account verwijderd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account deleted."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account verwijderd."
+          }
+        }
+      }
+    },
+    "Account verwijderen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete account?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account verwijderen?"
           }
         }
       }
@@ -2622,6 +2766,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actief (7 dagen)"
+          }
+        }
+      }
+    },
+    "Actief 30 d": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active 30 d"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actief 30 d"
           }
         }
       }
@@ -7810,6 +7970,22 @@
         }
       }
     },
+    "Dat lukte niet (%@).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That didn't work (%@)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat lukte niet (%@)."
+          }
+        }
+      }
+    },
     "Database (MySQL)": {
       "localizations": {
         "en": {
@@ -7982,6 +8158,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "De App Store Connect-sleutel of het vendornummer ontbreekt op de server (LRBEHEER_ASC_* via LRbeheer push); daarom zijn er geen downloads."
+          }
+        }
+      }
+    },
+    "De accounts zijn nog niet gekoppeld aan het Standr-project. Start de workflow ‘LRbeheer push’ en probeer het opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The accounts aren't linked to the Standr project yet. Run the ‘LRbeheer push’ workflow and try again."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De accounts zijn nog niet gekoppeld aan het Standr-project. Start de workflow ‘LRbeheer push’ en probeer het opnieuw."
           }
         }
       }
@@ -8690,6 +8882,22 @@
         }
       }
     },
+    "Deblokkeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unblock"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deblokkeren"
+          }
+        }
+      }
+    },
     "Deelname aan acties van andere zaken: %@": {
       "localizations": {
         "en": {
@@ -9118,6 +9326,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Direct wisselen tussen omgevingen bovenin het scherm"
+          }
+        }
+      }
+    },
+    "Dit account bestaat niet meer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account no longer exists."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit account bestaat niet meer."
+          }
+        }
+      }
+    },
+    "Dit account heeft geen e-mailadres.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This account has no email address."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit account heeft geen e-mailadres."
           }
         }
       }
@@ -9842,6 +10082,22 @@
         }
       }
     },
+    "E-mail": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-mail"
+          }
+        }
+      }
+    },
     "E-mail (contact)": {
       "localizations": {
         "en": {
@@ -10126,6 +10382,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Een openstaande uitnodiging intrekken of een deelnemer verwijderen; de zaak krijgt een mail en een pushmelding in Pasr Zakelijk"
+          }
+        }
+      }
+    },
+    "Een reset stuurt een mail met een link waarmee de gebruiker zelf een nieuw wachtwoord kiest. Na blokkeren kan het account niet meer inloggen; een al open sessie stopt binnen een uur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A reset sends an email with a link so the user can choose a new password. Once blocked, the account can no longer sign in; an open session ends within an hour."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een reset stuurt een mail met een link waarmee de gebruiker zelf een nieuw wachtwoord kiest. Na blokkeren kan het account niet meer inloggen; een al open sessie stopt binnen een uur."
           }
         }
       }
@@ -10734,6 +11006,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Er is geen e-mailadres van de eigenaar bekend: er gaat geen mail naar de eigenaar."
+          }
+        }
+      }
+    },
+    "Er is net al een mail verstuurd. Probeer het over een minuut opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An email was just sent. Try again in a minute."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er is net al een mail verstuurd. Probeer het over een minuut opnieuw."
+          }
+        }
+      }
+    },
+    "Er kan nog geen mail worden verstuurd: stel eerst SMTP in bij het Standr-project.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No email can be sent yet: set up SMTP for the Standr project first."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er kan nog geen mail worden verstuurd: stel eerst SMTP in bij het Standr-project."
           }
         }
       }
@@ -11758,6 +12062,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen aanmeldingen die wachten"
+          }
+        }
+      }
+    },
+    "Geen accounts gevonden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No accounts found."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen accounts gevonden."
           }
         }
       }
@@ -13534,6 +13854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het duurt langer dan 10 minuten. Kijk op GitHub bij Actions → Store-check."
+          }
+        }
+      }
+    },
+    "Het e-mailadres klopt niet; het account is niet verwijderd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The email address doesn't match; the account was not deleted."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het e-mailadres klopt niet; het account is niet verwijderd."
           }
         }
       }
@@ -16162,6 +16498,22 @@
         }
       }
     },
+    "Laatst ingelogd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last signed in"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatst ingelogd"
+          }
+        }
+      }
+    },
     "Laatste 30 dagen": {
       "localizations": {
         "en": {
@@ -17426,6 +17778,22 @@
         }
       }
     },
+    "Mail sturen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send email"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail sturen"
+          }
+        }
+      }
+    },
     "Mail testen": {
       "localizations": {
         "en": {
@@ -18142,6 +18510,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Met wijzigingen"
+          }
+        }
+      }
+    },
+    "Meterstanden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meter readings"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meterstanden"
           }
         }
       }
@@ -18866,6 +19250,38 @@
         }
       }
     },
+    "Nieuw (7 dagen)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New (7 days)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw (7 dagen)"
+          }
+        }
+      }
+    },
+    "Nieuw Standr-account": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Standr account"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw Standr-account"
+          }
+        }
+      }
+    },
     "Nieuw bericht": {
       "localizations": {
         "en": {
@@ -19166,6 +19582,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuw pushbericht"
+          }
+        }
+      }
+    },
+    "Nieuw tab Accounts bij Standr: totalen, zoeken op e-mail of naam, filters (onbevestigd, geblokkeerd, actief 30 dagen) en per account e-mail, voornaam, aangemaakt, bevestigd en laatst ingelogd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Accounts tab in Standr: totals, search by email or name, filters (unconfirmed, blocked, active 30 days) and per account email, first name, created, confirmed and last signed in"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw tab Accounts bij Standr: totalen, zoeken op e-mail of naam, filters (onbevestigd, geblokkeerd, actief 30 dagen) en per account e-mail, voornaam, aangemaakt, bevestigd en laatst ingelogd"
           }
         }
       }
@@ -21234,6 +21666,22 @@
         }
       }
     },
+    "Onbevestigd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unconfirmed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onbevestigd"
+          }
+        }
+      }
+    },
     "Onderdeel": {
       "localizations": {
         "en": {
@@ -22978,6 +23426,22 @@
         }
       }
     },
+    "Pagina %lld van %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %lld of %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina %lld van %lld"
+          }
+        }
+      }
+    },
     "Pagina's": {
       "localizations": {
         "en": {
@@ -23454,6 +23918,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pasr: winkels zonder update"
+          }
+        }
+      }
+    },
+    "Per account: wachtwoord-reset sturen, blokkeren of deblokkeren en verwijderen (typ het e-mailadres ter bevestiging). Ook op het web": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per account: send a password reset, block or unblock, and delete (type the email address to confirm). Also on the web"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per account: wachtwoord-reset sturen, blokkeren of deblokkeren en verwijderen (typ het e-mailadres ter bevestiging). Ook op het web"
           }
         }
       }
@@ -24258,6 +24738,22 @@
         }
       }
     },
+    "Pushmelding Nieuw Standr-account, aan of uit in Instellingen → Meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push notification New Standr account, on or off in Settings → Notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pushmelding Nieuw Standr-account, aan of uit in Instellingen → Meldingen"
+          }
+        }
+      }
+    },
     "Pushmelding bij een nieuwe of teruggekomen crash, aan of uit in de Instellingen van Bingr": {
       "localizations": {
         "en": {
@@ -24606,6 +25102,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Releases op GitHub"
+          }
+        }
+      }
+    },
+    "Resetmail verstuurd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset email sent."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resetmail verstuurd."
           }
         }
       }
@@ -25502,6 +26014,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Standr beheer"
+          }
+        }
+      }
+    },
+    "Standr: accounts": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standr: accounts"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standr: accounts"
           }
         }
       }
@@ -27442,6 +27970,22 @@
         }
       }
     },
+    "Typ %@ om te bevestigen. Alle gegevens van dit account worden verwijderd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type %@ to confirm. All data of this account will be deleted."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ %@ om te bevestigen. Alle gegevens van dit account worden verwijderd."
+          }
+        }
+      }
+    },
     "Typ de naam van de zaak om te bevestigen:": {
       "localizations": {
         "en": {
@@ -29090,6 +29634,22 @@
         }
       }
     },
+    "Verwijdert het account en alle gegevens (woningen, meterstanden, kosten). Dit kan niet ongedaan worden.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletes the account and all its data (homes, meter readings, costs). This cannot be undone."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijdert het account en alle gegevens (woningen, meterstanden, kosten). Dit kan niet ongedaan worden."
+          }
+        }
+      }
+    },
     "Verwijzers": {
       "localizations": {
         "en": {
@@ -29490,6 +30050,22 @@
         }
       }
     },
+    "Volgende": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende"
+          }
+        }
+      }
+    },
     "Volgorde": {
       "localizations": {
         "en": {
@@ -29710,6 +30286,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voorziening"
+          }
+        }
+      }
+    },
+    "Vorige": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorige"
           }
         }
       }
@@ -30142,6 +30734,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wachtwoord"
+          }
+        }
+      }
+    },
+    "Wachtwoord-reset sturen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send password reset"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachtwoord-reset sturen"
+          }
+        }
+      }
+    },
+    "Wachtwoord-reset sturen?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send password reset?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachtwoord-reset sturen?"
           }
         }
       }
@@ -31358,6 +31982,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zoek op #nummer, onderwerp, naam of adres"
+          }
+        }
+      }
+    },
+    "Zoek op e-mail of naam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by email or name"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek op e-mail of naam"
           }
         }
       }

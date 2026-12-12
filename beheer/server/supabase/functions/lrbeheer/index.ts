@@ -29,6 +29,9 @@
 //     {action: "standr_push_test", device_id?} → de update-melding als test naar LRbeheer (of naar één Standr-apparaat)
 //     {action: "standr_send", title, body, url?, platform: all|ios|android} → handmatig bericht aan gebruikers
 //     {action: "standr_message_cancel", id} → bericht intrekken (Android haalt het dan niet meer op)
+//     {action: "standr_accounts_list", search?, filter?, page?} → accounts (e-mail, voornaam, status) en totalen
+//     {action: "standr_account_block" | "standr_account_reset" | "standr_account_delete", id, blocked? | confirm?}
+//     {action: "standr_beheer_register" | "standr_beheer_unregister", device_id, apns_token?, sandbox?, platform?, kinds?} (StandrBeheer-push)
 //     {action: "standr_catalog_list"} → tarievencatalogus (standr_catalog + standr_catalog_meta van het Standr-project)
 //     {action: "standr_catalog_save", row} → tarief opslaan (nieuw id = <voorziening>:<slug>:<jaar>)
 //     {action: "standr_catalog_copy_year", from_year, to_year, utility?} → jaar kopiëren (bestaande overslaan)
@@ -72,6 +75,7 @@ import {
   parseEcbRates, parseSalesRevenue, revenueSummary, type RevenueDbRow, type SalesMatch, toEur,
   siteNotifyKey,
   catalogId, cleanCatalogRow, copyCatalogYear, type CatalogRow, CATALOG_UTILITIES,
+  accountNoticeText, accountTotals, cleanStandrBeheerRegister, filterAccounts, isUuid, newAccountsSince, recoverError, type StandrUser,
   apkInfo, cleanStandrHit, STANDR_MAX_HITS, STANDR_ORIGIN, standrSalt, standrSummary, type StandrRow, visitorHash,
   cleanStandrMessage, cleanStandrRegister, newestReadyVersion, STANDR_APK_URL, STANDR_BUNDLE, STANDR_MESSAGE_DAYS, STANDR_TOPIC,
   type StandrMessage, standrPayload, standrTargets, standrUpdateText,
@@ -100,7 +104,7 @@ const WEB_ACTIONS: Record<string, (a: string) => boolean> = {
   [BEKENDR_ORIGIN]: (a) => a.startsWith("bekendr_") && a !== "bekendr_feedback",
   [NOODPAKKET_ORIGIN]: (a) => ["noodpakket_login", "noodpakket_stats", "noodpakket_send", "noodpakket_message_delete"].includes(a),
   [PAIRR_ORIGIN]: (a) => a === "pairr_login" || a === "pairr_stats",
-  [STANDR_ORIGIN]: (a) => ["standr_login", "standr_stats", "standr_hit", ...STANDR_ADMIN, ...STANDR_CATALOG].includes(a),
+  [STANDR_ORIGIN]: (a) => ["standr_login", "standr_stats", "standr_hit", ...STANDR_ADMIN, ...STANDR_CATALOG, ...STANDR_ACCOUNTS].includes(a),
 };
 
 async function sameSecret(given: string | null, expected: string): Promise<boolean> {
@@ -398,6 +402,8 @@ async function standrStats() {
 // ---- Standr: update-meldingen ----
 const STANDR_ADMIN = ["standr_push_overview", "standr_push_settings", "standr_push_test", "standr_send", "standr_message_cancel"];
 const STANDR_CATALOG = ["standr_catalog_list", "standr_catalog_save", "standr_catalog_copy_year", "standr_catalog_toggle"];
+const STANDR_ACCOUNTS = ["standr_accounts_list", "standr_account_block", "standr_account_reset", "standr_account_delete",
+  "standr_beheer_register", "standr_beheer_unregister"];
 
 // ---- Standr: tarievencatalogus in het Standr-project (service role alleen hier) ----
 function standrDb(): { url: string; key: string } | null {
@@ -428,7 +434,87 @@ async function standrCatalogList() {
 }
 
 async function catalogEvent(title: string, body: string) {
-  await db.from("lrbeheer_events").insert({ env: "standr", kind: "catalog", title, body, url: null, sent: 0 });
+  await db.from("lrbeheer_events").insert({ env: "standr", kind: "catalog", title, body, url: "", sent: 0 });
+}
+
+// ---- Standr: accounts (Auth-admin-API van het Standr-project) ----
+async function standrAuth(path: string, init: RequestInit = {}): Promise<{ status: number; text: string }> {
+  const c = standrDb();
+  if (!c) throw new Error("standr_not_configured");
+  const r = await fetch(`${c.url}/auth/v1/${path}`, {
+    ...init,
+    headers: { apikey: c.key, Authorization: `Bearer ${c.key}`, "Content-Type": "application/json", ...(init.headers ?? {}) },
+    signal: AbortSignal.timeout(20000),
+  });
+  return { status: r.status, text: await r.text() };
+}
+
+/** Alle accounts (pagina's van 1000, hoogstens 10.000). */
+async function standrUsers(): Promise<StandrUser[]> {
+  const out: StandrUser[] = [];
+  for (let page = 1; page <= 10; page++) {
+    const r = await standrAuth(`admin/users?page=${page}&per_page=1000`);
+    if (r.status !== 200) throw new Error(`standr_auth_${r.status}`);
+    const users = ((JSON.parse(r.text || "{}") as { users?: StandrUser[] }).users) ?? [];
+    out.push(...users);
+    if (users.length < 1000) break;
+  }
+  return out;
+}
+
+async function standrUser(id: string): Promise<StandrUser | null> {
+  const r = await standrAuth(`admin/users/${id}`);
+  if (r.status === 404) return null;
+  if (r.status !== 200) throw new Error(`standr_auth_${r.status}`);
+  return JSON.parse(r.text) as StandrUser;
+}
+
+/** Aantal meterstanden per account (alleen voor de getoonde pagina). */
+async function standrReadingCounts(ids: string[]): Promise<Record<string, number>> {
+  const c = standrDb();
+  const out: Record<string, number> = {};
+  if (!c) return out;
+  await Promise.all(ids.map(async (id) => {
+    try {
+      const r = await fetch(`${c.url}/rest/v1/standr_readings?select=id&user_id=eq.${id}&deleted=eq.false&limit=1`, {
+        method: "HEAD", headers: { apikey: c.key, Authorization: `Bearer ${c.key}`, Prefer: "count=exact" },
+        signal: AbortSignal.timeout(10000),
+      });
+      const m = /\/(\d+)$/.exec(r.headers.get("content-range") ?? "");
+      out[id] = m ? Number(m[1]) : 0;
+    } catch { out[id] = 0; }
+  }));
+  return out;
+}
+
+async function accountEvent(title: string, body: string) {
+  await db.from("lrbeheer_events").insert({ env: "standr", kind: "account_admin", title, body, url: "", sent: 0 });
+}
+
+const standrBeheerTopic = () => env("STANDRBEHEER_APNS_TOPIC") || "app.lrvdlinden.standr.beheer";
+
+/** Nieuwe accounts → melding naar LRbeheer (soort standr/account) en StandrBeheer. Eerste keer alleen onthouden. */
+async function standrAccountsCheck(): Promise<{ fresh: number; sent: number }> {
+  if (!standrDb()) return { fresh: 0, sent: 0 };
+  const users = await standrUsers();
+  const seen = await getState<string>("standr_accounts_seen");
+  const { fresh, newest } = newAccountsSince(users, seen);
+  if (newest && newest !== seen) await setState("standr_accounts_seen", newest);
+  if (!fresh) return { fresh: 0, sent: 0 };
+  const t = accountNoticeText(fresh, users.length);
+  const notice: Notice = { env: "standr", kind: "account", title: t.title, body: t.body, url: "lrbeheer://standr/accounts", key: `standr-account:${newest}` };
+  const lr = await deliver([notice]);
+  let sent = lr.sent;
+  const { data } = await db.from("lrbeheer_standrbeheer_devices").select("device_id, token, sandbox, kinds").limit(50);
+  const gone: string[] = [];
+  for (const d of (data ?? []) as { device_id: string; token: string; sandbox: boolean; kinds: Record<string, boolean> | null }[]) {
+    if (d.kinds?.account === false) continue;
+    const body = { aps: { alert: { title: t.title, body: t.body }, sound: "default", "thread-id": "accounts" }, kind: "account", url: "standrbeheer://accounts" };
+    const r = await apnsSend(d.token, d.sandbox, body, notice.key, standrBeheerTopic());
+    if (r.ok) sent++; else if (r.invalid) gone.push(d.device_id);
+  }
+  if (gone.length) await db.from("lrbeheer_standrbeheer_devices").delete().in("device_id", gone);
+  return { fresh, sent };
 }
 
 const standrTopic = () => env("STANDR_APNS_TOPIC") || STANDR_TOPIC;
@@ -842,6 +928,8 @@ async function cron(forceBekendr = false) {
     await setState("standr_update_hour", stamp);
     await standrUpdateCheck();
   });
+  // Standr: nieuwe accounts → melding (elke run, dus binnen een paar minuten)
+  await step("standr_accounts", async () => { await standrAccountsCheck(); });
 
   const res = await deliver(notices);
   if (errors.length) console.error("lrbeheer", "cron", errors.join("; "));
@@ -1041,6 +1129,60 @@ Deno.serve(async (req) => {
       if (!(await readScopedToken(await standrSecret(), "standr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);
       return json(await standrStats(), 200, cors);
     }
+    if (STANDR_ACCOUNTS.includes(action)) {
+      if (!(await readScopedToken(await standrSecret(), "standr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);
+      if (action === "standr_beheer_register") {
+        const r = cleanStandrBeheerRegister(body);
+        if (typeof r === "string") return json({ error: r }, 400, cors);
+        const { error } = await db.from("lrbeheer_standrbeheer_devices").upsert({ ...r, updated_at: new Date().toISOString() });
+        if (error) throw new Error(error.message);
+        await db.from("lrbeheer_standrbeheer_devices").delete().eq("token", r.token).neq("device_id", r.device_id);
+        return json({ ok: true, kinds: r.kinds }, 200, cors);
+      }
+      if (action === "standr_beheer_unregister") {
+        const id = typeof body.device_id === "string" ? body.device_id : "";
+        await db.from("lrbeheer_standrbeheer_devices").delete().eq("device_id", id);
+        return json({ ok: true }, 200, cors);
+      }
+      if (!standrDb()) return json({ error: "not_configured" }, 503, cors);
+      if (action === "standr_accounts_list") {
+        const users = await standrUsers();
+        const now = Date.now();
+        const res = filterAccounts(users, body.search, body.filter, body.page, now);
+        const counts = await standrReadingCounts(res.accounts.map((a) => a.id));
+        return json({ ok: true, totals: accountTotals(users, now), ...res,
+          accounts: res.accounts.map((a) => ({ ...a, readings: counts[a.id] ?? 0 })) }, 200, cors);
+      }
+      const id = body.id;
+      if (!isUuid(id)) return json({ error: "bad_id" }, 400, cors);
+      const user = await standrUser(id);
+      if (!user) return json({ error: "not_found" }, 404, cors);
+      if (action === "standr_account_block") {
+        if (typeof body.blocked !== "boolean") return json({ error: "bad_blocked" }, 400, cors);
+        // Blokkeren = ban (100 jaar): inloggen en tokens vernieuwen lukt niet meer. Een al uitgegeven toegangstoken blijft
+        // tot het verloopt geldig (hoogstens een uur); daarna is het account echt dicht.
+        const r = await standrAuth(`admin/users/${id}`, { method: "PUT", body: JSON.stringify({ ban_duration: body.blocked ? "876000h" : "none" }) });
+        if (r.status !== 200) return json({ error: "block_failed" }, 502, cors);
+        await accountEvent(body.blocked ? "Account geblokkeerd" : "Account gedeblokkeerd", id);
+        return json({ ok: true, blocked: body.blocked }, 200, cors);
+      }
+      if (action === "standr_account_reset") {
+        if (!user.email) return json({ error: "no_email" }, 400, cors);
+        const redirect = encodeURIComponent("https://standr.lrvdlinden.app/account/bevestigen/");
+        const r = await standrAuth(`recover?redirect_to=${redirect}`, { method: "POST", body: JSON.stringify({ email: user.email }) });
+        if (r.status !== 200) return json({ error: recoverError(r.status, r.text) }, r.status === 429 ? 429 : 502, cors);
+        await accountEvent("Wachtwoord-reset verstuurd", id);
+        return json({ ok: true }, 200, cors);
+      }
+      // standr_account_delete: confirm moet exact het e-mailadres zijn; gegevens gaan mee (on delete cascade).
+      const confirm = typeof body.confirm === "string" ? body.confirm.trim().toLowerCase() : "";
+      if (!user.email || confirm !== user.email.toLowerCase()) return json({ error: "confirm_mismatch" }, 400, cors);
+      const r = await standrAuth(`admin/users/${id}`, { method: "DELETE" });
+      if (r.status !== 200 && r.status !== 204) return json({ error: "delete_failed" }, 502, cors);
+      await accountEvent("Account verwijderd", id);
+      return json({ ok: true }, 200, cors);
+    }
+
     if (STANDR_CATALOG.includes(action)) {
       if (!(await readScopedToken(await standrSecret(), "standr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);
       if (!standrDb()) return json({ error: "not_configured" }, 503, cors);

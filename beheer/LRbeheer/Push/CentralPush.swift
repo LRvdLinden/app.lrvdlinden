@@ -27,6 +27,7 @@ final class CentralPush {
         var pixelforgesContact = true
         var tunrInstalls = true
         var tunrPresskit = true
+        var standrAccount = true
 
         init() {}
 
@@ -37,12 +38,14 @@ final class CentralPush {
             lrvdlindenStore = v(.lrvdlindenStore); lrvdlindenDeploy = v(.lrvdlindenDeploy); lrvdlindenContact = v(.lrvdlindenContact)
             pixelforgesDeploy = v(.pixelforgesDeploy); pixelforgesContent = v(.pixelforgesContent); pixelforgesContact = v(.pixelforgesContact)
             tunrInstalls = v(.tunrInstalls); tunrPresskit = v(.tunrPresskit)
+            standrAccount = v(.standrAccount)
         }
 
         var params: [String: Any] {
             ["lrvdlinden": ["store": lrvdlindenStore, "deploy": lrvdlindenDeploy, "contact": lrvdlindenContact],
              "pixelforges": ["deploy": pixelforgesDeploy, "content": pixelforgesContent, "contact": pixelforgesContact],
-             "tunr": ["installs": tunrInstalls, "presskit": tunrPresskit]]
+             "tunr": ["installs": tunrInstalls, "presskit": tunrPresskit],
+             "standr": ["account": standrAccount]]
         }
     }
 
