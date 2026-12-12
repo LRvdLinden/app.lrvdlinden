@@ -978,6 +978,22 @@
         }
       }
     },
+    "%lld tarieven gekopieerd naar %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tariffs copied to %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tarieven gekopieerd naar %@."
+          }
+        }
+      }
+    },
     "%lld te gaan": {
       "localizations": {
         "en": {
@@ -1854,6 +1870,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aan"
+          }
+        }
+      }
+    },
+    "Aan (zichtbaar bij nieuwe keuzes)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On (visible for new choices)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aan (zichtbaar bij nieuwe keuzes)"
           }
         }
       }
@@ -3518,6 +3550,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alleen apparaten waarop Berichten van Noodpakket aan staat. Geen account of persoonsgegevens."
+          }
+        }
+      }
+    },
+    "Alleen deze voorziening": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only this utility"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen deze voorziening"
           }
         }
       }
@@ -6034,6 +6082,22 @@
         }
       }
     },
+    "Bewaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaar"
+          }
+        }
+      }
+    },
     "Bewaard": {
       "localizations": {
         "en": {
@@ -7214,6 +7278,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Capcodes"
+          }
+        }
+      }
+    },
+    "Catalogus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catalogue"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catalogus"
           }
         }
       }
@@ -8414,6 +8494,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "De site is intussen gewijzigd. Je concept is samengevoegd met de nieuwste versie. Behouden uit je concept: %@. Controleer en publiceer, of gooi de wijzigingen weg."
+          }
+        }
+      }
+    },
+    "De tarieven zijn nog niet gekoppeld aan het Standr-project. Start de workflow ‘LRbeheer push’ en probeer het opnieuw.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tariffs aren't linked to the Standr project yet. Run the ‘LRbeheer push’ workflow and try again."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De tarieven zijn nog niet gekoppeld aan het Standr-project. Start de workflow ‘LRbeheer push’ en probeer het opnieuw."
           }
         }
       }
@@ -9726,6 +9822,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dupliceren"
+          }
+        }
+      }
+    },
+    "Dynamisch contract": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamic contract"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dynamisch contract"
           }
         }
       }
@@ -13506,6 +13618,22 @@
         }
       }
     },
+    "Het tarief klopt niet: naam 1 tot 60 tekens, jaar 2020 tot 2100 en bedragen 0 of hoger.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The tariff is invalid: name 1 to 60 characters, year 2020 to 2100 and amounts 0 or higher."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het tarief klopt niet: naam 1 tot 60 tekens, jaar 2020 tot 2100 en bedragen 0 of hoger."
+          }
+        }
+      }
+    },
     "Het voorbeeld verschijnt zodra je iets schrijft.": {
       "localizations": {
         "en": {
@@ -14562,6 +14690,22 @@
         }
       }
     },
+    "Jaar kopiëren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy year"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jaar kopiëren"
+          }
+        }
+      }
+    },
     "Je bericht verschijnt hier.": {
       "localizations": {
         "en": {
@@ -15538,6 +15682,22 @@
         }
       }
     },
+    "Kopieer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer"
+          }
+        }
+      }
+    },
     "Kopieer JSON": {
       "localizations": {
         "en": {
@@ -15598,6 +15758,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kopieer wachtwoord"
+          }
+        }
+      }
+    },
+    "Kopieert de tarieven met dezelfde bedragen; pas ze daarna aan. Tarieven die in het nieuwe jaar al bestaan, blijven zoals ze zijn.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies the tariffs with the same amounts; adjust them afterwards. Tariffs that already exist in the new year stay as they are."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieert de tarieven met dezelfde bedragen; pas ze daarna aan. Tarieven die in het nieuwe jaar al bestaan, blijven zoals ze zijn."
           }
         }
       }
@@ -16114,6 +16290,22 @@
         }
       }
     },
+    "Laatste wijziging": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last change"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste wijziging"
+          }
+        }
+      }
+    },
     "Label": {
       "localizations": {
         "en": {
@@ -16334,6 +16526,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Let op: %lld is nieuwer dan de nieuwste bekende build; gebruikers kunnen dan mogelijk nog niet bijwerken."
+          }
+        }
+      }
+    },
+    "Leverancier toevoegen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add supplier"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leverancier toevoegen"
           }
         }
       }
@@ -17022,6 +17230,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Losse video's"
+          }
+        }
+      }
+    },
+    "Lukt niet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Didn't work"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lukt niet"
           }
         }
       }
@@ -18082,6 +18306,22 @@
         }
       }
     },
+    "Naam en jaar liggen vast; voor een ander jaar gebruik je Jaar kopiëren.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name and year are fixed; use Copy year for another year."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam en jaar liggen vast; voor een ander jaar gebruik je Jaar kopiëren."
+          }
+        }
+      }
+    },
     "Naam naast het logo": {
       "localizations": {
         "en": {
@@ -18174,6 +18414,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Naam, icoon, categorie, platformen, versies, beoordelingen en teksten in NL en EN worden automatisch opgehaald. Dit duurt 1 tot 2 minuten."
+          }
+        }
+      }
+    },
+    "Naar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naar"
           }
         }
       }
@@ -18926,6 +19182,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuw tab Meldingen bij Standr: hoeveel iPhones en iPads meldingen aan hebben, actieve Android-installaties (30 dagen) en de versies in gebruik"
+          }
+        }
+      }
+    },
+    "Nieuw tab Tarieven bij Standr: de tarieven die de apps ophalen, per voorziening en jaar bekijken en aanpassen, leverancier toevoegen, jaar kopiëren en aan of uit zetten. Ook op het web": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Tariffs tab in Standr: view and edit the tariffs the apps fetch, per utility and year, add a supplier, copy a year and switch tariffs on or off. Also on the web"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw tab Tarieven bij Standr: de tarieven die de apps ophalen, per voorziening en jaar bekijken en aanpassen, leverancier toevoegen, jaar kopiëren en aan of uit zetten. Ook op het web"
           }
         }
       }
@@ -20174,6 +20446,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog geen series. Kies + en dan Serie opvoeren."
+          }
+        }
+      }
+    },
+    "Nog geen tarieven voor deze voorziening.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tariffs for this utility yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen tarieven voor deze voorziening."
           }
         }
       }
@@ -22194,6 +22482,22 @@
         }
       }
     },
+    "Opmerking voor gebruikers": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note for users"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opmerking voor gebruikers"
+          }
+        }
+      }
+    },
     "Opnieuw gebruiken": {
       "localizations": {
         "en": {
@@ -23182,6 +23486,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per dag"
+          }
+        }
+      }
+    },
+    "Per eenheid (incl. btw)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per unit (incl. VAT)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per eenheid (incl. btw)"
+          }
+        }
+      }
+    },
+    "Per jaar (incl. btw)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per year (incl. VAT)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per jaar (incl. btw)"
           }
         }
       }
@@ -25186,6 +25522,22 @@
         }
       }
     },
+    "Standr: tarieven": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standr: tariffs"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standr: tarieven"
+          }
+        }
+      }
+    },
     "Start": {
       "localizations": {
         "en": {
@@ -25790,6 +26142,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Talen"
+          }
+        }
+      }
+    },
+    "Tarieven": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tariffs"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarieven"
           }
         }
       }
@@ -27454,6 +27822,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uitslag Alles in orde of Aandacht nodig, met de lijst van problemen en de misgelopen betalingen (soort, kort kenmerk, bedrag en tijd)"
+          }
+        }
+      }
+    },
+    "Uitzetten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitzetten"
           }
         }
       }
@@ -29314,6 +29698,22 @@
         }
       }
     },
+    "Voorziening": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utility"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorziening"
+          }
+        }
+      }
+    },
     "Vraag": {
       "localizations": {
         "en": {
@@ -30226,6 +30626,22 @@
         }
       }
     },
+    "Werkt met Tibber": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Works with Tibber"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werkt met Tibber"
+          }
+        }
+      }
+    },
     "Werkt ook voor winkels die al in de app zitten, zonder app-update": {
       "localizations": {
         "en": {
@@ -30302,6 +30718,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wie een oudere build heeft dan het minimum, krijgt een blokkerende popup met een knop naar de App Store (Apple) of de APK (Android). Web en Windows krijgen hem niet. Dit werkt alleen in builds die de popup bevatten (build 201 en nieuwer); oudere builds zien niets."
+          }
+        }
+      }
+    },
+    "Wijzigingen gelden voor nieuwe keuzes en voor gebruikers die het tarief nooit zelf aanpasten; eigen tarieven van gebruikers blijven altijd staan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes apply to new choices and to users who never changed the tariff themselves; users' own tariffs always stay."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzigingen gelden voor nieuwe keuzes en voor gebruikers die het tarief nooit zelf aanpasten; eigen tarieven van gebruikers blijven altijd staan."
           }
         }
       }
@@ -31298,6 +31730,22 @@
         }
       }
     },
+    "dynamisch": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dynamic"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dynamisch"
+          }
+        }
+      }
+    },
     "e-mail bekend: wordt vanzelf gekoppeld bij inloggen": {
       "localizations": {
         "en": {
@@ -31810,6 +32258,22 @@
         }
       }
     },
+    "opslag %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "markup %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opslag %@"
+          }
+        }
+      }
+    },
     "oud account, nog gratis": {
       "localizations": {
         "en": {
@@ -31954,6 +32418,22 @@
         }
       }
     },
+    "vast %@ p/j": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fixed %@ / yr"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vast %@ p/j"
+          }
+        }
+      }
+    },
     "verlopen": {
       "localizations": {
         "en": {
@@ -31966,6 +32446,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "verlopen"
+          }
+        }
+      }
+    },
+    "vermindering %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "reduction %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vermindering %@"
           }
         }
       }

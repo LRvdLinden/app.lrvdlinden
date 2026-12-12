@@ -484,3 +484,47 @@ Deno.test("Standr: nieuwste App Store-versie (READY_FOR_DISTRIBUTION)", () => {
   assertEquals(newestReadyVersion(raw), { version: "1.0.1", build: 7, id: "v3" });
   assertEquals(newestReadyVersion({ data: [] }), null);
 });
+
+// ---- Standr: tarievencatalogus ----
+import { catalogId, catalogSlug, cleanCatalogRow, copyCatalogYear, type CatalogRow } from "./logic.ts";
+
+Deno.test("catalogSlug: accenten, spaties en tekens", () => {
+  assertEquals(catalogSlug("Brabant Water"), "brabant-water");
+  assertEquals(catalogSlug("Énergie  Direct!"), "energie-direct");
+  assertEquals(catalogSlug("---"), "leverancier");
+  assertEquals(catalogId("water", "Vitens", 2027), "water:vitens:2027");
+});
+
+Deno.test("cleanCatalogRow: geldig tarief krijgt een id", () => {
+  const r = cleanCatalogRow({ utility: "water", name: " Vitens ", year: 2027, unit_price: "1.38", fixed_per_year: 58.53, extra_tax_per_unit: 0.601 });
+  if (typeof r === "string") throw new Error(r);
+  assertEquals(r.id, "water:vitens:2027");
+  assertEquals(r.name, "Vitens");
+  assertEquals(r.unit_price, 1.38);
+  assertEquals(r.active, true);
+  assertEquals(r.grid_per_year, 0);
+});
+
+Deno.test("cleanCatalogRow: weigert foute invoer", () => {
+  assertEquals(cleanCatalogRow({ utility: "olie", name: "X", year: 2026 }), "bad_utility");
+  assertEquals(cleanCatalogRow({ utility: "gas", name: "", year: 2026 }), "bad_name");
+  assertEquals(cleanCatalogRow({ utility: "gas", name: "x".repeat(61), year: 2026 }), "bad_name");
+  assertEquals(cleanCatalogRow({ utility: "gas", name: "X", year: 2019 }), "bad_year");
+  assertEquals(cleanCatalogRow({ utility: "gas", name: "X", year: 2026, unit_price: -1 }), "bad_unit_price");
+  assertEquals(cleanCatalogRow({ utility: "gas", name: "X", year: 2026, unit_price: "abc" }), "bad_unit_price");
+  assertEquals(cleanCatalogRow({ utility: "gas", name: "X", year: 2026, id: "stroom:x:2026" }), "bad_id");
+  assertEquals(cleanCatalogRow({ utility: "gas", name: "X", year: 2026, id: "gas:x:2027" }), "bad_id");
+  assertEquals(cleanCatalogRow({ utility: "gas", name: "X", year: 2026, id: "DROP TABLE" }), "bad_id");
+});
+
+Deno.test("copyCatalogYear: nieuw jaar, bestaande overslaan, filter per voorziening", () => {
+  const base = cleanCatalogRow({ utility: "warmte", name: "Ennatuurlijk", year: 2026, unit_price: 40.97 }) as CatalogRow;
+  const water = cleanCatalogRow({ utility: "water", name: "Vitens", year: 2026, unit_price: 1.34 }) as CatalogRow;
+  const out = copyCatalogYear([base, water], 2026, 2027, new Set(["water:vitens:2027"]));
+  assertEquals(out.map((r) => r.id), ["warmte:ennatuurlijk:2027"]);
+  assertEquals(out[0].unit_price, 40.97);
+  assertEquals(copyCatalogYear([base, water], 2026, 2027, new Set(), "water").map((r) => r.id), ["water:vitens:2027"]);
+  // zelfde naam in het doeljaar met een ander id (bv. uit de seed) wordt ook overgeslagen
+  const other = { ...water, year: 2027, id: "water:vitens-nv:2027" };
+  assertEquals(copyCatalogYear([water, other], 2026, 2027, new Set(["water:vitens-nv:2027"])).length, 0);
+});

@@ -29,6 +29,11 @@
 //     {action: "standr_push_test", device_id?} → de update-melding als test naar LRbeheer (of naar één Standr-apparaat)
 //     {action: "standr_send", title, body, url?, platform: all|ios|android} → handmatig bericht aan gebruikers
 //     {action: "standr_message_cancel", id} → bericht intrekken (Android haalt het dan niet meer op)
+//     {action: "standr_catalog_list"} → tarievencatalogus (standr_catalog + standr_catalog_meta van het Standr-project)
+//     {action: "standr_catalog_save", row} → tarief opslaan (nieuw id = <voorziening>:<slug>:<jaar>)
+//     {action: "standr_catalog_copy_year", from_year, to_year, utility?} → jaar kopiëren (bestaande overslaan)
+//     {action: "standr_catalog_toggle", id, active} → aan of uit (nooit verwijderen)
+//     Nodig: function-secrets STANDR_SUPABASE_URL en STANDR_SERVICE_ROLE_KEY (anders 503 not_configured).
 //   Standr-app (zonder account, zonder Origin):
 //     {action: "standr_register", device_id, platform: ios|ipados, apns_token, sandbox, app_version, build}
 //     {action: "standr_unregister", device_id}
@@ -66,6 +71,7 @@ import {
   openIssues, PAIRR_ORIGIN, PAIRR_REPO,
   parseEcbRates, parseSalesRevenue, revenueSummary, type RevenueDbRow, type SalesMatch, toEur,
   siteNotifyKey,
+  catalogId, cleanCatalogRow, copyCatalogYear, type CatalogRow, CATALOG_UTILITIES,
   apkInfo, cleanStandrHit, STANDR_MAX_HITS, STANDR_ORIGIN, standrSalt, standrSummary, type StandrRow, visitorHash,
   cleanStandrMessage, cleanStandrRegister, newestReadyVersion, STANDR_APK_URL, STANDR_BUNDLE, STANDR_MESSAGE_DAYS, STANDR_TOPIC,
   type StandrMessage, standrPayload, standrTargets, standrUpdateText,
@@ -94,7 +100,7 @@ const WEB_ACTIONS: Record<string, (a: string) => boolean> = {
   [BEKENDR_ORIGIN]: (a) => a.startsWith("bekendr_") && a !== "bekendr_feedback",
   [NOODPAKKET_ORIGIN]: (a) => ["noodpakket_login", "noodpakket_stats", "noodpakket_send", "noodpakket_message_delete"].includes(a),
   [PAIRR_ORIGIN]: (a) => a === "pairr_login" || a === "pairr_stats",
-  [STANDR_ORIGIN]: (a) => ["standr_login", "standr_stats", "standr_hit", ...STANDR_ADMIN].includes(a),
+  [STANDR_ORIGIN]: (a) => ["standr_login", "standr_stats", "standr_hit", ...STANDR_ADMIN, ...STANDR_CATALOG].includes(a),
 };
 
 async function sameSecret(given: string | null, expected: string): Promise<boolean> {
@@ -391,6 +397,40 @@ async function standrStats() {
 
 // ---- Standr: update-meldingen ----
 const STANDR_ADMIN = ["standr_push_overview", "standr_push_settings", "standr_push_test", "standr_send", "standr_message_cancel"];
+const STANDR_CATALOG = ["standr_catalog_list", "standr_catalog_save", "standr_catalog_copy_year", "standr_catalog_toggle"];
+
+// ---- Standr: tarievencatalogus in het Standr-project (service role alleen hier) ----
+function standrDb(): { url: string; key: string } | null {
+  const url = (env("STANDR_SUPABASE_URL") || "").replace(/\/+$/, "");
+  const key = env("STANDR_SERVICE_ROLE_KEY");
+  return url && key ? { url, key } : null;
+}
+
+async function standrRest(path: string, init: RequestInit = {}): Promise<unknown> {
+  const c = standrDb();
+  if (!c) throw new Error("standr_not_configured");
+  const r = await fetch(`${c.url}/rest/v1/${path}`, {
+    ...init,
+    headers: { apikey: c.key, Authorization: `Bearer ${c.key}`, "Content-Type": "application/json", ...(init.headers ?? {}) },
+  });
+  const text = await r.text();
+  if (!r.ok) throw new Error(`standr_rest_${r.status}: ${text.slice(0, 200)}`);
+  return text ? JSON.parse(text) : null;
+}
+
+const CATALOG_COLS = "id,utility,name,year,is_dynamic,supports_tibber,unit_price,dynamic_markup,energy_tax_per_unit,extra_tax_per_unit,fixed_per_year,grid_per_year,meter_per_year,rent_per_year,reduction_per_year,note,sort,active,updated_at";
+
+async function standrCatalogList() {
+  const rows = await standrRest(`standr_catalog?select=${CATALOG_COLS}&order=utility,sort,name,year`) as CatalogRow[];
+  let meta: unknown = null;
+  try { meta = await standrRest("standr_catalog_meta?select=*"); } catch { /* meta optioneel */ }
+  return { rows, meta };
+}
+
+async function catalogEvent(title: string, body: string) {
+  await db.from("lrbeheer_events").insert({ env: "standr", kind: "catalog", title, body, url: null, sent: 0 });
+}
+
 const standrTopic = () => env("STANDR_APNS_TOPIC") || STANDR_TOPIC;
 /** Sleutel voor de App Store Connect-API (voor versies is geen vendornummer nodig). */
 const ascKeyConfigured = () => !!(env("ASC_KEY_ID") && env("ASC_ISSUER_ID") && env("ASC_KEY_P8"));
@@ -1000,6 +1040,52 @@ Deno.serve(async (req) => {
     if (action === "standr_stats") {
       if (!(await readScopedToken(await standrSecret(), "standr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);
       return json(await standrStats(), 200, cors);
+    }
+    if (STANDR_CATALOG.includes(action)) {
+      if (!(await readScopedToken(await standrSecret(), "standr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);
+      if (!standrDb()) return json({ error: "not_configured" }, 503, cors);
+      if (action === "standr_catalog_list") return json({ ok: true, ...(await standrCatalogList()) }, 200, cors);
+      if (action === "standr_catalog_save") {
+        const row = cleanCatalogRow(body.row);
+        if (typeof row === "string") return json({ error: row }, 400, cors);
+        // nieuw tarief met een naam die in dat jaar al bestaat: dat bestaande tarief bijwerken (uniek op voorziening, naam, jaar)
+        const given = body.row && typeof body.row === "object" ? (body.row as Record<string, unknown>).id : undefined;
+        if (!given) {
+          const same = await standrRest(`standr_catalog?select=id&utility=eq.${row.utility}&year=eq.${row.year}&name=ilike.${encodeURIComponent(row.name.replace(/[%_*,()]/g, ""))}`) as { id: string }[];
+          if (same?.[0]?.id) row.id = same[0].id;
+        }
+        await standrRest("standr_catalog?on_conflict=id", {
+          method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify([row]),
+        });
+        await catalogEvent("Tarief opgeslagen", `${row.name} (${row.utility}, ${row.year})`);
+        return json({ ok: true, id: row.id }, 200, cors);
+      }
+      if (action === "standr_catalog_copy_year") {
+        const from = Number(body.from_year), to = Number(body.to_year);
+        if (!Number.isInteger(from) || !Number.isInteger(to) || from < 2020 || to > 2100 || from === to) return json({ error: "bad_year" }, 400, cors);
+        const utility = typeof body.utility === "string" && (CATALOG_UTILITIES as readonly string[]).includes(body.utility) ? body.utility : undefined;
+        const { rows } = await standrCatalogList();
+        const existing = new Set(rows.filter((r) => r.year === to).map((r) => r.id));
+        const copies = copyCatalogYear(rows.map((r) => {
+          const c = cleanCatalogRow(r);
+          return typeof c === "string" ? null : c;
+        }).filter((r): r is CatalogRow => r !== null), from, to, existing, utility);
+        if (copies.length) {
+          await standrRest("standr_catalog?on_conflict=id", {
+            method: "POST", headers: { Prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify(copies),
+          });
+        }
+        await catalogEvent("Tarieven gekopieerd", `${copies.length} tarieven van ${from} naar ${to}${utility ? ` (${utility})` : ""}`);
+        return json({ ok: true, copied: copies.length }, 200, cors);
+      }
+      // standr_catalog_toggle: nooit verwijderen, alleen aan of uit
+      const id = typeof body.id === "string" ? body.id : "";
+      if (!/^(stroom|gas|water|warmte):[a-z0-9-]{1,48}:\d{4}$/.test(id) || typeof body.active !== "boolean") return json({ error: "bad_id" }, 400, cors);
+      await standrRest(`standr_catalog?id=eq.${encodeURIComponent(id)}`, {
+        method: "PATCH", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ active: body.active }),
+      });
+      await catalogEvent(body.active ? "Tarief aangezet" : "Tarief uitgezet", id);
+      return json({ ok: true }, 200, cors);
     }
     if (STANDR_ADMIN.includes(action)) {
       if (!(await readScopedToken(await standrSecret(), "standr", bearer(req.headers)))) return json({ error: "unauthorized" }, 401, cors);

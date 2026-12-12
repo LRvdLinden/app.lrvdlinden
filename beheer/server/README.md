@@ -237,6 +237,24 @@ Zoals bij A-Alerts en Bingr krijgen gebruikers een melding als er een nieuwe ver
 
 Live zetten: workflow *LRbeheer push* (schema en functie). Geen nieuwe secrets nodig.
 
+### Standr: tarieven (acties `standr_catalog_list`, `standr_catalog_save`, `standr_catalog_copy_year`, `standr_catalog_toggle`)
+
+De tarieven die de Standr-apps en de website ophalen staan in het **Standr-project** (`njkdbcfiptrkgodvfgun`), tabel
+`standr_catalog` (+ `standr_catalog_meta`), zie `docs/tariff-catalog.md` in app.lrvdlinden.standr. Apps lezen met de anon key;
+alleen deze functie schrijft, met de service-sleutel van het Standr-project, die nooit in een app of repo staat.
+
+- Met het Standr-token (scope `standr`), ook vanaf standr.lrvdlinden.app/beheer.
+- `standr_catalog_save {row}`: controleert voorziening, naam (1–60), jaar (2020–2100) en bedragen (≥ 0); nieuw id =
+  `<voorziening>:<slug>:<jaar>`, of het id van een bestaand tarief met dezelfde naam in dat jaar.
+- `standr_catalog_copy_year {from_year, to_year, utility?}`: kopieert, slaat over wat in het doeljaar al bestaat.
+- `standr_catalog_toggle {id, active}`: nooit verwijderen; uit = niet meer te kiezen, gebruikers houden hun kopie.
+- Elke wijziging komt in `lrbeheer_events` (env `standr`, kind `catalog`).
+- Function-secrets `STANDR_SUPABASE_URL` en `STANDR_SERVICE_ROLE_KEY` (anders 503 `not_configured`). *LRbeheer push* haalt
+  de sleutel op via de Management API (`/v1/projects/<ref>/api-keys`) met `STANDR_SUPABASE_ACCESS_TOKEN`, of anders
+  `SUPABASE_ACCESS_TOKEN` uit app.lrvdlinden.secrets, zet `LRBEHEER_STANDR_URL` / `LRBEHEER_STANDR_SERVICE_KEY` in tunr-beheer,
+  en `lrbeheer.yml` daar zet ze als function-secrets. Lukt het ophalen niet, dan geeft de workflow een waarschuwing en werkt
+  alleen de tab Tarieven niet.
+
 ## Eén beheer-inlog voor alle omgevingen
 
 Alle beheeromgevingen gebruiken dezelfde gebruikersnaam en hetzelfde wachtwoord: `BEHEER_APP_USER` en

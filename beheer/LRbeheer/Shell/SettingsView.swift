@@ -92,6 +92,9 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Standr: tarieven") {
+                    Label("Nieuw tab Tarieven bij Standr: de tarieven die de apps ophalen, per voorziening en jaar bekijken en aanpassen, leverancier toevoegen, jaar kopiëren en aan of uit zetten. Ook op het web", systemImage: "eurosign.circle")
+                }
                 Section("Standr: meldingen") {
                     Label("Nieuw tab Meldingen bij Standr: hoeveel iPhones en iPads meldingen aan hebben, actieve Android-installaties (30 dagen) en de versies in gebruik", systemImage: "bell.badge")
                     Label("Automatische update-melding aan gebruikers zodra een nieuwe versie in de App Store staat (Ready for Distribution) of er een nieuwe APK is, aan/uit per platform, met testmelding", systemImage: "arrow.down.app")

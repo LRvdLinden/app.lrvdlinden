@@ -942,3 +942,76 @@ export function newestReadyVersion(raw: unknown): { version: string; build: numb
   }
   return best;
 }
+
+// ---- Standr: tarievencatalogus (tabel standr_catalog in het Standr-project) ----
+// Het beheer leest en schrijft via de service role van het Standr-project (alleen hier, nooit in een app).
+// Nooit hard verwijderen: uitzetten (active=false) verbergt een tarief alleen voor nieuwe keuzes.
+
+export const CATALOG_UTILITIES = ["stroom", "gas", "water", "warmte"] as const;
+export const CATALOG_NUMBERS = [
+  "unit_price", "dynamic_markup", "energy_tax_per_unit", "extra_tax_per_unit", "fixed_per_year",
+  "grid_per_year", "meter_per_year", "rent_per_year", "reduction_per_year",
+] as const;
+
+export interface CatalogRow {
+  id: string; utility: string; name: string; year: number; is_dynamic: boolean; supports_tibber: boolean;
+  unit_price: number; dynamic_markup: number; energy_tax_per_unit: number; extra_tax_per_unit: number;
+  fixed_per_year: number; grid_per_year: number; meter_per_year: number; rent_per_year: number;
+  reduction_per_year: number; note: string; sort: number; active: boolean;
+}
+
+/** "Brabant Water" → "brabant-water"; accenten weg, alleen a-z, 0-9 en streepjes. */
+export function catalogSlug(name: string): string {
+  return name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "leverancier";
+}
+
+export function catalogId(utility: string, name: string, year: number): string {
+  return `${utility}:${catalogSlug(name)}:${year}`;
+}
+
+/** Controleert een tarief uit het beheer. Geeft een foutcode terug, of de nette rij (met id). */
+export function cleanCatalogRow(raw: unknown): CatalogRow | string {
+  if (!raw || typeof raw !== "object") return "bad_row";
+  const b = raw as Record<string, unknown>;
+  const utility = typeof b.utility === "string" ? b.utility : "";
+  if (!(CATALOG_UTILITIES as readonly string[]).includes(utility)) return "bad_utility";
+  const name = typeof b.name === "string" ? b.name.replace(/\s+/g, " ").trim() : "";
+  if (name.length < 1 || name.length > 60) return "bad_name";
+  const year = Number(b.year);
+  if (!Number.isInteger(year) || year < 2020 || year > 2100) return "bad_year";
+  const nums: Record<string, number> = {};
+  for (const k of CATALOG_NUMBERS) {
+    const v = b[k] === undefined || b[k] === null || b[k] === "" ? 0 : Number(b[k]);
+    if (!Number.isFinite(v) || v < 0 || v > 100000) return `bad_${k}`;
+    nums[k] = Math.round(v * 1e6) / 1e6;
+  }
+  const note = typeof b.note === "string" ? b.note.trim().slice(0, 500) : "";
+  const sort = Number.isInteger(Number(b.sort)) ? Math.max(0, Math.min(10000, Number(b.sort))) : 0;
+  let id = typeof b.id === "string" ? b.id.trim() : "";
+  if (id && !/^(stroom|gas|water|warmte):[a-z0-9-]{1,48}:\d{4}$/.test(id)) return "bad_id";
+  if (!id) id = catalogId(utility, name, year);
+  // een bestaand id moet bij dezelfde voorziening en hetzelfde jaar horen
+  const [iu, , iy] = id.split(":");
+  if (iu !== utility || Number(iy) !== year) return "bad_id";
+  return {
+    id, utility, name, year,
+    is_dynamic: b.is_dynamic === true, supports_tibber: b.supports_tibber === true,
+    unit_price: nums.unit_price, dynamic_markup: nums.dynamic_markup, energy_tax_per_unit: nums.energy_tax_per_unit,
+    extra_tax_per_unit: nums.extra_tax_per_unit, fixed_per_year: nums.fixed_per_year, grid_per_year: nums.grid_per_year,
+    meter_per_year: nums.meter_per_year, rent_per_year: nums.rent_per_year, reduction_per_year: nums.reduction_per_year,
+    note, sort, active: b.active !== false,
+  };
+}
+
+/**
+ * Rijen van het ene jaar naar het andere: nieuw id per jaar. Wat in het doeljaar al bestaat (zelfde id, of zelfde
+ * voorziening en naam: die combinatie is uniek in standr_catalog) wordt overgeslagen.
+ */
+export function copyCatalogYear(rows: CatalogRow[], from: number, to: number, existingIds: Set<string>, utility?: string): CatalogRow[] {
+  const taken = new Set(rows.filter((r) => r.year === to).map((r) => `${r.utility}|${r.name.toLowerCase()}`));
+  return rows
+    .filter((r) => r.year === from && (!utility || r.utility === utility))
+    .map((r) => ({ ...r, year: to, id: catalogId(r.utility, r.name, to) }))
+    .filter((r) => !existingIds.has(r.id) && !taken.has(`${r.utility}|${r.name.toLowerCase()}`));
+}

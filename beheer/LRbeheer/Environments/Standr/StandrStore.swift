@@ -42,6 +42,10 @@ final class StandrStore {
     /// Update-meldingen: apparaten, versies, automatische meldingen en geschiedenis (standr_push_overview).
     private(set) var push: StandrPush?
     private(set) var pushLoading = false
+    /// Tarievencatalogus van het Standr-project (standr_catalog_list).
+    private(set) var catalog: StandrCatalog?
+    private(set) var catalogLoading = false
+    var catalogError: String?
     private(set) var sending = false
     private(set) var loading = false
     var error: String?
@@ -68,6 +72,8 @@ final class StandrStore {
         session = nil
         stats = nil
         push = nil
+        catalog = nil
+        catalogError = nil
     }
 
     func load() async {
@@ -221,6 +227,65 @@ final class StandrStore {
         case "apns_unreachable": String(localized: "APNs was niet bereikbaar. Probeer het zo opnieuw.")
         case "no_device": String(localized: "Dat apparaat is niet aangemeld voor meldingen.")
         default: String(format: String(localized: "APNs weigerde de melding (%@)."), code)
+        }
+    }
+
+    // MARK: tarieven
+
+    private static let catalogNotLinked = String(localized: "De tarieven zijn nog niet gekoppeld aan het Standr-project. Start de workflow ‘LRbeheer push’ en probeer het opnieuw.")
+
+    func loadCatalog() async {
+        guard let s = session, isSignedIn, !catalogLoading else { return }
+        catalogLoading = true
+        defer { catalogLoading = false }
+        do {
+            catalog = try decoder.decode(StandrCatalog.self, from: try await raw(["action": "standr_catalog_list"], token: s.token))
+            catalogError = nil
+        } catch Failure.unauthorized {
+            await handlePushUnauthorized()
+            catalogError = error
+        } catch Failure.notConfigured {
+            catalogError = Self.catalogNotLinked
+        } catch is DecodingError {
+            catalogError = Failure.decode.localizedDescription
+        } catch is CancellationError {
+        } catch {
+            catalogError = error.localizedDescription
+        }
+    }
+
+    /// Tarief opslaan (nieuw of gewijzigd). Gooit een leesbare fout.
+    func saveCatalog(_ row: StandrCatalog.Row) async throws {
+        try await catalogCall(["action": "standr_catalog_save", "row": row.payload])
+        await loadCatalog()
+    }
+
+    /// Alle tarieven van een jaar naar een nieuw jaar kopiëren; geeft het aantal gekopieerde terug.
+    func copyCatalogYear(from: Int, to: Int, utility: String?) async throws -> Int {
+        var body: [String: Any] = ["action": "standr_catalog_copy_year", "from_year": from, "to_year": to]
+        if let utility { body["utility"] = utility }
+        let data = try await catalogCall(body)
+        await loadCatalog()
+        return ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any])?["copied"] as? Int ?? 0
+    }
+
+    func setCatalogActive(_ row: StandrCatalog.Row, _ active: Bool) async throws {
+        try await catalogCall(["action": "standr_catalog_toggle", "id": row.id, "active": active])
+        await loadCatalog()
+    }
+
+    @discardableResult
+    private func catalogCall(_ body: [String: Any]) async throws -> Data {
+        guard let s = session, isSignedIn else { throw Failure.unauthorized }
+        do {
+            return try await raw(body, token: s.token)
+        } catch Failure.unauthorized {
+            await handlePushUnauthorized()
+            throw Failure.message(error ?? Failure.unauthorized.localizedDescription)
+        } catch Failure.notConfigured {
+            throw Failure.message(Self.catalogNotLinked)
+        } catch Failure.server(400) {
+            throw Failure.message(String(localized: "Het tarief klopt niet: naam 1 tot 60 tekens, jaar 2020 tot 2100 en bedragen 0 of hoger."))
         }
     }
 
@@ -417,5 +482,127 @@ struct StandrPush: Decodable {
             default: String(localized: "Alle apparaten")
             }
         }
+    }
+}
+
+
+/// Antwoord van standr_catalog_list: de tarieven in het Standr-project.
+struct StandrCatalog: Decodable {
+    let rows: [Row]
+    let meta: [Meta]?
+
+    struct Meta: Decodable {
+        let key: String
+        let value: AnyJSON?
+    }
+
+    /// Catalogusversie uit standr_catalog_meta (sleutel "version", of value.version).
+    var version: Int? {
+        guard let m = meta else { return nil }
+        for e in m {
+            if e.key == "version", case let .number(n) = e.value { return Int(n) }
+            if case let .object(o) = e.value, case let .number(n)? = o["version"] { return Int(n) }
+        }
+        return nil
+    }
+
+    var lastChange: Date? {
+        rows.compactMap { $0.updatedAt.flatMap(StandrCatalog.parseDate) }.max()
+    }
+
+    static func parseDate(_ s: String) -> Date? {
+        let f = ISO8601DateFormatter()
+        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+        if let d = f.date(from: s) { return d }
+        f.formatOptions = [.withInternetDateTime]
+        return f.date(from: s)
+    }
+
+    struct Row: Decodable, Identifiable, Hashable {
+        var id: String
+        var utility: String
+        var name: String
+        var year: Int
+        var isDynamic: Bool
+        var supportsTibber: Bool
+        var unitPrice: Double
+        var dynamicMarkup: Double
+        var energyTaxPerUnit: Double
+        var extraTaxPerUnit: Double
+        var fixedPerYear: Double
+        var gridPerYear: Double
+        var meterPerYear: Double
+        var rentPerYear: Double
+        var reductionPerYear: Double
+        var note: String
+        var sort: Int
+        var active: Bool
+        var updatedAt: String?
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            func num(_ k: CodingKeys) -> Double {
+                if let d = try? c.decode(Double.self, forKey: k) { return d }
+                if let s = try? c.decode(String.self, forKey: k), let d = Double(s) { return d }
+                return 0
+            }
+            id = try c.decode(String.self, forKey: .id)
+            utility = try c.decode(String.self, forKey: .utility)
+            name = try c.decode(String.self, forKey: .name)
+            year = (try? c.decode(Int.self, forKey: .year)) ?? 0
+            isDynamic = (try? c.decode(Bool.self, forKey: .isDynamic)) ?? false
+            supportsTibber = (try? c.decode(Bool.self, forKey: .supportsTibber)) ?? false
+            unitPrice = num(.unitPrice); dynamicMarkup = num(.dynamicMarkup)
+            energyTaxPerUnit = num(.energyTaxPerUnit); extraTaxPerUnit = num(.extraTaxPerUnit)
+            fixedPerYear = num(.fixedPerYear); gridPerYear = num(.gridPerYear); meterPerYear = num(.meterPerYear)
+            rentPerYear = num(.rentPerYear); reductionPerYear = num(.reductionPerYear)
+            note = (try? c.decode(String.self, forKey: .note)) ?? ""
+            sort = (try? c.decode(Int.self, forKey: .sort)) ?? 0
+            active = (try? c.decode(Bool.self, forKey: .active)) ?? true
+            updatedAt = try? c.decode(String.self, forKey: .updatedAt)
+        }
+
+        /// Nieuw, leeg tarief (id leeg: de server maakt het id uit voorziening, naam en jaar).
+        init(utility: String, year: Int) {
+            id = ""; self.utility = utility; name = ""; self.year = year
+            isDynamic = false; supportsTibber = false
+            unitPrice = 0; dynamicMarkup = 0; energyTaxPerUnit = 0; extraTaxPerUnit = 0
+            fixedPerYear = 0; gridPerYear = 0; meterPerYear = 0; rentPerYear = 0; reductionPerYear = 0
+            note = ""; sort = 0; active = true; updatedAt = nil
+        }
+
+        enum CodingKeys: String, CodingKey {
+            case id, utility, name, year, isDynamic, supportsTibber, unitPrice, dynamicMarkup, energyTaxPerUnit
+            case extraTaxPerUnit, fixedPerYear, gridPerYear, meterPerYear, rentPerYear, reductionPerYear
+            case note, sort, active, updatedAt
+        }
+
+        /// Zoals de server hem verwacht (snake_case).
+        var payload: [String: Any] {
+            var p: [String: Any] = [
+                "utility": utility, "name": name, "year": year, "is_dynamic": isDynamic, "supports_tibber": supportsTibber,
+                "unit_price": unitPrice, "dynamic_markup": dynamicMarkup, "energy_tax_per_unit": energyTaxPerUnit,
+                "extra_tax_per_unit": extraTaxPerUnit, "fixed_per_year": fixedPerYear, "grid_per_year": gridPerYear,
+                "meter_per_year": meterPerYear, "rent_per_year": rentPerYear, "reduction_per_year": reductionPerYear,
+                "note": note, "sort": sort, "active": active,
+            ]
+            if !id.isEmpty { p["id"] = id }
+            return p
+        }
+    }
+}
+
+/// Willekeurige JSON-waarde (voor standr_catalog_meta.value).
+enum AnyJSON: Decodable, Hashable {
+    case number(Double), string(String), bool(Bool), object([String: AnyJSON]), array([AnyJSON]), null
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        if c.decodeNil() { self = .null }
+        else if let b = try? c.decode(Bool.self) { self = .bool(b) }
+        else if let n = try? c.decode(Double.self) { self = .number(n) }
+        else if let s = try? c.decode(String.self) { self = .string(s) }
+        else if let a = try? c.decode([AnyJSON].self) { self = .array(a) }
+        else { self = .object((try? c.decode([String: AnyJSON].self)) ?? [:]) }
     }
 }

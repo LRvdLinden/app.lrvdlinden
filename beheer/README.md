@@ -330,7 +330,7 @@ hosting) praten met de centrale functie `lrbeheer` (acties `standr_login`, `stan
 website telt zelf met `standr_hit`; de Standr-apps melden zich met `standr_register` / `standr_messages`; zie `server/README.md`).
 
 Daarnaast is er de losse app **StandrBeheer** (iPhone, iPad en Mac, bundle-id `app.lrvdlinden.standr.beheer`) in
-`app.lrvdlinden.standr/beheer/apple/`, met dezelfde Overzicht- en Meldingen-tabs: `StandrStore.swift` en `StandrViews.swift`
+`app.lrvdlinden.standr/beheer/apple/`, met dezelfde Overzicht- en Meldingen-tabs (de tab Tarieven volgt nog): `StandrStore.swift` en `StandrViews.swift`
 zijn overgenomen uit `LRbeheer/Environments/Standr/`. Een wijziging aan het Standr-beheer gaat in beide apps (en het web-beheer).
 
 | Onderdeel | In LRbeheer | Web-beheer |
@@ -345,6 +345,7 @@ zijn overgenomen uit `LRbeheer/Environments/Standr/`. Een wijziging aan het Stan
 | Meldingen: iPhone/iPad met meldingen, actieve Android-installaties (30 d), versies in gebruik | ✓ (tab Meldingen) | ✓ (tab Meldingen) |
 | Automatische update-melding aan gebruikers bij een nieuwe App Store-versie (Ready for Distribution) of een nieuwe APK, aan/uit per platform | ✓ | ✓ |
 | Testmelding naar LRbeheer, handmatig bericht (alle apparaten, iPhone en iPad of Android), geschiedenis met ontvangers, intrekken | ✓ | ✓ |
+| Tarieven: catalogus van het Standr-project (`standr_catalog`) per voorziening en jaar, tarief bewerken, leverancier toevoegen, jaar kopiëren, aan/uit (nooit verwijderen); eigen tarieven van gebruikers blijven staan | ✓ (tab Tarieven) | ✓ (tab Tarieven) |
 | Pushmelding naar LRbeheer | nog niet (voorstel: dagelijks om 20:00 bezoekers en APK-downloads van die dag) | – |
 
 ### 112heli.lrvdlinden.app/beheer → 112Heli (nieuw, native)
