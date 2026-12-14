@@ -2090,5 +2090,15 @@
   "Uitloggen bij stats.lrvdlinden.app?": "Sign out of stats.lrvdlinden.app?",
   "Weekdot gebruikt nu dezelfde server. Ook op het web: stats.lrvdlinden.app": "Weekdot now uses the same server. Also on the web: stats.lrvdlinden.app",
   "stats.lrvdlinden.app is nog niet ingesteld op de server.": "stats.lrvdlinden.app has not been set up on the server yet.",
-  "stats.lrvdlinden.app stuurt meldingen over al je apps naar dit apparaat.": "stats.lrvdlinden.app sends notifications about all your apps to this device."
+  "stats.lrvdlinden.app stuurt meldingen over al je apps naar dit apparaat.": "stats.lrvdlinden.app sends notifications about all your apps to this device.",
+  "Zelf gestart": "Started by you",
+  "Schrijf eerst een bericht.": "Write a message first.",
+  "Vul een geldig e-mailadres in.": "Enter a valid email address.",
+  "Vul een onderwerp in (maximaal 200 tekens).": "Enter a subject (up to 200 characters).",
+  "Het bericht is te lang.": "The message is too long.",
+  "Bericht verstuurd": "Message sent",
+  "Naam (optioneel)": "Name (optional)",
+  "Schrijf je bericht. Je handtekening komt er automatisch onder.": "Write your message. Your signature is added automatically.",
+  "Berichten: nieuw bericht": "Messages: new message",
+  "In Berichten van LRvdLinden start je nu zelf een gesprek: Nieuw bericht (⌘N) stuurt een mail vanaf het postvak naar elk adres; antwoorden komen in hetzelfde gesprek. Ook in het web-beheer.": "In LRvdLinden Messages you can now start a conversation yourself: New message (⌘N) sends an email from the mailbox to any address; replies arrive in the same conversation. Also in the web admin."
 }

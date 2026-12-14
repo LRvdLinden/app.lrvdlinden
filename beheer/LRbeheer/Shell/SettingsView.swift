@@ -92,6 +92,9 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Berichten: nieuw bericht") {
+                    Label("In Berichten van LRvdLinden start je nu zelf een gesprek: Nieuw bericht (⌘N) stuurt een mail vanaf het postvak naar elk adres; antwoorden komen in hetzelfde gesprek. Ook in het web-beheer.", systemImage: "square.and.pencil")
+                }
                 Section("Statistieken voor al je apps") {
                     Label("Nieuwe knop Statistieken (grafiek-icoon) in de balk bovenin van Bingr, Tunr, Pasr, A-Alerts, Bekendr, Noodpakket, Pairr, 112Heli en Standr, met hetzelfde als Weekdot: App Store-downloads per platform, versie en land, updates en live versie", systemImage: "chart.bar.xaxis")
                     Label("Reviews met sterren per land en antwoorden of verwijderen, TestFlight-feedback en crashlogs, TestFlight-builds, testers en groepen", systemImage: "star.bubble")

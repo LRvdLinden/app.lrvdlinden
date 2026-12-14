@@ -5890,6 +5890,22 @@
         }
       }
     },
+    "Bericht verstuurd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Message sent"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bericht verstuurd"
+          }
+        }
+      }
+    },
     "Bericht wijzigen": {
       "localizations": {
         "en": {
@@ -5982,6 +5998,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Berichten via lrvdlinden.app/contact en mail naar het postvak komen hier."
+          }
+        }
+      }
+    },
+    "Berichten: nieuw bericht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages: new message"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berichten: nieuw bericht"
           }
         }
       }
@@ -13906,6 +13938,22 @@
         }
       }
     },
+    "Het bericht is te lang.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The message is too long."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het bericht is te lang."
+          }
+        }
+      }
+    },
     "Het bericht klopt niet.": {
       "localizations": {
         "en": {
@@ -14478,6 +14526,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ik begrijp dat dit definitief is en niet ongedaan kan worden gemaakt."
+          }
+        }
+      }
+    },
+    "In Berichten van LRvdLinden start je nu zelf een gesprek: Nieuw bericht (⌘N) stuurt een mail vanaf het postvak naar elk adres; antwoorden komen in hetzelfde gesprek. Ook in het web-beheer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In LRvdLinden Messages you can now start a conversation yourself: New message (⌘N) sends an email from the mailbox to any address; replies arrive in the same conversation. Also in the web admin."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Berichten van LRvdLinden start je nu zelf een gesprek: Nieuw bericht (⌘N) stuurt een mail vanaf het postvak naar elk adres; antwoorden komen in hetzelfde gesprek. Ook in het web-beheer."
           }
         }
       }
@@ -18798,6 +18862,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Naam"
+          }
+        }
+      }
+    },
+    "Naam (optioneel)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name (optional)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam (optioneel)"
           }
         }
       }
@@ -25586,6 +25666,22 @@
         }
       }
     },
+    "Schrijf eerst een bericht.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a message first."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrijf eerst een bericht."
+          }
+        }
+      }
+    },
     "Schrijf je antwoord. Je handtekening komt er automatisch onder.": {
       "localizations": {
         "en": {
@@ -25598,6 +25694,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schrijf je antwoord. Je handtekening komt er automatisch onder."
+          }
+        }
+      }
+    },
+    "Schrijf je bericht. Je handtekening komt er automatisch onder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write your message. Your signature is added automatically."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrijf je bericht. Je handtekening komt er automatisch onder."
           }
         }
       }
@@ -30578,6 +30690,22 @@
         }
       }
     },
+    "Vul een geldig e-mailadres in.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a valid email address."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul een geldig e-mailadres in."
+          }
+        }
+      }
+    },
     "Vul een geldig testadres, een onderwerp en een bericht in.": {
       "localizations": {
         "en": {
@@ -30622,6 +30750,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vul een liveblog aan met tekst, foto en link, met een pushmelding naar wie die bron volgt; wijzig of verwijder eigen berichten"
+          }
+        }
+      }
+    },
+    "Vul een onderwerp in (maximaal 200 tekens).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a subject (up to 200 characters)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul een onderwerp in (maximaal 200 tekens)."
           }
         }
       }
@@ -31982,6 +32126,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zelf een wachtwoord kiezen of een sterk wachtwoord laten maken; de server bewaart het niet"
+          }
+        }
+      }
+    },
+    "Zelf gestart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Started by you"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zelf gestart"
           }
         }
       }

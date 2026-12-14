@@ -250,7 +250,8 @@ Alles van `site/beheer.html`, met dezelfde endpoints (`apps.json`, `publish.php`
   **Nieuwe apps ophalen** / **Apps bijwerken** (workflow starten, voortgang, daarna samenvoegen met je concept),
   **Logboek** (filters, runs per dag, wijzigingen, gecontroleerde apps, lopende/mislukte runs),
   **Berichten** (contactformulier van lrvdlinden.app/contact en het postvak via `inbox.php`: gesprekken met filter,
-  lezen, antwoorden via SMTP, afhandelen/heropenen; pushmelding bij een nieuw formulierbericht),
+  lezen, antwoorden via SMTP, **nieuw bericht** aan elk adres (eigen gesprek, ⌘N; ook in het web-beheer), afhandelen/heropenen;
+  pushmelding bij een nieuw formulierbericht),
   **Bestand openen**, **Kopieer JSON**, **Download apps.json**, **Wijzigingen weggooien**;
 - concept blijft bewaard tot je publiceert, en wordt net als in de browser samengevoegd als de site intussen wijzigde.
 

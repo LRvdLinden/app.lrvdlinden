@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 
 // MARK: - Berichten (contactformulier op lrvdlinden.app/contact en het postvak), zelfde endpoint als site/beheer.html:
-// inbox.php (achter de .htaccess-login): list, thread, reply, status. E-mailadressen en berichten komen nooit in logs.
+// inbox.php (achter de .htaccess-login): list, thread, reply, status, compose (nieuw bericht). E-mailadressen en berichten komen nooit in logs.
 
 struct InboxThread: Decodable, Identifiable, Hashable {
     let id: String
@@ -13,6 +13,8 @@ struct InboxThread: Decodable, Identifiable, Hashable {
     let topic: String?
     let app: String?
     let form: Bool?
+    /// Zelf gestart gesprek (Nieuw bericht).
+    let started: Bool?
     let count: Int
     let unread: Int
     let last: String?
@@ -61,7 +63,10 @@ final class LRInboxStore {
         case "smtp_not_configured": String(localized: "Versturen is nog niet ingesteld (SMTP_* secrets).")
         case "imap_connect": String(localized: "Kan het postvak niet bereiken.")
         case "smtp_connect": String(localized: "Kan de mailserver niet bereiken.")
-        case "bad_body": String(localized: "Schrijf eerst een antwoord.")
+        case "bad_body": String(localized: "Schrijf eerst een bericht.")
+        case "bad_to": String(localized: "Vul een geldig e-mailadres in.")
+        case "bad_subject": String(localized: "Vul een onderwerp in (maximaal 200 tekens).")
+        case "too_long": String(localized: "Het bericht is te lang.")
         case "not_found": String(localized: "Dit gesprek bestaat niet meer.")
         default: code
         }
@@ -101,6 +106,17 @@ final class LRInboxStore {
         catch { throw InboxError(text: message(error)) }
     }
 
+    /// Nieuw bericht aan een willekeurig adres; wordt een eigen gesprek. Geeft het id van dat gesprek.
+    @discardableResult
+    func compose(to: String, name: String, subject: String, body: String) async throws -> String {
+        guard let client else { throw SiteClient.Failure.unauthorized }
+        do {
+            let o = try await client.call("POST", "inbox.php", body: ["action": "compose", "to": to, "toName": name, "subject": subject, "body": body])
+            await load()
+            return o["id"] as? String ?? ""
+        } catch { throw InboxError(text: message(error)) }
+    }
+
     func setStatus(_ id: String, _ status: String) async throws {
         guard let client else { throw SiteClient.Failure.unauthorized }
         do { _ = try await client.call("POST", "inbox.php", body: ["action": "status", "id": id, "status": status]) }
@@ -136,6 +152,8 @@ enum InboxLabels {
 struct LRInboxView: View {
     @State private var inbox = LRInboxStore.shared
     @State private var filter = "active"
+    @State private var composing = false
+    @State private var toast: String?
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -167,7 +185,17 @@ struct LRInboxView: View {
         .overlay { if inbox.loading && inbox.threads.isEmpty { ProgressView() } }
         .refreshable { await inbox.load() }
         .task { await inbox.load() }
-        .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Sluiten") { dismiss() } } }
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) { Button("Sluiten") { dismiss() } }
+            ToolbarItem(placement: .primaryAction) {
+                Button { composing = true } label: { Label("Nieuw bericht", systemImage: "square.and.pencil") }
+                    .keyboardShortcut("n", modifiers: .command)
+            }
+        }
+        .sheet(isPresented: $composing) {
+            NavigationStack { LRComposeView { toast = String(localized: "Bericht verstuurd") } }
+        }
+        .toast($toast)
     }
 
     private var shown: [InboxThread] {
@@ -198,6 +226,7 @@ struct InboxRow: View {
             HStack(spacing: 6) {
                 InboxLabels.status(thread.status)
                 if thread.form == true { StatusPill(text: "Formulier", fg: .secondary, bg: Color.secondary.opacity(0.12)) }
+                if thread.started == true { StatusPill(text: "Zelf gestart", fg: .secondary, bg: Color.secondary.opacity(0.12)) }
                 if thread.count > 1 { Text("\(thread.count) berichten").font(.caption).foregroundStyle(.secondary) }
             }
         }
@@ -323,6 +352,87 @@ struct LRThreadView: View {
             await load()
         } catch {
             self.error = String(localized: "Mislukt.") + " " + error.localizedDescription
+        }
+    }
+}
+
+// MARK: - Nieuw bericht
+
+/// Nieuw bericht vanaf het postvak van lrvdlinden.app aan een willekeurig adres. Wordt een eigen gesprek in Berichten;
+/// antwoorden van de ontvanger komen in hetzelfde gesprek.
+struct LRComposeView: View {
+    var onSent: () -> Void = {}
+    @State private var to = ""
+    @State private var name = ""
+    @State private var subject = ""
+    @State private var text = ""
+    @State private var sending = false
+    @State private var error: String?
+    @Environment(\.dismiss) private var dismiss
+    private enum Field { case to, name, subject, body }
+    @FocusState private var focus: Field?
+
+    private var valid: Bool {
+        to.range(of: #"^[^@\s]+@[^@\s]+\.[^@\s]+$"#, options: .regularExpression) != nil
+            && !subject.trimmingCharacters(in: .whitespaces).isEmpty
+            && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var body: some View {
+        Form {
+            if let error { ResultBanner(kind: .bad, text: error) { self.error = nil } }
+            Section {
+                TextField("Aan", text: $to, prompt: Text(verbatim: "naam@voorbeeld.nl"))
+                    .textContentType(.emailAddress).keyboardType(.emailAddress)
+                    .textInputAutocapitalization(.never).autocorrectionDisabled()
+                    .focused($focus, equals: .to).submitLabel(.next).onSubmit { focus = .name }
+                TextField("Naam (optioneel)", text: $name)
+                    .textContentType(.name)
+                    .focused($focus, equals: .name).submitLabel(.next).onSubmit { focus = .subject }
+                TextField("Onderwerp", text: $subject)
+                    .focused($focus, equals: .subject).submitLabel(.next).onSubmit { focus = .body }
+            }
+            Section {
+                TextEditor(text: $text)
+                    .frame(minHeight: 220)
+                    .focused($focus, equals: .body)
+                    .overlay(alignment: .topLeading) {
+                        if text.isEmpty {
+                            Text("Schrijf je bericht. Je handtekening komt er automatisch onder.")
+                                .foregroundStyle(.tertiary).padding(.top, 8).padding(.leading, 5).allowsHitTesting(false)
+                        }
+                    }
+            } footer: {
+                if !LRInboxStore.shared.address.isEmpty { Text("Wordt verstuurd vanaf \(LRInboxStore.shared.address).") }
+            }
+        }
+        .navigationTitle("Nieuw bericht")
+        .navigationBarTitleDisplayMode(.inline)
+        .interactiveDismissDisabled(sending || !text.isEmpty)
+        .task { focus = .to }
+        .toolbar {
+            ToolbarItem(placement: .cancellationAction) { Button("Annuleren") { dismiss() }.disabled(sending) }
+            ToolbarItem(placement: .confirmationAction) {
+                if sending { ProgressView() } else {
+                    Button { Task { await send() } } label: { Label("Versturen", systemImage: "paperplane.fill") }
+                        .disabled(!valid)
+                        .keyboardShortcut(.return, modifiers: .command)
+                }
+            }
+        }
+    }
+
+    private func send() async {
+        sending = true
+        defer { sending = false }
+        do {
+            try await LRInboxStore.shared.compose(to: to.trimmingCharacters(in: .whitespaces), name: name.trimmingCharacters(in: .whitespaces),
+                                                  subject: subject.trimmingCharacters(in: .whitespaces),
+                                                  body: text.trimmingCharacters(in: .whitespacesAndNewlines))
+            onSent()
+            dismiss()
+        } catch {
+            self.error = String(localized: "Versturen mislukt.") + " " + error.localizedDescription
         }
     }
 }
