@@ -49,7 +49,7 @@ jobs:
           FTP_PORT: ${{ secrets.FTP_PORT }}
           WEEKDOT: ${{ github.event_name != 'workflow_dispatch' || inputs.weekdot }}
         run: |
-          set -uo pipefail
+          set +e -uo pipefail
           for v in FTP_SERVER FTP_USER FTP_PASSWORD; do [ -n "${!v}" ] || { echo "::error::Secret $v ontbreekt"; exit 1; }; done
           HOST=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-z]+://##; s#/.*$##')
           PORT=$(printf '%s' "${FTP_PORT:-21}" | tr -cd '0-9'); PORT=${PORT:-21}
