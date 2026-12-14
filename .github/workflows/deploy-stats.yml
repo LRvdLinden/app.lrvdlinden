@@ -90,6 +90,15 @@ jobs:
             echo "- $site → \`$root\`: $h" >> "$GITHUB_STEP_SUMMARY"
           }
 
+          # Overzicht van de mappen (alleen namen) voor als een subdomein niet gevonden wordt
+          {
+            echo "### Mappen in het FTP-account"
+            echo '```'
+            ftp "pwd; cls -1 -d */; cls -1 -d public_html/*/; cls -1 -d domains/*/" 2>&1 | head -80
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          ftp "pwd; cls -1 -d */; cls -1 -d public_html/*/" 2>&1 | head -60 | sed 's/^/map: /'
+
           fail=0
           deploy stats.lrvdlinden.app stats/web || fail=1
           if [ "$WEEKDOT" = "true" ]; then deploy beheer.weekdot.com weekdot/beheer/web || fail=1; fi
