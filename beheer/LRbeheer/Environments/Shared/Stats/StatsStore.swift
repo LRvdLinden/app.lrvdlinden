@@ -180,6 +180,14 @@ struct StatsApp: Identifiable, Hashable {
     var tint: Color { Color(rgb: color) }
     var siteHost: String { URL(string: site)?.host ?? site }
 
+    /// App-icoon (zelfde als de omgeving in LRbeheer; Pasr Zakelijk gebruikt dat van Pasr).
+    func icon(size: CGFloat) -> some View {
+        Image("Env/\(env)").resizable().scaledToFill()
+            .frame(width: size, height: size)
+            .clipShape(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous))
+            .accessibilityHidden(true)
+    }
+
     static let all: [StatsApp] = [
         StatsApp(id: "bingr", env: "bingr", name: "Bingr", android: false, site: "https://bingr.online", color: 0xE50914),
         StatsApp(id: "tunr", env: "tunr", name: "Tunr", android: false, site: "https://tunr.online", color: 0xFF5A1F),

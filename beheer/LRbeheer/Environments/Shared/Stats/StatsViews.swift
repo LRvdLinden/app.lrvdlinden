@@ -124,7 +124,7 @@ struct StatsMain: View {
                 VStack(alignment: .leading, spacing: 16) {
                     if apps.count > 1 {
                         Picker("App", selection: $selected) {
-                            ForEach(apps) { a in Text(verbatim: a.name).tag(a.id) }
+                            ForEach(apps) { a in Label { Text(verbatim: a.name) } icon: { a.icon(size: 20) }.tag(a.id) }
                         }
                         .pickerStyle(.menu)
                         .tint(brand)

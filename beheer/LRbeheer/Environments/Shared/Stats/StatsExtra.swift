@@ -670,7 +670,7 @@ struct StatsNotificationsView: View {
                         Toggle(isOn: Binding(get: { state?.apps?[a.id] ?? true }, set: { v in
                             Task { state = try? await auth.registerPush(apps: [a.id: v]) }
                         })) {
-                            Label { Text(verbatim: a.name) } icon: { Circle().fill(a.tint).frame(width: 10, height: 10) }
+                            Label { Text(verbatim: a.name) } icon: { a.icon(size: 24) }
                         }
                     }
                 } header: { Text("Per app") } footer: { Text("Het weekoverzicht van alle apps komt altijd als je de soort Weekoverzicht aan hebt staan.") }
