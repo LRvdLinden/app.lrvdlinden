@@ -2100,5 +2100,8 @@
   "Naam (optioneel)": "Name (optional)",
   "Schrijf je bericht. Je handtekening komt er automatisch onder.": "Write your message. Your signature is added automatically.",
   "Berichten: nieuw bericht": "Messages: new message",
-  "In Berichten van LRvdLinden start je nu zelf een gesprek: Nieuw bericht (⌘N) stuurt een mail vanaf het postvak naar elk adres; antwoorden komen in hetzelfde gesprek. Ook in het web-beheer.": "In LRvdLinden Messages you can now start a conversation yourself: New message (⌘N) sends an email from the mailbox to any address; replies arrive in the same conversation. Also in the web admin."
+  "In Berichten van LRvdLinden start je nu zelf een gesprek: Nieuw bericht (⌘N) stuurt een mail vanaf het postvak naar elk adres; antwoorden komen in hetzelfde gesprek. Ook in het web-beheer.": "In LRvdLinden Messages you can now start a conversation yourself: New message (⌘N) sends an email from the mailbox to any address; replies arrive in the same conversation. Also in the web admin.",
+  "Direct op verzoek van Homey (vandaag)": "Direct, requested by Homey (today)",
+  "Weekdot: directe Homey-wekker": "Weekdot: direct Homey wake-up",
+  "Zet een Homey-Flow een afspraak klaar, dan vraagt de Weekdot-app op Homey meteen een stille push naar de iPhone in plaats van te wachten op het uur. Het aantal van vandaag staat bij de Homey-wekker.": "When a Homey Flow queues an event, the Weekdot app on Homey asks for a silent push to the iPhone right away instead of waiting for the hour. Today's count is shown with the Homey wake-up."
 }

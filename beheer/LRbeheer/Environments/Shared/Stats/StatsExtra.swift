@@ -33,7 +33,7 @@ struct StatsDelivery: Decodable {
     let disabled: Int
     let cleaned: Int
     /// Stille push (elk uur) naar Apple-apparaten die aan Homey gekoppeld zijn (beheer 1.1.1).
-    struct Homey: Decodable { let devices: Int; let lastRun: Double?; let lastOk: Int; let lastFailed: Int }
+    struct Homey: Decodable { let devices: Int; let lastRun: Double?; let lastOk: Int; let lastFailed: Int; let directToday: Int? }
     let homey: Homey?
 }
 
@@ -820,6 +820,9 @@ struct StatsDeliveryCard: View {
                 } label: {
                     Text("Laatste ronde (gelukt / mislukt)")
                     if let t = h.lastRun { Text(Date(timeIntervalSince1970: t), format: .dateTime.day().month().hour().minute()).font(.caption).foregroundStyle(.secondary) }
+                }
+                if let d = h.directToday {
+                    LabeledContent("Direct op verzoek van Homey (vandaag)", value: d.formatted())
                 }
                 Text("Een stille push wekt Weekdot zodat gewijzigde afspraken sneller op Homey staan.").font(.caption).foregroundStyle(.secondary)
             }

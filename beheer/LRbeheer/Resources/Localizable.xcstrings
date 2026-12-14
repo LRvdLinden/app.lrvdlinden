@@ -9426,6 +9426,22 @@
         }
       }
     },
+    "Direct op verzoek van Homey (vandaag)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct, requested by Homey (today)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Direct op verzoek van Homey (vandaag)"
+          }
+        }
+      }
+    },
     "Direct wisselen tussen omgevingen bovenin het scherm": {
       "localizations": {
         "en": {
@@ -31410,6 +31426,22 @@
         }
       }
     },
+    "Weekdot: directe Homey-wekker": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot: direct Homey wake-up"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot: directe Homey-wekker"
+          }
+        }
+      }
+    },
     "Weekdot: feedback, reviews en meer": {
       "localizations": {
         "en": {
@@ -32142,6 +32174,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zelf gestart"
+          }
+        }
+      }
+    },
+    "Zet een Homey-Flow een afspraak klaar, dan vraagt de Weekdot-app op Homey meteen een stille push naar de iPhone in plaats van te wachten op het uur. Het aantal van vandaag staat bij de Homey-wekker.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When a Homey Flow queues an event, the Weekdot app on Homey asks for a silent push to the iPhone right away instead of waiting for the hour. Today's count is shown with the Homey wake-up."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet een Homey-Flow een afspraak klaar, dan vraagt de Weekdot-app op Homey meteen een stille push naar de iPhone in plaats van te wachten op het uur. Het aantal van vandaag staat bij de Homey-wekker."
           }
         }
       }

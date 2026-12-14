@@ -92,6 +92,9 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Weekdot: directe Homey-wekker") {
+                    Label("Zet een Homey-Flow een afspraak klaar, dan vraagt de Weekdot-app op Homey meteen een stille push naar de iPhone in plaats van te wachten op het uur. Het aantal van vandaag staat bij de Homey-wekker.", systemImage: "bolt.horizontal.circle")
+                }
                 Section("Berichten: nieuw bericht") {
                     Label("In Berichten van LRvdLinden start je nu zelf een gesprek: Nieuw bericht (⌘N) stuurt een mail vanaf het postvak naar elk adres; antwoorden komen in hetzelfde gesprek. Ook in het web-beheer.", systemImage: "square.and.pencil")
                 }

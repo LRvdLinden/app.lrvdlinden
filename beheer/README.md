@@ -421,6 +421,7 @@ het Weekdot-beheer had; alles staat nu ook voor de andere apps in de tabel hierb
 | Android: minimumversie met dringende tekst (dagelijkse melding in de app) en eigen notities per build | ✓ | ✓ |
 | Website: paginaweergaven zonder cookies per dag en pagina, conversie naar downloadklik, verwijzers en talen | ✓ | ✓ |
 | Weekoverzicht (maandag 08:00, melding en optioneel e-mail via `REPORT_EMAIL`) en CSV-export (per dag, App Store Connect, Android, pagina's, reviews, feedback) | ✓ (delen) | ✓ (download) |
+| Homey-wekker: stille push elk uur naar apparaten met Homey, plus directe pushes op verzoek van de Weekdot-app op Homey (`/api/homey/wake`, aantal vandaag) | ✓ | ✓ |
 | Meldingen voor de beheerder (eigen APNs van beheer.weekdot.com, `lrenv: weekdot`): feedback, review, live, android, error, report; per soort aan/uit en testmelding | ✓ (Meer → Meldingen) | ✓ (Status: laatste meldingen) |
 
 ## Standaarden van LRvdLinden-apps
