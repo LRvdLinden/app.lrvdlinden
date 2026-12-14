@@ -64,12 +64,16 @@ jobs:
           find_root() {
             local site="$1" first="${1%%.*}" mark="deploycheck-${GITHUB_RUN_ID}.txt" cands="" c
             echo "$GITHUB_RUN_ID" > "/tmp/$mark"
-            for base in . public_html domains; do
-              for d in $(ftp "cls -1 -d $base/*/" 2>/dev/null | sed 's#/$##'); do
-                case "$(basename "$d")" in *"$site"*|"$first") cands="$cands $d";; esac
-                [ -n "$(ftp "cls -1 -d '$d/public_html/' " 2>/dev/null)" ] && case "$d" in *"$site"*) cands="$cands $d/public_html";; esac
+            for base in . .. ../.. public_html domains; do
+              for n in $(ftp "cd $base; cls -1 -F" 2>/dev/null | grep '/$' | sed 's#/$##; s#.*/##'); do
+                d="$base/$n"; d="${d#./}"
+                case "$n" in
+                  *"$site"*) cands="$cands $d $d/public_html";;
+                  "$first") cands="$cands $d";;
+                esac
               done
             done
+            echo "Kandidaten voor $site:$cands" >&2
             for c in $cands; do
               ftp "put -O '$c' /tmp/$mark" >/dev/null 2>&1 || continue
               got=$(curl -s -m 15 "https://$site/$mark" || true)
@@ -97,7 +101,7 @@ jobs:
             ftp "pwd; cls -1 -d */; cls -1 -d public_html/*/; cls -1 -d domains/*/" 2>&1 | head -80
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
-          echo "::notice title=Mappen in het FTP-account::$(ftp "pwd; cls -1 -d */; cls -1 -d public_html/*/; cls -1 -d domains/*/" 2>&1 | head -80 | tr '\n' ' ')"
+          echo "::notice title=Mappen in het FTP-account::. = $(ftp "cls -1 -F" 2>&1 | grep '/$' | head -40 | tr '\n' ' ') | .. = $(ftp "cd ..; cls -1 -F" 2>&1 | grep '/$' | head -40 | tr '\n' ' ')"
 
           fail=0
           deploy stats.lrvdlinden.app stats/web || fail=1
