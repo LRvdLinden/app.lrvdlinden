@@ -6,6 +6,7 @@
 //   GET  inbox.php?action=thread&id=<id>             → {ok, thread, messages:[{dir,name,email,date,subject,body}]}
 //   POST inbox.php {action:"reply", id, body}        → antwoord sturen naar de afzender
 //   POST inbox.php {action:"status", id, status}     → open | closed
+//   POST inbox.php {action:"compose", to, toName?, subject, body} → nieuw bericht; wordt een eigen gesprek ({ok, id})
 //
 // Status per gesprek (nieuw/open/wacht op antwoord/afgehandeld) en verstuurde antwoorden staan in .inbox-data/ op de
 // server (niet via het web bereikbaar). E-mailadressen en berichten komen nooit in logs.
@@ -59,6 +60,12 @@ function load_threads(MiniImap $imap, array &$uidsByThread, array &$metaByUid): 
         unset($t);
     }
     foreach ($sent as $s) {
+        // zelf begonnen gesprek (nieuw bericht) waar nog geen antwoord op is
+        if (!isset($threads[$s['thread']]) && !empty($s['to'])) {
+            $threads[$s['thread']] = ['id' => $s['thread'], 'email' => $s['to'], 'name' => $s['toName'] ?? '',
+                'subject' => mail_norm_subject($s['subject']) ?: '(geen onderwerp)', 'topic' => '', 'app' => '', 'form' => false, 'started' => true,
+                'count' => 0, 'unread' => 0, 'last' => 0, 'lastIn' => 0, 'lastOut' => 0];
+        }
         if (!isset($threads[$s['thread']])) continue;
         $t = &$threads[$s['thread']];
         $t['count']++; $t['last'] = max($t['last'], $s['time']); $t['lastOut'] = max($t['lastOut'], $s['time']);
@@ -97,6 +104,32 @@ try {
         $counts = ['new' => 0, 'open' => 0, 'waiting' => 0, 'closed' => 0, 'all' => count($threads)];
         foreach ($threads as $t) $counts[$t['status']]++;
         out(['ok' => true, 'threads' => $threads, 'counts' => $counts, 'address' => mail_config()['smtp']['from'] ?? '']);
+    }
+
+    if ($action === 'compose') {
+        if ($method !== 'POST') fail('method', 405);
+        $to = strtolower(trim((string)($in['to'] ?? '')));
+        if (!filter_var($to, FILTER_VALIDATE_EMAIL) || strlen($to) > 200) fail('bad_to');
+        $toName = trim(preg_replace('/[\r\n\x00-\x1F]/', ' ', (string)($in['toName'] ?? '')));
+        $toName = mb_substr($toName, 0, 120);
+        $subject = trim(preg_replace('/[\r\n\x00-\x1F]/', ' ', (string)($in['subject'] ?? '')));
+        if ($subject === '' || mb_strlen($subject) > 200) fail('bad_subject');
+        $body = trim(str_replace(["\r\n", "\r"], "\n", (string)($in['body'] ?? '')));
+        if ($body === '') fail('bad_body');
+        if (mb_strlen($body) > 20000) fail('too_long');
+        $sig = "\n\n--\nLéon van der Linden\nLRvdLinden Apps · https://lrvdlinden.app";
+        $r = mail_send(['to' => $to, 'toName' => $toName, 'subject' => $subject, 'body' => $body . $sig,
+            'fromName' => 'Léon van der Linden (LRvdLinden Apps)']);
+        try { $imap = new MiniImap(); $imap->appendSent($r['raw']); $imap->close(); } catch (Throwable $e) {}
+        $id = mail_thread_id($to, $subject);
+        $sent = mail_json_read('sent.json', []);
+        $sent[] = ['thread' => $id, 'time' => time(), 'subject' => $subject, 'body' => $body . $sig, 'messageId' => $r['messageId'],
+            'to' => $to, 'toName' => $toName];
+        mail_json_write('sent.json', array_slice($sent, -2000));
+        $state = mail_json_read('state.json', []);
+        $state[$id] = ['status' => 'open', 'at' => time()];
+        mail_json_write('state.json', $state);
+        out(['ok' => true, 'id' => $id]);
     }
 
     $id = preg_replace('/[^a-f0-9]/', '', (string)($in['id'] ?? ''));
@@ -157,14 +190,17 @@ try {
         $last = null;
         foreach ($u[$id] ?? [] as $uid) if (!$last || $meta[$uid]['time'] >= $meta[$last]['time']) $last = $uid;
         $refs = $last ? trim($meta[$last]['references'] . ' ' . $meta[$last]['messageId']) : '';
+        $ownLast = '';
+        if (!$last) foreach (mail_json_read('sent.json', []) as $s) if ($s['thread'] === $id && !empty($s['messageId'])) $ownLast = $s['messageId'];
         $subject = 'Re: ' . $thread['subject'];
         $sig = "\n\n--\nLéon van der Linden\nLRvdLinden Apps · https://lrvdlinden.app";
         $r = mail_send(['to' => $thread['email'], 'toName' => $thread['name'], 'subject' => $subject, 'body' => $body . $sig,
-            'fromName' => 'Léon van der Linden (LRvdLinden Apps)', 'inReplyTo' => $last ? $meta[$last]['messageId'] : '', 'references' => $refs]);
+            'fromName' => 'Léon van der Linden (LRvdLinden Apps)', 'inReplyTo' => $last ? $meta[$last]['messageId'] : $ownLast, 'references' => $refs ?: $ownLast]);
         try { $imap->appendSent($r['raw']); } catch (Throwable $e) {}
         $imap->close();
         $sent = mail_json_read('sent.json', []);
-        $sent[] = ['thread' => $id, 'time' => time(), 'subject' => $subject, 'body' => $body . $sig, 'messageId' => $r['messageId']];
+        $sent[] = ['thread' => $id, 'time' => time(), 'subject' => $subject, 'body' => $body . $sig, 'messageId' => $r['messageId'],
+            'to' => $thread['email'], 'toName' => $thread['name']];
         mail_json_write('sent.json', array_slice($sent, -2000));
         $state = mail_json_read('state.json', []);
         $state[$id] = ['status' => 'open', 'at' => time()];

@@ -287,8 +287,8 @@ pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding
         <label><input type="radio" name="inf" value="closed"> Afgehandeld</label>
         <label><input type="radio" name="inf" value="all"> Alles</label>
       </div>
+      <button class="btn small primary" type="button" id="btnCompose">Nieuw bericht</button>
       <button class="btn small" type="button" id="btnInboxRefresh">Vernieuwen</button>
-      
     </div>
     <div class="inboxgrid">
       <div class="threads" id="threads"><p class="muted">Laden…</p></div>
@@ -575,6 +575,9 @@ document.addEventListener("click", e => {
   const thb = e.target.closest(".th");
   if (thb) return openThread(thb.dataset.id);
   if (id === "btnReply") return sendReply();
+  if (id === "btnCompose") return openCompose();
+  if (id === "btnSendNew") return sendNew();
+  if (id === "btnCancelNew") { composing = false; threadId = null; renderThreads(); $("#thread").innerHTML = `<p class="muted">Kies links een gesprek.</p>`; return; }
   if (id === "btnClose" || id === "btnReopen") return setThreadStatus(id === "btnClose" ? "closed" : "open");
   if (id === "btnLogRefresh") return loadLog();
   if (e.target.matches?.("[data-openlog]")) { e.preventDefault(); return toggleLog(true, e.target.dataset.openlog); }
@@ -660,12 +663,13 @@ function changedNames(){
 }
 function showResult(kind, html){ $("#result").innerHTML = `<div class="result ${kind}">${html}</div>`; $("#result").scrollIntoView?.({block:"nearest"}); }
 // ---------- Berichten: contactformulier en postvak (inbox.php) ----------
-let INBOX = null, inboxFilter = "active", threadId = null, THREAD = null, replying = false;
+let INBOX = null, inboxFilter = "active", threadId = null, THREAD = null, replying = false, composing = false, sendingNew = false;
 const TOPIC_LABEL = { vraag:"Vraag over een app", idee:"App-idee", info:"App-informatie of pers", anders:"Anders" };
 const STATUS_TAG = { new:`<span class="tag busy">Nieuw</span>`, open:`<span class="tag none">Open</span>`,
   waiting:`<span class="tag ok">Beantwoord</span>`, closed:`<span class="tag none">Afgehandeld</span>` };
 const INBOX_ERR = { imap_not_configured:"Het postvak is nog niet ingesteld (IMAP_* secrets).", smtp_not_configured:"Versturen is nog niet ingesteld (SMTP_* secrets).",
-  imap_connect:"Kan het postvak niet bereiken.", smtp_connect:"Kan de mailserver niet bereiken.", bad_body:"Schrijf eerst een antwoord.", not_found:"Dit gesprek bestaat niet meer." };
+  imap_connect:"Kan het postvak niet bereiken.", smtp_connect:"Kan de mailserver niet bereiken.", bad_body:"Schrijf eerst een bericht.", not_found:"Dit gesprek bestaat niet meer.",
+  bad_to:"Vul een geldig e-mailadres in.", bad_subject:"Vul een onderwerp in (maximaal 200 tekens).", too_long:"Het bericht is te lang." };
 async function inboxApi(method, q, body){
   const r = await fetch("inbox.php" + (q ? "?" + q : ""), { method, credentials:"same-origin", cache:"no-store",
     headers:{ "X-LR-Beheer":"1", ...(body ? {"Content-Type":"application/json"} : {}) }, body: body ? JSON.stringify(body) : undefined });
@@ -692,12 +696,12 @@ function renderThreads(){
   $("#threads").innerHTML = list.length ? list.map(t => `<button type="button" class="th${t.unread ? " unread" : ""}" data-id="${esc(t.id)}" aria-current="${t.id === threadId}">
       <span class="r1"><b>${esc(t.name || t.email)}</b><time>${esc(when(t.last))}</time></span>
       <span class="sub">${esc(t.subject)}</span>
-      <span class="r1" style="gap:6px">${STATUS_TAG[t.status] || ""}${t.form ? `<span class="tag none">Formulier</span>` : ""}${t.count > 1 ? `<span class="muted" style="font-size:12px">${t.count} berichten</span>` : ""}</span>
+      <span class="r1" style="gap:6px">${STATUS_TAG[t.status] || ""}${t.form ? `<span class="tag none">Formulier</span>` : ""}${t.started ? `<span class="tag none">Zelf gestart</span>` : ""}${t.count > 1 ? `<span class="muted" style="font-size:12px">${t.count} berichten</span>` : ""}</span>
     </button>`).join("")
     : `<p class="muted">${all.length ? "Geen gesprekken voor dit filter." : "Nog geen berichten. Berichten via lrvdlinden.app/contact en mail naar " + esc(INBOX.address || "het postvak") + " komen hier."}</p>`;
 }
 async function openThread(id){
-  threadId = id; THREAD = null; renderThreads();
+  composing = false; threadId = id; THREAD = null; renderThreads();
   $("#thread").innerHTML = `<p class="muted">Laden…</p>`;
   try { THREAD = await inboxApi("GET", "action=thread&id=" + encodeURIComponent(id)); renderThread(); loadInbox(true); }
   catch(err) { $("#thread").innerHTML = `<div class="result bad"><b>Gesprek laden mislukt.</b> ${esc(err.message)}</div>`; }
@@ -718,6 +722,41 @@ function renderThread(){
         <span class="muted" style="font-size:13px">Wordt verstuurd vanaf ${esc(INBOX && INBOX.address || "het postvak")}.</span>
       </div>
     </div>`;
+}
+// Nieuw bericht: een eigen gesprek, verstuurd vanaf het postvak; antwoorden komen in hetzelfde gesprek.
+function openCompose(to){
+  composing = true; threadId = null; THREAD = null; renderThreads();
+  $("#thread").innerHTML = `<h3>Nieuw bericht</h3>
+    <div class="replybox">
+      <label for="newTo"><b>Aan</b></label>
+      <input id="newTo" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl" value="${esc(to || "")}">
+      <label for="newName">Naam (optioneel)</label>
+      <input id="newName" type="text" autocomplete="name">
+      <label for="newSubject"><b>Onderwerp</b></label>
+      <input id="newSubject" type="text" maxlength="200">
+      <label for="newBody"><b>Bericht</b></label>
+      <textarea id="newBody" placeholder="Schrijf je bericht. Je handtekening komt er automatisch onder."></textarea>
+      <div class="acts">
+        <button class="btn primary" type="button" id="btnSendNew">Versturen</button>
+        <button class="btn" type="button" id="btnCancelNew">Annuleren</button>
+        <span class="muted" style="font-size:13px">Wordt verstuurd vanaf ${esc(INBOX && INBOX.address || "het postvak")}.</span>
+      </div>
+    </div>`;
+  $("#newTo").focus();
+}
+async function sendNew(){
+  if (sendingNew) return;
+  const to = ($("#newTo").value || "").trim(), toName = ($("#newName").value || "").trim(),
+        subject = ($("#newSubject").value || "").trim(), body = ($("#newBody").value || "").trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return toast("Vul een geldig e-mailadres in");
+  if (!subject) return toast("Vul een onderwerp in");
+  if (!body) return toast("Schrijf eerst een bericht");
+  sendingNew = true; const b = $("#btnSendNew"); b.disabled = true; b.textContent = "Bezig met versturen…";
+  try {
+    const d = await inboxApi("POST", "", { action:"compose", to, toName, subject, body });
+    toast("Bericht verstuurd"); composing = false; sendingNew = false;
+    await loadInbox(); await openThread(d.id);
+  } catch(err) { sendingNew = false; b.disabled = false; b.textContent = "Versturen"; showResult("bad", `<b>Versturen mislukt.</b> ${esc(err.message)}`); }
 }
 async function sendReply(){
   const body = ($("#replyText").value || "").trim();
