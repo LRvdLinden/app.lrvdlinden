@@ -1,0 +1,96 @@
+name: Deploy stats + Weekdot-beheer
+
+# Zet de nieuwste versie van stats.lrvdlinden.app (LRvdLinden/app.lrvdlinden.stats, map web/) en van beheer.weekdot.com
+# (LRvdLinden/weekdot, map beheer/web/) via FTP op de hosting, met de FTP-gegevens van deze repo.
+# De map van elk subdomein wordt gezocht in het FTP-account en gecontroleerd met een testbestand dat via https terug moet
+# komen; alleen dan wordt er geüpload. config.php en de databases in de privémap worden nooit aangeraakt (die staan niet
+# in de repo). Start: bij een wijziging van dit bestand, of met de hand (Actions → Deploy stats + Weekdot-beheer).
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/deploy-stats.yml"]
+  workflow_dispatch:
+    inputs:
+      weekdot:
+        description: "Ook beheer.weekdot.com bijwerken"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-stats
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with: { repository: LRvdLinden/app.lrvdlinden.stats, ref: main, path: stats }
+      - uses: actions/checkout@v5
+        with: { repository: LRvdLinden/weekdot, ref: main, path: weekdot, sparse-checkout: beheer }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.2", extensions: "pdo_sqlite, openssl, curl" }
+      - name: Tests
+        run: |
+          php stats/tests/run.php
+          php weekdot/beheer/tests/run.php
+      - name: Installeer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Uploaden
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          WEEKDOT: ${{ github.event_name != 'workflow_dispatch' || inputs.weekdot }}
+        run: |
+          set -uo pipefail
+          for v in FTP_SERVER FTP_USER FTP_PASSWORD; do [ -n "${!v}" ] || { echo "::error::Secret $v ontbreekt"; exit 1; }; done
+          HOST=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-z]+://##; s#/.*$##')
+          PORT=$(printf '%s' "${FTP_PORT:-21}" | tr -cd '0-9'); PORT=${PORT:-21}
+          FTP_USER=$(printf '%s' "$FTP_USER" | tr -d '[:space:]')
+          export LFTP_PASSWORD="$(printf '%s' "$FTP_PASSWORD" | tr -d '\r\n')"
+          if [ "$PORT" = "22" ]; then URL="sftp://$HOST"; else URL="ftp://$HOST"; fi
+          SET="set sftp:auto-confirm yes; set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes; set net:timeout 25; set net:max-retries 2"
+          ftp() { lftp --env-password -u "$FTP_USER" -p "$PORT" -e "$SET; $1; bye" "$URL"; }
+
+          # Zoekt de map van een subdomein: mappen in de thuismap, public_html en domains/ waarvan de naam het domein
+          # bevat; per kandidaat een testbestand uploaden en via https opvragen.
+          find_root() {
+            local site="$1" first="${1%%.*}" mark="deploycheck-${GITHUB_RUN_ID}.txt" cands="" c
+            echo "$GITHUB_RUN_ID" > "/tmp/$mark"
+            for base in . public_html domains; do
+              for d in $(ftp "cls -1 -d $base/*/" 2>/dev/null | sed 's#/$##'); do
+                case "$(basename "$d")" in *"$site"*|"$first") cands="$cands $d";; esac
+                [ -n "$(ftp "cls -1 -d '$d/public_html/' " 2>/dev/null)" ] && case "$d" in *"$site"*) cands="$cands $d/public_html";; esac
+              done
+            done
+            for c in $cands; do
+              ftp "put -O '$c' /tmp/$mark" >/dev/null 2>&1 || continue
+              got=$(curl -s -m 15 "https://$site/$mark" || true)
+              ftp "rm -f '$c/$mark'" >/dev/null 2>&1
+              if [ "$got" = "$GITHUB_RUN_ID" ]; then echo "$c"; return 0; fi
+            done
+            return 1
+          }
+
+          deploy() { # site bronmap health-url
+            local site="$1" src="$2" root
+            root=$(find_root "$site") || { echo "::warning::Map van $site niet gevonden in dit FTP-account; niet geüpload."; echo "- $site: map niet gevonden, niet geüpload" >> "$GITHUB_STEP_SUMMARY"; return 0; }
+            echo "$site → $root"
+            ftp "cd '$root'; mirror --reverse --verbose=1 --parallel=4 --no-perms --exclude-glob .git* --exclude-glob *.sqlite* --exclude-glob api/_private/config.php '$src/' ./" || { echo "::error::Upload naar $site mislukt"; return 1; }
+            sleep 3
+            h=$(curl -s -m 15 "https://$site/api/health")
+            echo "$site health: $h"
+            echo "- $site → \`$root\`: $h" >> "$GITHUB_STEP_SUMMARY"
+          }
+
+          fail=0
+          deploy stats.lrvdlinden.app stats/web || fail=1
+          if [ "$WEEKDOT" = "true" ]; then deploy beheer.weekdot.com weekdot/beheer/web || fail=1; fi
+          exit $fail
