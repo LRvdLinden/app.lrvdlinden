@@ -24,6 +24,8 @@ struct EnvironmentHost: View {
 struct EnvironmentBar: View {
     let env: BeheerEnvironment
     @Environment(AppModel.self) private var model
+    @State private var stats = StatsAuth.shared
+    @State private var showStats = false
 
     var body: some View {
         HStack(spacing: 10) {
@@ -58,6 +60,17 @@ struct EnvironmentBar: View {
 
             // Geen rij met alle omgevingsiconen meer: die werd te breed en duwde de hele omgeving buiten het scherm.
             // Wisselen gaat via de kiezer links (en op de Mac via het menu Omgeving met ⌘-toetsen).
+            // Statistieken (stats.lrvdlinden.app): App Store, Android, reviews, TestFlight, updates en weekoverzicht.
+            // Weekdot is zelf al dat scherm.
+            if env.hasStats && env != .weekdot {
+                Button { showStats = true } label: {
+                    Image(systemName: "chart.bar.xaxis").font(.body.weight(.medium)).frame(width: 34, height: 34)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Statistieken")
+                .keyboardShortcut("s", modifiers: [.command, .option])
+            }
+
             Button { model.switchTo(nil) } label: {
                 Image(systemName: "square.grid.2x2").font(.body.weight(.medium)).frame(width: 34, height: 34)
             }
@@ -75,5 +88,17 @@ struct EnvironmentBar: View {
         .frame(maxWidth: .infinity)
         .background(.bar, ignoresSafeAreaEdges: .top)
         .overlay(alignment: .bottom) { Rectangle().fill(env.color.opacity(0.7)).frame(height: 1.5) }
+        .sheet(isPresented: $showStats) {
+            StatsSection(env: env, onClose: { showStats = false })
+                .presentationSizing(.page)
+        }
+        .onAppear { presentRequestedStats() }
+        .onChange(of: stats.requestedApp) { _, _ in presentRequestedStats() }
+    }
+
+    /// Een melding of link wil statistieken van een app van deze omgeving openen.
+    private func presentRequestedStats() {
+        guard env != .weekdot, let r = stats.requestedApp, StatsApp.apps(for: env).contains(where: { $0.id == r }) else { return }
+        showStats = true
     }
 }

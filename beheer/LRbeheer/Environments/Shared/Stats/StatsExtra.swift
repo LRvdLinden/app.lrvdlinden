@@ -3,14 +3,13 @@ import SwiftUI
 import UIKit
 import UserNotifications
 
-// Uitbreidingen 1.1 van het Weekdot-beheer (zelfde als beheer.weekdot.com):
-// overstap naar de nieuwste versie, aflevering van update-meldingen, TestFlight-feedback en crashes, reviews met
-// antwoord, TestFlight-overzicht, meldingen voor de beheerder, Android-minimumversie, paginaweergaven, weekoverzicht en
-// CSV-export. Deze map is dezelfde code als `beheer/apple/WeekBeheer/Weekdot/` in LRvdLinden/weekdot.
+// Statistieken per app (stats.lrvdlinden.app, afgeleid van het Weekdot-beheer): overstap naar de nieuwste versie,
+// aflevering van update-meldingen, TestFlight-feedback en crashes, reviews met antwoord, TestFlight-overzicht,
+// meldingen voor de beheerder, Android-minimumversie, paginaweergaven, weekoverzicht en CSV-export.
 
 // MARK: modellen
 
-struct WeekdotAdoption: Decodable {
+struct StatsAdoption: Decodable {
     struct Version: Decodable, Identifiable {
         let version: String?
         let build: Int?
@@ -26,7 +25,7 @@ struct WeekdotAdoption: Decodable {
     let versions: [Version]?
 }
 
-struct WeekdotDelivery: Decodable {
+struct StatsDelivery: Decodable {
     struct Reason: Decodable, Identifiable { let reason: String; let n: Int; var id: String { reason } }
     let ok: Int
     let failed: Int
@@ -38,12 +37,12 @@ struct WeekdotDelivery: Decodable {
     let homey: Homey?
 }
 
-struct WeekdotWebsite: Decodable {
+struct StatsWebsite: Decodable {
     struct Day: Decodable, Identifiable {
         let day: String
         let views: Int
         var id: String { day }
-        var date: Date { WeekdotDates.day.date(from: day) ?? .distantPast }
+        var date: Date { StatsDates.day.date(from: day) ?? .distantPast }
     }
     struct Page: Decodable, Identifiable { let page: String; let views: Int; let clicks: Int; let rate: Double; var id: String { page } }
     struct Ref: Decodable, Identifiable { let ref: String?; let views: Int; var id: String { ref ?? "-" } }
@@ -55,27 +54,27 @@ struct WeekdotWebsite: Decodable {
     let languages: [Lang]
 }
 
-struct WeekdotRating: Decodable, Identifiable {
+struct StatsRating: Decodable, Identifiable {
     let country: String
     let average: Double
     let count: Int
     var id: String { country }
 }
 
-struct WeekdotCounts: Decodable {
+struct StatsCounts: Decodable {
     let openFeedback: Int
     let unansweredReviews: Int
-    let ratings: [WeekdotRating]
+    let ratings: [StatsRating]
 }
 
-struct WeekdotExtras: Decodable {
-    let adoption: [String: WeekdotAdoption]?
-    let delivery: WeekdotDelivery?
-    let website: WeekdotWebsite?
-    let counts: WeekdotCounts?
+struct StatsExtras: Decodable {
+    let adoption: [String: StatsAdoption]?
+    let delivery: StatsDelivery?
+    let website: StatsWebsite?
+    let counts: StatsCounts?
 }
 
-struct WeekdotFeedbackList: Decodable {
+struct StatsFeedbackList: Decodable {
     struct Shot: Decodable, Identifiable { let url: String; let w: Int?; let h: Int?; var id: String { url } }
     struct Item: Decodable, Identifiable {
         let id: String
@@ -97,7 +96,7 @@ struct WeekdotFeedbackList: Decodable {
     let error: String?
 }
 
-struct WeekdotReviewList: Decodable {
+struct StatsReviewList: Decodable {
     struct Response: Decodable { let id: String; let body: String?; let state: String? }
     struct Item: Decodable, Identifiable {
         let id: String
@@ -112,12 +111,12 @@ struct WeekdotReviewList: Decodable {
     }
     let items: [Item]
     let distribution: [String: Int]
-    let ratings: [WeekdotRating]
+    let ratings: [StatsRating]
     let unanswered: Int
     let lastSync: Double?
 }
 
-struct WeekdotTestflight: Decodable {
+struct StatsTestflight: Decodable {
     struct Build: Decodable, Identifiable {
         let version: String?
         let platform: String?
@@ -142,7 +141,7 @@ struct WeekdotTestflight: Decodable {
     let error: String?
 }
 
-struct WeekdotReport: Decodable {
+struct StatsReport: Decodable {
     struct Numbers: Decodable {
         let from: String, to: String
         let appleDownloads, appleUpdates, androidClicks, androidNew, pageviews, reviews, feedback: Int
@@ -160,8 +159,9 @@ struct WeekdotReport: Decodable {
     let email: Bool
 }
 
-struct WeekdotNotice: Decodable, Identifiable {
+struct StatsNotice: Decodable, Identifiable {
     let at: Double
+    let app: String?
     let kind: String
     let title: String?
     let body: String?
@@ -170,7 +170,7 @@ struct WeekdotNotice: Decodable, Identifiable {
     var id: String { "\(at)|\(kind)|\(title ?? "")" }
 }
 
-struct WeekdotAndroidExtra: Decodable {
+struct StatsAndroidExtra: Decodable {
     struct Texts: Decodable { var nl: String; var en: String }
     struct Notes: Decodable { var versionCode: Int; var nl: String; var en: String }
     var minVersionCode: Int
@@ -178,7 +178,7 @@ struct WeekdotAndroidExtra: Decodable {
     var notes: Notes?
 }
 
-enum WeekdotDates {
+enum StatsDates {
     static let day: DateFormatter = {
         let f = DateFormatter()
         f.calendar = Calendar(identifier: .gregorian)
@@ -190,7 +190,7 @@ enum WeekdotDates {
 }
 
 /// Soorten meldingen voor de beheerder (zelfde namen als de server).
-enum WeekdotNoticeKind: String, CaseIterable, Identifiable {
+enum StatsNoticeKind: String, CaseIterable, Identifiable {
     case feedback, review, live, android, error, report
     var id: String { rawValue }
     var title: LocalizedStringKey {
@@ -217,17 +217,17 @@ enum WeekdotNoticeKind: String, CaseIterable, Identifiable {
 
 // MARK: acties (zelfde API als het web-beheer)
 
-extension WeekdotStore {
+extension StatsStore {
     func loadExtras() async {
         guard isSignedIn else { return }
         do { extras = try await get("/beheer/overview?days=\(days)") } catch { /* oudere server: zonder uitbreidingen */ }
     }
 
-    func loadFeedback(sync: Bool = false) async throws -> WeekdotFeedbackList {
+    func loadFeedback(sync: Bool = false) async throws -> StatsFeedbackList {
         if sync { return try await post("/beheer/feedback/sync", [:]) }
         return try await get("/beheer/feedback")
     }
-    func setHandled(_ id: String, _ handled: Bool) async throws -> WeekdotFeedbackList {
+    func setHandled(_ id: String, _ handled: Bool) async throws -> StatsFeedbackList {
         try await post("/beheer/feedback", ["id": id, "handled": handled])
     }
     func crashLog(_ id: String) async throws -> String {
@@ -236,34 +236,35 @@ extension WeekdotStore {
         return l.log
     }
 
-    func loadReviews(sync: Bool = false) async throws -> WeekdotReviewList {
+    func loadReviews(sync: Bool = false) async throws -> StatsReviewList {
         if sync { return try await post("/beheer/reviews/sync", [:]) }
         return try await get("/beheer/reviews")
     }
-    func reply(_ id: String, _ text: String) async throws -> WeekdotReviewList {
+    func reply(_ id: String, _ text: String) async throws -> StatsReviewList {
         try await post("/beheer/reviews/reply", ["id": id, "body": text])
     }
-    func deleteReply(_ id: String) async throws -> WeekdotReviewList {
+    func deleteReply(_ id: String) async throws -> StatsReviewList {
         try await post("/beheer/reviews/delete", ["id": id])
     }
 
-    func loadTestflight(force: Bool = false) async throws -> WeekdotTestflight {
+    func loadTestflight(force: Bool = false) async throws -> StatsTestflight {
         try await get("/beheer/testflight" + (force ? "?force=1" : ""))
     }
 
-    func loadReport() async throws -> WeekdotReport { try await get("/beheer/report") }
-    func sendReport() async throws { _ = try await request("/beheer/report/send", method: "POST", body: [:]) }
+    func loadReport() async throws -> StatsReport { try await get("/beheer/report") }
+    /// Weekoverzicht van alle apps nu versturen (één melding).
+    func sendReport() async throws { try await StatsAuth.shared.sendReport() }
 
     /// CSV-bestand in de tijdelijke map (om te delen of te bewaren).
     func export(_ type: String) async throws -> URL {
         let data = try await request("/beheer/export?type=\(type)&days=\(days)")
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("weekdot-\(type)-\(WeekdotDates.day.string(from: Date())).csv")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(app.id)-\(type)-\(StatsDates.day.string(from: Date())).csv")
         try data.write(to: url, options: .atomic)
         return url
     }
 
-    func loadAndroidExtra() async -> WeekdotAndroidExtra? {
-        struct Admin: Decodable { let extra: WeekdotAndroidExtra? }
+    func loadAndroidExtra() async -> StatsAndroidExtra? {
+        struct Admin: Decodable { let extra: StatsAndroidExtra? }
         return (try? await get("/beheer/android") as Admin)?.extra
     }
     func saveAndroidExtra(min: Int, urgentNL: String, urgentEN: String, notesFor code: Int, notesNL: String, notesEN: String) async throws {
@@ -274,50 +275,10 @@ extension WeekdotStore {
         await load()
     }
 
-    // MARK: meldingen voor de beheerder (eigen APNs van beheer.weekdot.com)
-
-    private static let tokenKey = "weekdot.push.token"
-    var pushToken: String? { UserDefaults.standard.string(forKey: Self.tokenKey) }
-
-    /// APNs-token van dit apparaat (vanuit de app-delegate). Meldt het aan bij beheer.weekdot.com als je ingelogd bent.
-    func didRegister(deviceToken: Data) {
-        UserDefaults.standard.set(deviceToken.map { String(format: "%02x", $0) }.joined(), forKey: Self.tokenKey)
-        Task { _ = try? await registerPush() }
-    }
-
-    struct PushState: Decodable { let enabled: Bool; let kinds: [String: Bool]; let notices: [WeekdotNotice] }
-
-    @discardableResult
-    func registerPush(kinds: [String: Bool]? = nil, enabled: Bool = true) async throws -> PushState? {
-        guard isSignedIn, let token = pushToken else { return nil }
-        var body: [String: Any] = ["token": token, "topic": Bundle.main.bundleIdentifier ?? "app.lrvdlinden.lrbeheer",
-                                   "env": Self.pushSandbox ? "sandbox" : "production", "name": UIDevice.current.name, "enabled": enabled]
-        if let kinds { body["kinds"] = kinds }
-        return try await post("/beheer/push/register", body)
-    }
-    func testPush() async throws { _ = try await request("/beheer/push/test", method: "POST", body: ["kind": "report"]) }
-
-    static var pushSandbox: Bool {
-        #if DEBUG
-        true
-        #else
-        false
-        #endif
-    }
-
-    /// Toestemming vragen en bij Apple aanmelden; het token komt via `didRegister`.
-    func enablePush() async -> Bool {
-        let ok = (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge])) ?? false
-        if ok { UIApplication.shared.registerForRemoteNotifications() }
-        return ok
-    }
-
-    /// Link uit een melding (https://beheer.weekdot.com/#feedback): het juiste onderdeel openen.
-    func openLink(_ url: URL) {
-        if let f = url.fragment, let s = WeekdotMain.Section(rawValue: Self.sectionFor(f)) { requestedSection = s }
-    }
+    /// Onderdeel uit een melding of link (namen van de server, zie CONTRACT.md) → `StatsMain.Section.rawValue`.
     static func sectionFor(_ fragment: String) -> String {
         switch fragment {
+        case "appstore", "appStore": "appStore"
         case "feedback": "feedback"
         case "reviews": "reviews"
         case "testflight": "testflight"
@@ -332,8 +293,8 @@ extension WeekdotStore {
 
 // MARK: overzicht-uitbreidingen
 
-struct WeekdotAdoptionCard: View {
-    let extras: WeekdotExtras
+struct StatsAdoptionCard: View {
+    let extras: StatsExtras
 
     var body: some View {
         if let a = extras.adoption {
@@ -343,16 +304,16 @@ struct WeekdotAdoptionCard: View {
                     Spacer()
                     Text("Actief in 30 dagen").font(.caption).foregroundStyle(.secondary)
                 }
-                row("iPhone en iPad", a["ios"], WeekdotPalette.iPhone)
-                row("Mac", a["macos"], WeekdotPalette.mac)
-                row("Android", a["android"], WeekdotPalette.android)
+                row("iPhone en iPad", a["ios"], StatsPalette.iPhone)
+                row("Mac", a["macos"], StatsPalette.mac)
+                row("Android", a["android"], StatsPalette.android)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .lrCard()
         }
     }
 
-    private func row(_ title: LocalizedStringKey, _ x: WeekdotAdoption?, _ color: Color) -> some View {
+    private func row(_ title: LocalizedStringKey, _ x: StatsAdoption?, _ color: Color) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             HStack {
                 Text(title).bold()
@@ -366,17 +327,17 @@ struct WeekdotAdoptionCard: View {
     }
 }
 
-struct WeekdotCountsTiles: View {
-    let extras: WeekdotExtras
+struct StatsCountsTiles: View {
+    let extras: StatsExtras
 
     var body: some View {
         if let c = extras.counts {
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
-                BekendrTile(title: "Open feedback", value: c.openFeedback, symbol: "exclamationmark.bubble.fill", color: WeekdotPalette.iPad, note: "TestFlight")
-                BekendrTile(title: "Reviews zonder antwoord", value: c.unansweredReviews, symbol: "star.bubble.fill", color: WeekdotPalette.brand,
+                BekendrTile(title: "Open feedback", value: c.openFeedback, symbol: "exclamationmark.bubble.fill", color: StatsPalette.iPad, note: "TestFlight")
+                BekendrTile(title: "Reviews zonder antwoord", value: c.unansweredReviews, symbol: "star.bubble.fill", color: StatsPalette.brand,
                             note: LocalizedStringKey(c.ratings.filter { $0.count > 0 }.map { "\($0.country) ★\($0.average.formatted(.number.precision(.fractionLength(1))))" }.joined(separator: " · ")))
                 if let w = extras.website {
-                    BekendrTile(title: "Paginaweergaven", value: w.views, symbol: "eye.fill", color: WeekdotPalette.mac, note: "weekdot.com")
+                    BekendrTile(title: "Paginaweergaven", value: w.views, symbol: "eye.fill", color: StatsPalette.mac, note: "Website")
                 }
             }
         }
@@ -385,9 +346,9 @@ struct WeekdotCountsTiles: View {
 
 // MARK: TestFlight-feedback
 
-struct WeekdotFeedbackView: View {
-    let store: WeekdotStore
-    @State private var list: WeekdotFeedbackList?
+struct StatsFeedbackView: View {
+    let store: StatsStore
+    @State private var list: StatsFeedbackList?
     @State private var showAll = false
     @State private var logs: [String: String] = [:]
     @State private var error: String?
@@ -413,12 +374,12 @@ struct WeekdotFeedbackView: View {
         .task { await reload() }
     }
 
-    private func card(_ f: WeekdotFeedbackList.Item) -> some View {
+    private func card(_ f: StatsFeedbackList.Item) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(f.kind == "crash" ? "Crash" : "Feedback")
                     .font(.caption.bold()).padding(.horizontal, 8).padding(.vertical, 3)
-                    .background((f.kind == "crash" ? Theme.bad : WeekdotPalette.android).opacity(0.15), in: Capsule())
+                    .background((f.kind == "crash" ? Theme.bad : StatsPalette.android).opacity(0.15), in: Capsule())
                 Text(verbatim: f.device ?? "?").bold()
                 Text(verbatim: "\(f.os ?? "") · build \(f.build ?? "?")").font(.caption).foregroundStyle(.secondary)
                 Spacer()
@@ -440,7 +401,7 @@ struct WeekdotFeedbackView: View {
                 }
             }
             HStack {
-                if let mail = f.email, let u = URL(string: "mailto:\(mail)?subject=Weekdot") {
+                if let mail = f.email, let u = URL(string: "mailto:\(mail)?subject=\(store.app.name.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "")") {
                     Link(destination: u) { Label(mail, systemImage: "envelope") }.font(.footnote)
                 }
                 if f.kind == "crash" {
@@ -476,9 +437,9 @@ struct WeekdotFeedbackView: View {
 
 // MARK: reviews
 
-struct WeekdotReviewsView: View {
-    let store: WeekdotStore
-    @State private var list: WeekdotReviewList?
+struct StatsReviewsView: View {
+    let store: StatsStore
+    @State private var list: StatsReviewList?
     @State private var drafts: [String: String] = [:]
     @State private var error: String?
 
@@ -500,7 +461,7 @@ struct WeekdotReviewsView: View {
                     ForEach([5, 4, 3, 2, 1], id: \.self) { n in
                         HStack {
                             Text(verbatim: String(repeating: "★", count: n)).font(.caption).foregroundStyle(.orange).frame(width: 70, alignment: .leading)
-                            ProgressView(value: Double(l.distribution["\(n)"] ?? 0) / Double(total)).tint(WeekdotPalette.brand)
+                            ProgressView(value: Double(l.distribution["\(n)"] ?? 0) / Double(total)).tint(store.app.tint)
                             Text(verbatim: "\(l.distribution["\(n)"] ?? 0)").font(.caption).monospacedDigit().frame(width: 30)
                         }
                     }
@@ -516,7 +477,7 @@ struct WeekdotReviewsView: View {
         .task { await reload() }
     }
 
-    private func card(_ r: WeekdotReviewList.Item) -> some View {
+    private func card(_ r: StatsReviewList.Item) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
                 Text(verbatim: String(repeating: "★", count: r.rating) + String(repeating: "☆", count: max(0, 5 - r.rating))).foregroundStyle(.orange)
@@ -532,7 +493,7 @@ struct WeekdotReviewsView: View {
                     Text(verbatim: resp.body ?? "")
                 }
                 .padding(.leading, 10)
-                .overlay(alignment: .leading) { Rectangle().fill(WeekdotPalette.brand).frame(width: 3) }
+                .overlay(alignment: .leading) { Rectangle().fill(store.app.tint).frame(width: 3) }
             }
             TextField("Antwoorden…", text: Binding(get: { drafts[r.id] ?? r.response?.body ?? "" }, set: { drafts[r.id] = $0 }), axis: .vertical)
                 .lineLimit(2...8)
@@ -544,7 +505,7 @@ struct WeekdotReviewsView: View {
                         catch { self.error = error.localizedDescription }
                     }
                 } label: { Text("Antwoorden").bold() }
-                .buttonStyle(.borderedProminent).tint(WeekdotPalette.brand)
+                .buttonStyle(.borderedProminent).tint(store.app.tint)
                 .disabled((drafts[r.id] ?? r.response?.body ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 if r.response != nil {
                     Button("Verwijderen", role: .destructive) {
@@ -565,16 +526,16 @@ struct WeekdotReviewsView: View {
 
 // MARK: TestFlight
 
-struct WeekdotTestflightView: View {
-    let store: WeekdotStore
-    @State private var tf: WeekdotTestflight?
+struct StatsTestflightView: View {
+    let store: StatsStore
+    @State private var tf: StatsTestflight?
     @State private var error: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let e = error ?? tf?.error { Text(e).font(.footnote).foregroundStyle(Theme.bad) }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
-                BekendrTile(title: "Testers", value: tf?.testers ?? 0, symbol: "person.2.fill", color: WeekdotPalette.mac, note: "TestFlight")
+                BekendrTile(title: "Testers", value: tf?.testers ?? 0, symbol: "person.2.fill", color: StatsPalette.mac, note: "TestFlight")
                 BekendrTile(title: "Groepen", value: tf?.groups?.count ?? 0, symbol: "person.3.fill", color: .secondary)
             }
             VStack(alignment: .leading, spacing: 8) {
@@ -616,9 +577,9 @@ struct WeekdotTestflightView: View {
 
 // MARK: weekoverzicht en export
 
-struct WeekdotReportView: View {
-    let store: WeekdotStore
-    @State private var report: WeekdotReport?
+struct StatsReportView: View {
+    let store: StatsStore
+    @State private var report: StatsReport?
     @State private var file: URL?
     @State private var message: String?
 
@@ -681,37 +642,47 @@ struct WeekdotReportView: View {
 
 // MARK: meldingen voor de beheerder
 
-struct WeekdotNotificationsView: View {
-    let store: WeekdotStore
+struct StatsNotificationsView: View {
+    @State private var auth = StatsAuth.shared
     @Environment(\.dismiss) private var dismiss
-    @State private var state: WeekdotStore.PushState?
+    @State private var state: StatsAuth.PushState?
     @State private var authorized = false
     @State private var message: String?
 
     var body: some View {
         NavigationStack {
             Form {
-                if !authorized || store.pushToken == nil {
+                if !authorized || auth.pushToken == nil {
                     Section {
-                        Button { Task { authorized = await store.enablePush() } } label: { Label("Meldingen toestaan", systemImage: "bell.badge") }
-                    } footer: { Text("Weekdot-beheer stuurt meldingen naar dit apparaat via beheer.weekdot.com.") }
+                        Button { Task { authorized = await auth.enablePush() } } label: { Label("Meldingen toestaan", systemImage: "bell.badge") }
+                    } footer: { Text("stats.lrvdlinden.app stuurt meldingen over al je apps naar dit apparaat.") }
                 }
                 Section("Soorten meldingen") {
-                    ForEach(WeekdotNoticeKind.allCases) { k in
+                    ForEach(StatsNoticeKind.allCases) { k in
                         Toggle(isOn: Binding(get: { state?.kinds[k.rawValue] ?? true }, set: { v in
-                            Task { state = try? await store.registerPush(kinds: [k.rawValue: v]) }
+                            Task { state = try? await auth.registerPush(kinds: [k.rawValue: v]) }
                         })) { Label(k.title, systemImage: k.symbol) }
                     }
                 }
-                .disabled(store.pushToken == nil)
+                .disabled(auth.pushToken == nil)
                 Section {
-                    Button("Testmelding") { Task { do { try await store.testPush(); message = String(localized: "Verstuurd") } catch { message = error.localizedDescription } } }
-                        .disabled(store.pushToken == nil)
+                    ForEach(StatsApp.all) { a in
+                        Toggle(isOn: Binding(get: { state?.apps?[a.id] ?? true }, set: { v in
+                            Task { state = try? await auth.registerPush(apps: [a.id: v]) }
+                        })) {
+                            Label { Text(verbatim: a.name) } icon: { Circle().fill(a.tint).frame(width: 10, height: 10) }
+                        }
+                    }
+                } header: { Text("Per app") } footer: { Text("Het weekoverzicht van alle apps komt altijd als je de soort Weekoverzicht aan hebt staan.") }
+                .disabled(auth.pushToken == nil)
+                Section {
+                    Button("Testmelding") { Task { do { try await auth.testPush(); message = String(localized: "Verstuurd") } catch { message = error.localizedDescription } } }
+                        .disabled(auth.pushToken == nil)
                     if let message { Text(message).foregroundStyle(.secondary) }
                 }
                 if let n = state?.notices, !n.isEmpty {
                     Section("Laatste meldingen") {
-                        ForEach(n.prefix(20)) { x in
+                        ForEach(n.prefix(30)) { x in
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(verbatim: x.title ?? "").bold()
                                 if let b = x.body, !b.isEmpty { Text(verbatim: b).font(.caption).foregroundStyle(.secondary) }
@@ -728,7 +699,7 @@ struct WeekdotNotificationsView: View {
                 let s = await UNUserNotificationCenter.current().notificationSettings()
                 authorized = s.authorizationStatus == .authorized || s.authorizationStatus == .provisional
                 if authorized { UIApplication.shared.registerForRemoteNotifications() }
-                state = try? await store.registerPush()
+                state = try? await auth.registerPush()
             }
         }
     }
@@ -736,9 +707,9 @@ struct WeekdotNotificationsView: View {
 
 // MARK: Android-minimumversie
 
-struct WeekdotAndroidMinimumCard: View {
-    let store: WeekdotStore
-    let current: WeekdotAndroidRelease
+struct StatsAndroidMinimumCard: View {
+    let store: StatsStore
+    let current: StatsAndroidRelease
     @State private var min = 0
     @State private var urgentNL = ""
     @State private var urgentEN = ""
@@ -766,7 +737,7 @@ struct WeekdotAndroidMinimumCard: View {
                     } catch { message = error.localizedDescription }
                 }
             } label: { Text("Opslaan").bold() }
-            .buttonStyle(.borderedProminent).tint(WeekdotPalette.brand)
+            .buttonStyle(.borderedProminent).tint(store.app.tint)
         }
         .textFieldStyle(.roundedBorder)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -783,8 +754,8 @@ struct WeekdotAndroidMinimumCard: View {
 
 // MARK: website-uitbreiding en aflevering
 
-struct WeekdotPageviewsCard: View {
-    let website: WeekdotWebsite
+struct StatsPageviewsCard: View {
+    let website: StatsWebsite
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -819,8 +790,8 @@ struct WeekdotPageviewsCard: View {
     }
 }
 
-struct WeekdotDeliveryCard: View {
-    let delivery: WeekdotDelivery
+struct StatsDeliveryCard: View {
+    let delivery: StatsDelivery
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -836,7 +807,7 @@ struct WeekdotDeliveryCard: View {
             ForEach(delivery.reasons) { r in
                 LabeledContent { Text(r.n.formatted()) } label: { Text(verbatim: r.reason).font(.caption).foregroundStyle(.secondary) }
             }
-            if let h = delivery.homey {
+            if let h = delivery.homey, h.devices > 0 {
                 Divider()
                 HStack {
                     Text("Homey-wekker").font(.subheadline.bold())
@@ -858,8 +829,8 @@ struct WeekdotDeliveryCard: View {
     }
 }
 
-struct WeekdotAppleVersionsCard: View {
-    let extras: WeekdotExtras
+struct StatsAppleVersionsCard: View {
+    let extras: StatsExtras
 
     var body: some View {
         if let a = extras.adoption {

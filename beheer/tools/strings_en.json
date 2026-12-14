@@ -2074,5 +2074,21 @@
   "Vorige": "Previous",
   "Wachtwoord-reset sturen": "Send password reset",
   "Wachtwoord-reset sturen?": "Send password reset?",
-  "Zoek op e-mail of naam": "Search by email or name"
+  "Zoek op e-mail of naam": "Search by email or name",
+  "Android-cijfers en -versie voor apps met een Android-versie (Bekendr, Noodpakket, Standr, Weekdot), update-meldingen en een weekoverzicht met CSV-export": "Android numbers and version for apps with an Android version (Bekendr, Noodpakket, Standr, Weekdot), update notifications and a weekly report with CSV export",
+  "Android-gebruikers krijgen een melding met downloadlink zodra deze versionCode hoger is dan die van hun app. Heeft android.json op de website een hogere versionCode, dan wint die.": "Android users get a notification with a download link as soon as this versionCode is higher than their app's. If android.json on the website has a higher versionCode, that one wins.",
+  "Apple: eerste downloads uit App Store Connect. Android: downloadkliks op de website.": "Apple: first downloads from App Store Connect. Android: download clicks on the website.",
+  "Bij LRvdLinden alle apps samen, met een app-kiezer; bij Pasr ook Pasr Zakelijk": "In LRvdLinden all apps together, with an app picker; in Pasr also Pasr Zakelijk",
+  "De gedeelde beheer-inlog, voor de statistieken van al je apps. Je sessie (30 dagen) wordt alleen op dit apparaat bewaard, in de sleutelhanger.": "The shared admin sign-in, for the statistics of all your apps. Your session (30 days) is only stored on this device, in the keychain.",
+  "Eén inlog en één set meldingen voor alle apps: per soort en per app aan of uit (Meer → Meldingen). Een tik op een melding opent de statistieken van die app": "One sign-in and one set of notifications for all apps: on or off per kind and per app (More → Notifications). Tapping a notification opens that app's statistics",
+  "Het weekoverzicht van alle apps komt altijd als je de soort Weekoverzicht aan hebt staan.": "The weekly report of all apps always arrives when the Weekly report kind is on.",
+  "Nieuwe knop Statistieken (grafiek-icoon) in de balk bovenin van Bingr, Tunr, Pasr, A-Alerts, Bekendr, Noodpakket, Pairr, 112Heli en Standr, met hetzelfde als Weekdot: App Store-downloads per platform, versie en land, updates en live versie": "New Statistics button (chart icon) in the top bar of Bingr, Tunr, Pasr, A-Alerts, Bekendr, Noodpakket, Pairr, 112Heli and Standr, with the same as Weekdot: App Store downloads per platform, version and country, updates and live version",
+  "Per app": "Per app",
+  "Reviews met sterren per land en antwoorden of verwijderen, TestFlight-feedback en crashlogs, TestFlight-builds, testers en groepen": "Reviews with stars per country and replying or deleting, TestFlight feedback and crash logs, TestFlight builds, testers and groups",
+  "Statistieken": "Statistics",
+  "Statistieken voor al je apps": "Statistics for all your apps",
+  "Uitloggen bij stats.lrvdlinden.app?": "Sign out of stats.lrvdlinden.app?",
+  "Weekdot gebruikt nu dezelfde server. Ook op het web: stats.lrvdlinden.app": "Weekdot now uses the same server. Also on the web: stats.lrvdlinden.app",
+  "stats.lrvdlinden.app is nog niet ingesteld op de server.": "stats.lrvdlinden.app has not been set up on the server yet.",
+  "stats.lrvdlinden.app stuurt meldingen over al je apps naar dit apparaat.": "stats.lrvdlinden.app sends notifications about all your apps to this device."
 }

@@ -4274,6 +4274,22 @@
         }
       }
     },
+    "Android-cijfers en -versie voor apps met een Android-versie (Bekendr, Noodpakket, Standr, Weekdot), update-meldingen en een weekoverzicht met CSV-export": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android numbers and version for apps with an Android version (Bekendr, Noodpakket, Standr, Weekdot), update notifications and a weekly report with CSV export"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android-cijfers en -versie voor apps met een Android-versie (Bekendr, Noodpakket, Standr, Weekdot), update-meldingen en een weekoverzicht met CSV-export"
+          }
+        }
+      }
+    },
     "Android-downloadkliks per dag": {
       "localizations": {
         "en": {
@@ -4286,6 +4302,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Android-downloadkliks per dag"
+          }
+        }
+      }
+    },
+    "Android-gebruikers krijgen een melding met downloadlink zodra deze versionCode hoger is dan die van hun app. Heeft android.json op de website een hogere versionCode, dan wint die.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android users get a notification with a download link as soon as this versionCode is higher than their app's. If android.json on the website has a higher versionCode, that one wins."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android-gebruikers krijgen een melding met downloadlink zodra deze versionCode hoger is dan die van hun app. Heeft android.json op de website een hogere versionCode, dan wint die."
           }
         }
       }
@@ -5054,6 +5086,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple-omzet bijwerken"
+          }
+        }
+      }
+    },
+    "Apple: eerste downloads uit App Store Connect. Android: downloadkliks op de website.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple: first downloads from App Store Connect. Android: download clicks on the website."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple: eerste downloads uit App Store Connect. Android: downloadkliks op de website."
           }
         }
       }
@@ -6510,6 +6558,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bij Downloads van Tunr twee nieuwe onderdelen: Wear OS (APK van de smartwatch-app) en Wear OS (Google Play) (Android App Bundle voor de Play Console), met dezelfde knoppen als Android (kortgeldige downloadlink, oudere builds)"
+          }
+        }
+      }
+    },
+    "Bij LRvdLinden alle apps samen, met een app-kiezer; bij Pasr ook Pasr Zakelijk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In LRvdLinden all apps together, with an app picker; in Pasr also Pasr Zakelijk"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bij LRvdLinden alle apps samen, met een app-kiezer; bij Pasr ook Pasr Zakelijk"
           }
         }
       }
@@ -8270,6 +8334,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "De gebruiker vindt het toestel-ID in de app bij Instellingen, onder Disclaimer."
+          }
+        }
+      }
+    },
+    "De gedeelde beheer-inlog, voor de statistieken van al je apps. Je sessie (30 dagen) wordt alleen op dit apparaat bewaard, in de sleutelhanger.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The shared admin sign-in, for the statistics of all your apps. Your session (30 days) is only stored on this device, in the keychain."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De gedeelde beheer-inlog, voor de statistieken van al je apps. Je sessie (30 dagen) wordt alleen op dit apparaat bewaard, in de sleutelhanger."
           }
         }
       }
@@ -11298,6 +11378,22 @@
         }
       }
     },
+    "Eén inlog en één set meldingen voor alle apps: per soort en per app aan of uit (Meer → Meldingen). Een tik op een melding opent de statistieken van die app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One sign-in and one set of notifications for all apps: on or off per kind and per app (More → Notifications). Tapping a notification opens that app's statistics"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén inlog en één set meldingen voor alle apps: per soort en per app aan of uit (Meer → Meldingen). Een tik op een melding opent de statistieken van die app"
+          }
+        }
+      }
+    },
     "Eén inlog voor alle omgevingen": {
       "localizations": {
         "en": {
@@ -13982,6 +14078,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Het voorbeeld verschijnt zodra je iets schrijft."
+          }
+        }
+      }
+    },
+    "Het weekoverzicht van alle apps komt altijd als je de soort Weekoverzicht aan hebt staan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The weekly report of all apps always arrives when the Weekly report kind is on."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het weekoverzicht van alle apps komt altijd als je de soort Weekoverzicht aan hebt staan."
           }
         }
       }
@@ -20018,6 +20130,22 @@
         }
       }
     },
+    "Nieuwe knop Statistieken (grafiek-icoon) in de balk bovenin van Bingr, Tunr, Pasr, A-Alerts, Bekendr, Noodpakket, Pairr, 112Heli en Standr, met hetzelfde als Weekdot: App Store-downloads per platform, versie en land, updates en live versie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Statistics button (chart icon) in the top bar of Bingr, Tunr, Pasr, A-Alerts, Bekendr, Noodpakket, Pairr, 112Heli and Standr, with the same as Weekdot: App Store downloads per platform, version and country, updates and live version"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe knop Statistieken (grafiek-icoon) in de balk bovenin van Bingr, Tunr, Pasr, A-Alerts, Bekendr, Noodpakket, Pairr, 112Heli en Standr, met hetzelfde als Weekdot: App Store-downloads per platform, versie en land, updates en live versie"
+          }
+        }
+      }
+    },
     "Nieuwe link gemaakt, maar niet gemaild (geen SMTP). Kopieer hem.": {
       "localizations": {
         "en": {
@@ -23938,6 +24066,22 @@
         }
       }
     },
+    "Per app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per app"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per app"
+          }
+        }
+      }
+    },
     "Per apparaat": {
       "localizations": {
         "en": {
@@ -25234,6 +25378,22 @@
         }
       }
     },
+    "Reviews met sterren per land en antwoorden of verwijderen, TestFlight-feedback en crashlogs, TestFlight-builds, testers en groepen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviews with stars per country and replying or deleting, TestFlight feedback and crash logs, TestFlight builds, testers and groups"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reviews met sterren per land en antwoorden of verwijderen, TestFlight-feedback en crashlogs, TestFlight-builds, testers en groepen"
+          }
+        }
+      }
+    },
     "Reviews zonder antwoord": {
       "localizations": {
         "en": {
@@ -26078,6 +26238,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start"
+          }
+        }
+      }
+    },
+    "Statistieken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistieken"
+          }
+        }
+      }
+    },
+    "Statistieken voor al je apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics for all your apps"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistieken voor al je apps"
           }
         }
       }
@@ -28302,6 +28494,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uitloggen bij pixelforges.nl?"
+          }
+        }
+      }
+    },
+    "Uitloggen bij stats.lrvdlinden.app?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out of stats.lrvdlinden.app?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitloggen bij stats.lrvdlinden.app?"
           }
         }
       }
@@ -31010,6 +31218,22 @@
         }
       }
     },
+    "Weekdot gebruikt nu dezelfde server. Ook op het web: stats.lrvdlinden.app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot now uses the same server. Also on the web: stats.lrvdlinden.app"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekdot gebruikt nu dezelfde server. Ook op het web: stats.lrvdlinden.app"
+          }
+        }
+      }
+    },
     "Weekdot-beheer stuurt meldingen naar dit apparaat via beheer.weekdot.com.": {
       "localizations": {
         "en": {
@@ -33022,6 +33246,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "standr.json op de site was niet bereikbaar."
+          }
+        }
+      }
+    },
+    "stats.lrvdlinden.app is nog niet ingesteld op de server.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stats.lrvdlinden.app has not been set up on the server yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stats.lrvdlinden.app is nog niet ingesteld op de server."
+          }
+        }
+      }
+    },
+    "stats.lrvdlinden.app stuurt meldingen over al je apps naar dit apparaat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stats.lrvdlinden.app sends notifications about all your apps to this device."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "stats.lrvdlinden.app stuurt meldingen over al je apps naar dit apparaat."
           }
         }
       }

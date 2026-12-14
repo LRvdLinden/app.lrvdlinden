@@ -103,6 +103,12 @@ final class AppModel {
         let env = Self.environment(of: info)
         guard let env else { return }
         switchTo(env)
+        // stats.lrvdlinden.app: `app` (leeg = alle apps, bv. het weekoverzicht) en `stats` (onderdeel)
+        if info["stats"] != nil || info["app"] != nil {
+            let app = (info["app"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? StatsApp.apps(for: env).first?.id
+            if let app { StatsAuth.shared.open(app: app, section: info["stats"] as? String) }
+            return
+        }
         switch env {
         case .bingr: BingrEnvironment.handleNotification(url: url)
         case .pasr: PasrEnvironment.handleNotification(url: url)

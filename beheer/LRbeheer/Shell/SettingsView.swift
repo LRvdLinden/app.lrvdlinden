@@ -92,6 +92,14 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Statistieken voor al je apps") {
+                    Label("Nieuwe knop Statistieken (grafiek-icoon) in de balk bovenin van Bingr, Tunr, Pasr, A-Alerts, Bekendr, Noodpakket, Pairr, 112Heli en Standr, met hetzelfde als Weekdot: App Store-downloads per platform, versie en land, updates en live versie", systemImage: "chart.bar.xaxis")
+                    Label("Reviews met sterren per land en antwoorden of verwijderen, TestFlight-feedback en crashlogs, TestFlight-builds, testers en groepen", systemImage: "star.bubble")
+                    Label("Android-cijfers en -versie voor apps met een Android-versie (Bekendr, Noodpakket, Standr, Weekdot), update-meldingen en een weekoverzicht met CSV-export", systemImage: "arrow.down.app")
+                    Label("Bij LRvdLinden alle apps samen, met een app-kiezer; bij Pasr ook Pasr Zakelijk", systemImage: "square.grid.2x2")
+                    Label("Eén inlog en één set meldingen voor alle apps: per soort en per app aan of uit (Meer → Meldingen). Een tik op een melding opent de statistieken van die app", systemImage: "bell.badge")
+                    Label("Weekdot gebruikt nu dezelfde server. Ook op het web: stats.lrvdlinden.app", systemImage: "safari")
+                }
                 Section("Standr: accounts") {
                     Label("Nieuw tab Accounts bij Standr: totalen, zoeken op e-mail of naam, filters (onbevestigd, geblokkeerd, actief 30 dagen) en per account e-mail, voornaam, aangemaakt, bevestigd en laatst ingelogd", systemImage: "person.2")
                     Label("Per account: wachtwoord-reset sturen, blokkeren of deblokkeren en verwijderen (typ het e-mailadres ter bevestiging). Ook op het web", systemImage: "person.crop.circle.badge.xmark")

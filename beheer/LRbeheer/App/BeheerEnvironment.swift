@@ -98,6 +98,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .pairr: return url.host?.lowercased() == "pairr.lrvdlinden.app"
         case .heli112: return url.host?.lowercased() == "112heli.lrvdlinden.app"
         case .weekdot: return ["beheer.weekdot.com", "weekdot.com"].contains(url.host?.lowercased() ?? "")
+            || (url.host?.lowercased() == "stats.lrvdlinden.app" && (url.fragment ?? "").hasPrefix("weekdot"))
         case .standr: return url.host?.lowercased() == "standr.lrvdlinden.app"
         }
     }
@@ -114,7 +115,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .noodpakket: NoodpakketStore.shared.isSignedIn
         case .pairr: PairrStore.shared.isSignedIn
         case .heli112: Heli112Store.shared.isSignedIn
-        case .weekdot: WeekdotStore.shared.isSignedIn
+        case .weekdot: StatsAuth.shared.isSignedIn
         case .standr: StandrStore.shared.isSignedIn
         }
     }
@@ -158,7 +159,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
             // lrbeheer://standr/accounts (pushmelding bij een nieuw Standr-account)
             if url.path.contains("accounts") || url.host == "accounts" { StandrStore.shared.openAccounts = true }
         case .pixelforges, .bekendr, .noodpakket, .pairr, .heli112: break
-        case .weekdot: WeekdotStore.shared.openLink(url)
+        case .weekdot: StatsAuth.shared.openLink(url)
         case .bingr: BingrEnvironment.open(url)
         case .tunr: TunrEnvironment.open(url)
         case .pasr: PasrEnvironment.open(url)

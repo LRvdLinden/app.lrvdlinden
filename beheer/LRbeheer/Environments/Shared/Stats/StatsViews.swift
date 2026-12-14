@@ -1,24 +1,46 @@
 import Charts
 import SwiftUI
 
-/// Beheeromgeving Weekdot: downloads per platform, Android-installaties en -versie, websitekliks en update-meldingen.
-/// Zelfde gegevens en inlog als het web-beheer op beheer.weekdot.com.
-struct WeekdotRoot: View {
-    @State private var store = WeekdotStore.shared
+/// Statistieken van de apps van een omgeving (stats.lrvdlinden.app): App Store, Android, updates, reviews, TestFlight en
+/// weekoverzicht. Met een app-kiezer als de omgeving meer apps heeft (Pasr en Pasr Zakelijk; LRvdLinden toont alle apps).
+/// `onClose` gezet = als blad geopend vanuit de omgevingsbalk.
+struct StatsSection: View {
+    let env: BeheerEnvironment
+    var onClose: (() -> Void)?
+    @State private var auth = StatsAuth.shared
+    @State private var selected: String?
+
+    private var apps: [StatsApp] { StatsApp.apps(for: env) }
 
     var body: some View {
+        let id = selected ?? apps.first?.id ?? "weekdot"
         Group {
-            if store.isSignedIn {
-                WeekdotMain(store: store)
+            if auth.isSignedIn {
+                StatsMain(store: StatsStore.store(id), apps: apps, selected: Binding(get: { id }, set: { selected = $0 }), onClose: onClose)
+                    .id(id)
             } else {
-                WeekdotLoginView(store: store)
+                NavigationStack {
+                    StatsLoginView(tint: StatsApp.find(id)?.tint ?? Theme.accent)
+                        .toolbar {
+                            if let onClose { ToolbarItem(placement: .cancellationAction) { Button("Sluiten", action: onClose) } }
+                        }
+                }
             }
         }
         .background(Theme.bg.ignoresSafeArea())
+        .onAppear { takeRequest() }
+        .onChange(of: auth.requestedApp) { _, _ in takeRequest() }
+    }
+
+    private func takeRequest() {
+        if let r = auth.requestedApp, apps.contains(where: { $0.id == r }) {
+            selected = r
+            auth.requestedApp = nil
+        }
     }
 }
 
-enum WeekdotPalette {
+enum StatsPalette {
     static let brand = Color(rgb: 0xE8352F)
     static let iPhone = Color(rgb: 0xE8352F)
     static let iPad = Color(rgb: 0xF59E0B)
@@ -42,8 +64,11 @@ enum WeekdotPalette {
 
 // MARK: hoofdscherm met onderdelen
 
-struct WeekdotMain: View {
-    @Bindable var store: WeekdotStore
+struct StatsMain: View {
+    @Bindable var store: StatsStore
+    var apps: [StatsApp] = []
+    @Binding var selected: String
+    var onClose: (() -> Void)?
     @State private var section: Section = .overview
     @State private var confirmSignOut = false
     @State private var showNotifications = false
@@ -80,25 +105,45 @@ struct WeekdotMain: View {
         }
     }
 
+    private var brand: Color { store.app.tint }
+
+    /// Android alleen voor apps met een Android-versie; Website alleen als er paginaweergaven of kliks binnenkomen.
+    private var sections: [Section] {
+        Section.allCases.filter { s in
+            switch s {
+            case .android: store.app.android
+            case .website: (store.extras?.website?.views ?? 0) > 0 || (store.overview?.clicks.total ?? 0) > 0
+            default: true
+            }
+        }
+    }
+
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
+                    if apps.count > 1 {
+                        Picker("App", selection: $selected) {
+                            ForEach(apps) { a in Text(verbatim: a.name).tag(a.id) }
+                        }
+                        .pickerStyle(.menu)
+                        .tint(brand)
+                    }
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {
-                            ForEach(Section.allCases) { s in
+                            ForEach(sections) { s in
                                 Button { section = s } label: {
                                     HStack(spacing: 5) {
                                         Label(s.title, systemImage: s.symbol)
                                         if let n = badge(s), n > 0 {
                                             Text(verbatim: "\(n)").font(.caption2.bold()).padding(.horizontal, 5).padding(.vertical, 1)
-                                                .background(section == s ? Color.white.opacity(0.3) : WeekdotPalette.brand.opacity(0.2), in: Capsule())
+                                                .background(section == s ? Color.white.opacity(0.3) : brand.opacity(0.2), in: Capsule())
                                         }
                                     }
                                     .font(.subheadline.weight(.semibold))
                                     .padding(.horizontal, 12).padding(.vertical, 7)
                                     .foregroundStyle(section == s ? Color.white : Color.primary)
-                                    .background(section == s ? WeekdotPalette.brand : Color.secondary.opacity(0.12), in: Capsule())
+                                    .background(section == s ? brand : Color.secondary.opacity(0.12), in: Capsule())
                                 }
                                 .buttonStyle(.plain)
                             }
@@ -115,30 +160,30 @@ struct WeekdotMain: View {
                     if let o = store.overview {
                         switch section {
                         case .overview:
-                            if let x = store.extras { WeekdotCountsTiles(extras: x) }
-                            WeekdotOverviewView(overview: o)
-                            if let x = store.extras { WeekdotAdoptionCard(extras: x) }
+                            if let x = store.extras { StatsCountsTiles(extras: x) }
+                            StatsOverviewView(overview: o, app: store.app)
+                            if let x = store.extras { StatsAdoptionCard(extras: x) }
                         case .appStore:
-                            WeekdotAppStoreView(overview: o)
-                            if let x = store.extras { WeekdotAppleVersionsCard(extras: x) }
+                            StatsAppStoreView(overview: o)
+                            if let x = store.extras { StatsAppleVersionsCard(extras: x) }
                         case .android:
-                            WeekdotAndroidView(store: store, overview: o)
-                            if o.android.versionCode > 0 { WeekdotAndroidMinimumCard(store: store, current: o.android) }
+                            StatsAndroidView(store: store, overview: o, site: store.app.siteHost)
+                            if o.android.versionCode > 0 { StatsAndroidMinimumCard(store: store, current: o.android) }
                         case .website:
-                            if let w = store.extras?.website { WeekdotPageviewsCard(website: w) }
-                            WeekdotWebsiteView(overview: o)
+                            if let w = store.extras?.website { StatsPageviewsCard(website: w) }
+                            StatsWebsiteView(overview: o)
                         case .updates:
-                            if let d = store.extras?.delivery { WeekdotDeliveryCard(delivery: d) }
-                            WeekdotUpdatesView(store: store)
-                        case .feedback: WeekdotFeedbackView(store: store)
-                        case .reviews: WeekdotReviewsView(store: store)
-                        case .testflight: WeekdotTestflightView(store: store)
-                        case .report: WeekdotReportView(store: store)
+                            if let d = store.extras?.delivery { StatsDeliveryCard(delivery: d) }
+                            StatsUpdatesView(store: store)
+                        case .feedback: StatsFeedbackView(store: store)
+                        case .reviews: StatsReviewsView(store: store)
+                        case .testflight: StatsTestflightView(store: store)
+                        case .report: StatsReportView(store: store)
                         }
                     } else if store.loading {
                         ProgressView().frame(maxWidth: .infinity).padding(.top, 60)
                     } else {
-                        ContentUnavailableView("Nog geen gegevens", systemImage: "calendar",
+                        ContentUnavailableView("Nog geen gegevens", systemImage: "chart.bar",
                                                description: Text("Trek omlaag om de gegevens op te halen."))
                     }
                 }
@@ -148,16 +193,17 @@ struct WeekdotMain: View {
             }
             .refreshable { await store.load() }
             .background(Theme.bg)
-            .navigationTitle("Weekdot")
+            .navigationTitle(Text(verbatim: store.app.name))
             .toolbar { toolbar }
             .task { if store.overview == nil { await store.load() } }
-            .task { _ = try? await store.registerPush() }
+            .task { _ = try? await StatsAuth.shared.registerPush() }
             .onAppear { if let r = store.requestedSection { section = r; store.requestedSection = nil } }
             .onChange(of: store.requestedSection) { _, r in if let r { section = r; store.requestedSection = nil } }
-            .sheet(isPresented: $showNotifications) { WeekdotNotificationsView(store: store) }
+            .sheet(isPresented: $showNotifications) { StatsNotificationsView() }
             .onChange(of: store.days) { _, _ in Task { await store.load() } }
-            .confirmationDialog("Uitloggen bij Weekdot?", isPresented: $confirmSignOut, titleVisibility: .visible) {
-                Button("Uitloggen", role: .destructive) { store.signOut() }
+            .onChange(of: section) { _, s in if !sections.contains(s) { section = .overview } }
+            .confirmationDialog("Uitloggen bij stats.lrvdlinden.app?", isPresented: $confirmSignOut, titleVisibility: .visible) {
+                Button("Uitloggen", role: .destructive) { StatsAuth.shared.signOut() }
             }
         }
     }
@@ -171,6 +217,9 @@ struct WeekdotMain: View {
     }
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
+        if let onClose {
+            ToolbarItem(placement: .cancellationAction) { Button("Klaar", action: onClose) }
+        }
         ToolbarItem(placement: .primaryAction) {
             Button { Task { await store.load() } } label: { Label("Vernieuwen", systemImage: "arrow.clockwise") }
                 .disabled(store.loading)
@@ -186,8 +235,10 @@ struct WeekdotMain: View {
                 Divider()
                 Button { Task { await store.syncNow() } } label: { Label("Nu ophalen uit App Store Connect", systemImage: "arrow.down.circle") }
                 Button { showNotifications = true } label: { Label("Meldingen", systemImage: "bell.badge") }
-                Button { openURL(WeekdotStore.web) } label: { Label("Web-beheer openen", systemImage: "safari") }
-                Button { openURL(WeekdotStore.site) } label: { Label(String("weekdot.com"), systemImage: "globe") }
+                Button { openURL(URL(string: "https://stats.lrvdlinden.app/#\(store.app.id)") ?? StatsStore.web) } label: { Label("Web-beheer openen", systemImage: "safari") }
+                if let site = URL(string: store.app.site) {
+                    Button { openURL(site) } label: { Label(store.app.siteHost, systemImage: "globe") }
+                }
                 Divider()
                 Button(role: .destructive) { confirmSignOut = true } label: { Label("Uitloggen", systemImage: "rectangle.portrait.and.arrow.right") }
             } label: { Label("Meer", systemImage: "ellipsis.circle") }
@@ -197,19 +248,22 @@ struct WeekdotMain: View {
 
 // MARK: overzicht
 
-struct WeekdotOverviewView: View {
-    let overview: WeekdotOverview
+struct StatsOverviewView: View {
+    let overview: StatsOverview
+    let app: StatsApp
 
     var body: some View {
         let t = overview.totals
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
-            BekendrTile(title: "Downloads (App Store)", value: t.appleDownloads, symbol: "arrow.down.circle.fill", color: WeekdotPalette.brand,
+            BekendrTile(title: "Downloads (App Store)", value: t.appleDownloads, symbol: "arrow.down.circle.fill", color: app.tint,
                         note: "\(t.appleUpdates) updates")
-            BekendrTile(title: "Android-kliks", value: t.androidClicks, symbol: "hand.tap.fill", color: WeekdotPalette.android,
-                        note: "Op weekdot.com")
-            BekendrTile(title: "Android actief", value: t.androidActive30, symbol: "iphone.gen3", color: WeekdotPalette.android,
-                        note: "\(t.androidActive7) in 7 dagen")
-            BekendrTile(title: "Update-meldingen", value: t.appleDevices, symbol: "bell.badge.fill", color: WeekdotPalette.mac,
+            if app.android {
+                BekendrTile(title: "Android-kliks", value: t.androidClicks, symbol: "hand.tap.fill", color: StatsPalette.android,
+                            note: LocalizedStringKey(app.siteHost))
+                BekendrTile(title: "Android actief", value: t.androidActive30, symbol: "iphone.gen3", color: StatsPalette.android,
+                            note: "\(t.androidActive7) in 7 dagen")
+            }
+            BekendrTile(title: "Update-meldingen", value: t.appleDevices, symbol: "bell.badge.fill", color: StatsPalette.mac,
                         note: "iPhone, iPad en Mac")
         }
 
@@ -219,30 +273,32 @@ struct WeekdotOverviewView: View {
                 Spacer()
                 Text("\(overview.days) dagen").font(.caption).foregroundStyle(.secondary)
             }
-            ForEach(overview.platforms) { p in
+            ForEach(overview.platforms.filter { app.android || $0.platform != "android" }) { p in
                 LabeledContent {
                     Text(p.downloads.formatted()).monospacedDigit()
                 } label: {
                     Label {
-                        Text(verbatim: WeekdotOverview.platformName(p.platform))
+                        Text(verbatim: StatsOverview.platformName(p.platform))
                     } icon: {
-                        Circle().fill(WeekdotPalette.color(p.platform)).frame(width: 9, height: 9)
+                        Circle().fill(StatsPalette.color(p.platform)).frame(width: 9, height: 9)
                     }
                 }
             }
-            Text("Apple: eerste downloads uit App Store Connect. Android: downloadkliks op weekdot.com.")
+            Text("Apple: eerste downloads uit App Store Connect. Android: downloadkliks op de website.")
                 .font(.caption).foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .lrCard()
 
-        WeekdotDaysChart(overview: overview, includeAndroid: true)
+        StatsDaysChart(overview: overview, includeAndroid: app.android)
 
         VStack(alignment: .leading, spacing: 10) {
             Text("Versies").font(Theme.display(.headline))
             LabeledContent("iPhone en iPad (App Store)", value: overview.live["ios"]?.liveText ?? "–")
             LabeledContent("Mac (App Store)", value: overview.live["macos"]?.liveText ?? "–")
-            LabeledContent("Android", value: overview.android.versionCode > 0 ? "\(overview.android.versionName) (\(overview.android.versionCode))" : "–")
+            if app.android {
+                LabeledContent("Android", value: overview.android.versionCode > 0 ? "\(overview.android.versionName) (\(overview.android.versionCode))" : "–")
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .lrCard()
@@ -250,8 +306,8 @@ struct WeekdotOverviewView: View {
 }
 
 /// Gestapelde staven per dag: iPhone, iPad, Mac, Apple Watch, overig (en Android-kliks).
-struct WeekdotDaysChart: View {
-    let overview: WeekdotOverview
+struct StatsDaysChart: View {
+    let overview: StatsOverview
     var includeAndroid = false
 
     private struct Point: Identifiable {
@@ -288,8 +344,8 @@ struct WeekdotDaysChart: View {
                         .foregroundStyle(by: .value("Platform", p.series))
                 }
                 .chartForegroundStyleScale([
-                    "iPhone": WeekdotPalette.iPhone, "iPad": WeekdotPalette.iPad, "Mac": WeekdotPalette.mac,
-                    "Apple Watch": WeekdotPalette.watch, String(localized: "Overig"): WeekdotPalette.other, "Android": WeekdotPalette.android,
+                    "iPhone": StatsPalette.iPhone, "iPad": StatsPalette.iPad, "Mac": StatsPalette.mac,
+                    "Apple Watch": StatsPalette.watch, String(localized: "Overig"): StatsPalette.other, "Android": StatsPalette.android,
                 ])
                 .chartLegend(position: .bottom)
                 .frame(height: 220)
@@ -306,17 +362,17 @@ struct WeekdotDaysChart: View {
 
 // MARK: App Store
 
-struct WeekdotAppStoreView: View {
-    let overview: WeekdotOverview
+struct StatsAppStoreView: View {
+    let overview: StatsOverview
 
     var body: some View {
         let t = overview.totals
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
-            BekendrTile(title: "Downloads", value: t.appleDownloads, symbol: "arrow.down.circle.fill", color: WeekdotPalette.brand, note: "App Store Connect")
-            BekendrTile(title: "Updates", value: t.appleUpdates, symbol: "arrow.triangle.2.circlepath", color: WeekdotPalette.mac)
+            BekendrTile(title: "Downloads", value: t.appleDownloads, symbol: "arrow.down.circle.fill", color: StatsPalette.brand, note: "App Store Connect")
+            BekendrTile(title: "Updates", value: t.appleUpdates, symbol: "arrow.triangle.2.circlepath", color: StatsPalette.mac)
             BekendrTile(title: "Opnieuw gedownload", value: t.appleRedownloads, symbol: "arrow.uturn.down.circle", color: .secondary)
         }
-        WeekdotDaysChart(overview: overview)
+        StatsDaysChart(overview: overview)
 
         VStack(alignment: .leading, spacing: 10) {
             Text("Per versie").font(Theme.display(.headline))
@@ -344,19 +400,19 @@ struct WeekdotAppStoreView: View {
 
 // MARK: Android
 
-struct WeekdotAndroidView: View {
-    let store: WeekdotStore
-    let overview: WeekdotOverview
-    @State private var draft = WeekdotAndroidRelease(versionName: "", versionCode: 1, url: "https://weekdot.com/download/weekdot.apk",
-                                                     notes: .init(nl: "", en: ""))
+struct StatsAndroidView: View {
+    let store: StatsStore
+    let overview: StatsOverview
+    var site = ""
+    @State private var draft = StatsAndroidRelease(versionName: "", versionCode: 1, url: "", notes: .init(nl: "", en: ""))
     @State private var busy = false
     @State private var message: String?
 
     var body: some View {
         let t = overview.totals
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
-            BekendrTile(title: "Android-kliks", value: t.androidClicks, symbol: "hand.tap.fill", color: WeekdotPalette.android, note: "Op weekdot.com")
-            BekendrTile(title: "Actief (7 dagen)", value: t.androidActive7, symbol: "iphone.gen3", color: WeekdotPalette.android)
+            BekendrTile(title: "Android-kliks", value: t.androidClicks, symbol: "hand.tap.fill", color: StatsPalette.android, note: LocalizedStringKey(site))
+            BekendrTile(title: "Actief (7 dagen)", value: t.androidActive7, symbol: "iphone.gen3", color: StatsPalette.android)
             BekendrTile(title: "Actief (30 dagen)", value: t.androidActive30, symbol: "iphone.gen3", color: .secondary)
             BekendrTile(title: "Installaties", value: t.androidInstalls, symbol: "square.stack.3d.up", color: .secondary, note: "Die zich ooit meldden")
         }
@@ -372,7 +428,7 @@ struct WeekdotAndroidView: View {
                     BarMark(x: .value("Dag", d.date, unit: .day), y: .value("Installaties", d.n))
                         .foregroundStyle(by: .value("Versie", d.versionName))
                 }
-                .chartForegroundStyleScale(domain: versions, range: versions.indices.map { WeekdotPalette.versions[$0 % WeekdotPalette.versions.count] })
+                .chartForegroundStyleScale(domain: versions, range: versions.indices.map { StatsPalette.versions[$0 % StatsPalette.versions.count] })
                 .chartLegend(position: .bottom)
                 .frame(height: 200)
             }
@@ -398,7 +454,7 @@ struct WeekdotAndroidView: View {
                 Spacer()
                 Text(verbatim: overview.android.source ?? "").font(.caption).foregroundStyle(.secondary)
             }
-            Text("Android-gebruikers krijgen een melding met downloadlink zodra deze versionCode hoger is dan die van hun app. Heeft android.json op weekdot.com een hogere versionCode, dan wint die.")
+            Text("Android-gebruikers krijgen een melding met downloadlink zodra deze versionCode hoger is dan die van hun app. Heeft android.json op de website een hogere versionCode, dan wint die.")
                 .font(.footnote).foregroundStyle(.secondary)
             TextField("versionName", text: $draft.versionName)
             TextField("versionCode", value: $draft.versionCode, format: .number)
@@ -416,8 +472,8 @@ struct WeekdotAndroidView: View {
                         catch { message = error.localizedDescription }
                     }
                 } label: { Text("Opslaan").bold() }
-                .buttonStyle(.borderedProminent).tint(WeekdotPalette.brand)
-                .disabled(busy || draft.versionName.isEmpty || draft.versionCode < 1)
+                .buttonStyle(.borderedProminent).tint(store.app.tint)
+                .disabled(busy || draft.versionName.isEmpty || draft.versionCode < 1 || draft.url.isEmpty)
                 Button("Volg android.json") { Task { await store.followAndroidJSON() } }
                     .buttonStyle(.bordered)
             }
@@ -431,22 +487,22 @@ struct WeekdotAndroidView: View {
 
 // MARK: website
 
-struct WeekdotWebsiteView: View {
-    let overview: WeekdotOverview
+struct StatsWebsiteView: View {
+    let overview: StatsOverview
 
     private struct Point: Identifiable { let id = UUID(); let date: Date; let value: Int }
 
     var body: some View {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150), spacing: 12)], spacing: 12) {
             ForEach(overview.clicks.perPlatform.sorted { $0.value > $1.value }, id: \.key) { k, v in
-                BekendrTile(title: LocalizedStringKey(WeekdotOverview.platformName(k)), value: v, symbol: "hand.tap.fill",
-                            color: WeekdotPalette.color(k), note: "Downloadkliks")
+                BekendrTile(title: LocalizedStringKey(StatsOverview.platformName(k)), value: v, symbol: "hand.tap.fill",
+                            color: StatsPalette.color(k), note: "Downloadkliks")
             }
         }
         VStack(alignment: .leading, spacing: 10) {
             Text("Android-downloadkliks per dag").font(Theme.display(.headline))
             Chart(overview.perDay.map { Point(date: $0.date, value: $0.androidClicks) }) { p in
-                BarMark(x: .value("Dag", p.date, unit: .day), y: .value("Kliks", p.value)).foregroundStyle(WeekdotPalette.android)
+                BarMark(x: .value("Dag", p.date, unit: .day), y: .value("Kliks", p.value)).foregroundStyle(StatsPalette.android)
             }
             .frame(height: 160)
         }
@@ -459,7 +515,7 @@ struct WeekdotWebsiteView: View {
                 LabeledContent {
                     Text(p.n.formatted()).monospacedDigit()
                 } label: {
-                    Text(verbatim: "\(p.page) · \(p.lang) · \(WeekdotOverview.platformName(p.platform))")
+                    Text(verbatim: "\(p.page) · \(p.lang) · \(StatsOverview.platformName(p.platform))")
                 }
             }
             Text("Geen cookies en geen IP-adressen.").font(.caption).foregroundStyle(.secondary)
@@ -471,8 +527,8 @@ struct WeekdotWebsiteView: View {
 
 // MARK: update-meldingen (Apple)
 
-struct WeekdotUpdatesView: View {
-    let store: WeekdotStore
+struct StatsUpdatesView: View {
+    let store: StatsStore
     @State private var confirm: String?
     @State private var message: String?
 
@@ -483,8 +539,8 @@ struct WeekdotUpdatesView: View {
                 Text("Elke 15 minuten vraagt de server App Store Connect naar de live versie van iOS en macOS, elk apart. Zodra een nieuwe versie READY_FOR_SALE is, krijgen de apparaten van dat platform met een oudere build één melding die de App Store opent.")
                     .font(.footnote).foregroundStyle(.secondary)
                 Toggle("Automatisch versturen", isOn: Binding(get: { a.autoPush }, set: { on in Task { await store.setAutoPush(on) } }))
-                LabeledContent("Pushmeldingen (APNs)") { WeekdotFlag(ok: a.apns) }
-                LabeledContent("App Store Connect") { WeekdotFlag(ok: a.appStoreConnect) }
+                LabeledContent("Pushmeldingen (APNs)") { StatsFlag(ok: a.apns) }
+                LabeledContent("App Store Connect") { StatsFlag(ok: a.appStoreConnect) }
                 if a.queued > 0 { LabeledContent("In de wachtrij", value: a.queued.formatted()) }
                 Button { Task { await store.checkNow() } } label: { Label("Nu controleren", systemImage: "arrow.clockwise") }
                     .buttonStyle(.bordered)
@@ -529,12 +585,12 @@ struct WeekdotUpdatesView: View {
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("Apparaten").font(Theme.display(.headline))
-                Text(verbatim: a.counts.map { "\(WeekdotOverview.platformName($0.platform)) (\($0.env)): \($0.n)" }.joined(separator: " · "))
+                Text(verbatim: a.counts.map { "\(StatsOverview.platformName($0.platform)) (\($0.env)): \($0.n)" }.joined(separator: " · "))
                     .font(.caption).foregroundStyle(.secondary)
                 ForEach(a.devices.prefix(25)) { d in
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(verbatim: "\(WeekdotOverview.platformName(d.platform)) \(d.version ?? "?") (\(d.build.map(String.init) ?? "?"))")
+                            Text(verbatim: "\(StatsOverview.platformName(d.platform)) \(d.version ?? "?") (\(d.build.map(String.init) ?? "?"))")
                                 .font(.subheadline)
                             Text(verbatim: "…\(d.tokenEnd) · \(d.env) · \(d.locale ?? "")").font(.caption.monospaced()).foregroundStyle(.secondary)
                         }
@@ -588,7 +644,7 @@ struct WeekdotUpdatesView: View {
     }
 }
 
-struct WeekdotFlag: View {
+struct StatsFlag: View {
     let ok: Bool
     var body: some View {
         Image(systemName: ok ? "checkmark.circle.fill" : "xmark.octagon.fill")
@@ -599,8 +655,8 @@ struct WeekdotFlag: View {
 
 // MARK: inloggen
 
-struct WeekdotLoginView: View {
-    let store: WeekdotStore
+struct StatsLoginView: View {
+    var tint: Color = Theme.accent
     @State private var user = ""
     @State private var password = ""
     @State private var busy = false
@@ -611,15 +667,16 @@ struct WeekdotLoginView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 22) {
-                Image("Env/weekdot")
-                    .resizable().scaledToFill()
+                Image(systemName: "chart.bar.xaxis")
+                    .font(.system(size: 40, weight: .semibold))
+                    .foregroundStyle(.white)
                     .frame(width: 84, height: 84)
-                    .clipShape(RoundedRectangle(cornerRadius: 84 * 0.2237, style: .continuous))
+                    .background(tint.gradient, in: RoundedRectangle(cornerRadius: 84 * 0.2237, style: .continuous))
                     .padding(.top, 40)
                     .accessibilityHidden(true)
                 VStack(spacing: 6) {
-                    Text("Weekdot beheer").font(Theme.display(.title2))
-                    Text(verbatim: "beheer.weekdot.com").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Statistieken").font(Theme.display(.title2))
+                    Text(verbatim: "stats.lrvdlinden.app").font(.subheadline).foregroundStyle(.secondary)
                 }
                 VStack(spacing: 12) {
                     TextField("Gebruikersnaam", text: $user)
@@ -650,9 +707,9 @@ struct WeekdotLoginView: View {
                     .padding(.vertical, 6)
                 }
                 .buttonStyle(.borderedProminent)
-                .tint(WeekdotPalette.brand)
+                .tint(tint)
                 .disabled(busy || user.isEmpty || password.isEmpty)
-                Text("De gedeelde beheer-inlog. Je sessie (30 dagen) wordt alleen op dit apparaat bewaard, in de sleutelhanger.")
+                Text("De gedeelde beheer-inlog, voor de statistieken van al je apps. Je sessie (30 dagen) wordt alleen op dit apparaat bewaard, in de sleutelhanger.")
                     .font(.footnote).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
             }
@@ -671,9 +728,8 @@ struct WeekdotLoginView: View {
         Task {
             defer { busy = false }
             do {
-                try await store.signIn(user: user.trimmingCharacters(in: .whitespaces), password: password)
+                try await StatsAuth.shared.signIn(user: user.trimmingCharacters(in: .whitespaces), password: password)
                 password = ""
-                await store.load()
             } catch {
                 self.error = error.localizedDescription
             }

@@ -370,12 +370,36 @@ gedeelde beheer-inlog (`BEHEER_APP_USER` / `BEHEER_APP_PASSWORD`, door de worker
 | Downloads uit App Store Connect (verkoopoverzichten, door de worker elk uur opgehaald met `KEY_ID_`/`ISSUER_ID_APPSTORE_CONNECT`, `APPSTORE_CONNECT_P8`, `VENDOR_APPSTORE_CONNECT`): totaal, per apparaat (iPhone, iPad, Mac, Apple TV), opnieuw gedownload, updates en grafiek per dag (30 dagen) | ✓ (Swift Charts) | ✓ |
 | Pushmelding naar LRbeheer | nog niet (voorstel: melding bij een nieuwe melding uit de app en bij een storing van het ophalen van posities > 10 min) | – |
 
-### beheer.weekdot.com → Weekdot (nieuw, native)
+### stats.lrvdlinden.app → Statistieken in elke omgeving (nieuw)
 
-Weekdot heeft een eigen PHP-API op Léons hosting (map `beheer/` in LRvdLinden/weekdot, zelfde opzet als api.a-alerts.nl).
-App en web-beheer (beheer.weekdot.com, door Léon zelf geüpload) gebruiken dezelfde endpoints `/api/beheer/*` met de
-gedeelde beheer-inlog (`BEHEER_APP_USER` / `BEHEER_APP_PASSWORD` als `BEHEER_USER` / `BEHEER_PASSWORD` in `config.php`,
-gezet door de workflow *Weekdot beheer* in app.lrvdlinden.secrets).
+Eén centrale PHP-backend voor de App Store-, Android- en TestFlight-cijfers van al je apps: repo
+**LRvdLinden/app.lrvdlinden.stats**, site **stats.lrvdlinden.app** (afgeleid van het Weekdot-beheer, zelfde API plus
+`app=<id>`, zie `CONTRACT.md` daar). Eén App Store Connect-sleutel voor alle apps; de apps zelf hoeven niet bijgewerkt te
+worden (alleen update-meldingen aan gebruikers en actieve Android-installaties hebben een aanmelding in de app nodig).
+
+- Code: `LRbeheer/Environments/Shared/Stats/` (`StatsStore` per app, `StatsAuth` voor inlog en meldingen, `StatsApp.all`
+  = zelfde lijst als `web/api/_lib/apps.php`). Een nieuwe app met beheer: in beide lijsten achteraan toevoegen.
+- Ingehaakt: knop **Statistieken** (grafiek-icoon, ⌥⌘S) in de omgevingsbalk van elke omgeving met apps (Bingr, Tunr,
+  Pasr + Pasr Zakelijk, A-Alerts, Bekendr, Noodpakket, Pairr, 112Heli, Standr; LRvdLinden = alle apps). Opent een blad
+  met app-kiezer. Weekdot is zelf dat scherm (`WeekdotRoot` → `StatsSection(env: .weekdot)`).
+- Inlog: gedeelde beheer-inlog, één token (30 dagen) voor alle apps; doet mee met *Eén inlog* (via de regel van Weekdot).
+- Meldingen: één registratie (`/beheer/push/register`, topic `app.lrvdlinden.lrbeheer`) met schakelaars per soort en per
+  app. Payload `{lrenv, app, stats, kind, url}`: een tik opent de omgeving en het juiste onderdeel van die app.
+
+| Onderdeel (per app) | In LRbeheer | Web-beheer (stats.lrvdlinden.app) |
+| --- | --- | --- |
+| Downloads per platform, per dag, per versie en land (App Store Connect), updates, opnieuw gedownload | ✓ | ✓ |
+| Live versie per platform, update-meldingen aan gebruikers (zodra de app zich aanmeldt) | ✓ | ✓ |
+| Reviews met sterren per land, antwoorden en verwijderen | ✓ | ✓ |
+| TestFlight-feedback en crashlogs, builds (verloopt over), testers en groepen | ✓ | ✓ |
+| Android-versie, minimumversie, actieve installaties (apps met Android) | ✓ | ✓ |
+| Weekoverzicht (maandag 08:00, alle apps in één melding) en CSV-export | ✓ | ✓ |
+| Meldingen voor de beheerder per soort en per app | ✓ (Meer → Meldingen) | ✓ |
+
+### Weekdot (nu via stats.lrvdlinden.app)
+
+Weekdot gebruikt sinds deze build stats.lrvdlinden.app (app `weekdot`) in plaats van beheer.weekdot.com. Hieronder wat
+het Weekdot-beheer had; alles staat nu ook voor de andere apps in de tabel hierboven.
 
 | Onderdeel | In LRbeheer | Web-beheer |
 | --- | --- | --- |
