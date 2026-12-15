@@ -1,6 +1,27 @@
 {
  "runs": [
   {
+   "id": "49522983648",
+   "time": "2026-12-15T10:51:38+00:00",
+   "mode": "toevoegen",
+   "trigger": "manual",
+   "changed": true,
+   "lines": [
+    "Nieuwe app: Butlr (Homey)",
+    "Butlr (Homey): versie 1.0.1"
+   ],
+   "checked": [
+    {
+     "app": "Butlr",
+     "store": "Homey",
+     "version": "1.0.1",
+     "test": "",
+     "changed": true
+    }
+   ],
+   "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/49522983648"
+  },
+  {
    "id": "49522805844",
    "time": "2026-12-15T10:50:56+00:00",
    "mode": "nieuw",
@@ -31853,16 +31874,6 @@
     }
    ],
    "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/43170575770"
-  },
-  {
-   "id": "43165813766",
-   "time": "2026-11-12T06:07:05+00:00",
-   "mode": "nieuw",
-   "trigger": "manual",
-   "changed": false,
-   "lines": [],
-   "checked": [],
-   "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/43165813766"
   }
  ]
 }

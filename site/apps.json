@@ -8266,6 +8266,270 @@
             },
             "nlOnly": true,
             "added": "2026-10-24"
+        },
+        {
+            "id": "homey-butlr",
+            "name": "Butlr",
+            "section": "homey",
+            "status": "beta",
+            "bundleId": "app.lrvdlinden.butlr",
+            "description": {
+                "nl": "Een slimme assistent voor je huis, die werkt met Claude AI van Anthropic.",
+                "en": "A smart assistant for your home that works with Claude AI by Anthropic."
+            },
+            "links": {
+                "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.butlr/Butlr/test/",
+                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.butlr/Butlr/test/"
+            },
+            "history": [
+                {
+                    "version": "1.0.0",
+                    "date": "2026-12-15",
+                    "notes": {
+                        "nl": "Eerste versie van Butlr.",
+                        "en": "First version of Butlr."
+                    },
+                    "_src": {
+                        "nl": "Eerste versie van Butlr.",
+                        "en": "First version of Butlr."
+                    }
+                }
+            ],
+            "added": "2026-12-15",
+            "icon": "img/homey-butlr.svg",
+            "homey": {
+                "widgets": [
+                    {
+                        "id": "chat",
+                        "name": {
+                            "nl": "Butlr-chat",
+                            "en": "Butlr chat"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/2/a0d01936-eced-41ff-8857-8744704137ef/widgets/chat/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/2/a0d01936-eced-41ff-8857-8744704137ef/widgets/chat/preview-dark.png"
+                    }
+                ],
+                "flow": {
+                    "triggers": [
+                        {
+                            "id": "agent_action",
+                            "title": {
+                                "nl": "De agent heeft iets veranderd",
+                                "en": "The agent changed something"
+                            }
+                        },
+                        {
+                            "id": "agent_proposal",
+                            "title": {
+                                "nl": "De agent heeft een voorstel gedaan",
+                                "en": "The agent made a proposal"
+                            }
+                        },
+                        {
+                            "id": "answer_ready",
+                            "title": {
+                                "nl": "Butlr heeft geantwoord",
+                                "en": "Butlr answered"
+                            }
+                        },
+                        {
+                            "id": "budget_threshold",
+                            "title": {
+                                "nl": "Budgetdrempel bereikt",
+                                "en": "Budget threshold reached"
+                            }
+                        },
+                        {
+                            "id": "insights_anomaly",
+                            "title": {
+                                "nl": "Iets ongewoons gevonden in Insights",
+                                "en": "Something unusual found in Insights"
+                            }
+                        },
+                        {
+                            "id": "scheduled_done",
+                            "title": {
+                                "nl": "Een geplande opdracht is uitgevoerd",
+                                "en": "A scheduled command has run"
+                            }
+                        }
+                    ],
+                    "conditions": [
+                        {
+                            "id": "budget_exceeded",
+                            "title": {
+                                "nl": "Maandbudget is overschreden",
+                                "en": "Monthly budget is exceeded"
+                            }
+                        },
+                        {
+                            "id": "judge",
+                            "title": {
+                                "nl": "Butlr beoordeelt een stelling",
+                                "en": "Butlr judges a statement"
+                            }
+                        },
+                        {
+                            "id": "judge_image",
+                            "title": {
+                                "nl": "Butlr beoordeelt een afbeelding",
+                                "en": "Butlr judges an image"
+                            }
+                        },
+                        {
+                            "id": "score_above",
+                            "title": {
+                                "nl": "Score van Butlr is boven een drempel",
+                                "en": "Butlr score is above a threshold"
+                            }
+                        }
+                    ],
+                    "actions": [
+                        {
+                            "id": "agent_confirm",
+                            "title": {
+                                "nl": "Bevestig het laatste voorstel",
+                                "en": "Confirm the last proposal"
+                            }
+                        },
+                        {
+                            "id": "agent_run",
+                            "title": {
+                                "nl": "Laat Butlr iets doen",
+                                "en": "Let Butlr do something"
+                            }
+                        },
+                        {
+                            "id": "ask",
+                            "title": {
+                                "nl": "Vraag Butlr",
+                                "en": "Ask Butlr"
+                            }
+                        },
+                        {
+                            "id": "briefing",
+                            "title": {
+                                "nl": "Maak een briefing",
+                                "en": "Make a briefing"
+                            }
+                        },
+                        {
+                            "id": "chat",
+                            "title": {
+                                "nl": "Ga verder in een gesprek",
+                                "en": "Continue a conversation"
+                            }
+                        },
+                        {
+                            "id": "chat_clear",
+                            "title": {
+                                "nl": "Wis een gesprek",
+                                "en": "Clear a conversation"
+                            }
+                        },
+                        {
+                            "id": "chat_context",
+                            "title": {
+                                "nl": "Geef Butlr achtergrondinformatie",
+                                "en": "Give Butlr background information"
+                            }
+                        },
+                        {
+                            "id": "classify",
+                            "title": {
+                                "nl": "Classificeer tekst",
+                                "en": "Classify text"
+                            }
+                        },
+                        {
+                            "id": "extract",
+                            "title": {
+                                "nl": "Haal gegevens uit tekst",
+                                "en": "Extract data from text"
+                            }
+                        },
+                        {
+                            "id": "flow_build",
+                            "title": {
+                                "nl": "Bouw een flow",
+                                "en": "Build a flow"
+                            }
+                        },
+                        {
+                            "id": "flow_explain",
+                            "title": {
+                                "nl": "Leg een flow uit",
+                                "en": "Explain a flow"
+                            }
+                        },
+                        {
+                            "id": "forget",
+                            "title": {
+                                "nl": "Vergeet een feit",
+                                "en": "Forget a fact"
+                            }
+                        },
+                        {
+                            "id": "image_analyze",
+                            "title": {
+                                "nl": "Analyseer een afbeelding",
+                                "en": "Analyse an image"
+                            }
+                        },
+                        {
+                            "id": "insights_analyze",
+                            "title": {
+                                "nl": "Analyseer Insights",
+                                "en": "Analyse Insights"
+                            }
+                        },
+                        {
+                            "id": "remember",
+                            "title": {
+                                "nl": "Onthoud een feit",
+                                "en": "Remember a fact"
+                            }
+                        },
+                        {
+                            "id": "schedule",
+                            "title": {
+                                "nl": "Laat Butlr later iets doen",
+                                "en": "Let Butlr do something later"
+                            }
+                        },
+                        {
+                            "id": "schedule_cancel_all",
+                            "title": {
+                                "nl": "Annuleer alle geplande opdrachten",
+                                "en": "Cancel all scheduled commands"
+                            }
+                        },
+                        {
+                            "id": "summarize",
+                            "title": {
+                                "nl": "Maak een samenvatting",
+                                "en": "Make a summary"
+                            }
+                        },
+                        {
+                            "id": "translate",
+                            "title": {
+                                "nl": "Vertaal tekst",
+                                "en": "Translate text"
+                            }
+                        }
+                    ]
+                },
+                "platforms": [
+                    "local"
+                ],
+                "compatibility": ">=12.3.0",
+                "color": "#C15F3C",
+                "homepage": "https://lrvdlinden.app",
+                "support": "https://community.homey.app/t/app-pro-butlr/163543",
+                "category": "tools",
+                "test": "1.0.1"
+            }
         }
     ]
 }
