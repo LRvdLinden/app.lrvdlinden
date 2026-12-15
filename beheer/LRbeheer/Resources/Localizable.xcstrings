@@ -1154,6 +1154,22 @@
         }
       }
     },
+    "%lld van %lld toestellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld devices"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld van %lld toestellen"
+          }
+        }
+      }
+    },
     "%lld van %lld winkels.": {
       "localizations": {
         "en": {
@@ -1646,6 +1662,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "A-Alerts: Widgets"
+          }
+        }
+      }
+    },
+    "A-Alerts: alle toestellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A-Alerts: all devices"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A-Alerts: alle toestellen"
           }
         }
       }
@@ -3602,6 +3634,22 @@
         }
       }
     },
+    "Alle toestellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All devices"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle toestellen"
+          }
+        }
+      }
+    },
     "Alle toestellen met laatst gezien en vluchten van 30 dagen, met zoeken": {
       "localizations": {
         "en": {
@@ -3758,6 +3806,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alleen https. Een tik op de melding opent deze link."
+          }
+        }
+      }
+    },
+    "Alleen landelijk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nationwide only"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen landelijk"
           }
         }
       }
@@ -11234,6 +11298,22 @@
         }
       }
     },
+    "Er zijn nog geen toestellen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no devices yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn nog geen toestellen."
+          }
+        }
+      }
+    },
     "Eten en drinken": {
       "localizations": {
         "en": {
@@ -12754,6 +12834,22 @@
         }
       }
     },
+    "Geen toestel gevonden met deze zoekterm.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No device found for this search."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen toestel gevonden met deze zoekterm."
+          }
+        }
+      }
+    },
     "Geen toestel met dit ID. Heeft de app al eens verbinding gehad?": {
       "localizations": {
         "en": {
@@ -12766,6 +12862,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen toestel met dit ID. Heeft de app al eens verbinding gehad?"
+          }
+        }
+      }
+    },
+    "Geen toestellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No devices"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen toestellen"
           }
         }
       }
@@ -13678,6 +13790,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heeft een plan nodig maar geen Lifetime of abonnement: ziet de betaalmuur, geen toegang"
+          }
+        }
+      }
+    },
+    "Heel Nederland": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All of the Netherlands"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heel Nederland"
+          }
+        }
+      }
+    },
+    "Heel Nederland aanzetten mislukt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not turn on All of the Netherlands"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heel Nederland aanzetten mislukt"
+          }
+        }
+      }
+    },
+    "Heel Nederland uitzetten mislukt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not turn off All of the Netherlands"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heel Nederland uitzetten mislukt"
           }
         }
       }
@@ -16258,6 +16418,22 @@
         }
       }
     },
+    "Kopieer installatie-ID": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy install ID"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer installatie-ID"
+          }
+        }
+      }
+    },
     "Kopieer link": {
       "localizations": {
         "en": {
@@ -16974,6 +17150,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lager"
+          }
+        }
+      }
+    },
+    "Landelijk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nationwide"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Landelijk"
+          }
+        }
+      }
+    },
+    "Landelijk sinds": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nationwide since"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Landelijk sinds"
           }
         }
       }
@@ -18322,6 +18530,22 @@
         }
       }
     },
+    "Meer laden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Load more"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer laden"
+          }
+        }
+      }
+    },
     "Meest voorkomende fouten": {
       "localizations": {
         "en": {
@@ -18638,6 +18862,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Message (English, optional)"
+          }
+        }
+      }
+    },
+    "Met Heel Nederland krijgt een toestel alle P2000-meldingen van Nederland en kiest de gebruiker in de app het gebied. Andere toestellen merken niets.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With All of the Netherlands a device gets every P2000 alert in the Netherlands and the user picks the area in the app. Other devices notice nothing."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met Heel Nederland krijgt een toestel alle P2000-meldingen van Nederland en kiest de gebruiker in de app het gebied. Andere toestellen merken niets."
           }
         }
       }
@@ -19806,6 +20046,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuw tab Accounts bij Standr: totalen, zoeken op e-mail of naam, filters (onbevestigd, geblokkeerd, actief 30 dagen) en per account e-mail, voornaam, aangemaakt, bevestigd en laatst ingelogd"
+          }
+        }
+      }
+    },
+    "Nieuw tab Alle toestellen bij A-Alerts, naast Toestel zoeken: elk toestel-ID met platform, OS-versie, model, appversie en build, push en laatst gezien; zoeken op code, model of platform, filter Alleen landelijk en meer laden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New tab All devices in A-Alerts, next to Find device: every device ID with platform, OS version, model, app version and build, push and last seen; search by code, model or platform, filter Nationwide only and load more"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw tab Alle toestellen bij A-Alerts, naast Toestel zoeken: elk toestel-ID met platform, OS-versie, model, appversie en build, push en laatst gezien; zoeken op code, model of platform, filter Alleen landelijk en meer laden"
           }
         }
       }
@@ -21566,6 +21822,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nu versturen"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
           }
         }
       }
@@ -24290,6 +24562,22 @@
         }
       }
     },
+    "Per toestel de schakelaar Heel Nederland: dat toestel krijgt alle P2000-meldingen van Nederland en kiest in de app het gebied. Code kopiëren met één tik. Ook in P2000Beheer en het web-beheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per device the switch All of the Netherlands: that device gets every P2000 alert in the Netherlands and picks the area in the app. Copy the code with one tap. Also in P2000Beheer and the web admin"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per toestel de schakelaar Heel Nederland: dat toestel krijgt alle P2000-meldingen van Nederland en kiest in de app het gebied. Code kopiëren met één tik. Ook in P2000Beheer en het web-beheer"
+          }
+        }
+      }
+    },
     "Per uitgenodigde zaak de status: uitgenodigd, doet mee, geweigerd of ingetrokken; ook uitnodigingen per e-mail of link": {
       "localizations": {
         "en": {
@@ -24910,6 +25198,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Publiceren zonder app-update; aanvragen worden gesloten en de aanvragers krijgen een pushmelding"
+          }
+        }
+      }
+    },
+    "Push aan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push on"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push aan"
+          }
+        }
+      }
+    },
+    "Push uit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push off"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push uit"
           }
         }
       }
@@ -32414,6 +32734,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zoek op #nummer, onderwerp, naam of adres"
+          }
+        }
+      }
+    },
+    "Zoek op code, model of platform": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by code, model or platform"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek op code, model of platform"
           }
         }
       }

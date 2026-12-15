@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("A-Alerts: alle toestellen") {
+                    Label("Nieuw tab Alle toestellen bij A-Alerts, naast Toestel zoeken: elk toestel-ID met platform, OS-versie, model, appversie en build, push en laatst gezien; zoeken op code, model of platform, filter Alleen landelijk en meer laden", systemImage: "ipad.and.iphone")
+                    Label("Per toestel de schakelaar Heel Nederland: dat toestel krijgt alle P2000-meldingen van Nederland en kiest in de app het gebied. Code kopiëren met één tik. Ook in P2000Beheer en het web-beheer", systemImage: "map")
+                }
                 Section("Weekdot: directe Homey-wekker") {
                     Label("Zet een Homey-Flow een afspraak klaar, dan vraagt de Weekdot-app op Homey meteen een stille push naar de iPhone in plaats van te wachten op het uur. Het aantal van vandaag staat bij de Homey-wekker.", systemImage: "bolt.horizontal.circle")
                 }

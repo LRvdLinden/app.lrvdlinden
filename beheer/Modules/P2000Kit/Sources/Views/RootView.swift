@@ -45,6 +45,7 @@ struct MainTabs: View {
             Group {
                 Tab("Gemelde fouten", systemImage: "exclamationmark.bubble", value: "fouten") { FoutenView() }
                 Tab("Toestel zoeken", systemImage: "magnifyingglass", value: "toestel") { ToestelView() }
+                Tab("Alle toestellen", systemImage: "ipad.and.iphone", value: "toestellen") { ToestellenView() }
                 Tab("Push", systemImage: "paperplane.fill", value: "push") { PushView() }
                 Tab("Teksten", systemImage: "doc.text", value: "teksten") { TekstenView() }
                 Tab("Instellingen", systemImage: "gearshape", value: "instellingen") { SettingsView() }
