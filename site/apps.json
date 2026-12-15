@@ -3005,10 +3005,23 @@
                 "en": "Live 112 alerts from fire, ambulance and police across the Netherlands."
             },
             "links": {
-                "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.p2000/"
+                "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.p2000/",
+                "homeyTest": "https://homey.app/nl-nl/app/nl.lrvdlinden.p2000/P2000/test/"
             },
             "rating": 4.5,
             "history": [
+                {
+                    "version": "6.2.7",
+                    "date": "2026-12-15",
+                    "notes": {
+                        "nl": "Snelwegmeldingen herkennen nu de hectometerpaal, zoals A50 hm 186,4 rechts. Nieuwe tokens voor weg, hectometerpaal, rijbaan en wegpositie, en een nieuwe conditie 'Melding is op weg' (bijv. A1, A50). Als de paal gevonden is, wijzen kaartlinks, widgets en de Google-kaart naar de exacte plek.",
+                        "en": "Highway alerts now recognise the hectometre post, such as A50 hm 186,4 right. New tokens for road, post, side and road position, and a new condition 'Alert is on road' (e.g. A1, A50). When the post is found, map links, widgets and the Google map point to the exact spot."
+                    },
+                    "_src": {
+                        "nl": "Snelwegmeldingen herkennen nu de hectometerpaal, zoals A50 hm 186,4 rechts. Nieuwe tokens voor weg, hectometerpaal, rijbaan en wegpositie, en een nieuwe conditie 'Melding is op weg' (bijv. A1, A50). Als de paal gevonden is, wijzen kaartlinks, widgets en de Google-kaart naar de exacte plek.",
+                        "en": "Highway alerts now recognise the hectometre post, such as A50 hm 186,4 right. New tokens for road, post, side and road position, and a new condition 'Alert is on road' (e.g. A1, A50). When the post is found, map links, widgets and the Google map point to the exact spot."
+                    }
+                },
                 {
                     "version": "6.2.6",
                     "date": "2026-11-07",
@@ -3108,17 +3121,6 @@
                     },
                     "_src": {
                         "en": "New: change widget title within the new widget settings"
-                    }
-                },
-                {
-                    "version": "6.1.10",
-                    "date": "2026-05-16",
-                    "notes": {
-                        "en": "app improvement",
-                        "nl": "App-verbetering"
-                    },
-                    "_src": {
-                        "en": "app improvement"
                     }
                 }
             ],
@@ -3318,7 +3320,8 @@
                 "homepage": "https://p2000.xyz",
                 "support": "https://community.homey.app/t/app-pro-p2000/83738",
                 "category": "internet",
-                "live": "6.2.6"
+                "live": "6.2.6",
+                "test": "6.2.8"
             },
             "nlOnly": true,
             "added": "2026-10-24"
@@ -3742,7 +3745,8 @@
                 "en": "Live 112 alerts from the Lifeliner across the Netherlands."
             },
             "links": {
-                "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.lifeliner/"
+                "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.lifeliner/",
+                "homeyTest": "https://homey.app/nl-nl/app/nl.lrvdlinden.lifeliner/Lifeliner/test/"
             },
             "rating": 5.0,
             "history": [
@@ -4028,7 +4032,8 @@
                 "homepage": "https://p2000.xyz",
                 "support": "https://community.homey.app/t/app-pro-lifeline-alerts-for-homey/83742",
                 "category": "internet",
-                "live": "6.1.3"
+                "live": "6.1.3",
+                "test": "6.1.4"
             },
             "nlOnly": true,
             "added": "2026-10-24"
