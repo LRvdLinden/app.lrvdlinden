@@ -120,8 +120,8 @@ struct DataBron: Identifiable, Hashable {
     var laatsteSync: String? { tijd("laatste_sync") }
     var laatsteSucces: String? { tijd("laatste_succes") }
     var volgendeSync: String? { tijd("volgende_sync") }
-    var nieuwste: String? { v("nieuwste_periode")?.string }
-    var oudste: String? { v("oudste_periode")?.string }
+    var nieuwste: String? { v("nieuwste_periode")?.string ?? v("nieuwste")?.string }
+    var oudste: String? { v("oudste_periode")?.string ?? v("oudste")?.string }
     var licentie: String? { raw["licentie"]?.string }
     var bronvermelding: String? { raw["bronvermelding"]?.string }
     func records(_ k: String) -> Int? {
