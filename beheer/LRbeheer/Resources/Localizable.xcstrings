@@ -802,6 +802,22 @@
         }
       }
     },
+    "%lld gewijzigd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld changed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld gewijzigd"
+          }
+        }
+      }
+    },
     "%lld gezien in 24 uur": {
       "localizations": {
         "en": {
@@ -990,6 +1006,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld reacties"
+          }
+        }
+      }
+    },
+    "%lld records": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld records"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld records"
           }
         }
       }
@@ -1682,6 +1714,22 @@
         }
       }
     },
+    "A-Alerts: databronnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A-Alerts: data sources"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A-Alerts: databronnen"
+          }
+        }
+      }
+    },
     "A-Alerts: downloads van de Android-app (totaal, 30 dagen, per dag en per versie)": {
       "localizations": {
         "en": {
@@ -1806,6 +1854,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "A-Alerts: toestel zoeken"
+          }
+        }
+      }
+    },
+    "API-response": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API response"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-response"
+          }
+        }
+      }
+    },
+    "API-response bekijken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View API response"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-response bekijken"
           }
         }
       }
@@ -2866,6 +2946,22 @@
         }
       }
     },
+    "Acties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acties"
+          }
+        }
+      }
+    },
     "Actieve Apple-apparaten per versie": {
       "localizations": {
         "en": {
@@ -3522,6 +3618,22 @@
         }
       }
     },
+    "Alle categorieën": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All categories"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle categorieën"
+          }
+        }
+      }
+    },
     "Alle functies van BingrBeheer, BeheerTunr, PasrBeheer en P2000Beheer": {
       "localizations": {
         "en": {
@@ -4094,6 +4206,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alles wat het beheer doet staat in de log van de zaak (actor beheer); ook op beheer.pasr.nl"
+          }
+        }
+      }
+    },
+    "Ambulance": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambulance"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ambulance"
           }
         }
       }
@@ -5506,6 +5634,22 @@
         }
       }
     },
+    "Beheer-push bij een storing van deze bron": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admin push when this source fails"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beheer-push bij een storing van deze bron"
+          }
+        }
+      }
+    },
     "Beide": {
       "localizations": {
         "en": {
@@ -6158,6 +6302,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bestand"
+          }
+        }
+      }
+    },
+    "Bestand (.csv, .xlsx of .xls)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File (.csv, .xlsx or .xls)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestand (.csv, .xlsx of .xls)"
+          }
+        }
+      }
+    },
+    "Bestand bevat fouten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File contains errors"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestand bevat fouten"
+          }
+        }
+      }
+    },
+    "Bestand importeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import file"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestand importeren"
+          }
+        }
+      }
+    },
+    "Bestand importeren…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import file…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestand importeren…"
+          }
+        }
+      }
+    },
+    "Bestand is geldig": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File is valid"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestand is geldig"
           }
         }
       }
@@ -7346,6 +7570,22 @@
         }
       }
     },
+    "Brandweer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fire brigade"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brandweer"
+          }
+        }
+      }
+    },
     "Bron": {
       "localizations": {
         "en": {
@@ -7362,6 +7602,22 @@
         }
       }
     },
+    "Bron actief (synchroniseren)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source active (syncing)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bron actief (synchroniseren)"
+          }
+        }
+      }
+    },
     "Bronnen": {
       "localizations": {
         "en": {
@@ -7374,6 +7630,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bronnen"
+          }
+        }
+      }
+    },
+    "Bronvermelding": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attribution"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bronvermelding"
           }
         }
       }
@@ -7550,6 +7822,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "CC: "
+          }
+        }
+      }
+    },
+    "CSV- en Excel-bestanden importeren met validatie vooraf (fouten, waarschuwingen en voorbeeld) en een importgeschiedenis. 'Wacht op publicatie' telt niet als storing. Ook in het web-beheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import CSV and Excel files with validation first (errors, warnings and preview) and an import history. 'Awaiting publication' does not count as an outage. Also in the web admin"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CSV- en Excel-bestanden importeren met validatie vooraf (fouten, waarschuwingen en voorbeeld) en een importgeschiedenis. 'Wacht op publicatie' telt niet als storing. Ook in het web-beheer"
           }
         }
       }
@@ -8034,6 +8322,22 @@
         }
       }
     },
+    "Dagelijks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dagelijks"
+          }
+        }
+      }
+    },
     "Dagelijkse check": {
       "localizations": {
         "en": {
@@ -8162,6 +8466,54 @@
         }
       }
     },
+    "Databron": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data source"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Databron"
+          }
+        }
+      }
+    },
+    "Databronnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data sources"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Databronnen"
+          }
+        }
+      }
+    },
+    "Dataset (bijv. responstijden-2025)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dataset (e.g. responstijden-2025)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dataset (bijv. responstijden-2025)"
+          }
+        }
+      }
+    },
     "Datum": {
       "localizations": {
         "en": {
@@ -8206,6 +8558,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "De 1080p-URL moet een adres op bingrtv.bingr.online zijn."
+          }
+        }
+      }
+    },
+    "De API geeft nog geen databronnen terug.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The API does not return any data sources yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De API geeft nog geen databronnen terug."
           }
         }
       }
@@ -10258,6 +10626,22 @@
         }
       }
     },
+    "Duur laatste synchronisatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duration of last sync"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duur laatste synchronisatie"
+          }
+        }
+      }
+    },
     "Dynamisch contract": {
       "localizations": {
         "en": {
@@ -10738,6 +11122,22 @@
         }
       }
     },
+    "Eerst valideren: de server controleert kolommen, perioden, gebiedscodes en dubbelingen en laat zien wat er verandert. Pas daarna kun je importeren. Tijdens een import gaan er geen pushmeldingen naar gebruikers.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Validate first: the server checks columns, periods, area codes and duplicates and shows what will change. Only then can you import. No push notifications are sent to users during an import."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerst valideren: de server controleert kolommen, perioden, gebiedscodes en dubbelingen en laat zien wat er verandert. Pas daarna kun je importeren. Tijdens een import gaan er geen pushmeldingen naar gebruikers."
+          }
+        }
+      }
+    },
     "Eerst zie je met aantallen wat er verdwijnt; daarna een vinkje en de naam van de zaak overtypen. De server controleert de naam nog eens": {
       "localizations": {
         "en": {
@@ -11026,6 +11426,22 @@
         }
       }
     },
+    "Elk uur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every hour"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elk uur"
+          }
+        }
+      }
+    },
     "Elk uur kijkt de server of er een nieuwe versie is: in de App Store (Ready for Distribution) of een nieuwe APK op de site. Gebruikers met een oudere versie krijgen dan „Nieuwe versie van Standr”, met een tik naar de App Store of direct de APK. De eerste keer onthoudt de server alleen de huidige versie.": {
       "localizations": {
         "en": {
@@ -11042,6 +11458,38 @@
         }
       }
     },
+    "Elke %lld minuten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every %lld minutes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke %lld minuten"
+          }
+        }
+      }
+    },
+    "Elke 15 minuten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every 15 minutes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke 15 minuten"
+          }
+        }
+      }
+    },
     "Elke 15 minuten vraagt de server App Store Connect naar de live versie van iOS en macOS, elk apart. Zodra een nieuwe versie READY_FOR_SALE is, krijgen de apparaten van dat platform met een oudere build één melding die de App Store opent.": {
       "localizations": {
         "en": {
@@ -11054,6 +11502,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elke 15 minuten vraagt de server App Store Connect naar de live versie van iOS en macOS, elk apart. Zodra een nieuwe versie READY_FOR_SALE is, krijgen de apparaten van dat platform met een oudere build één melding die de App Store opent."
+          }
+        }
+      }
+    },
+    "Elke 5 minuten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every 5 minutes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke 5 minuten"
+          }
+        }
+      }
+    },
+    "Elke 6 uur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every 6 hours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elke 6 uur"
           }
         }
       }
@@ -11842,6 +12322,22 @@
         }
       }
     },
+    "Fouten (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errors (%lld)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fouten (%lld)"
+          }
+        }
+      }
+    },
     "Fouten en verlopende builds": {
       "localizations": {
         "en": {
@@ -11854,6 +12350,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fouten en verlopende builds"
+          }
+        }
+      }
+    },
+    "Foutlogs": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Error logs"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foutlogs"
+          }
+        }
+      }
+    },
+    "Frequentie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequency"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frequentie"
+          }
+        }
+      }
+    },
+    "Functies van deze bron": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Features of this source"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Functies van deze bron"
           }
         }
       }
@@ -12194,6 +12738,22 @@
         }
       }
     },
+    "Gedeeltelijke storing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial outage"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedeeltelijke storing"
+          }
+        }
+      }
+    },
     "Gedownload vanaf: %@": {
       "localizations": {
         "en": {
@@ -12402,6 +12962,22 @@
         }
       }
     },
+    "Geen bronnen die passen bij de filter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sources match the filter."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen bronnen die passen bij de filter."
+          }
+        }
+      }
+    },
     "Geen cookies en geen IP-adressen.": {
       "localizations": {
         "en": {
@@ -12478,6 +13054,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Geen eigenaar: jij beheert deze zaak. Vul bij Bewerken een e-mailadres in om een eigenaar uit te nodigen."
+          }
+        }
+      }
+    },
+    "Geen foutlogs.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No error logs."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen foutlogs."
+          }
+        }
+      }
+    },
+    "Geen gegevens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen gegevens"
+          }
+        }
+      }
+    },
+    "Geen gegevens van de bron": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data from the source"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen gegevens van de bron"
           }
         }
       }
@@ -12978,6 +13602,22 @@
         }
       }
     },
+    "Gegevens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegevens"
+          }
+        }
+      }
+    },
     "Geldig tot %@": {
       "localizations": {
         "en": {
@@ -13330,6 +13970,22 @@
         }
       }
     },
+    "Gewijzigd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gewijzigd"
+          }
+        }
+      }
+    },
     "Gezamenlijke acties van deze zaak: %@ (worden geannuleerd, de deelnemers krijgen een mail)": {
       "localizations": {
         "en": {
@@ -13634,6 +14290,22 @@
         }
       }
     },
+    "Haalt oudere perioden op bij de bron. Tijdens deze import gaan er geen pushmeldingen naar gebruikers.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fetches older periods from the source. No push notifications are sent to users during this import."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haalt oudere perioden op bij de bron. Tijdens deze import gaan er geen pushmeldingen naar gebruikers."
+          }
+        }
+      }
+    },
     "Half vol": {
       "localizations": {
         "en": {
@@ -13838,6 +14510,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heel Nederland uitzetten mislukt"
+          }
+        }
+      }
+    },
+    "Helikopters": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helicopters"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Helikopters"
           }
         }
       }
@@ -14322,6 +15010,54 @@
         }
       }
     },
+    "Historische import": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historical import"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historische import"
+          }
+        }
+      }
+    },
+    "Historische import gestart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historical import started"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historische import gestart"
+          }
+        }
+      }
+    },
+    "Historische import…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historical import…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historische import…"
+          }
+        }
+      }
+    },
     "Hoe wil je de app toevoegen?": {
       "localizations": {
         "en": {
@@ -14546,6 +15282,22 @@
         }
       }
     },
+    "Hulpdienstlocaties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Emergency service locations"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hulpdienstlocaties"
+          }
+        }
+      }
+    },
     "Hulpmiddelen": {
       "localizations": {
         "en": {
@@ -14702,6 +15454,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ik begrijp dat dit definitief is en niet ongedaan kan worden gemaakt."
+          }
+        }
+      }
+    },
+    "Importeren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importeren"
+          }
+        }
+      }
+    },
+    "Importgeschiedenis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import history"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importgeschiedenis"
           }
         }
       }
@@ -15682,6 +16466,22 @@
         }
       }
     },
+    "Kan dit bestand niet lezen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot read this file"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan dit bestand niet lezen"
+          }
+        }
+      }
+    },
     "Kan het postvak niet bereiken.": {
       "localizations": {
         "en": {
@@ -15794,6 +16594,22 @@
         }
       }
     },
+    "Kies een bekende dataset": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a known dataset"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een bekende dataset"
+          }
+        }
+      }
+    },
     "Kies een item": {
       "localizations": {
         "en": {
@@ -15902,6 +16718,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kies minstens één plek: Live TV of Series."
+          }
+        }
+      }
+    },
+    "Kies…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose…"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies…"
           }
         }
       }
@@ -16930,6 +17762,22 @@
         }
       }
     },
+    "Laatste geslaagde synchronisatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last successful sync"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste geslaagde synchronisatie"
+          }
+        }
+      }
+    },
     "Laatste meldingen": {
       "localizations": {
         "en": {
@@ -16974,6 +17822,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Laatste ronde (gelukt / mislukt)"
+          }
+        }
+      }
+    },
+    "Laatste synchronisatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last sync"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste synchronisatie"
           }
         }
       }
@@ -17294,6 +18158,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leverancier toevoegen"
+          }
+        }
+      }
+    },
+    "Licentie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licence"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licentie"
           }
         }
       }
@@ -18078,6 +18958,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Maand"
+          }
+        }
+      }
+    },
+    "Maandelijks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maandelijks"
           }
         }
       }
@@ -19442,6 +20338,22 @@
         }
       }
     },
+    "Niet beschikbaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not available"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet beschikbaar"
+          }
+        }
+      }
+    },
     "Niet geclaimd": {
       "localizations": {
         "en": {
@@ -20062,6 +20974,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuw tab Alle toestellen bij A-Alerts, naast Toestel zoeken: elk toestel-ID met platform, OS-versie, model, appversie en build, push en laatst gezien; zoeken op code, model of platform, filter Alleen landelijk en meer laden"
+          }
+        }
+      }
+    },
+    "Nieuw tab Databronnen bij A-Alerts: alle officiële bronnen van de statistieken en actuele informatie (politie, brandweer, ambulance, helikopters, hulpdienstlocaties en veiligheidsregio's) met status, laatste, geslaagde en volgende synchronisatie, duur, records, gegevensperioden, licentie en bronvermelding": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Data sources tab in A-Alerts: every official source of the statistics and current information (police, fire brigade, ambulance, helicopters, emergency service locations and safety regions) with status, last, successful and next sync, duration, records, data periods, licence and attribution"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw tab Databronnen bij A-Alerts: alle officiële bronnen van de statistieken en actuele informatie (politie, brandweer, ambulance, helikopters, hulpdienstlocaties en veiligheidsregio's) met status, laatste, geslaagde en volgende synchronisatie, duur, records, gegevensperioden, licentie en bronvermelding"
           }
         }
       }
@@ -20946,6 +21874,22 @@
         }
       }
     },
+    "Nieuwste gegevensperiode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest data period"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwste gegevensperiode"
+          }
+        }
+      }
+    },
     "Nog geen Android-installaties gemeld.": {
       "localizations": {
         "en": {
@@ -21182,6 +22126,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog geen gegevens."
+          }
+        }
+      }
+    },
+    "Nog geen imports.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No imports yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen imports."
           }
         }
       }
@@ -21650,6 +22610,22 @@
         }
       }
     },
+    "Notificaties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notificaties"
+          }
+        }
+      }
+    },
     "Notificaties (3 dagen)": {
       "localizations": {
         "en": {
@@ -21806,6 +22782,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nu ophalen uit App Store Connect"
+          }
+        }
+      }
+    },
+    "Nu synchroniseren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync now"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu synchroniseren"
           }
         }
       }
@@ -22210,6 +23202,38 @@
         }
       }
     },
+    "Onderdelen in de app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sections in the app"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onderdelen in de app"
+          }
+        }
+      }
+    },
+    "Onderhoud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maintenance"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onderhoud"
+          }
+        }
+      }
+    },
     "Ondernemers": {
       "localizations": {
         "en": {
@@ -22430,6 +23454,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ongelezen"
+          }
+        }
+      }
+    },
+    "Ongewijzigd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unchanged"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongewijzigd"
           }
         }
       }
@@ -23650,6 +24690,22 @@
         }
       }
     },
+    "Oudste gegevensperiode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oldest data period"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oudste gegevensperiode"
+          }
+        }
+      }
+    },
     "Over ons": {
       "localizations": {
         "en": {
@@ -23762,6 +24818,22 @@
         }
       }
     },
+    "Overige": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overige"
+          }
+        }
+      }
+    },
     "Overstap naar de nieuwste versie": {
       "localizations": {
         "en": {
@@ -23854,6 +24926,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Overzicht: toestellen in de lucht, vluchten per dag, grote inzetten, apparaten, zones en de status van de server"
+          }
+        }
+      }
+    },
+    "P2000": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P2000"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "P2000"
           }
         }
       }
@@ -24462,6 +25550,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per apparaat"
+          }
+        }
+      }
+    },
+    "Per bron: nu synchroniseren, aan of uit, interval, historische import, verbinding testen, API-response en foutlogs bekijken, functies en onderdelen in de app aan of uit, verbergen in de apps en notificaties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per source: sync now, on or off, interval, historical import, test the connection, view the API response and error logs, switch features and app sections on or off, hide in the apps and notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Per bron: nu synchroniseren, aan of uit, interval, historische import, verbinding testen, API-response en foutlogs bekijken, functies en onderdelen in de app aan of uit, verbergen in de apps en notificaties"
           }
         }
       }
@@ -25506,6 +26610,22 @@
         }
       }
     },
+    "Pushmeldingen naar gebruikers (bij nieuwe gegevens)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Push notifications to users (on new data)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pushmeldingen naar gebruikers (bij nieuwe gegevens)"
+          }
+        }
+      }
+    },
     "Pushmeldingen van alle omgevingen; een tik opent de juiste omgeving": {
       "localizations": {
         "en": {
@@ -25582,6 +26702,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recent"
+          }
+        }
+      }
+    },
+    "Records gewijzigd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records changed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records gewijzigd"
+          }
+        }
+      }
+    },
+    "Records geïmporteerd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records imported"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records geïmporteerd"
           }
         }
       }
@@ -25730,6 +26882,22 @@
         }
       }
     },
+    "Resultaat van de validatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Validation result"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resultaat van de validatie"
+          }
+        }
+      }
+    },
     "Review": {
       "localizations": {
         "en": {
@@ -25822,6 +26990,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reviews zonder antwoord"
+          }
+        }
+      }
+    },
+    "Rijen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rows"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rijen"
           }
         }
       }
@@ -26562,6 +27746,22 @@
         }
       }
     },
+    "Standaard (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default (%@)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standaard (%@)"
+          }
+        }
+      }
+    },
     "Standaard uit. Aan = accounts zonder plan worden na 48 uur echt en onomkeerbaar verwijderd. Uit = alleen de mails (dry-run). Elke wijziging komt in het logboek.": {
       "localizations": {
         "en": {
@@ -26978,6 +28178,22 @@
         }
       }
     },
+    "Storing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outage"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storing"
+          }
+        }
+      }
+    },
     "Storing bronnen (NL-Alert, Burgernet, KNMI)": {
       "localizations": {
         "en": {
@@ -27230,6 +28446,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Support / contact"
+          }
+        }
+      }
+    },
+    "Synchronisatie gestart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync started"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisatie gestart"
+          }
+        }
+      }
+    },
+    "Synchronisatie-interval": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync interval"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisatie-interval"
+          }
+        }
+      }
+    },
+    "Synchroniseert": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncing"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniseert"
+          }
+        }
+      }
+    },
+    "Synchroniseren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchroniseren"
           }
         }
       }
@@ -28466,6 +29746,22 @@
         }
       }
     },
+    "Tot en met (leeg = nu)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to and including (empty = now)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tot en met (leeg = nu)"
+          }
+        }
+      }
+    },
     "Totaal": {
       "localizations": {
         "en": {
@@ -28638,6 +29934,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Typ de naam van de zaak om te bevestigen:"
+          }
+        }
+      }
+    },
+    "Type koppeling": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection type"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type koppeling"
+          }
+        }
+      }
+    },
+    "URL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "URL"
           }
         }
       }
@@ -29042,6 +30370,22 @@
         }
       }
     },
+    "Uitzetten = verbergen in de apps en op de website. Onderdelen zonder gegevens zijn altijd verborgen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turning off = hiding in the apps and on the website. Sections without data are always hidden."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitzetten = verbergen in de apps en op de website. Onderdelen zonder gegevens zijn altijd verborgen."
+          }
+        }
+      }
+    },
     "Unieke bezoekers per dag, laatste 30 dagen": {
       "localizations": {
         "en": {
@@ -29154,6 +30498,22 @@
         }
       }
     },
+    "Valideren": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Validate"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valideren"
+          }
+        }
+      }
+    },
     "Van": {
       "localizations": {
         "en": {
@@ -29182,6 +30542,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Van gebruikers"
+          }
+        }
+      }
+    },
+    "Vanaf (bijv. 2019)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From (e.g. 2019)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vanaf (bijv. 2019)"
           }
         }
       }
@@ -29246,6 +30622,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vastgelegd bij ons (7 dagen)"
+          }
+        }
+      }
+    },
+    "Veiligheidsregio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safety region"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veiligheidsregio"
+          }
+        }
+      }
+    },
+    "Veiligheidsregio's": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safety regions"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veiligheidsregio's"
           }
         }
       }
@@ -29358,6 +30766,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verbinding"
+          }
+        }
+      }
+    },
+    "Verbinding mislukt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection failed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding mislukt"
+          }
+        }
+      }
+    },
+    "Verbinding testen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test connection"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding testen"
+          }
+        }
+      }
+    },
+    "Verbinding werkt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection works"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinding werkt"
           }
         }
       }
@@ -29774,6 +31230,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Versies in gebruik"
+          }
+        }
+      }
+    },
+    "Verstoord": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Degraded"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstoord"
           }
         }
       }
@@ -30722,6 +32194,22 @@
         }
       }
     },
+    "Volgende synchronisatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next sync"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende synchronisatie"
+          }
+        }
+      }
+    },
     "Volgorde": {
       "localizations": {
         "en": {
@@ -31282,6 +32770,22 @@
         }
       }
     },
+    "Waarschuwingen (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warnings (%lld)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waarschuwingen (%lld)"
+          }
+        }
+      }
+    },
     "Waarschuwingen: NL-Alert, Burgernet en KNMI bekijken, verbergen of handmatig beëindigen": {
       "localizations": {
         "en": {
@@ -31374,6 +32878,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wacht op mail 1"
+          }
+        }
+      }
+    },
+    "Wacht op publicatie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awaiting publication"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wacht op publicatie"
+          }
+        }
+      }
+    },
+    "Wacht op publicatie betekent dat de bron volgens haar planning nog geen nieuwe cijfers heeft (bijvoorbeeld een jaarlijkse dataset). Dat is geen storing en staat op de statuspagina niet in het rood.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awaiting publication means the source has no new figures yet according to its schedule (for example an annual dataset). That is not an outage and is not shown in red on the status page."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wacht op publicatie betekent dat de bron volgens haar planning nog geen nieuwe cijfers heeft (bijvoorbeeld een jaarlijkse dataset). Dat is geen storing en staat op de statuspagina niet in het rood."
           }
         }
       }
@@ -31938,6 +33474,22 @@
         }
       }
     },
+    "Wekelijks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wekelijks"
+          }
+        }
+      }
+    },
     "Welke mail": {
       "localizations": {
         "en": {
@@ -31950,6 +33502,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Welke mail"
+          }
+        }
+      }
+    },
+    "Werkt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Working"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Werkt"
           }
         }
       }
@@ -32770,6 +34338,22 @@
         }
       }
     },
+    "Zoek op naam, id, URL of regio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search by name, id, URL or region"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek op naam, id, URL of regio"
+          }
+        }
+      }
+    },
     "Zoek op naam, registratie, roepnaam of hex": {
       "localizations": {
         "en": {
@@ -33538,6 +35122,22 @@
         }
       }
     },
+    "laatste sync": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "last sync"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "laatste sync"
+          }
+        }
+      }
+    },
     "live": {
       "localizations": {
         "en": {
@@ -33710,6 +35310,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "per sessie"
+          }
+        }
+      }
+    },
+    "rij %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "row %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rij %@"
           }
         }
       }

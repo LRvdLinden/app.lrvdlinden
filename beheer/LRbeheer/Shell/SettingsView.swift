@@ -92,6 +92,11 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("A-Alerts: databronnen") {
+                    Label("Nieuw tab Databronnen bij A-Alerts: alle officiële bronnen van de statistieken en actuele informatie (politie, brandweer, ambulance, helikopters, hulpdienstlocaties en veiligheidsregio's) met status, laatste, geslaagde en volgende synchronisatie, duur, records, gegevensperioden, licentie en bronvermelding", systemImage: "cylinder.split.1x2")
+                    Label("Per bron: nu synchroniseren, aan of uit, interval, historische import, verbinding testen, API-response en foutlogs bekijken, functies en onderdelen in de app aan of uit, verbergen in de apps en notificaties", systemImage: "slider.horizontal.3")
+                    Label("CSV- en Excel-bestanden importeren met validatie vooraf (fouten, waarschuwingen en voorbeeld) en een importgeschiedenis. 'Wacht op publicatie' telt niet als storing. Ook in het web-beheer", systemImage: "tablecells.badge.ellipsis")
+                }
                 Section("A-Alerts: alle toestellen") {
                     Label("Nieuw tab Alle toestellen bij A-Alerts, naast Toestel zoeken: elk toestel-ID met platform, OS-versie, model, appversie en build, push en laatst gezien; zoeken op code, model of platform, filter Alleen landelijk en meer laden", systemImage: "ipad.and.iphone")
                     Label("Per toestel de schakelaar Heel Nederland: dat toestel krijgt alle P2000-meldingen van Nederland en kiest in de app het gebied. Code kopiëren met één tik. Ook in P2000Beheer en het web-beheer", systemImage: "map")
