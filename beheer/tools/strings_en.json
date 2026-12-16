@@ -2190,7 +2190,6 @@
   "Oudste gegevensperiode": "Oldest data period",
   "Overige": "Other",
   "P2000": "P2000",
-  "Pushmeldingen naar gebruikers (bij nieuwe gegevens)": "Push notifications to users (on new data)",
   "Records gewijzigd": "Records changed",
   "Records geïmporteerd": "Records imported",
   "Resultaat van de validatie": "Validation result",
@@ -2225,5 +2224,9 @@
   "A-Alerts: databronnen": "A-Alerts: data sources",
   "Nieuw tab Databronnen bij A-Alerts: alle officiële bronnen van de statistieken en actuele informatie (politie, brandweer, ambulance, helikopters, hulpdienstlocaties en veiligheidsregio's) met status, laatste, geslaagde en volgende synchronisatie, duur, records, gegevensperioden, licentie en bronvermelding": "New Data sources tab in A-Alerts: every official source of the statistics and current information (police, fire brigade, ambulance, helicopters, emergency service locations and safety regions) with status, last, successful and next sync, duration, records, data periods, licence and attribution",
   "Per bron: nu synchroniseren, aan of uit, interval, historische import, verbinding testen, API-response en foutlogs bekijken, functies en onderdelen in de app aan of uit, verbergen in de apps en notificaties": "Per source: sync now, on or off, interval, historical import, test the connection, view the API response and error logs, switch features and app sections on or off, hide in the apps and notifications",
-  "CSV- en Excel-bestanden importeren met validatie vooraf (fouten, waarschuwingen en voorbeeld) en een importgeschiedenis. 'Wacht op publicatie' telt niet als storing. Ook in het web-beheer": "Import CSV and Excel files with validation first (errors, warnings and preview) and an import history. 'Awaiting publication' does not count as an outage. Also in the web admin"
+  "CSV- en Excel-bestanden importeren met validatie vooraf (fouten, waarschuwingen en voorbeeld) en een importgeschiedenis. 'Wacht op publicatie' telt niet als storing. Ook in het web-beheer": "Import CSV and Excel files with validation first (errors, warnings and preview) and an import history. 'Awaiting publication' does not count as an outage. Also in the web admin",
+  "realtime of op aanvraag": "real time or on request",
+  "elke %lld min": "every %lld min",
+  "Records totaal": "Records total",
+  "Pushmeldingen naar gebruikers (bij nieuwe gegevens van deze bron)": "Push notifications to users (on new data from this source)"
 }

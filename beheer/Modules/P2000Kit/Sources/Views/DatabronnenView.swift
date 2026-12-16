@@ -85,6 +85,21 @@ private func lijst(_ w: JSONWaarde, _ sleutels: [String]) -> [JSONWaarde] {
 
 struct DataBron: Identifiable, Hashable {
     let raw: JSONWaarde
+    /// Veld van de bron zelf of van de synchronisatiestand (de API bewaart die in "state").
+    private func v(_ k: String) -> JSONWaarde? {
+        if let w = raw[k], !w.isNull { return w }
+        if let w = raw["state"]?[k], !w.isNull { return w }
+        return nil
+    }
+    /// Tijdstip als ISO-tekst; de API kan ook milliseconden sinds 1970 geven.
+    private func tijd(_ k: String) -> String? {
+        guard let w = v(k) else { return nil }
+        if case .number(let n) = w {
+            guard n > 0 else { return nil }
+            return ISO8601DateFormatter().string(from: Date(timeIntervalSince1970: n < 1e12 ? n : n / 1000))
+        }
+        return w.string
+    }
     var id: String { raw["id"]?.string ?? naam }
     var naam: String { raw["naam"]?.string ?? raw["name"]?.string ?? raw["id"]?.string ?? "?" }
     var url: URL? { raw["url"]?.string.flatMap(URL.init(string:)) }
@@ -95,27 +110,38 @@ struct DataBron: Identifiable, Hashable {
     var reden: String? { raw["reden"]?.string }
     var regio: String? { raw["regio"]?.string ?? raw["veiligheidsregio"]?.string }
     var regioNaam: String? { raw["regio_naam"]?.string }
-    var frequentie: String? { raw["frequentie"]?.string }
-    var interval: Int? { raw["interval_min"]?.int ?? raw["interval"]?.int }
-    var laatsteSync: String? { raw["laatste_sync"]?.string }
-    var laatsteSucces: String? { raw["laatste_succes"]?.string }
-    var volgendeSync: String? { raw["volgende_sync"]?.string }
-    var nieuwste: String? { raw["nieuwste_periode"]?.string }
-    var oudste: String? { raw["oudste_periode"]?.string }
+    var frequentieS: Int? { raw["frequentie_s"]?.int }
+    var frequentie: String? {
+        if let f = raw["frequentie"]?.string { return f }
+        guard let s = frequentieS else { return nil }
+        return s == 0 ? String(localized: "realtime of op aanvraag") : String(localized: "elke \(s / 60) min")
+    }
+    var interval: Int? { raw["interval_min"]?.int ?? frequentieS.flatMap { $0 > 0 ? $0 / 60 : nil } ?? raw["interval"]?.int }
+    var laatsteSync: String? { tijd("laatste_sync") }
+    var laatsteSucces: String? { tijd("laatste_succes") }
+    var volgendeSync: String? { tijd("volgende_sync") }
+    var nieuwste: String? { v("nieuwste_periode")?.string }
+    var oudste: String? { v("oudste_periode")?.string }
     var licentie: String? { raw["licentie"]?.string }
     var bronvermelding: String? { raw["bronvermelding"]?.string }
-    func records(_ k: String) -> Int? { raw["records_\(k)"]?.int ?? raw["records"]?[k]?.int }
-    var duurMs: Double? { raw["duur_ms"]?.double ?? raw["duur_s"]?.double.map { $0 * 1000 } ?? raw["duur"]?.double }
+    func records(_ k: String) -> Int? {
+        v("records_\(k)")?.int ?? raw["records"]?[k]?.int ?? (k == "geimporteerd" ? v("records_nieuw")?.int : nil)
+    }
+    var duurMs: Double? { v("duur_ms")?.double ?? raw["duur_s"]?.double.map { $0 * 1000 } ?? raw["duur"]?.double }
 
     /// Status: de waarde van de API, met uit en niet beschikbaar voorop.
     var status: String {
         if !actief { return "uit" }
         if !beschikbaar { return "onbeschikbaar" }
-        return (raw["status"]?.string ?? raw["staat"]?.string ?? "geen").lowercased()
+        // "status" kan ook het onderdeel van de statuspagina zijn: neem de eerste waarde die een bekende stand is.
+        for w in [raw["staat"], raw["state"]?["status"], raw["sync_status"], raw["status"]] {
+            if let s = w?.string?.lowercased(), DataBronStijl.soort(s) != "geen" { return s }
+        }
+        return "geen"
     }
 
     var fout: String? {
-        let f = raw["fouten"] ?? raw["fout"] ?? raw["laatste_fout"]
+        let f = raw["fouten"] ?? v("fout") ?? raw["laatste_fout"]
         guard let f, !f.isNull else { return nil }
         if let a = f.array { return a.isEmpty ? nil : a.compactMap(\.tekst).joined(separator: " · ") }
         if case .number(let n) = f { return n == 0 ? nil : "\(Int(n)) fout\(n == 1 ? "" : "en")" }
@@ -159,12 +185,12 @@ struct DataBron: Identifiable, Hashable {
         if let o = n?.object, !o.isEmpty {
             return o.keys.sorted().map { Schakelaar(id: $0, label: DataBronStijl.notificatie($0), aan: o[$0]?.bool ?? false) }
         }
-        return [Schakelaar(id: "gebruikers", label: DataBronStijl.notificatie("gebruikers"), aan: n?.bool ?? false),
-                Schakelaar(id: "beheer", label: DataBronStijl.notificatie("beheer"), aan: false)]
+        return [Schakelaar(id: "gebruikers", label: DataBronStijl.notificatie("gebruikers"), aan: n?.bool ?? true)]
     }
 
     var datasets: [String] {
-        (raw["datasets"]?.array ?? []).compactMap { $0.string ?? $0["id"]?.string }
+        if let o = raw["datasets"]?.object { return o.keys.sorted() }
+        return (raw["datasets"]?.array ?? []).compactMap { $0.string ?? $0["id"]?.string }
     }
 
     var categorie: String {
@@ -203,7 +229,7 @@ enum DataBronStijl {
     /// Soort status: wacht op publicatie (volgens planning) is uitdrukkelijk geen storing.
     static func soort(_ s: String) -> String {
         switch s {
-        case "ok", "operational", "live": "ok"
+        case "ok", "operational", "live", "ongewijzigd": "ok"
         case "degraded", "warn", "vertraagd": "verstoord"
         case "partial", "partial_outage": "gedeeltelijk"
         case "down", "fout", "error", "major_outage", "storing": "storing"
@@ -253,7 +279,7 @@ enum DataBronStijl {
 
     static func notificatie(_ k: String) -> String {
         switch k {
-        case "gebruikers": String(localized: "Pushmeldingen naar gebruikers (bij nieuwe gegevens)")
+        case "gebruikers": String(localized: "Pushmeldingen naar gebruikers (bij nieuwe gegevens van deze bron)")
         case "beheer": String(localized: "Beheer-push bij een storing van deze bron")
         default: k
         }
@@ -563,6 +589,7 @@ struct DatabronDetailView: View {
                 LabeledContent("Duur laatste synchronisatie", value: DataBronStijl.duur(bron.duurMs))
                 LabeledContent("Records geïmporteerd", value: bron.records("geimporteerd")?.formatted() ?? "–")
                 LabeledContent("Records gewijzigd", value: bron.records("gewijzigd")?.formatted() ?? "–")
+                if let t = bron.records("totaal") { LabeledContent("Records totaal", value: t.formatted()) }
                 LabeledContent("Nieuwste gegevensperiode", value: bron.nieuwste ?? "–")
                 LabeledContent("Oudste gegevensperiode", value: bron.oudste ?? "–")
                 LabeledContent("Licentie", value: bron.licentie ?? "–")
@@ -684,10 +711,15 @@ struct DatabronDetailView: View {
     private func opslaan() async {
         bezig = "opslaan"
         var o: [String: JSONWaarde] = ["actief": .bool(actief), "verborgen": .bool(verborgen)]
-        if let interval { o["interval_min"] = .number(Double(interval)) }
+        if let interval { o["interval_min"] = .number(Double(interval)); o["frequentie_s"] = .number(Double(interval * 60)) }
         if !features.isEmpty { o["features"] = .object(Dictionary(uniqueKeysWithValues: features.map { ($0.id, .bool($0.aan)) })) }
         if !tabs.isEmpty { o["verborgen_tabs"] = .array(tabs.filter { $0.beschikbaar && !$0.aan }.map { .string($0.id) }) }
-        o["notificaties"] = .object(Dictionary(uniqueKeysWithValues: notificaties.map { ($0.id, .bool($0.aan)) }))
+        // Zelfde vorm terug als de API gaf: een object met schakelaars, of één bool.
+        if bron.raw["notificaties"]?.object != nil {
+            o["notificaties"] = .object(Dictionary(uniqueKeysWithValues: notificaties.map { ($0.id, .bool($0.aan)) }))
+        } else {
+            o["notificaties"] = .bool(notificaties.first?.aan ?? true)
+        }
         do {
             try await session.call { try await BeheerAPI.shared.databronAanpassen(bron.id, .object(o), token: $0) }
             melding = String(localized: "Opgeslagen")

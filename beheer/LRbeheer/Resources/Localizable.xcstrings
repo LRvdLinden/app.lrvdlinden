@@ -26610,18 +26610,18 @@
         }
       }
     },
-    "Pushmeldingen naar gebruikers (bij nieuwe gegevens)": {
+    "Pushmeldingen naar gebruikers (bij nieuwe gegevens van deze bron)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Push notifications to users (on new data)"
+            "value": "Push notifications to users (on new data from this source)"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pushmeldingen naar gebruikers (bij nieuwe gegevens)"
+            "value": "Pushmeldingen naar gebruikers (bij nieuwe gegevens van deze bron)"
           }
         }
       }
@@ -26734,6 +26734,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Records geïmporteerd"
+          }
+        }
+      }
+    },
+    "Records totaal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records total"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Records totaal"
           }
         }
       }
@@ -34770,6 +34786,22 @@
         }
       }
     },
+    "elke %lld min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "every %lld min"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "elke %lld min"
+          }
+        }
+      }
+    },
     "en opgeslagen in GitHub (commit %@)": {
       "localizations": {
         "en": {
@@ -35310,6 +35342,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "per sessie"
+          }
+        }
+      }
+    },
+    "realtime of op aanvraag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "real time or on request"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "realtime of op aanvraag"
           }
         }
       }
