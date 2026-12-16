@@ -530,6 +530,22 @@
         }
       }
     },
+    "%@ · %lld klaar, %lld open · %lld nieuw": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld done, %3$lld open · %4$lld new"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %lld klaar, %lld open · %lld nieuw"
+          }
+        }
+      }
+    },
     "%@ · %lld/%lld aangemeld · %lld binnen · %lld wachtlijst · %lld afgemeld": {
       "localizations": {
         "en": {
@@ -6306,18 +6322,18 @@
         }
       }
     },
-    "Bestand (.csv, .xlsx of .xls)": {
+    "Bestand (.csv of .xlsx, max. 10 MB)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File (.csv, .xlsx or .xls)"
+            "value": "File (.csv or .xlsx, max. 10 MB)"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bestand (.csv, .xlsx of .xls)"
+            "value": "Bestand (.csv of .xlsx, max. 10 MB)"
           }
         }
       }
@@ -8510,6 +8526,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dataset (bijv. responstijden-2025)"
+          }
+        }
+      }
+    },
+    "Datasetversies": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dataset versions"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datasetversies"
           }
         }
       }
@@ -11122,18 +11154,18 @@
         }
       }
     },
-    "Eerst valideren: de server controleert kolommen, perioden, gebiedscodes en dubbelingen en laat zien wat er verandert. Pas daarna kun je importeren. Tijdens een import gaan er geen pushmeldingen naar gebruikers.": {
+    "Eerst valideren: de server controleert kolommen, perioden, gebiedscodes en dubbelingen en laat zien wat er verandert. Pas daarna kun je importeren. Tijdens een import gaan er geen pushmeldingen naar gebruikers.\n\nKolommen: dataset, geo_code (CBS-code of 4 cijfers = gemeente), geo_naam, categorie, subcategorie, meting, periode (JJJJ, JJJJ-MM of JJJJ-Kn, of een kolom jaar), waarde (leeg = onbekend), eenheid, voorlopig.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Validate first: the server checks columns, periods, area codes and duplicates and shows what will change. Only then can you import. No push notifications are sent to users during an import."
+            "value": "Validate first: the server checks columns, periods, area codes and duplicates and shows what will change. Only then can you import. No push notifications are sent to users during an import.\n\nColumns: dataset, geo_code (CBS code or 4 digits = municipality), geo_naam, categorie, subcategorie, meting, periode (YYYY, YYYY-MM or YYYY-Qn, or a column jaar), waarde (empty = unknown), eenheid, voorlopig."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eerst valideren: de server controleert kolommen, perioden, gebiedscodes en dubbelingen en laat zien wat er verandert. Pas daarna kun je importeren. Tijdens een import gaan er geen pushmeldingen naar gebruikers."
+            "value": "Eerst valideren: de server controleert kolommen, perioden, gebiedscodes en dubbelingen en laat zien wat er verandert. Pas daarna kun je importeren. Tijdens een import gaan er geen pushmeldingen naar gebruikers.\n\nKolommen: dataset, geo_code (CBS-code of 4 cijfers = gemeente), geo_naam, categorie, subcategorie, meting, periode (JJJJ, JJJJ-MM of JJJJ-Kn, of een kolom jaar), waarde (leeg = onbekend), eenheid, voorlopig."
           }
         }
       }
@@ -12082,6 +12114,22 @@
         }
       }
     },
+    "Feed-URL (https)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feed URL (https)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feed-URL (https)"
+          }
+        }
+      }
+    },
     "Feedback": {
       "localizations": {
         "en": {
@@ -12334,6 +12382,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fouten (%lld)"
+          }
+        }
+      }
+    },
+    "Fouten (24 uur)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Errors (24 hours)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fouten (24 uur)"
           }
         }
       }
@@ -15026,6 +15090,22 @@
         }
       }
     },
+    "Historische import Politie Open Data": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historical import Police Open Data"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historische import Politie Open Data"
+          }
+        }
+      }
+    },
     "Historische import gestart": {
       "localizations": {
         "en": {
@@ -15458,6 +15538,22 @@
         }
       }
     },
+    "Import geweigerd: het bestand bevat fouten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import refused: the file contains errors"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import geweigerd: het bestand bevat fouten"
+          }
+        }
+      }
+    },
     "Importeren": {
       "localizations": {
         "en": {
@@ -15710,6 +15806,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inbox: laatst opgehaald %@ · %lld geïmporteerd van %lld"
+          }
+        }
+      }
+    },
+    "Incidenten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incidents"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Incidenten"
           }
         }
       }
@@ -16110,6 +16222,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "J"
+          }
+        }
+      }
+    },
+    "JSON": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JSON"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "JSON"
           }
         }
       }
@@ -17346,6 +17474,22 @@
         }
       }
     },
+    "Koppeling van deze veiligheidsregio": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connection of this safety region"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koppeling van deze veiligheidsregio"
+          }
+        }
+      }
+    },
     "Korte omschrijving van de wijziging (komt in GitHub)": {
       "localizations": {
         "en": {
@@ -18094,6 +18238,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leeg"
+          }
+        }
+      }
+    },
+    "Leeg = geen feed (de regio blijft uit). Alleen openbare feeds.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty = no feed (the region stays off). Public feeds only."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leeg = geen feed (de regio blijft uit). Alleen openbare feeds."
           }
         }
       }
@@ -24466,6 +24626,22 @@
         }
       }
     },
+    "Opmerking": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Note"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opmerking"
+          }
+        }
+      }
+    },
     "Opmerking voor gebruikers": {
       "localizations": {
         "en": {
@@ -26690,6 +26866,22 @@
         }
       }
     },
+    "RSS": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RSS"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RSS"
+          }
+        }
+      }
+    },
     "Recent": {
       "localizations": {
         "en": {
@@ -28498,6 +28690,22 @@
         }
       }
     },
+    "Synchronisaties": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncs"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisaties"
+          }
+        }
+      }
+    },
     "Synchroniseert": {
       "localizations": {
         "en": {
@@ -29954,6 +30162,22 @@
         }
       }
     },
+    "Type": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        }
+      }
+    },
     "Type koppeling": {
       "localizations": {
         "en": {
@@ -30562,18 +30786,18 @@
         }
       }
     },
-    "Vanaf (bijv. 2019)": {
+    "Vanaf (jaar, vanaf 2012)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "From (e.g. 2019)"
+            "value": "From (year, 2012 or later)"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vanaf (bijv. 2019)"
+            "value": "Vanaf (jaar, vanaf 2012)"
           }
         }
       }
@@ -32414,6 +32638,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voornaam"
+          }
+        }
+      }
+    },
+    "Voorwaarden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorwaarden"
           }
         }
       }

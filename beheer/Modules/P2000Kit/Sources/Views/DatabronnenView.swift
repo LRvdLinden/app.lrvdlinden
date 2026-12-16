@@ -134,7 +134,7 @@ struct DataBron: Identifiable, Hashable {
         if !actief { return "uit" }
         if !beschikbaar { return "onbeschikbaar" }
         // "status" kan ook het onderdeel van de statuspagina zijn: neem de eerste waarde die een bekende stand is.
-        for w in [raw["staat"], raw["state"]?["status"], raw["sync_status"], raw["status"]] {
+        for w in [raw["staat"], raw["status"], raw["state"]?["status"], raw["sync_status"]] {
             if let s = w?.string?.lowercased(), DataBronStijl.soort(s) != "geen" { return s }
         }
         return "geen"
@@ -188,6 +188,16 @@ struct DataBron: Identifiable, Hashable {
         return [Schakelaar(id: "gebruikers", label: DataBronStijl.notificatie("gebruikers"), aan: n?.bool ?? true)]
     }
 
+    var fouten24u: Int? { raw["fouten_24u"]?.int }
+    var website: URL? { raw["website"]?.string.flatMap(URL.init(string:)) }
+    var voorwaarden: String? { raw["voorwaarden"]?.string }
+    var opmerking: String? { raw["opmerking"]?.string }
+    var isImport: Bool { type?.lowercased() == "import" }
+    /// Koppeling van een veiligheidsregio (config: url, type rss|json, soort incident|nieuws).
+    var configURL: String { raw["config"]?["url"]?.string ?? ((type == "rss" || type == "json") ? (raw["url"]?.string ?? "") : "") }
+    var configType: String { raw["config"]?["type"]?.string ?? (type == "json" ? "json" : "rss") }
+    var configSoort: String { raw["config"]?["soort"]?.string ?? raw["soort"]?.string ?? "incident" }
+
     var datasets: [String] {
         if let o = raw["datasets"]?.object { return o.keys.sorted() }
         return (raw["datasets"]?.array ?? []).compactMap { $0.string ?? $0["id"]?.string }
@@ -230,11 +240,12 @@ enum DataBronStijl {
     static func soort(_ s: String) -> String {
         switch s {
         case "ok", "operational", "live", "ongewijzigd": "ok"
-        case "degraded", "warn", "vertraagd": "verstoord"
+        case "degraded", "degraded_performance", "warn", "vertraagd": "verstoord"
         case "partial", "partial_outage": "gedeeltelijk"
         case "down", "fout", "error", "major_outage", "storing": "storing"
         case "maint", "maintenance", "onderhoud": "onderhoud"
-        case "wacht", "gepland", "geen_nieuwe_publicatie", "scheduled": "wacht"
+        case "wacht", "wacht_op_publicatie", "gepland", "geen_nieuwe_publicatie", "scheduled": "wacht"
+        case "onbekend": "onbekend"
         case "bezig", "sync": "bezig"
         case "uit", "inactief": "uit"
         case "onbeschikbaar", "niet_beschikbaar": "onbeschikbaar"
@@ -253,6 +264,7 @@ enum DataBronStijl {
         case "bezig": "Synchroniseert"
         case "uit": "Uit"
         case "onbeschikbaar": "Niet beschikbaar"
+        case "onbekend": "Nog geen gegevens"
         default: "Geen gegevens"
         }
     }
@@ -310,9 +322,10 @@ enum DataBronStijl {
 extension BeheerAPI {
     private struct Leeg: Encodable {}
 
-    func databronnen(token: String) async throws -> [DataBron] {
+    /// GET /v1/admin/sources → {bijgewerkt, bronnen[], politie_wachtrij}.
+    func databronnen(token: String) async throws -> (bronnen: [DataBron], wachtrij: [String: JSONWaarde]) {
         let w: JSONWaarde = try await getJSON("v1/admin/sources", token: token)
-        return lijst(w, ["bronnen", "sources", "items"]).map(DataBron.init(raw:))
+        return (lijst(w, ["bronnen", "sources", "items"]).map(DataBron.init(raw:)), w["politie_wachtrij"]?.object ?? [:])
     }
     func databronAanpassen(_ id: String, _ body: JSONWaarde, token: String) async throws {
         let _: JSONWaarde = try await sendJSON("PATCH", "v1/admin/sources/\(id)", body: body, token: token)
@@ -331,15 +344,16 @@ extension BeheerAPI {
     func databronResponse(_ id: String, token: String) async throws -> JSONWaarde {
         try await getJSON("v1/admin/sources/\(id)/response", token: token)
     }
-    func databronLogs(_ id: String, token: String) async throws -> [JSONWaarde] {
-        lijst(try await getJSON("v1/admin/sources/\(id)/logs", token: token), ["logs", "items"])
+    /// {fouten[], syncs[], versies[]}
+    func databronLogs(_ id: String, token: String) async throws -> JSONWaarde {
+        try await getJSON("v1/admin/sources/\(id)/logs", token: token)
     }
     func imports(token: String) async throws -> [JSONWaarde] {
         lijst(try await getJSON("v1/admin/imports", token: token), ["imports", "items"])
     }
 
     /// CSV/Excel naar /v1/admin/import/validate of /v1/admin/import (multipart: bron, dataset, bestand).
-    func importeer(valideren: Bool, bron: String, dataset: String, bestand: Data, naam: String, validatieID: String?,
+    func importeer(valideren: Bool, bron: String, dataset: String, bestand: Data?, naam: String, validatieID: String?,
                    token: String) async throws -> JSONWaarde {
         let grens = "AAlerts-\(UUID().uuidString)"
         var body = Data()
@@ -350,12 +364,15 @@ extension BeheerAPI {
         veld("dataset", dataset)
         if let validatieID { veld("validatie_id", validatieID) }
         let ext = (naam as NSString).pathExtension.lowercased()
-        let mime = ext == "csv" ? "text/csv" : ext == "xls" ? "application/vnd.ms-excel"
-            : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        let mime = ext == "csv" ? "text/csv" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         let veilig = naam.replacingOccurrences(of: "\"", with: "")
-        body.append(Data("--\(grens)\r\nContent-Disposition: form-data; name=\"bestand\"; filename=\"\(veilig)\"\r\nContent-Type: \(mime)\r\n\r\n".utf8))
-        body.append(bestand)
-        body.append(Data("\r\n--\(grens)--\r\n".utf8))
+        // Met een validatie_id importeert de server de al gecontroleerde rijen (1 uur geldig), zonder nieuwe upload.
+        if let bestand {
+            body.append(Data("--\(grens)\r\nContent-Disposition: form-data; name=\"bestand\"; filename=\"\(veilig)\"\r\nContent-Type: \(mime)\r\n\r\n".utf8))
+            body.append(bestand)
+            body.append(Data("\r\n".utf8))
+        }
+        body.append(Data("--\(grens)--\r\n".utf8))
 
         var req = URLRequest(url: Self.base.appendingPathComponent(valideren ? "v1/admin/import/validate" : "v1/admin/import"))
         req.httpMethod = "POST"
@@ -366,6 +383,8 @@ extension BeheerAPI {
         let (data, response) = try await URLSession.shared.upload(for: req, from: body)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         let w = (try? JSONDecoder().decode(JSONWaarde.self, from: data)) ?? .null
+        // 422: import geweigerd, met hetzelfde antwoord als de validatie (geldig:false, fouten).
+        if status == 422, w["geldig"] != nil { return w }
         guard (200..<300).contains(status) else {
             let m = w["error"]?.string ?? ""
             if status == 401 { throw APIError.unauthorized(m.isEmpty ? "Niet ingelogd" : m) }
@@ -380,6 +399,7 @@ extension BeheerAPI {
 struct DatabronnenView: View {
     @Environment(Session.self) private var session
     @State private var bronnen: [DataBron] = []
+    @State private var wachtrij: [String: JSONWaarde] = [:]
     @State private var geladen = false
     @State private var error: String?
     @State private var zoek = ""
@@ -400,6 +420,17 @@ struct DatabronnenView: View {
             List {
                 if let error { ErrorBanner(text: error).listRowInsets(EdgeInsets()).listRowBackground(Color.clear) }
                 if geladen {
+                    if !wachtrij.isEmpty {
+                        Section("Historische import Politie Open Data") {
+                            ForEach(wachtrij.keys.sorted(), id: \.self) { ds in
+                                let j = wachtrij[ds]!
+                                LabeledContent(ds) {
+                                    Text("\(j["vanaf"]?.string ?? "–") · \(j["klaar"]?.int ?? 0) klaar, \(j["open"]?.int ?? 0) open · \(j["nieuw"]?.int ?? 0) nieuw")
+                                        .font(.caption).monospacedDigit()
+                                }
+                            }
+                        }
+                    }
                     Section { samenvatting } footer: {
                         Text("Wacht op publicatie betekent dat de bron volgens haar planning nog geen nieuwe cijfers heeft (bijvoorbeeld een jaarlijkse dataset). Dat is geen storing en staat op de statuspagina niet in het rood.")
                     }
@@ -452,7 +483,7 @@ struct DatabronnenView: View {
                 }
             }
             .refreshable { await load() }
-            .sheet(isPresented: $importOpen) { ImportView(bronnen: bronnen, gekozen: nil) { await load() } }
+            .sheet(isPresented: $importOpen) { ImportView(bronnen: bronnen.filter(\.isImport).isEmpty ? bronnen : bronnen.filter(\.isImport), gekozen: nil) { await load() } }
             .sheet(isPresented: $historieOpen) { ImportHistorieView() }
             .task {
                 while !Task.isCancelled {
@@ -493,7 +524,9 @@ struct DatabronnenView: View {
 
     private func load() async {
         do {
-            bronnen = try await session.call { try await BeheerAPI.shared.databronnen(token: $0) }
+            let r = try await session.call { try await BeheerAPI.shared.databronnen(token: $0) }
+            bronnen = r.bronnen
+            wachtrij = r.wachtrij
             error = nil
         } catch {
             self.error = error.localizedDescription
@@ -553,6 +586,9 @@ struct DatabronDetailView: View {
     @State private var importOpen = false
     @State private var vanaf = ""
     @State private var tot = ""
+    @State private var cfgURL = ""
+    @State private var cfgType = "rss"
+    @State private var cfgSoort = "incident"
 
     struct Uitvoer: Identifiable { let id = UUID(); let titel: String; let tekst: String }
 
@@ -592,6 +628,10 @@ struct DatabronDetailView: View {
                 if let t = bron.records("totaal") { LabeledContent("Records totaal", value: t.formatted()) }
                 LabeledContent("Nieuwste gegevensperiode", value: bron.nieuwste ?? "–")
                 LabeledContent("Oudste gegevensperiode", value: bron.oudste ?? "–")
+                LabeledContent("Fouten (24 uur)", value: bron.fouten24u?.formatted() ?? "–")
+                if let w = bron.website { Link(destination: w) { LabeledContent("Website") { Text(w.absoluteString).lineLimit(2) } } }
+                if let v = bron.voorwaarden { LabeledContent("Voorwaarden", value: v) }
+                if let o = bron.opmerking { LabeledContent("Opmerking", value: o) }
                 LabeledContent("Licentie", value: bron.licentie ?? "–")
                 LabeledContent("Bronvermelding", value: bron.bronvermelding ?? "–")
             }
@@ -628,6 +668,16 @@ struct DatabronDetailView: View {
                     Text("Uitzetten = verbergen in de apps en op de website. Onderdelen zonder gegevens zijn altijd verborgen.")
                 }
             }
+            if bron.categorie == "veiligheidsregio" {
+                Section {
+                    TextField("Feed-URL (https)", text: $cfgURL)
+                        .autocorrectionDisabled()
+                    Picker("Type", selection: $cfgType) { Text("RSS").tag("rss"); Text("JSON").tag("json") }
+                    Picker("Soort", selection: $cfgSoort) { Text("Incidenten").tag("incident"); Text("Nieuws").tag("nieuws") }
+                } header: { Text("Koppeling van deze veiligheidsregio") } footer: {
+                    Text("Leeg = geen feed (de regio blijft uit). Alleen openbare feeds.")
+                }
+            }
             Section("Notificaties") {
                 ForEach($notificaties) { $n in Toggle(n.label, isOn: $n.aan) }
             }
@@ -645,7 +695,8 @@ struct DatabronDetailView: View {
                 actie("Verbinding testen", "network", "test") {
                     let r = try await session.call { try await BeheerAPI.shared.databronTest(bron.id, token: $0) }
                     let ok = r["ok"]?.bool ?? r["bereikbaar"]?.bool ?? true
-                    melding = ok ? String(localized: "Verbinding werkt") : String(localized: "Verbinding mislukt")
+                    let extra = [r["status"]?.int.map { "HTTP \($0)" }, r["duur_ms"]?.int.map { "\($0) ms" }, r["fout"]?.string].compactMap { $0 }
+                    melding = (ok ? String(localized: "Verbinding werkt") : String(localized: "Verbinding mislukt")) + (extra.isEmpty ? "" : " · " + extra.joined(separator: " · "))
                     uitvoer = .init(titel: String(localized: "Verbinding testen"), tekst: r.pretty)
                 }
                 actie("API-response bekijken", "curlybraces", "response") {
@@ -653,27 +704,45 @@ struct DatabronDetailView: View {
                     uitvoer = .init(titel: String(localized: "API-response"), tekst: String(r.pretty.prefix(200_000)))
                 }
                 actie("Foutlogs", "doc.text.magnifyingglass", "logs") {
-                    let l = try await session.call { try await BeheerAPI.shared.databronLogs(bron.id, token: $0) }
-                    let tekst = l.isEmpty ? String(localized: "Geen foutlogs.") : l.map { x in
-                        let t = (x["tijd"]?.string ?? x["at"]?.string).flatMap(Fmt.parse).map(Fmt.dateTime) ?? ""
-                        let n = x["niveau"]?.string ?? x["level"]?.string ?? "info"
-                        let b = x["bericht"]?.string ?? x["tekst"]?.string ?? x["message"]?.string ?? ""
-                        let d = x["details"].map { $0.string ?? $0.pretty } ?? ""
-                        return "[\(n)] \(t)\n\(b)\(d.isEmpty ? "" : "\n\(d)")"
-                    }.joined(separator: "\n\n")
+                    let r = try await session.call { try await BeheerAPI.shared.databronLogs(bron.id, token: $0) }
+                    let fouten = r.array ?? r["fouten"]?.array ?? []
+                    let syncs = r["syncs"]?.array ?? []
+                    let versies = r["versies"]?.array ?? []
+                    let tijd: (JSONWaarde?) -> String = { w in w?.string.flatMap(Fmt.parse).map(Fmt.dateTime) ?? "" }
+                    var delen = [fouten.isEmpty ? String(localized: "Geen foutlogs.") : fouten.map { x in
+                        let n = x["niveau"]?.string ?? "info"
+                        let b = x["bericht"]?.string ?? x["tekst"]?.string ?? ""
+                        let c = x["context"].map { $0.string ?? $0.pretty } ?? ""
+                        return "[\(n)] \(tijd(x["at"] ?? x["tijd"]))\n\(b)\(c.isEmpty ? "" : "\n\(c)")"
+                    }.joined(separator: "\n\n")]
+                    if !syncs.isEmpty {
+                        delen.append(String(localized: "Synchronisaties") + "\n" + syncs.map { x in
+                            "\(tijd(x["start"]))  \(x["soort"]?.string ?? "")  \(x["ok"]?.bool == true ? "ok" : "fout \(x["fout"]?.string ?? "")")  +\(x["nieuw"]?.int ?? 0) ~\(x["gewijzigd"]?.int ?? 0) =\(x["totaal"]?.int ?? 0)"
+                        }.joined(separator: "\n"))
+                    }
+                    if !versies.isEmpty {
+                        delen.append(String(localized: "Datasetversies") + "\n" + versies.map { x in
+                            "\(x["dataset"]?.string ?? "") \(x["versie"]?.string ?? "") \(x["reden"]?.string ?? "")"
+                        }.joined(separator: "\n"))
+                    }
+                    let tekst = delen.joined(separator: "\n\n— — —\n\n")
                     uitvoer = .init(titel: String(localized: "Foutlogs"), tekst: tekst)
                 }
-                Button { historischOpen = true } label: { Label("Historische import…", systemImage: "clock.arrow.circlepath") }
-                Button { importOpen = true } label: { Label("Bestand importeren…", systemImage: "square.and.arrow.down") }
+                if bron.id == "politie_open_data" {
+                    Button { historischOpen = true } label: { Label("Historische import…", systemImage: "clock.arrow.circlepath") }
+                }
+                if bron.isImport {
+                    Button { importOpen = true } label: { Label("Bestand importeren…", systemImage: "square.and.arrow.down") }
+                }
             }
         }
         .formStyle(.grouped)
         .navigationTitle(bron.naam)
         .onAppear(perform: vul)
         .sheet(item: $uitvoer) { u in TekstSheet(titel: u.titel, tekst: u.tekst) }
-        .sheet(isPresented: $importOpen) { ImportView(bronnen: alle, gekozen: bron.id) { await opgeslagen() } }
+        .sheet(isPresented: $importOpen) { ImportView(bronnen: alle.filter(\.isImport), gekozen: bron.id) { await opgeslagen() } }
         .alert("Historische import", isPresented: $historischOpen) {
-            TextField("Vanaf (bijv. 2019)", text: $vanaf)
+            TextField("Vanaf (jaar, vanaf 2012)", text: $vanaf)
             TextField("Tot en met (leeg = nu)", text: $tot)
             Button("Annuleer", role: .cancel) {}
             Button("Start") { Task { await historisch() } }
@@ -705,13 +774,19 @@ struct DatabronDetailView: View {
         features = bron.features
         tabs = bron.tabs
         notificaties = bron.notificaties
-        vanaf = bron.oudste ?? ""
+        vanaf = "2012"
+        cfgURL = bron.configURL
+        cfgType = bron.configType
+        cfgSoort = bron.configSoort
     }
 
     private func opslaan() async {
         bezig = "opslaan"
         var o: [String: JSONWaarde] = ["actief": .bool(actief), "verborgen": .bool(verborgen)]
-        if let interval { o["interval_min"] = .number(Double(interval)); o["frequentie_s"] = .number(Double(interval * 60)) }
+        if let interval { o["interval_min"] = .number(Double(interval)) }
+        if bron.categorie == "veiligheidsregio" {
+            o["config"] = .object(["url": .string(cfgURL.trimmingCharacters(in: .whitespaces)), "type": .string(cfgType), "soort": .string(cfgSoort)])
+        }
         if !features.isEmpty { o["features"] = .object(Dictionary(uniqueKeysWithValues: features.map { ($0.id, .bool($0.aan)) })) }
         if !tabs.isEmpty { o["verborgen_tabs"] = .array(tabs.filter { $0.beschikbaar && !$0.aan }.map { .string($0.id) }) }
         // Zelfde vorm terug als de API gaf: een object met schakelaars, of één bool.
@@ -786,7 +861,7 @@ struct ImportView: View {
     @State private var geldig = false
     @State private var error: String?
 
-    private static let typen: [UTType] = [.commaSeparatedText, UTType(filenameExtension: "xlsx"), UTType(filenameExtension: "xls")].compactMap { $0 }
+    private static let typen: [UTType] = [.commaSeparatedText, UTType(filenameExtension: "xlsx")].compactMap { $0 }
 
     var body: some View {
         NavigationStack {
@@ -803,11 +878,11 @@ struct ImportView: View {
                     }
                     Button { kiezen = true } label: {
                         LabeledContent { Text(bestand?.naam ?? String(localized: "Kies…")).lineLimit(1) } label: {
-                            Label("Bestand (.csv, .xlsx of .xls)", systemImage: "doc")
+                            Label("Bestand (.csv of .xlsx, max. 10 MB)", systemImage: "doc")
                         }
                     }
                 } footer: {
-                    Text("Eerst valideren: de server controleert kolommen, perioden, gebiedscodes en dubbelingen en laat zien wat er verandert. Pas daarna kun je importeren. Tijdens een import gaan er geen pushmeldingen naar gebruikers.")
+                    Text("Eerst valideren: de server controleert kolommen, perioden, gebiedscodes en dubbelingen en laat zien wat er verandert. Pas daarna kun je importeren. Tijdens een import gaan er geen pushmeldingen naar gebruikers.\n\nKolommen: dataset, geo_code (CBS-code of 4 cijfers = gemeente), geo_naam, categorie, subcategorie, meting, periode (JJJJ, JJJJ-MM of JJJJ-Kn, of een kolom jaar), waarde (leeg = onbekend), eenheid, voorlopig.")
                 }
                 if let error { Section { Label(error, systemImage: "exclamationmark.triangle.fill").foregroundStyle(Theme.red) } }
                 if let r = resultaat { validatie(r) }
@@ -889,13 +964,17 @@ struct ImportView: View {
         let vid = resultaat?["validatie_id"]?.string ?? resultaat?["id"]?.string
         do {
             let r = try await session.call {
-                try await BeheerAPI.shared.importeer(valideren: valideren, bron: bron, dataset: ds, bestand: bestand.data,
+                try await BeheerAPI.shared.importeer(valideren: valideren, bron: bron, dataset: ds, bestand: valideren || vid == nil ? bestand.data : nil,
                                                      naam: bestand.naam, validatieID: valideren ? nil : vid, token: $0)
             }
             if valideren {
                 let fouten = r["fouten"]?.array ?? r["errors"]?.array ?? []
                 resultaat = r
                 geldig = (r["geldig"]?.bool ?? r["ok"]?.bool ?? fouten.isEmpty) && fouten.isEmpty
+            } else if r["geldig"]?.bool == false {
+                resultaat = r
+                geldig = false
+                error = String(localized: "Import geweigerd: het bestand bevat fouten")
             } else {
                 await klaar()
                 dismiss()
