@@ -992,6 +992,35 @@ struct ImportHistorieView: View {
     @State private var items: [JSONWaarde]?
     @State private var error: String?
 
+    private static func importStatusKleur(_ status: String?) -> Color {
+        let s: String = status ?? ""
+        return s.range(of: "fout|mislukt|error", options: .regularExpression) != nil ? Theme.red : .secondary
+    }
+
+    private static func importRegel(_ i: JSONWaarde) -> String {
+        var delen: [String] = []
+        let tijd: String? = i["tijd"]?.string ?? i["at"]?.string ?? i["created_at"]?.string
+        if let t = tijd, let d = Fmt.parse(t) { delen.append(Fmt.dateTime(d)) }
+        if let b = i["bestand"]?.string { delen.append(b) }
+        let aantal: Int? = i["geimporteerd"]?.int ?? i["rijen"]?.int
+        if let n = aantal { delen.append(String(localized: "\(n) records")) }
+        if let g = i["gewijzigd"]?.int { delen.append(String(localized: "\(g) gewijzigd")) }
+        return delen.joined(separator: " · ")
+    }
+
+    @ViewBuilder private func importRij(_ i: JSONWaarde) -> some View {
+        let titel: String = [i["bron"]?.string, i["dataset"]?.string].compactMap { $0 }.joined(separator: " · ")
+        let status: String? = i["status"]?.string
+        VStack(alignment: .leading, spacing: 3) {
+            HStack {
+                Text(titel).font(.callout.weight(.semibold))
+                Spacer()
+                Text(status ?? "–").font(.caption.bold()).foregroundStyle(Self.importStatusKleur(status))
+            }
+            Text(Self.importRegel(i)).font(.caption).foregroundStyle(.secondary)
+        }
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -999,21 +1028,7 @@ struct ImportHistorieView: View {
                 if let items {
                     if items.isEmpty { Text("Nog geen imports.").foregroundStyle(.secondary) }
                     ForEach(Array(items.enumerated()), id: \.offset) { _, i in
-                        VStack(alignment: .leading, spacing: 3) {
-                            HStack {
-                                Text([i["bron"]?.string, i["dataset"]?.string].compactMap { $0 }.joined(separator: " · ")).font(.callout.weight(.semibold))
-                                Spacer()
-                                Text(i["status"]?.string ?? "–").font(.caption.bold())
-                                    .foregroundStyle((i["status"]?.string ?? "").range(of: "fout|mislukt|error", options: .regularExpression) != nil ? Theme.red : .secondary)
-                            }
-                            Text([
-                                (i["tijd"]?.string ?? i["at"]?.string ?? i["created_at"]?.string).flatMap(Fmt.parse).map(Fmt.dateTime),
-                                i["bestand"]?.string,
-                                (i["geimporteerd"]?.int ?? i["rijen"]?.int).map { String(localized: "\($0) records") },
-                                i["gewijzigd"]?.int.map { String(localized: "\($0) gewijzigd") },
-                            ].compactMap { $0 }.joined(separator: " · "))
-                            .font(.caption).foregroundStyle(.secondary)
-                        }
+                        importRij(i)
                     }
                 } else if error == nil {
                     ProgressView().frame(maxWidth: .infinity)
