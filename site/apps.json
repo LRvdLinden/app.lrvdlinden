@@ -5228,6 +5228,18 @@
             },
             "history": [
                 {
+                    "version": "3.0.0",
+                    "date": "2026-12-18",
+                    "notes": {
+                        "nl": "Echt Belgisch weer: verwachting voor je exacte locatie (Open-Meteo) met het dichtstbijzijnde officiële KMI-station, officiële KMI-waarschuwingen per provincie via Meteoalarm, een waarschuwingskaart van België, zes dashboardwidgets, alle 13 talen en veel stabiliteitsverbeteringen.",
+                        "en": "Real Belgian weather: forecast for your exact location (Open-Meteo) with the nearest official KMI station, official KMI warnings per province via Meteoalarm, a warning map of Belgium, six dashboard widgets, all 13 languages and many stability fixes."
+                    },
+                    "_src": {
+                        "nl": "Echt Belgisch weer: verwachting voor je exacte locatie (Open-Meteo) met het dichtstbijzijnde officiële KMI-station, officiële KMI-waarschuwingen per provincie via Meteoalarm, een waarschuwingskaart van België, zes dashboardwidgets, alle 13 talen en veel stabiliteitsverbeteringen.",
+                        "en": "Real Belgian weather: forecast for your exact location (Open-Meteo) with the nearest official KMI station, official KMI warnings per province via Meteoalarm, a warning map of Belgium, six dashboard widgets, all 13 languages and many stability fixes."
+                    }
+                },
+                {
                     "version": "2.2.1",
                     "date": "2026-05-18",
                     "notes": {
@@ -5324,17 +5336,6 @@
                     },
                     "_src": {
                         "en": "Added extra logging"
-                    }
-                },
-                {
-                    "version": "2.1.0",
-                    "date": "2024-03-13",
-                    "notes": {
-                        "en": "Added capabilities for day 4 and 5 in the future and fix condition card",
-                        "nl": "Mogelijkheden toegevoegd voor dag 4 en 5 in de toekomst en bugfix voor de voorwaarde-kaart"
-                    },
-                    "_src": {
-                        "en": "Added capabilities for day 4 and 5 in the future and fix condition card"
                     }
                 }
             ],
@@ -6048,7 +6049,7 @@
                 "support": "https://community.homey.app/t/app-pro-kmi-belgium/97198",
                 "category": "internet",
                 "live": "2.2.1",
-                "test": "3.0.0"
+                "test": "3.0.1"
             },
             "nlOnly": true,
             "added": "2026-10-24"
