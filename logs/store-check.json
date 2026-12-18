@@ -1,6 +1,27 @@
 {
  "runs": [
   {
+   "id": "50388648734",
+   "time": "2026-12-18T21:08:04+00:00",
+   "mode": "toevoegen",
+   "trigger": "manual",
+   "changed": true,
+   "lines": [
+    "Nieuwe app: BackupTools (Homey)",
+    "BackupTools (Homey): versie 0.1.4"
+   ],
+   "checked": [
+    {
+     "app": "BackupTools",
+     "store": "Homey",
+     "version": "0.1.4",
+     "test": "",
+     "changed": true
+    }
+   ],
+   "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/50388648734"
+  },
+  {
    "id": "50382018018",
    "time": "2026-12-18T20:39:31+00:00",
    "mode": "alles",
@@ -32610,16 +32631,6 @@
    "lines": [],
    "checked": [],
    "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/43563121990"
-  },
-  {
-   "id": "43563004074",
-   "time": "2026-11-14T05:45:26+00:00",
-   "mode": "nieuw",
-   "trigger": "manual",
-   "changed": false,
-   "lines": [],
-   "checked": [],
-   "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/43563004074"
   }
  ]
 }
