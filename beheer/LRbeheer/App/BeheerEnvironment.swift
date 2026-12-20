@@ -6,7 +6,7 @@ import TunrKit
 
 /// De beheeromgevingen, in de vaste volgorde van het overzicht (nieuwe omgevingen achteraan).
 enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
-    case lrvdlinden, pixelforges, bingr, tunr, pasr, p2000, bekendr, noodpakket, pairr, heli112, weekdot, standr
+    case lrvdlinden, pixelforges, bingr, tunr, pasr, p2000, bekendr, noodpakket, pairr, heli112, weekdot, standr, backuptools
 
     var id: String { rawValue }
 
@@ -24,6 +24,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .heli112: "112Heli"
         case .weekdot: "Weekdot"
         case .standr: "Standr"
+        case .backuptools: "BackupTools"
         }
     }
 
@@ -42,6 +43,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .heli112: "Status, toestellen, meldingen en push"
         case .weekdot: "Downloads, feedback, reviews en update-meldingen"
         case .standr: "Bezoekers, Android-downloads en App Store"
+        case .backuptools: "Downloads, reviews en update-meldingen"
         }
     }
 
@@ -59,6 +61,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .heli112: "112heli.lrvdlinden.app"
         case .weekdot: "beheer.weekdot.com"
         case .standr: "standr.lrvdlinden.app"
+        case .backuptools: "backuptools.lrvdlinden.app"
         }
     }
 
@@ -77,6 +80,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .heli112: Color(light: 0x2747E8, dark: 0x4C6BFF)
         case .weekdot: Color(rgb: 0xE8352F)
         case .standr: Color(light: 0x3651E8, dark: 0x8A9DFF)
+        case .backuptools: Color(light: 0x2747E8, dark: 0x8A9DFF)
         }
     }
 
@@ -100,6 +104,8 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .weekdot: return ["beheer.weekdot.com", "weekdot.com"].contains(url.host?.lowercased() ?? "")
             || (url.host?.lowercased() == "stats.lrvdlinden.app" && (url.fragment ?? "").hasPrefix("weekdot"))
         case .standr: return url.host?.lowercased() == "standr.lrvdlinden.app"
+        case .backuptools: return url.host?.lowercased() == "backuptools.lrvdlinden.app"
+            || (url.host?.lowercased() == "stats.lrvdlinden.app" && (url.fragment ?? "").hasPrefix("backuptools"))
         }
     }
 
@@ -117,13 +123,14 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .heli112: Heli112Store.shared.isSignedIn
         case .weekdot: StatsAuth.shared.isSignedIn
         case .standr: StandrStore.shared.isSignedIn
+        case .backuptools: StatsAuth.shared.isSignedIn
         }
     }
 
     /// Weergave die de oorspronkelijke app afdwong (Bingr, Tunr en Pasr waren altijd donker).
     @MainActor var forcedScheme: ColorScheme? {
         switch self {
-        case .lrvdlinden, .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .weekdot, .standr: nil
+        case .lrvdlinden, .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .weekdot, .standr, .backuptools: nil
         case .bingr: BingrEnvironment.colorScheme
         case .tunr: TunrEnvironment.colorScheme
         case .pasr: PasrEnvironment.colorScheme
@@ -146,6 +153,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .heli112: Heli112Root()
         case .weekdot: WeekdotRoot()
         case .standr: StandrRoot()
+        case .backuptools: BackupToolsRoot()
         }
     }
 
@@ -159,7 +167,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
             // lrbeheer://standr/accounts (pushmelding bij een nieuw Standr-account)
             if url.path.contains("accounts") || url.host == "accounts" { StandrStore.shared.openAccounts = true }
         case .pixelforges, .bekendr, .noodpakket, .pairr, .heli112: break
-        case .weekdot: StatsAuth.shared.openLink(url)
+        case .weekdot, .backuptools: StatsAuth.shared.openLink(url)
         case .bingr: BingrEnvironment.open(url)
         case .tunr: TunrEnvironment.open(url)
         case .pasr: PasrEnvironment.open(url)

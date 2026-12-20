@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Nieuw: BackupTools") {
+                    Label("Nieuwe omgeving BackupTools: dezelfde statistieken als Weekdot via stats.lrvdlinden.app: App Store, Android (APK van backuptools.lrvdlinden.app, minimumversie en notities), website, update-meldingen, TestFlight-feedback, reviews, TestFlight en weekoverzicht", systemImage: "externaldrive.badge.timemachine")
+                    Label("Update-meldingen naar iPhone/iPad en Mac en het overzicht van de BackupTools-apps staan ook op het web: backuptools.lrvdlinden.app/beheer", systemImage: "safari")
+                }
                 Section("A-Alerts: databronnen") {
                     Label("Nieuw tab Databronnen bij A-Alerts: alle officiële bronnen van de statistieken en actuele informatie (politie, brandweer, ambulance, helikopters, hulpdienstlocaties en veiligheidsregio's) met status, laatste, geslaagde en volgende synchronisatie, duur, records, gegevensperioden, licentie en bronvermelding", systemImage: "cylinder.split.1x2")
                     Label("Per bron: nu synchroniseren, aan of uit, interval, historische import, verbinding testen, API-response en foutlogs bekijken, functies en onderdelen in de app aan of uit, verbergen in de apps en notificaties", systemImage: "slider.horizontal.3")

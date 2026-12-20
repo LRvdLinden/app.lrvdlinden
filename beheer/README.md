@@ -89,7 +89,7 @@ originele code.
 
 - **Splash** (±1 s, geen netwerk) → **vergrendeling** met Face ID (Instellingen → *Vergrendelen met Face ID*) →
   **overzicht** met de omgevingen in vaste volgorde: LRvdLinden, PixelForges, Bingr, Tunr, Pasr, P2000 Apeldoorn, Bekendr,
-  Noodpakket, Pairr, 112Heli, Weekdot, Standr, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
+  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
 - **Wisselen**: bovenin elke omgeving staat de omgevingskiezer (logo + naam + ⌄, en op brede schermen de andere logo's).
   Eén tik wisselt direct, zonder terug naar het overzicht. De actieve omgeving is altijd zichtbaar (naam, logo en een
   lijn in de kleur van de omgeving).
@@ -455,3 +455,14 @@ het Weekdot-beheer had; alles staat nu ook voor de andere apps in de tabel hierb
 1. Openen en bouwen in Xcode (zie boven); compileerfouten doorsturen als die er zijn.
 2. Pushmeldingen aan de serverkant: `server/README.md` (centrale functie deployen, patches toepassen).
 3. Optioneel: privacy- en support-URL in Instellingen controleren (nu https://lrvdlinden.app/privacy.html en https://lrvdlinden.app).
+
+### BackupTools (via stats.lrvdlinden.app, nieuw)
+
+BackupTools gebruikt in LRbeheer dezelfde statistieken als Weekdot (`StatsSection(env: .backuptools)`, app-id `backuptools`
+in `web/api/_lib/apps.php` van LRvdLinden/app.lrvdlinden.stats). Het web-beheer staat op backuptools.lrvdlinden.app/beheer
+(map `website/beheer/` in LRvdLinden/app.lrvdlinden.backuptools, door Léon zelf geüpload).
+
+| Onderdeel | In LRbeheer | Web-beheer |
+| --- | --- | --- |
+| Statistieken: App Store, Android, website, updates, TestFlight-feedback, reviews, TestFlight en weekoverzicht | ✓ | ✓ (stats.lrvdlinden.app/#backuptools) |
+| Update-melding handmatig versturen naar iPhone/iPad en Mac (eigen versie en build, alleen oudere versies) | – | ✓ (backuptools.lrvdlinden.app/beheer) |

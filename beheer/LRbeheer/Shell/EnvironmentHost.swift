@@ -62,7 +62,7 @@ struct EnvironmentBar: View {
             // Wisselen gaat via de kiezer links (en op de Mac via het menu Omgeving met ⌘-toetsen).
             // Statistieken (stats.lrvdlinden.app): App Store, Android, reviews, TestFlight, updates en weekoverzicht.
             // Weekdot is zelf al dat scherm.
-            if env.hasStats && env != .weekdot {
+            if env.hasStats && env != .weekdot && env != .backuptools {
                 Button { showStats = true } label: {
                     Image(systemName: "chart.bar.xaxis").font(.body.weight(.medium)).frame(width: 34, height: 34)
                 }
@@ -98,7 +98,7 @@ struct EnvironmentBar: View {
 
     /// Een melding of link wil statistieken van een app van deze omgeving openen.
     private func presentRequestedStats() {
-        guard env != .weekdot, let r = stats.requestedApp, StatsApp.apps(for: env).contains(where: { $0.id == r }) else { return }
+        guard env != .weekdot, env != .backuptools, let r = stats.requestedApp, StatsApp.apps(for: env).contains(where: { $0.id == r }) else { return }
         showStats = true
     }
 }

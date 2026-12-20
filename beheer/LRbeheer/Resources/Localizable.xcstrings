@@ -10578,6 +10578,22 @@
         }
       }
     },
+    "Downloads, reviews en update-meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads, reviews and update notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads, reviews en update-meldingen"
+          }
+        }
+      }
+    },
     "Downloads: iPhone en iPad uit App Store Connect, Android uit GitHub Releases, met grafiek per dag": {
       "localizations": {
         "en": {
@@ -21266,6 +21282,22 @@
         }
       }
     },
+    "Nieuw: BackupTools": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: BackupTools"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw: BackupTools"
+          }
+        }
+      }
+    },
     "Nieuw: Weekdot": {
       "localizations": {
         "en": {
@@ -21678,6 +21710,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuwe omgeving 112Heli, met dezelfde beheer-inlog"
+          }
+        }
+      }
+    },
+    "Nieuwe omgeving BackupTools: dezelfde statistieken als Weekdot via stats.lrvdlinden.app: App Store, Android (APK van backuptools.lrvdlinden.app, minimumversie en notities), website, update-meldingen, TestFlight-feedback, reviews, TestFlight en weekoverzicht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New BackupTools environment: the same statistics as Weekdot through stats.lrvdlinden.app: App Store, Android (APK from backuptools.lrvdlinden.app, minimum version and notes), website, update notifications, TestFlight feedback, reviews, TestFlight and weekly overview"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe omgeving BackupTools: dezelfde statistieken als Weekdot via stats.lrvdlinden.app: App Store, Android (APK van backuptools.lrvdlinden.app, minimumversie en notities), website, update-meldingen, TestFlight-feedback, reviews, TestFlight en weekoverzicht"
           }
         }
       }
@@ -30702,6 +30750,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Update-meldingen"
+          }
+        }
+      }
+    },
+    "Update-meldingen naar iPhone/iPad en Mac en het overzicht van de BackupTools-apps staan ook op het web: backuptools.lrvdlinden.app/beheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update notifications to iPhone/iPad and Mac and the overview of the BackupTools apps are also on the web: backuptools.lrvdlinden.app/beheer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update-meldingen naar iPhone/iPad en Mac en het overzicht van de BackupTools-apps staan ook op het web: backuptools.lrvdlinden.app/beheer"
           }
         }
       }

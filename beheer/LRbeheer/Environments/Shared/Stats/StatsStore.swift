@@ -200,6 +200,7 @@ struct StatsApp: Identifiable, Hashable {
         StatsApp(id: "heli112", env: "heli112", name: "112Heli", android: false, site: "https://112heli.lrvdlinden.app", color: 0xF59E0B),
         StatsApp(id: "weekdot", env: "weekdot", name: "Weekdot", android: true, site: "https://weekdot.com", color: 0xE8352F),
         StatsApp(id: "standr", env: "standr", name: "Standr", android: true, site: "https://standr.lrvdlinden.app", color: 0x10B981),
+        StatsApp(id: "backuptools", env: "backuptools", name: "BackupTools", android: true, site: "https://backuptools.lrvdlinden.app", color: 0x2747E8),
     ]
 
     static func find(_ id: String) -> StatsApp? { all.first { $0.id == id } }

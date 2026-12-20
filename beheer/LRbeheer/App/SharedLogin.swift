@@ -87,7 +87,7 @@ final class SharedLogin {
             case .heli112: try await Heli112Store.shared.signIn(user: user, password: password)
                 Task { await Heli112Store.shared.load() }
             // Weekdot staat op stats.lrvdlinden.app: deze inlog geldt voor de statistieken van alle apps.
-            case .weekdot: try await StatsAuth.shared.signIn(user: user, password: password)
+            case .weekdot, .backuptools: try await StatsAuth.shared.signIn(user: user, password: password)
             case .standr: try await StandrStore.shared.signIn(user: user, password: password)
                 Task { await StandrStore.shared.load() }
             }
