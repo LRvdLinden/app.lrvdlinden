@@ -363,6 +363,19 @@ def wrap(draw, text, f, width, max_lines):
     return lines
 
 
+def load_icon(path, size=300):
+    """App-icoon als RGBA-afbeelding; SVG via cairosvg. Lukt het niet, dan zonder icoon (geen fout)."""
+    try:
+        if path.lower().endswith(".svg"):
+            import cairosvg
+            data = cairosvg.svg2png(url=path, output_width=size, output_height=size)
+            return Image.open(io.BytesIO(data)).convert("RGBA")
+        return Image.open(path).convert("RGBA").resize((size, size), Image.LANCZOS)
+    except Exception as e:
+        print(f"::warning::Icoon {os.path.basename(path)} niet te lezen voor de deelafbeelding ({e})")
+        return None
+
+
 def make_og(app, lang):
     """Deelafbeelding 1200x630 in de stijl van de site: donker, icoon, naam en ondertitel."""
     W, H = 1200, 630
@@ -375,8 +388,8 @@ def make_og(app, lang):
     d = ImageDraw.Draw(im)
     # icoon rechts
     icon_path = os.path.join(SITE, app.get("icon") or "")
-    if app.get("icon") and os.path.isfile(icon_path):
-        ic = Image.open(icon_path).convert("RGBA").resize((300, 300), Image.LANCZOS)
+    ic = load_icon(icon_path) if app.get("icon") and os.path.isfile(icon_path) else None
+    if ic is not None:
         mask = Image.new("L", (300, 300), 0)
         ImageDraw.Draw(mask).rounded_rectangle((0, 0, 299, 299), radius=68, fill=255)
         shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))

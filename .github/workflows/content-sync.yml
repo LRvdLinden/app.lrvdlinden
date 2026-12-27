@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Pillow installeren
-        run: python3 -m pip install --quiet --break-system-packages pillow
+        run: python3 -m pip install --quiet --break-system-packages pillow cairosvg
 
       - name: Content ophalen
         env:
