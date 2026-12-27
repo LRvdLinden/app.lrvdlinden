@@ -1,0 +1,115 @@
+{
+ "slug": "standr",
+ "id": "standr",
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-06.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ],
+  "en": [
+   {
+    "src": "shot-en-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-en-06.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ]
+ },
+ "text": {
+  "nl": {
+   "description": "Standr laat zien wat je huis elke maand kost. Vul je meterstanden in, of koppel Tibber, en zie direct je verbruik en kosten van stroom, gas, water en stadsverwarming.\n\n• Eén overzicht: kosten deze maand tot nu toe, een prognose voor de hele maand en een vergelijking met vorige maand.\n• Stroomprijs nu: de actuele prijs per kWh en een grafiek per uur, zodat je het goedkoopste moment kiest.\n• Indicatie jaarafrekening: vul je termijnbedrag en afrekenmaand in en zie per voorziening of je ongeveer moet bijbetalen of geld terugkrijgt, met een advies voor je termijnbedrag.\n• Meterstand of verbruik: Standr rekent het verbruik uit tussen twee standen en waarschuwt bij een stand die niet klopt. Meter vervangen? Zet 'Nieuwe meter' aan.\n• Automatisch met Tibber: verbruik en prijzen komen vanzelf binnen. Je kunt alles controleren en aanpassen.\n• Grafieken: verbruik, kosten en stroomprijs per uur, dag, week, maand en jaar, en vergelijken met vorig jaar.\n• Tarieven 2026 en 2027: energiebelasting, belasting op leidingwater en de ACM-maximumtarieven voor stadsverwarming zitten erin. Staat je leverancier er niet bij? Maak hem zelf aan met al je kosten.\n• Eenmalige kosten, zoals een nieuwe watermeter, tellen mee in de juiste maand.\n• Herinnering op de 1e van de maand om je meterstanden in te vullen.\n• Begin met je postcode: Standr stelt je netbeheerder en waterbedrijf voor.\n• Widgets voor je beginscherm, Siri-opdrachten en een app voor de Apple Watch om bij de meterkast je stand in te vullen.\n• Synchroniseert via je eigen iCloud tussen iPhone, iPad en Apple Watch.\n\nPrivacy: Standr heeft geen account nodig en verzamelt geen gegevens. Je meterstanden staan op je apparaten en in je eigen iCloud.\n\nStandr is gemaakt in Nederland voor Nederlandse huishoudens en is alleen in het Nederlands. Bedragen zijn een indicatie; de echte afrekening hangt af van je leverancier.\n\nMeer apps van de ontwikkelaar vind je op lrvdlinden.app.",
+   "promotional_text": "Wat kost je huis per maand? Houd stroom, gas, water en stadsverwarming bij en zie of je bij de jaarafrekening moet bijbetalen of geld terugkrijgt.",
+   "subtitle": "Meterstanden en energiekosten"
+  },
+  "en": {
+   "description": "Standr shows what your home costs every month. Enter your meter readings, or connect Tibber, and instantly see usage and costs for electricity, gas, water and district heating in the Netherlands.\n\n• One overview: costs so far this month, a forecast for the whole month and a comparison with last month.\n• Electricity price now: the current price per kWh with an hourly chart, so you can pick the cheapest moment.\n• Annual bill estimate: enter your monthly advance and settlement month and see, per utility, whether you will roughly pay extra or get money back, with a suggested advance amount.\n• Meter reading or usage: Standr calculates usage between two readings and warns about readings that don't add up. Meter replaced? Turn on 'New meter'.\n• Automatic with Tibber: usage and prices come in by themselves. You can check and adjust everything.\n• Charts: usage, cost and electricity price per hour, day, week, month and year, compared with last year.\n• Dutch rates for 2026 and 2027: energy tax, tap water tax and the ACM maximum rates for district heating are built in. Supplier not listed? Create your own with all its costs.\n• One-off costs, such as a new water meter, count in the right month.\n• A reminder on the 1st of each month to enter your meter readings.\n• Start with your postcode: Standr suggests your grid operator and water company.\n• Home Screen widgets, Siri shortcuts and an Apple Watch app to enter readings at the meter cupboard.\n• Syncs through your own iCloud across iPhone, iPad and Apple Watch.\n\nPrivacy: no account needed and no data collected. Your readings stay on your devices and in your own iCloud.\n\nStandr is made in the Netherlands for Dutch households. The app is available in Dutch. Amounts are estimates; your actual bill depends on your supplier.\n\nMore apps by the developer at lrvdlinden.app.",
+   "promotional_text": "What does your home cost each month? Track electricity, gas, water and district heating, and see whether your annual bill means paying extra or getting money back.",
+   "subtitle": "Utility meters and energy cost"
+  }
+ },
+ "og": {
+  "nl": "og-nl.jpg",
+  "en": "og-en.jpg"
+ },
+ "sources": {
+  "shot-nl-01.webp": "fbad3376dcbabcdc847d0ea5cc01316b0564ba65",
+  "shot-nl-02.webp": "0529cb99c799bbd1db30e42ebeade3ed06b609fe",
+  "shot-nl-03.webp": "ca7aa7124984bc70a5fb297c415c3b9e6c10aeb9",
+  "shot-nl-04.webp": "6a923a03d733136e5932e9d6a2208cfd112a74ad",
+  "shot-nl-05.webp": "58e32eb604a8ff4e882c0c64fcb71d005f5197d8",
+  "shot-nl-06.webp": "b7d091bc6c36285753f272ba7fda69fdd610d43d",
+  "shot-en-01.webp": "fbad3376dcbabcdc847d0ea5cc01316b0564ba65",
+  "shot-en-02.webp": "0529cb99c799bbd1db30e42ebeade3ed06b609fe",
+  "shot-en-03.webp": "ca7aa7124984bc70a5fb297c415c3b9e6c10aeb9",
+  "shot-en-04.webp": "6a923a03d733136e5932e9d6a2208cfd112a74ad",
+  "shot-en-05.webp": "58e32eb604a8ff4e882c0c64fcb71d005f5197d8",
+  "shot-en-06.webp": "b7d091bc6c36285753f272ba7fda69fdd610d43d",
+  "text-nl-description": "d9b0bd885e8ea28601d374233f69601340d30118",
+  "text-nl-promotional_text": "aff3a7ead9b9bff9b6884c79d913e5b48bb037c1",
+  "text-nl-subtitle": "274bdcf247ee96f53f75080a7968f61b6f9af2af",
+  "text-en-description": "078f51703a887728aaea75e3b0a9b98103a0482f",
+  "text-en-promotional_text": "49ab1719001fdd2a943c53ee631e115f849bccb1",
+  "text-en-subtitle": "029b9ea4daeee84b5d15205500677af9b3b0943f",
+  "promo-nl.webp": "9cd7587f452201328142eee9f60329359e4ae090",
+  "og-nl.jpg": "afb0e37e9391dec9722776473317bd4845e41bf7",
+  "og-en.jpg": "gen:f466e65dd282a3c2a31f88b74161171a78ab630b"
+ },
+ "folder": "Standr",
+ "source": "Standr/AppStore/2026-12-12-2",
+ "shotsFrom": "appstore",
+ "promo": {
+  "nl": "promo-nl.webp"
+ }
+}
