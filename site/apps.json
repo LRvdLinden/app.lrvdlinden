@@ -10676,6 +10676,175 @@
                 "category": "tools",
                 "test": "0.5.3"
             }
+        },
+        {
+            "id": "homey-flows",
+            "name": "BackupTools Flows",
+            "section": "homey",
+            "status": "beta",
+            "bundleId": "app.lrvdlinden.backuptools.flows",
+            "description": {
+                "nl": "Vindt kapotte Flows en helpt je ze in een paar minuten te repareren.",
+                "en": "Finds broken Flows and helps you repair them in minutes."
+            },
+            "links": {
+                "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.flows/BackupTools-Flows/test/",
+                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.flows/BackupTools-Flows/test/"
+            },
+            "history": [
+                {
+                    "version": "0.5.3",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Geheugen per taak bij Gezondheid → Systeem toont in welke BackupTools-app elke taak draaide, en toont geen oude taken van vóór de opsplitsing meer. De drie apps overschrijven elkaars cijfers niet meer.",
+                        "en": "Memory per task on Health → System shows which BackupTools app ran each task, and no longer shows old tasks from before the split. The three apps no longer overwrite each other's figures."
+                    },
+                    "_src": {
+                        "nl": "Geheugen per taak bij Gezondheid → Systeem toont in welke BackupTools-app elke taak draaide, en toont geen oude taken van vóór de opsplitsing meer. De drie apps overschrijven elkaars cijfers niet meer.",
+                        "en": "Memory per task on Health → System shows which BackupTools app ran each task, and no longer shows old tasks from before the split. The three apps no longer overwrite each other's figures."
+                    }
+                },
+                {
+                    "version": "0.5.2",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Recente activiteit op het overzicht heeft een knop Alles tonen voor de hele lijst. Een melding over CPU of geheugen zegt nu over welke van de drie BackupTools-apps het ging.",
+                        "en": "Recent activity on the overview has a Show all button for the whole list. A warning about CPU or memory now says which of the three BackupTools apps it was about."
+                    },
+                    "_src": {
+                        "nl": "Recente activiteit op het overzicht heeft een knop Alles tonen voor de hele lijst. Een melding over CPU of geheugen zegt nu over welke van de drie BackupTools-apps het ging.",
+                        "en": "Recent activity on the overview has a Show all button for the whole list. A warning about CPU or memory now says which of the three BackupTools apps it was about."
+                    }
+                },
+                {
+                    "version": "0.5.0",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Eerste versie: het Flow-deel van BackupTools (kapotte Flows, reparatie, verwijzingen, Flow-geschiedenis, sjablonen, variabelen) draait nu in een eigen app, met de Flow-kaarten en widgets daarvan.",
+                        "en": "First version: the Flow part of BackupTools (broken Flows, repair, references, Flow history, templates, variables) now runs in its own app, with its Flow cards and widgets."
+                    },
+                    "_src": {
+                        "nl": "Eerste versie: het Flow-deel van BackupTools (kapotte Flows, reparatie, verwijzingen, Flow-geschiedenis, sjablonen, variabelen) draait nu in een eigen app, met de Flow-kaarten en widgets daarvan.",
+                        "en": "First version: the Flow part of BackupTools (broken Flows, repair, references, Flow history, templates, variables) now runs in its own app, with its Flow cards and widgets."
+                    }
+                }
+            ],
+            "added": "2026-12-27",
+            "icon": "img/homey-flows.svg",
+            "homey": {
+                "widgets": [
+                    {
+                        "id": "broken_flows",
+                        "name": {
+                            "nl": "Kapotte Flows",
+                            "en": "Broken Flows"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/3/7ac97cb8-048a-4bbd-a888-c3d1dba94b0f/widgets/broken_flows/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/3/7ac97cb8-048a-4bbd-a888-c3d1dba94b0f/widgets/broken_flows/preview-dark.png"
+                    },
+                    {
+                        "id": "changes_today",
+                        "name": {
+                            "nl": "Wijzigingen vandaag",
+                            "en": "Changes today"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/3/7ac97cb8-048a-4bbd-a888-c3d1dba94b0f/widgets/changes_today/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/3/7ac97cb8-048a-4bbd-a888-c3d1dba94b0f/widgets/changes_today/preview-dark.png"
+                    }
+                ],
+                "flow": {
+                    "triggers": [
+                        {
+                            "id": "broken_flows_found",
+                            "title": {
+                                "nl": "Er zijn kapotte Flows gevonden",
+                                "en": "Broken Flows were found"
+                            }
+                        },
+                        {
+                            "id": "broken_variable_found",
+                            "title": {
+                                "nl": "Een Flow heeft een kapotte variabele",
+                                "en": "A Flow has a broken variable"
+                            }
+                        },
+                        {
+                            "id": "daily_changes",
+                            "title": {
+                                "nl": "Wijzigingen van vandaag gevonden",
+                                "en": "Changes found today"
+                            }
+                        },
+                        {
+                            "id": "flow_became_broken",
+                            "title": {
+                                "nl": "Een Flow is kapot gegaan",
+                                "en": "A Flow became broken"
+                            }
+                        },
+                        {
+                            "id": "flow_changed",
+                            "title": {
+                                "nl": "Een Flow is toegevoegd, gewijzigd of verwijderd",
+                                "en": "A Flow was added, changed or deleted"
+                            }
+                        },
+                        {
+                            "id": "flow_works_again",
+                            "title": {
+                                "nl": "Een Flow werkt weer",
+                                "en": "A Flow works again"
+                            }
+                        }
+                    ],
+                    "actions": [
+                        {
+                            "id": "check_broken_flows",
+                            "title": {
+                                "nl": "Controleer op kapotte Flows",
+                                "en": "Check for broken Flows"
+                            }
+                        },
+                        {
+                            "id": "check_broken_flows_simple",
+                            "title": {
+                                "nl": "Controleer op kapotte Flows",
+                                "en": "Check for broken Flows"
+                            }
+                        },
+                        {
+                            "id": "flow_maintenance",
+                            "title": {
+                                "nl": "Flows controleren op onderhoud",
+                                "en": "Check Flows for maintenance"
+                            }
+                        },
+                        {
+                            "id": "flow_maintenance_simple",
+                            "title": {
+                                "nl": "Flows controleren op onderhoud",
+                                "en": "Check Flows for maintenance"
+                            }
+                        },
+                        {
+                            "id": "report_changes",
+                            "title": {
+                                "nl": "Wijzigingen sinds het laatste dagoverzicht ophalen",
+                                "en": "Get changes since the last daily report"
+                            }
+                        }
+                    ]
+                },
+                "platforms": [
+                    "local"
+                ],
+                "compatibility": ">=12.3.0",
+                "color": "#2747E8",
+                "homepage": "https://lrvdlinden.app",
+                "support": "https://community.homey.app/t/app-pro-backuptool/163701",
+                "category": "tools",
+                "test": "0.5.3"
+            }
         }
     ]
 }
