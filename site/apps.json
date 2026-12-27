@@ -10610,16 +10610,110 @@
             },
             "history": [
                 {
+                    "version": "0.7.3",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Webinterface: een pagina van een BackupTools-app die je niet hebt geïnstalleerd toont nu een duidelijke melding met een installatieknop, in plaats van een foutmelding. Ook verholpen: het app-overzicht en de Android-knop in de webinterface.",
+                        "en": "Web interface: a page of a BackupTools app you have not installed now shows a clear notice with an install button, instead of an error. Also fixed: the app overview and the Android button in the web interface."
+                    },
+                    "_src": {
+                        "nl": "Webinterface: een pagina van een BackupTools-app die je niet hebt geïnstalleerd toont nu een duidelijke melding met een installatieknop, in plaats van een foutmelding. Ook verholpen: het app-overzicht en de Android-knop in de webinterface.",
+                        "en": "Web interface: a page of a BackupTools app you have not installed now shows a clear notice with an install button, instead of an error. Also fixed: the app overview and the Android button in the web interface."
+                    }
+                },
+                {
+                    "version": "0.7.2",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Nieuwe tag Map op de Flow-kaarten van BackupTools Flows (Flow toegevoegd, gewijzigd of verwijderd, kapot, werkt weer, kapotte variabele): het volledige mappad van de Flow.",
+                        "en": "New Folder tag on the Flow cards of BackupTools Flows (Flow added, changed or deleted, became broken, works again, broken variable): the full folder path of the Flow."
+                    },
+                    "_src": {
+                        "nl": "Nieuwe tag Map op de Flow-kaarten van BackupTools Flows (Flow toegevoegd, gewijzigd of verwijderd, kapot, werkt weer, kapotte variabele): het volledige mappad van de Flow.",
+                        "en": "New Folder tag on the Flow cards of BackupTools Flows (Flow added, changed or deleted, became broken, works again, broken variable): the full folder path of the Flow."
+                    }
+                },
+                {
+                    "version": "0.7.1",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
+                        "en": "Fixed a warning in the app log when BackupTools starts."
+                    },
+                    "_src": {
+                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
+                        "en": "Fixed a warning in the app log when BackupTools starts."
+                    }
+                },
+                {
                     "version": "0.7.0",
                     "date": "2026-12-27",
                     "notes": {
+                        "nl": "Eerste versie: stap voor stap verhuizen naar een nieuwe Homey. Zones, variabelen, Flows en Advanced Flows komen mee uit een back-up, nieuwe apparaten worden aan de oude gekoppeld en Flows gaan vanzelf weer aan.",
+                        "en": "First version: move to a new Homey step by step. Zones, variables, Flows and Advanced Flows come along from a backup, new devices are linked to the old ones and Flows switch on again by themselves."
+                    },
+                    "_src": {
                         "nl": "Eerste versie: stap voor stap verhuizen naar een nieuwe Homey. Zones, variabelen, Flows en Advanced Flows komen mee uit een back-up, nieuwe apparaten worden aan de oude gekoppeld en Flows gaan vanzelf weer aan.",
                         "en": "First version: move to a new Homey step by step. Zones, variables, Flows and Advanced Flows come along from a backup, new devices are linked to the old ones and Flows switch on again by themselves."
                     }
                 }
             ],
             "added": "2026-12-27",
-            "icon": "img/homey-move.svg"
+            "icon": "img/homey-move.svg",
+            "homey": {
+                "flow": {
+                    "triggers": [
+                        {
+                            "id": "move_device_linked",
+                            "title": {
+                                "nl": "Een apparaat is gekoppeld aan zijn nieuwe apparaat",
+                                "en": "A device was linked to its new device"
+                            }
+                        },
+                        {
+                            "id": "move_finished",
+                            "title": {
+                                "nl": "De verhuizing naar deze Homey is klaar",
+                                "en": "The move to this Homey is finished"
+                            }
+                        }
+                    ],
+                    "conditions": [
+                        {
+                            "id": "move_busy",
+                            "title": {
+                                "nl": "Een verhuizing is !{{bezig|niet bezig}}",
+                                "en": "A move is !{{going on|not going on}}"
+                            }
+                        }
+                    ],
+                    "actions": [
+                        {
+                            "id": "move_enable_ready",
+                            "title": {
+                                "nl": "Zet de Flows aan die klaar zijn",
+                                "en": "Switch on the Flows that are ready"
+                            }
+                        },
+                        {
+                            "id": "move_rescan",
+                            "title": {
+                                "nl": "Zoek duidelijke koppelingen en koppel ze",
+                                "en": "Look for clear matches and link them"
+                            }
+                        }
+                    ]
+                },
+                "platforms": [
+                    "local"
+                ],
+                "compatibility": ">=12.3.0",
+                "color": "#2747E8",
+                "homepage": "https://lrvdlinden.app",
+                "support": "https://community.homey.app/t/app-pro-backuptool/163701",
+                "category": "tools",
+                "test": "0.7.3"
+            }
         }
     ]
 }
