@@ -10593,6 +10593,33 @@
                 "category": "tools",
                 "test": "0.5.5"
             }
+        },
+        {
+            "id": "homey-move",
+            "name": "BackupTools Move",
+            "section": "homey",
+            "status": "beta",
+            "bundleId": "app.lrvdlinden.backuptools.move",
+            "description": {
+                "nl": "Verhuist je Flows, zones en variabelen naar een nieuwe Homey.",
+                "en": "Moves your Flows, zones and variables to a new Homey."
+            },
+            "links": {
+                "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.move/BackupTools-Move/test/",
+                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.move/BackupTools-Move/test/"
+            },
+            "history": [
+                {
+                    "version": "0.7.0",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Eerste versie: stap voor stap verhuizen naar een nieuwe Homey. Zones, variabelen, Flows en Advanced Flows komen mee uit een back-up, nieuwe apparaten worden aan de oude gekoppeld en Flows gaan vanzelf weer aan.",
+                        "en": "First version: move to a new Homey step by step. Zones, variables, Flows and Advanced Flows come along from a backup, new devices are linked to the old ones and Flows switch on again by themselves."
+                    }
+                }
+            ],
+            "added": "2026-12-27",
+            "icon": "img/homey-move.svg"
         }
     ]
 }
