@@ -10378,6 +10378,304 @@
                 "category": "tools",
                 "test": "0.4.21"
             }
+        },
+        {
+            "id": "homey-health",
+            "name": "BackupTools Health",
+            "section": "homey",
+            "status": "beta",
+            "bundleId": "app.lrvdlinden.backuptools.health",
+            "description": {
+                "nl": "Houdt apparaten, batterijen en het geheugen van je Homey in de gaten.",
+                "en": "Keeps an eye on devices, batteries and your Homey’s memory."
+            },
+            "links": {
+                "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.health/BackupTools-Health/test/",
+                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.health/BackupTools-Health/test/"
+            },
+            "history": [
+                {
+                    "version": "0.5.3",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Geheugen per taak bij Gezondheid → Systeem toont in welke BackupTools-app elke taak draaide, en toont geen oude taken van vóór de opsplitsing meer. De drie apps overschrijven elkaars cijfers niet meer.",
+                        "en": "Memory per task on Health → System shows which BackupTools app ran each task, and no longer shows old tasks from before the split. The three apps no longer overwrite each other's figures."
+                    },
+                    "_src": {
+                        "nl": "Geheugen per taak bij Gezondheid → Systeem toont in welke BackupTools-app elke taak draaide, en toont geen oude taken van vóór de opsplitsing meer. De drie apps overschrijven elkaars cijfers niet meer.",
+                        "en": "Memory per task on Health → System shows which BackupTools app ran each task, and no longer shows old tasks from before the split. The three apps no longer overwrite each other's figures."
+                    }
+                },
+                {
+                    "version": "0.5.2",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Recente activiteit op het overzicht heeft een knop Alles tonen voor de hele lijst. Een melding over CPU of geheugen zegt nu over welke van de drie BackupTools-apps het ging.",
+                        "en": "Recent activity on the overview has a Show all button for the whole list. A warning about CPU or memory now says which of the three BackupTools apps it was about."
+                    },
+                    "_src": {
+                        "nl": "Recente activiteit op het overzicht heeft een knop Alles tonen voor de hele lijst. Een melding over CPU of geheugen zegt nu over welke van de drie BackupTools-apps het ging.",
+                        "en": "Recent activity on the overview has a Show all button for the whole list. A warning about CPU or memory now says which of the three BackupTools apps it was about."
+                    }
+                },
+                {
+                    "version": "0.5.0",
+                    "date": "2026-12-27",
+                    "notes": {
+                        "nl": "Eerste versie: de controleronde van BackupTools (apparaten, batterijen, geheugen, CPU, updates) draait nu in een eigen app, met de Flow-kaarten en widgets daarvan.",
+                        "en": "First version: the check round of BackupTools (devices, batteries, memory, CPU, updates) now runs in its own app, with its Flow cards and widgets."
+                    },
+                    "_src": {
+                        "nl": "Eerste versie: de controleronde van BackupTools (apparaten, batterijen, geheugen, CPU, updates) draait nu in een eigen app, met de Flow-kaarten en widgets daarvan.",
+                        "en": "First version: the check round of BackupTools (devices, batteries, memory, CPU, updates) now runs in its own app, with its Flow cards and widgets."
+                    }
+                }
+            ],
+            "added": "2026-12-27",
+            "icon": "img/homey-health.svg",
+            "homey": {
+                "widgets": [
+                    {
+                        "id": "batteries",
+                        "name": {
+                            "nl": "Batterijen",
+                            "en": "Batteries"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/batteries/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/batteries/preview-dark.png"
+                    },
+                    {
+                        "id": "cpu",
+                        "name": {
+                            "nl": "Apps met de meeste CPU",
+                            "en": "Apps with the most CPU"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/cpu/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/cpu/preview-dark.png"
+                    },
+                    {
+                        "id": "health_list",
+                        "name": {
+                            "nl": "Stille apparaten & batterijen",
+                            "en": "Silent devices & batteries"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/health_list/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/health_list/preview-dark.png"
+                    },
+                    {
+                        "id": "health_score",
+                        "name": {
+                            "nl": "Gezondheidsscore",
+                            "en": "Health score"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/health_score/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/health_score/preview-dark.png"
+                    },
+                    {
+                        "id": "new_devices",
+                        "name": {
+                            "nl": "Nieuwe apparaten",
+                            "en": "New devices"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/new_devices/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/new_devices/preview-dark.png"
+                    },
+                    {
+                        "id": "system",
+                        "name": {
+                            "nl": "Geheugen en opslag",
+                            "en": "Memory and storage"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/system/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/3/a7a3e4bf-b213-415f-b29c-cdb1d26f7b03/widgets/system/preview-dark.png"
+                    }
+                ],
+                "flow": {
+                    "triggers": [
+                        {
+                            "id": "app_cpu_high",
+                            "title": {
+                                "nl": "Een app gebruikt veel CPU",
+                                "en": "An app uses a lot of CPU"
+                            }
+                        },
+                        {
+                            "id": "app_devices_silent",
+                            "title": {
+                                "nl": "Apparaten van een app zijn stil",
+                                "en": "Devices of one app stopped working"
+                            }
+                        },
+                        {
+                            "id": "battery_low",
+                            "title": {
+                                "nl": "Een batterij is bijna leeg",
+                                "en": "A battery is running low"
+                            }
+                        },
+                        {
+                            "id": "battery_replaced",
+                            "title": {
+                                "nl": "Er is een batterij vervangen",
+                                "en": "A battery was replaced"
+                            }
+                        },
+                        {
+                            "id": "device_added",
+                            "title": {
+                                "nl": "Er is een nieuw apparaat toegevoegd",
+                                "en": "A new device was added"
+                            }
+                        },
+                        {
+                            "id": "device_available",
+                            "title": {
+                                "nl": "Een apparaat is weer bereikbaar",
+                                "en": "A device is available again"
+                            }
+                        },
+                        {
+                            "id": "device_back_online",
+                            "title": {
+                                "nl": "Een apparaat meldt zich weer",
+                                "en": "A device is reporting again"
+                            }
+                        },
+                        {
+                            "id": "device_deleted",
+                            "title": {
+                                "nl": "Een apparaat is verwijderd",
+                                "en": "A device was deleted"
+                            }
+                        },
+                        {
+                            "id": "device_unavailable",
+                            "title": {
+                                "nl": "Een apparaat wordt onbereikbaar",
+                                "en": "A device becomes unavailable"
+                            }
+                        },
+                        {
+                            "id": "device_went_silent",
+                            "title": {
+                                "nl": "Een apparaat meldt niets meer",
+                                "en": "A device stopped reporting"
+                            }
+                        },
+                        {
+                            "id": "health_score_changed",
+                            "title": {
+                                "nl": "De gezondheidsscore is veranderd",
+                                "en": "The health score changed"
+                            }
+                        },
+                        {
+                            "id": "memory_low",
+                            "title": {
+                                "nl": "Homey heeft weinig vrij geheugen",
+                                "en": "Homey is low on memory"
+                            }
+                        },
+                        {
+                            "id": "storage_low",
+                            "title": {
+                                "nl": "Homey heeft weinig vrije opslag",
+                                "en": "Homey is low on storage"
+                            }
+                        },
+                        {
+                            "id": "update_detected",
+                            "title": {
+                                "nl": "Homey of een app is bijgewerkt",
+                                "en": "Homey or an app was updated"
+                            }
+                        }
+                    ],
+                    "conditions": [
+                        {
+                            "id": "app_cpu_above",
+                            "title": {
+                                "nl": "Een app gebruikt meer dan … CPU",
+                                "en": "An app uses more than … CPU"
+                            }
+                        },
+                        {
+                            "id": "device_is_silent",
+                            "title": {
+                                "nl": "Apparaat is stil",
+                                "en": "Device is silent"
+                            }
+                        },
+                        {
+                            "id": "has_silent_devices",
+                            "title": {
+                                "nl": "Er zijn stille apparaten",
+                                "en": "There are silent devices"
+                            }
+                        },
+                        {
+                            "id": "health_score_below",
+                            "title": {
+                                "nl": "De gezondheidsscore is lager dan…",
+                                "en": "The health score is lower than…"
+                            }
+                        },
+                        {
+                            "id": "memory_below",
+                            "title": {
+                                "nl": "Vrij geheugen is lager dan…",
+                                "en": "Free memory is lower than…"
+                            }
+                        },
+                        {
+                            "id": "storage_below",
+                            "title": {
+                                "nl": "Vrije opslag is lager dan…",
+                                "en": "Free storage is lower than…"
+                            }
+                        }
+                    ],
+                    "actions": [
+                        {
+                            "id": "check_health",
+                            "title": {
+                                "nl": "Controleer op stille apparaten en lege batterijen",
+                                "en": "Check for silent devices and low batteries"
+                            }
+                        },
+                        {
+                            "id": "check_health_simple",
+                            "title": {
+                                "nl": "Controleer op stille apparaten en lege batterijen",
+                                "en": "Check for silent devices and low batteries"
+                            }
+                        },
+                        {
+                            "id": "get_system",
+                            "title": {
+                                "nl": "Homey-systeemwaarden ophalen",
+                                "en": "Read Homey system values"
+                            }
+                        },
+                        {
+                            "id": "send_status_report",
+                            "title": {
+                                "nl": "Stuur een statusrapport als melding",
+                                "en": "Send a status report as notification"
+                            }
+                        }
+                    ]
+                },
+                "platforms": [
+                    "local"
+                ],
+                "compatibility": ">=12.3.0",
+                "color": "#2747E8",
+                "homepage": "https://lrvdlinden.app",
+                "support": "https://community.homey.app/t/app-pro-backuptool/163701",
+                "category": "tools",
+                "test": "0.5.3"
+            }
         }
     ]
 }
