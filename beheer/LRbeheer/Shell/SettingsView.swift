@@ -92,6 +92,9 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Verbeterd") {
+                    Label("Statistieken: de app-kiezer toont het icoon weer klein naast de naam in plaats van groot over het scherm", systemImage: "square.grid.2x2")
+                }
                 Section("Nieuw: BackupTools") {
                     Label("Nieuwe omgeving BackupTools: dezelfde statistieken als Weekdot via stats.lrvdlinden.app: App Store, Android (APK van backuptools.lrvdlinden.app, minimumversie en notities), website, update-meldingen, TestFlight-feedback, reviews, TestFlight en weekoverzicht", systemImage: "externaldrive.badge.timemachine")
                     Label("Update-meldingen naar iPhone/iPad en Mac en het overzicht van de BackupTools-apps staan ook op het web: backuptools.lrvdlinden.app/beheer", systemImage: "safari")

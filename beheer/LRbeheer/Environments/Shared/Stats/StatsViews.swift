@@ -123,11 +123,24 @@ struct StatsMain: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if apps.count > 1 {
-                        Picker("App", selection: $selected) {
-                            ForEach(apps) { a in Label { Text(verbatim: a.name) } icon: { a.icon(size: 20) }.tag(a.id) }
+                        // Eigen label: een Picker in menustijl toont het app-icoon op ware grootte.
+                        Menu {
+                            Picker("App", selection: $selected) {
+                                ForEach(apps) { a in Text(verbatim: a.name).tag(a.id) }
+                            }
+                            .pickerStyle(.inline)
+                        } label: {
+                            HStack(spacing: 10) {
+                                store.app.icon(size: 32)
+                                Text(verbatim: store.app.name).font(.headline).foregroundStyle(Color.primary)
+                                Image(systemName: "chevron.up.chevron.down").font(.caption.weight(.semibold)).foregroundStyle(brand)
+                            }
+                            .padding(.vertical, 6).padding(.leading, 6).padding(.trailing, 12)
+                            .background(Color.secondary.opacity(0.12), in: Capsule())
+                            .contentShape(Capsule())
                         }
-                        .pickerStyle(.menu)
-                        .tint(brand)
+                        .accessibilityLabel(Text("App"))
+                        .accessibilityValue(Text(verbatim: store.app.name))
                     }
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 8) {

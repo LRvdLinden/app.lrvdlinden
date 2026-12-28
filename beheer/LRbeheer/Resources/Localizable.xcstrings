@@ -28194,6 +28194,22 @@
         }
       }
     },
+    "Statistieken: de app-kiezer toont het icoon weer klein naast de naam in plaats van groot over het scherm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics: the app picker shows the icon small next to the name again instead of large across the screen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistieken: de app-kiezer toont het icoon weer klein naast de naam in plaats van groot over het scherm"
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "en": {
@@ -31054,6 +31070,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verbergen in de apps en op de website"
+          }
+        }
+      }
+    },
+    "Verbeterd": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Improved"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbeterd"
           }
         }
       }
