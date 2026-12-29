@@ -2601,8 +2601,7 @@
                 "nl": "Splitr verdeelt een restaurantrekening eerlijk tot op de cent. Je scant de bon, wijst aan wie wat had en stuurt iedereen een eigen betaalverzoek via Tikkie of je bankapp."
             },
             "links": {
-                "appstore": "https://apps.apple.com/nl/app/splitr-bon-delen/id6843274771",
-                "website": "https://splitr.lrvdlinden.app"
+                "appstore": "https://apps.apple.com/nl/app/splitr-bon-delen/id6843274771"
             },
             "history": [
                 {
@@ -10103,7 +10102,8 @@
             },
             "links": {
                 "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.health/BackupTools-Health/test/",
-                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.health/BackupTools-Health/test/"
+                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.health/BackupTools-Health/test/",
+                "website": "https://backuptools.lrvdlinden.app"
             },
             "history": [
                 {
@@ -10560,7 +10560,8 @@
             },
             "links": {
                 "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.flows/BackupTools-Flows/test/",
-                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.flows/BackupTools-Flows/test/"
+                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.flows/BackupTools-Flows/test/",
+                "website": "https://backuptools.lrvdlinden.app"
             },
             "history": [
                 {
@@ -10813,7 +10814,8 @@
             },
             "links": {
                 "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.move/BackupTools-Move/test/",
-                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.move/BackupTools-Move/test/"
+                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.move/BackupTools-Move/test/",
+                "website": "https://backuptools.lrvdlinden.app"
             },
             "history": [
                 {
