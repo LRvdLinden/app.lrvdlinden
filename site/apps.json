@@ -2601,7 +2601,8 @@
                 "nl": "Splitr verdeelt een restaurantrekening eerlijk tot op de cent. Je scant de bon, wijst aan wie wat had en stuurt iedereen een eigen betaalverzoek via Tikkie of je bankapp."
             },
             "links": {
-                "appstore": "https://apps.apple.com/nl/app/splitr-bon-delen/id6843274771"
+                "appstore": "https://apps.apple.com/nl/app/splitr-bon-delen/id6843274771",
+                "website": "https://splitr.lrvdlinden.app"
             },
             "history": [
                 {
