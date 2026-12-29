@@ -1593,7 +1593,8 @@
                 "date": "2026-12-07"
             },
             "storeText": {
-                "nl": "Mag de vlag vandaag uit? Met Vlagdagen weet je het altijd. De app volgt de officiële vlaginstructie van de Rijksoverheid en geeft je op de ochtend van elke vlagdag een seintje.\n\nJA OF NEE, IN ÉÉN OOGOPSLAG\nOpen de app en je ziet het meteen: Ja. of Nee. Is het een vlagdag, dan zie je ook hoe de vlag hoort te hangen: in top, met de oranje wimpel, of halfstok.\n\nAUTOMATISCH EEN MELDING\nKies hoe laat je de melding wilt krijgen. Op elke vlagdag krijg je dan automatisch een seintje, ook als de app gesloten is. Wil je de vlag de avond ervoor al klaarleggen? Zet dan het extra seintje om 20:00 aan. Op 4 mei krijg je om 17:45 een herinnering om de vlag halfstok te hangen, en zie je hoe laat de zon ondergaat. Per vlagdag zet je de melding aan of uit.\n\nALLE VLAGDAGEN IN JE AGENDA\nMet één tik abonneer je op alle vlagdagen in Apple Agenda, Google Agenda of Outlook. Het abonnement werkt zichzelf elk jaar bij.\n\nALTIJD DE JUISTE DATUM\nValt een vlagdag op een zondag of een christelijke feestdag? Dan wordt de dag erna gevlagd. Koningsdag gaat dan naar zaterdag 26 april. Vlagdagen rekent dit voor elk jaar zelf uit en laat zien wanneer een datum is verschoven.\n\nAFTELKLOK EN WIDGETS\nZie hoeveel dagen, uren en minuten het nog duurt tot de volgende vlagdag. Met de widgets voor het beginscherm en het toegangsscherm zie je het zelfs zonder de app te openen.\n\nVLAGADVIES\nWaait het hard, regent het of onweert het? Vlagdagen kijkt naar het actuele weer en geeft advies over of je de vlag beter binnen kunt laten.\n\nHANDLEIDING EN FAQ\nStap voor stap: de vlag hijsen, halfstok vlaggen en de wimpel bevestigen. Plus antwoorden op de meestgestelde vragen. Mag je op zondag vlaggen? Mag de vlag ’s nachts blijven hangen? Wat doe je met meerdere vlaggen?\n\nDE VLAGDAGEN\n• Verjaardag prinses Beatrix (31 januari, met wimpel)\n• Koningsdag (27 april, met wimpel)\n• Dodenherdenking (4 mei, halfstok van 18:00 tot zonsondergang)\n• Bevrijdingsdag (5 mei)\n• Verjaardag koningin Máxima (17 mei, met wimpel)\n• Veteranendag (laatste zaterdag van juni)\n• Formeel einde Tweede Wereldoorlog (15 augustus)\n• Prinsjesdag (derde dinsdag van september, alleen in Den Haag)\n• Verjaardag prinses Catharina-Amalia (7 december, met wimpel)\n• Koninkrijksdag (15 december)\n\nPRIVACY\nVlagdagen verzamelt geen persoonsgegevens. Meldingen worden op je eigen iPhone of iPad ingepland.\n\nVlagdagen is geen app van de Rijksoverheid. Bron van de vlaginstructie: rijksoverheid.nl."
+                "nl": "Mag de vlag vandaag uit? Met Vlagdagen weet je het altijd. De app volgt de officiële vlaginstructie van de Rijksoverheid en geeft je op de ochtend van elke vlagdag een seintje.\n\nJA OF NEE, IN ÉÉN OOGOPSLAG\nOpen de app en je ziet het meteen: Ja. of Nee. Is het een vlagdag, dan zie je ook hoe de vlag hoort te hangen: in top, met de oranje wimpel, of halfstok.\n\nAUTOMATISCH EEN MELDING\nKies hoe laat je de melding wilt krijgen. Op elke vlagdag krijg je dan automatisch een seintje, ook als de app gesloten is. Wil je de vlag de avond ervoor al klaarleggen? Zet dan het extra seintje om 20:00 aan. Op 4 mei krijg je om 17:45 een herinnering om de vlag halfstok te hangen, en zie je hoe laat de zon ondergaat. Per vlagdag zet je de melding aan of uit.\n\nALLE VLAGDAGEN IN JE AGENDA\nMet één tik abonneer je op alle vlagdagen in Apple Agenda, Google Agenda of Outlook. Het abonnement werkt zichzelf elk jaar bij.\n\nALTIJD DE JUISTE DATUM\nValt een vlagdag op een zondag of een christelijke feestdag? Dan wordt de dag erna gevlagd. Koningsdag gaat dan naar zaterdag 26 april. Vlagdagen rekent dit voor elk jaar zelf uit en laat zien wanneer een datum is verschoven.\n\nAFTELKLOK EN WIDGETS\nZie hoeveel dagen, uren en minuten het nog duurt tot de volgende vlagdag. Met de widgets voor het beginscherm en het toegangsscherm zie je het zelfs zonder de app te openen.\n\nVLAGADVIES\nWaait het hard, regent het of onweert het? Vlagdagen kijkt naar het actuele weer en geeft advies over of je de vlag beter binnen kunt laten.\n\nHANDLEIDING EN FAQ\nStap voor stap: de vlag hijsen, halfstok vlaggen en de wimpel bevestigen. Plus antwoorden op de meestgestelde vragen. Mag je op zondag vlaggen? Mag de vlag ’s nachts blijven hangen? Wat doe je met meerdere vlaggen?\n\nDE VLAGDAGEN\n• Verjaardag prinses Beatrix (31 januari, met wimpel)\n• Koningsdag (27 april, met wimpel)\n• Dodenherdenking (4 mei, halfstok van 18:00 tot zonsondergang)\n• Bevrijdingsdag (5 mei)\n• Verjaardag koningin Máxima (17 mei, met wimpel)\n• Veteranendag (laatste zaterdag van juni)\n• Formeel einde Tweede Wereldoorlog (15 augustus)\n• Prinsjesdag (derde dinsdag van september, alleen in Den Haag)\n• Verjaardag prinses Catharina-Amalia (7 december, met wimpel)\n• Koninkrijksdag (15 december)\n\nPRIVACY\nVlagdagen verzamelt geen persoonsgegevens. Meldingen worden op je eigen iPhone of iPad ingepland.\n\nVlagdagen is geen app van de Rijksoverheid. Bron van de vlaginstructie: rijksoverheid.nl.",
+                "promo_nl": "Een ochtendmelding op elke vlagdag, een aftelklok, widgets en een agenda-abonnement. Met de wimpel en halfstok altijd precies volgens het protocol."
             }
         },
         {
@@ -2381,7 +2382,7 @@
             "languages": "NL",
             "chart": {
                 "nl": {
-                    "rank": 1,
+                    "rank": 2,
                     "genre": "Nieuws"
                 }
             },
@@ -9243,10 +9244,21 @@
                 "en": "A smart assistant for your home that works with Claude AI by Anthropic."
             },
             "links": {
-                "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.butlr/",
-                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.butlr/Butlr/test/"
+                "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.butlr/"
             },
             "history": [
+                {
+                    "version": "1.0.2",
+                    "date": "2026-12-24",
+                    "notes": {
+                        "nl": "Kortere beschrijving en een nieuwe afbeelding in de App Store.",
+                        "en": "Shorter App Store description and a new App Store image."
+                    },
+                    "_src": {
+                        "nl": "Kortere beschrijving en een nieuwe afbeelding in de App Store.",
+                        "en": "Shorter App Store description and a new App Store image."
+                    }
+                },
                 {
                     "version": "1.0.1",
                     "date": "2026-12-15",
@@ -9281,8 +9293,8 @@
                             "nl": "Butlr-chat",
                             "en": "Butlr chat"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/2/a0d01936-eced-41ff-8857-8744704137ef/widgets/chat/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/2/a0d01936-eced-41ff-8857-8744704137ef/widgets/chat/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/3/c7063a92-4909-4bc2-8eed-022b8a53d870/widgets/chat/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/3/c7063a92-4909-4bc2-8eed-022b8a53d870/widgets/chat/preview-dark.png"
                     }
                 ],
                 "flow": {
@@ -9504,8 +9516,7 @@
                 "homepage": "https://lrvdlinden.app",
                 "support": "https://community.homey.app/t/app-pro-butlr/163543",
                 "category": "tools",
-                "live": "1.0.1",
-                "test": "1.0.2"
+                "live": "1.0.2"
             }
         },
         {
@@ -9524,6 +9535,42 @@
                 "website": "https://backuptools.lrvdlinden.app"
             },
             "history": [
+                {
+                    "version": "0.7.11",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Opgelost: BackupTools Flows kon zonder geheugen komen en herstarten terwijl je in de Flows-schermen werkte. Bij het klein houden van de Flow-geschiedenis werd voor elke oude versie die wegging de hele geschiedenis opnieuw als tekst geschreven; dat gebeurt nu één keer. Het geschiedenisbestand is beperkt tot 3 MB, de oudste versies gaan eerst. Schermen en het opruimen die tegelijk alle Flows nodig hebben, delen nu één keer lezen. De geheugencijfers in het diagnoserapport werken nu op Homey, en de hulp-apps vullen het logboek bij het starten niet meer met API-meldingen.",
+                        "en": "Fixed: BackupTools Flows could run out of memory and restart while you worked in the Flows screens. Keeping the Flow history small wrote the whole history to text again for every old version it dropped; that now happens once. The history file is limited to 3 MB, the oldest versions go first. Screens and the cleanup that need all Flows at the same moment now share one read. The memory figures in the diagnostic report now work on Homey, and the helper apps no longer fill the log with API messages at start."
+                    },
+                    "_src": {
+                        "nl": "Opgelost: BackupTools Flows kon zonder geheugen komen en herstarten terwijl je in de Flows-schermen werkte. Bij het klein houden van de Flow-geschiedenis werd voor elke oude versie die wegging de hele geschiedenis opnieuw als tekst geschreven; dat gebeurt nu één keer. Het geschiedenisbestand is beperkt tot 3 MB, de oudste versies gaan eerst. Schermen en het opruimen die tegelijk alle Flows nodig hebben, delen nu één keer lezen. De geheugencijfers in het diagnoserapport werken nu op Homey, en de hulp-apps vullen het logboek bij het starten niet meer met API-meldingen.",
+                        "en": "Fixed: BackupTools Flows could run out of memory and restart while you worked in the Flows screens. Keeping the Flow history small wrote the whole history to text again for every old version it dropped; that now happens once. The history file is limited to 3 MB, the oldest versions go first. Screens and the cleanup that need all Flows at the same moment now share one read. The memory figures in the diagnostic report now work on Homey, and the helper apps no longer fill the log with API messages at start."
+                    }
+                },
+                {
+                    "version": "0.7.10",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Opgelost: het BackupTools-statusapparaat kon dagenlang oude waarden houden. Als Homey net hoog geheugen- of CPU-gebruik had gemeld, werd de controleronde overgeslagen en pas bij de volgende ronde opnieuw geprobeerd. Nu loopt hij zodra de pauze voorbij is, wordt het statusapparaat toch bijgewerkt en slaat een mislukte controle het niet meer over. De gezondheidsscore wordt elke ronde gezet, zodat de tijd erbij laat zien hoe vers de waarden zijn.",
+                        "en": "Fixed: the BackupTools status device could keep old values for days. When Homey had just reported high memory or CPU, the check round was skipped and only tried again at the next round. It now runs as soon as the pause is over, the status device is still brought up to date, and a check that fails no longer skips it. The health score is set every round, so its time shows how fresh the values are."
+                    },
+                    "_src": {
+                        "nl": "Opgelost: het BackupTools-statusapparaat kon dagenlang oude waarden houden. Als Homey net hoog geheugen- of CPU-gebruik had gemeld, werd de controleronde overgeslagen en pas bij de volgende ronde opnieuw geprobeerd. Nu loopt hij zodra de pauze voorbij is, wordt het statusapparaat toch bijgewerkt en slaat een mislukte controle het niet meer over. De gezondheidsscore wordt elke ronde gezet, zodat de tijd erbij laat zien hoe vers de waarden zijn.",
+                        "en": "Fixed: the BackupTools status device could keep old values for days. When Homey had just reported high memory or CPU, the check round was skipped and only tried again at the next round. It now runs as soon as the pause is over, the status device is still brought up to date, and a check that fails no longer skips it. The health score is set every round, so its time shows how fresh the values are."
+                    }
+                },
+                {
+                    "version": "0.7.9",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Verbeterd: de vaste controleronde van BackupTools Flows gebruikt minder CPU. Hij kopieert niet meer elk apparaat volledig om ontbrekende apparaten te vinden, vergelijkt Flows met één vingerafdruk in plaats van drie kopieën en pauzeert kort tijdens het werk, zodat Homey minder vaak een hoge CPU-belasting meldt. Het diagnoserapport laat nu zien hoeveel geheugen de app gebruikt vóór en na een back-up en elk uur. Opgelost: twee onnodige foutmeldingen in het logboek na het starten van Homey.",
+                        "en": "Improved: the regular check round of BackupTools Flows uses less CPU. It no longer copies every device in full to find missing devices, it compares Flows with one fingerprint instead of three copies, and it pauses briefly while it works, so Homey should report high CPU less often. The diagnostic report now shows how much memory the app uses before and after a backup and once an hour. Fixed: two needless errors in the log after Homey starts."
+                    },
+                    "_src": {
+                        "nl": "Verbeterd: de vaste controleronde van BackupTools Flows gebruikt minder CPU. Hij kopieert niet meer elk apparaat volledig om ontbrekende apparaten te vinden, vergelijkt Flows met één vingerafdruk in plaats van drie kopieën en pauzeert kort tijdens het werk, zodat Homey minder vaak een hoge CPU-belasting meldt. Het diagnoserapport laat nu zien hoeveel geheugen de app gebruikt vóór en na een back-up en elk uur. Opgelost: twee onnodige foutmeldingen in het logboek na het starten van Homey.",
+                        "en": "Improved: the regular check round of BackupTools Flows uses less CPU. It no longer copies every device in full to find missing devices, it compares Flows with one fingerprint instead of three copies, and it pauses briefly while it works, so Homey should report high CPU less often. The diagnostic report now shows how much memory the app uses before and after a backup and once an hour. Fixed: two needless errors in the log after Homey starts."
+                    }
+                },
                 {
                     "version": "0.7.8",
                     "date": "2026-12-28",
@@ -9607,42 +9654,6 @@
                         "nl": "Nieuwe tag Map op de Flow-kaarten van BackupTools Flows (Flow toegevoegd, gewijzigd of verwijderd, kapot, werkt weer, kapotte variabele): het volledige mappad van de Flow.",
                         "en": "New Folder tag on the Flow cards of BackupTools Flows (Flow added, changed or deleted, became broken, works again, broken variable): the full folder path of the Flow."
                     }
-                },
-                {
-                    "version": "0.7.1",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
-                        "en": "Fixed a warning in the app log when BackupTools starts."
-                    },
-                    "_src": {
-                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
-                        "en": "Fixed a warning in the app log when BackupTools starts."
-                    }
-                },
-                {
-                    "version": "0.7.0",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Nieuwe app BackupTools Move: stap voor stap verhuizen naar een nieuwe Homey, vanuit een back-up van je oude Homey. De webinterface heeft een nieuw onderdeel Verhuizen, en elke BackupTools-app toont er een installatieknop voor.",
-                        "en": "New app BackupTools Move: move to a new Homey step by step, from a backup of your old Homey. The web interface has a new Move section, and every BackupTools app shows an install button for it."
-                    },
-                    "_src": {
-                        "nl": "Nieuwe app BackupTools Move: stap voor stap verhuizen naar een nieuwe Homey, vanuit een back-up van je oude Homey. De webinterface heeft een nieuw onderdeel Verhuizen, en elke BackupTools-app toont er een installatieknop voor.",
-                        "en": "New app BackupTools Move: move to a new Homey step by step, from a backup of your old Homey. The web interface has a new Move section, and every BackupTools app shows an install button for it."
-                    }
-                },
-                {
-                    "version": "0.6.2",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Flows van vóór de splitsing die \"Kaart niet beschikbaar\" toonden, worden automatisch hersteld: hun kaarten gaan na een veiligheidsback-up naar BackupTools Health of BackupTools Flows.",
-                        "en": "Flows from before the split that showed \"Card unavailable\" are repaired automatically: their cards are moved to BackupTools Health or BackupTools Flows, after a safety backup."
-                    },
-                    "_src": {
-                        "nl": "Flows van vóór de splitsing die \"Kaart niet beschikbaar\" toonden, worden automatisch hersteld: hun kaarten gaan na een veiligheidsback-up naar BackupTools Health of BackupTools Flows.",
-                        "en": "Flows from before the split that showed \"Card unavailable\" are repaired automatically: their cards are moved to BackupTools Health or BackupTools Flows, after a safety backup."
-                    }
                 }
             ],
             "added": "2026-12-18",
@@ -9656,8 +9667,8 @@
                             "en": "Backup location"
                         },
                         "class": "other",
-                        "image": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/drivers/location/assets/images/small.png",
-                        "icon": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/drivers/location/assets/icon.svg"
+                        "image": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/drivers/location/assets/images/small.png",
+                        "icon": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/drivers/location/assets/icon.svg"
                     },
                     {
                         "id": "status",
@@ -9666,8 +9677,8 @@
                             "en": "BackupTools status"
                         },
                         "class": "sensor",
-                        "image": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/drivers/status/assets/images/small.png",
-                        "icon": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/drivers/status/assets/icon.svg"
+                        "image": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/drivers/status/assets/images/small.png",
+                        "icon": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/drivers/status/assets/icon.svg"
                     }
                 ],
                 "widgets": [
@@ -9677,8 +9688,8 @@
                             "nl": "Back-upstatus",
                             "en": "Backup status"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/backup_status/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/backup_status/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/backup_status/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/backup_status/preview-dark.png"
                     },
                     {
                         "id": "house_check",
@@ -9686,8 +9697,8 @@
                             "nl": "Huis-check",
                             "en": "House check"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/house_check/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/house_check/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/house_check/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/house_check/preview-dark.png"
                     },
                     {
                         "id": "locations",
@@ -9695,8 +9706,8 @@
                             "nl": "Back-uplocaties",
                             "en": "Backup locations"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/locations/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/locations/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/locations/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/locations/preview-dark.png"
                     },
                     {
                         "id": "next_backup",
@@ -9704,8 +9715,8 @@
                             "nl": "Volgende back-up",
                             "en": "Next backup"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/next_backup/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/next_backup/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/next_backup/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/next_backup/preview-dark.png"
                     },
                     {
                         "id": "snapshot_buttons",
@@ -9713,8 +9724,8 @@
                             "nl": "Snapshot-knoppen",
                             "en": "Snapshot buttons"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/snapshot_buttons/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/snapshot_buttons/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/snapshot_buttons/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/snapshot_buttons/preview-dark.png"
                     },
                     {
                         "id": "test_mode",
@@ -9722,8 +9733,8 @@
                             "nl": "Testmodus",
                             "en": "Test mode"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/test_mode/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/test_mode/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/test_mode/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/test_mode/preview-dark.png"
                     },
                     {
                         "id": "timeline",
@@ -9731,8 +9742,8 @@
                             "nl": "Tijdlijn",
                             "en": "Timeline"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/timeline/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/timeline/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/timeline/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/timeline/preview-dark.png"
                     },
                     {
                         "id": "undo",
@@ -9740,8 +9751,8 @@
                             "nl": "Ongedaan maken",
                             "en": "Undo"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/undo/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/70/56c483e6-70a3-4602-b175-3c13ff28720e/widgets/undo/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/undo/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/73/ad588461-26ff-4a30-b28a-b0c359578b31/widgets/undo/preview-dark.png"
                     }
                 ],
                 "flow": {
@@ -10075,7 +10086,7 @@
                 "homepage": "https://lrvdlinden.app",
                 "support": "https://community.homey.app/t/app-pro-backuptool/163701",
                 "category": "tools",
-                "test": "0.7.8"
+                "test": "0.7.11"
             }
         },
         {
@@ -10093,6 +10104,42 @@
                 "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.health/BackupTools-Health/test/"
             },
             "history": [
+                {
+                    "version": "0.7.11",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Opgelost: BackupTools Flows kon zonder geheugen komen en herstarten terwijl je in de Flows-schermen werkte. Bij het klein houden van de Flow-geschiedenis werd voor elke oude versie die wegging de hele geschiedenis opnieuw als tekst geschreven; dat gebeurt nu één keer. Het geschiedenisbestand is beperkt tot 3 MB, de oudste versies gaan eerst. Schermen en het opruimen die tegelijk alle Flows nodig hebben, delen nu één keer lezen. De geheugencijfers in het diagnoserapport werken nu op Homey, en de hulp-apps vullen het logboek bij het starten niet meer met API-meldingen.",
+                        "en": "Fixed: BackupTools Flows could run out of memory and restart while you worked in the Flows screens. Keeping the Flow history small wrote the whole history to text again for every old version it dropped; that now happens once. The history file is limited to 3 MB, the oldest versions go first. Screens and the cleanup that need all Flows at the same moment now share one read. The memory figures in the diagnostic report now work on Homey, and the helper apps no longer fill the log with API messages at start."
+                    },
+                    "_src": {
+                        "nl": "Opgelost: BackupTools Flows kon zonder geheugen komen en herstarten terwijl je in de Flows-schermen werkte. Bij het klein houden van de Flow-geschiedenis werd voor elke oude versie die wegging de hele geschiedenis opnieuw als tekst geschreven; dat gebeurt nu één keer. Het geschiedenisbestand is beperkt tot 3 MB, de oudste versies gaan eerst. Schermen en het opruimen die tegelijk alle Flows nodig hebben, delen nu één keer lezen. De geheugencijfers in het diagnoserapport werken nu op Homey, en de hulp-apps vullen het logboek bij het starten niet meer met API-meldingen.",
+                        "en": "Fixed: BackupTools Flows could run out of memory and restart while you worked in the Flows screens. Keeping the Flow history small wrote the whole history to text again for every old version it dropped; that now happens once. The history file is limited to 3 MB, the oldest versions go first. Screens and the cleanup that need all Flows at the same moment now share one read. The memory figures in the diagnostic report now work on Homey, and the helper apps no longer fill the log with API messages at start."
+                    }
+                },
+                {
+                    "version": "0.7.10",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Opgelost: het BackupTools-statusapparaat kon dagenlang oude waarden houden. Als Homey net hoog geheugen- of CPU-gebruik had gemeld, werd de controleronde overgeslagen en pas bij de volgende ronde opnieuw geprobeerd. Nu loopt hij zodra de pauze voorbij is, wordt het statusapparaat toch bijgewerkt en slaat een mislukte controle het niet meer over. De gezondheidsscore wordt elke ronde gezet, zodat de tijd erbij laat zien hoe vers de waarden zijn.",
+                        "en": "Fixed: the BackupTools status device could keep old values for days. When Homey had just reported high memory or CPU, the check round was skipped and only tried again at the next round. It now runs as soon as the pause is over, the status device is still brought up to date, and a check that fails no longer skips it. The health score is set every round, so its time shows how fresh the values are."
+                    },
+                    "_src": {
+                        "nl": "Opgelost: het BackupTools-statusapparaat kon dagenlang oude waarden houden. Als Homey net hoog geheugen- of CPU-gebruik had gemeld, werd de controleronde overgeslagen en pas bij de volgende ronde opnieuw geprobeerd. Nu loopt hij zodra de pauze voorbij is, wordt het statusapparaat toch bijgewerkt en slaat een mislukte controle het niet meer over. De gezondheidsscore wordt elke ronde gezet, zodat de tijd erbij laat zien hoe vers de waarden zijn.",
+                        "en": "Fixed: the BackupTools status device could keep old values for days. When Homey had just reported high memory or CPU, the check round was skipped and only tried again at the next round. It now runs as soon as the pause is over, the status device is still brought up to date, and a check that fails no longer skips it. The health score is set every round, so its time shows how fresh the values are."
+                    }
+                },
+                {
+                    "version": "0.7.9",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Verbeterd: de vaste controleronde van BackupTools Flows gebruikt minder CPU. Hij kopieert niet meer elk apparaat volledig om ontbrekende apparaten te vinden, vergelijkt Flows met één vingerafdruk in plaats van drie kopieën en pauzeert kort tijdens het werk, zodat Homey minder vaak een hoge CPU-belasting meldt. Het diagnoserapport laat nu zien hoeveel geheugen de app gebruikt vóór en na een back-up en elk uur. Opgelost: twee onnodige foutmeldingen in het logboek na het starten van Homey.",
+                        "en": "Improved: the regular check round of BackupTools Flows uses less CPU. It no longer copies every device in full to find missing devices, it compares Flows with one fingerprint instead of three copies, and it pauses briefly while it works, so Homey should report high CPU less often. The diagnostic report now shows how much memory the app uses before and after a backup and once an hour. Fixed: two needless errors in the log after Homey starts."
+                    },
+                    "_src": {
+                        "nl": "Verbeterd: de vaste controleronde van BackupTools Flows gebruikt minder CPU. Hij kopieert niet meer elk apparaat volledig om ontbrekende apparaten te vinden, vergelijkt Flows met één vingerafdruk in plaats van drie kopieën en pauzeert kort tijdens het werk, zodat Homey minder vaak een hoge CPU-belasting meldt. Het diagnoserapport laat nu zien hoeveel geheugen de app gebruikt vóór en na een back-up en elk uur. Opgelost: twee onnodige foutmeldingen in het logboek na het starten van Homey.",
+                        "en": "Improved: the regular check round of BackupTools Flows uses less CPU. It no longer copies every device in full to find missing devices, it compares Flows with one fingerprint instead of three copies, and it pauses briefly while it works, so Homey should report high CPU less often. The diagnostic report now shows how much memory the app uses before and after a backup and once an hour. Fixed: two needless errors in the log after Homey starts."
+                    }
+                },
                 {
                     "version": "0.7.8",
                     "date": "2026-12-28",
@@ -10176,42 +10223,6 @@
                         "nl": "Nieuwe tag Map op de Flow-kaarten van BackupTools Flows (Flow toegevoegd, gewijzigd of verwijderd, kapot, werkt weer, kapotte variabele): het volledige mappad van de Flow.",
                         "en": "New Folder tag on the Flow cards of BackupTools Flows (Flow added, changed or deleted, became broken, works again, broken variable): the full folder path of the Flow."
                     }
-                },
-                {
-                    "version": "0.7.1",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
-                        "en": "Fixed a warning in the app log when BackupTools starts."
-                    },
-                    "_src": {
-                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
-                        "en": "Fixed a warning in the app log when BackupTools starts."
-                    }
-                },
-                {
-                    "version": "0.7.0",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Eerste versie: de controleronde van BackupTools (apparaten, batterijen, geheugen, CPU, updates) draait nu in een eigen app, met de Flow-kaarten en widgets daarvan.",
-                        "en": "First version: the check round of BackupTools (devices, batteries, memory, CPU, updates) now runs in its own app, with its Flow cards and widgets."
-                    },
-                    "_src": {
-                        "nl": "Eerste versie: de controleronde van BackupTools (apparaten, batterijen, geheugen, CPU, updates) draait nu in een eigen app, met de Flow-kaarten en widgets daarvan.",
-                        "en": "First version: the check round of BackupTools (devices, batteries, memory, CPU, updates) now runs in its own app, with its Flow cards and widgets."
-                    }
-                },
-                {
-                    "version": "0.6.2",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Flows van vóór de splitsing die \"Kaart niet beschikbaar\" toonden, worden automatisch hersteld: hun kaarten gaan na een veiligheidsback-up naar BackupTools Health of BackupTools Flows.",
-                        "en": "Flows from before the split that showed \"Card unavailable\" are repaired automatically: their cards are moved to BackupTools Health or BackupTools Flows, after a safety backup."
-                    },
-                    "_src": {
-                        "nl": "Flows van vóór de splitsing die \"Kaart niet beschikbaar\" toonden, worden automatisch hersteld: hun kaarten gaan na een veiligheidsback-up naar BackupTools Health of BackupTools Flows.",
-                        "en": "Flows from before the split that showed \"Card unavailable\" are repaired automatically: their cards are moved to BackupTools Health or BackupTools Flows, after a safety backup."
-                    }
                 }
             ],
             "added": "2026-12-27",
@@ -10225,8 +10236,8 @@
                             "en": "BackupTools status"
                         },
                         "class": "sensor",
-                        "image": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/drivers/status/assets/images/small.png",
-                        "icon": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/drivers/status/assets/icon.svg"
+                        "image": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/drivers/status/assets/images/small.png",
+                        "icon": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/drivers/status/assets/icon.svg"
                     }
                 ],
                 "widgets": [
@@ -10236,8 +10247,8 @@
                             "nl": "Batterijen",
                             "en": "Batteries"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/batteries/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/batteries/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/batteries/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/batteries/preview-dark.png"
                     },
                     {
                         "id": "cpu",
@@ -10245,8 +10256,8 @@
                             "nl": "Apps met de meeste CPU",
                             "en": "Apps with the most CPU"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/cpu/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/cpu/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/cpu/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/cpu/preview-dark.png"
                     },
                     {
                         "id": "health_list",
@@ -10254,8 +10265,8 @@
                             "nl": "Stille apparaten & batterijen",
                             "en": "Silent devices & batteries"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/health_list/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/health_list/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/health_list/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/health_list/preview-dark.png"
                     },
                     {
                         "id": "health_score",
@@ -10263,8 +10274,8 @@
                             "nl": "Gezondheidsscore",
                             "en": "Health score"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/health_score/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/health_score/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/health_score/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/health_score/preview-dark.png"
                     },
                     {
                         "id": "new_devices",
@@ -10272,8 +10283,8 @@
                             "nl": "Nieuwe apparaten",
                             "en": "New devices"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/new_devices/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/new_devices/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/new_devices/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/new_devices/preview-dark.png"
                     },
                     {
                         "id": "system",
@@ -10281,8 +10292,8 @@
                             "nl": "Geheugen en opslag",
                             "en": "Memory and storage"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/system/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/20/c4d5876a-32dc-4d4c-9463-157c2fd8dede/widgets/system/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/system/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/23/40023e75-fa38-40f9-95d6-e84f4ccf69e1/widgets/system/preview-dark.png"
                     }
                 ],
                 "flow": {
@@ -10532,7 +10543,7 @@
                 "homepage": "https://lrvdlinden.app",
                 "support": "https://community.homey.app/t/app-pro-backuptool/163701",
                 "category": "tools",
-                "test": "0.7.8"
+                "test": "0.7.11"
             }
         },
         {
@@ -10550,6 +10561,42 @@
                 "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.flows/BackupTools-Flows/test/"
             },
             "history": [
+                {
+                    "version": "0.7.11",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Opgelost: BackupTools Flows kon zonder geheugen komen en herstarten terwijl je in de Flows-schermen werkte. Bij het klein houden van de Flow-geschiedenis werd voor elke oude versie die wegging de hele geschiedenis opnieuw als tekst geschreven; dat gebeurt nu één keer. Het geschiedenisbestand is beperkt tot 3 MB, de oudste versies gaan eerst. Schermen en het opruimen die tegelijk alle Flows nodig hebben, delen nu één keer lezen. De geheugencijfers in het diagnoserapport werken nu op Homey, en de hulp-apps vullen het logboek bij het starten niet meer met API-meldingen.",
+                        "en": "Fixed: BackupTools Flows could run out of memory and restart while you worked in the Flows screens. Keeping the Flow history small wrote the whole history to text again for every old version it dropped; that now happens once. The history file is limited to 3 MB, the oldest versions go first. Screens and the cleanup that need all Flows at the same moment now share one read. The memory figures in the diagnostic report now work on Homey, and the helper apps no longer fill the log with API messages at start."
+                    },
+                    "_src": {
+                        "nl": "Opgelost: BackupTools Flows kon zonder geheugen komen en herstarten terwijl je in de Flows-schermen werkte. Bij het klein houden van de Flow-geschiedenis werd voor elke oude versie die wegging de hele geschiedenis opnieuw als tekst geschreven; dat gebeurt nu één keer. Het geschiedenisbestand is beperkt tot 3 MB, de oudste versies gaan eerst. Schermen en het opruimen die tegelijk alle Flows nodig hebben, delen nu één keer lezen. De geheugencijfers in het diagnoserapport werken nu op Homey, en de hulp-apps vullen het logboek bij het starten niet meer met API-meldingen.",
+                        "en": "Fixed: BackupTools Flows could run out of memory and restart while you worked in the Flows screens. Keeping the Flow history small wrote the whole history to text again for every old version it dropped; that now happens once. The history file is limited to 3 MB, the oldest versions go first. Screens and the cleanup that need all Flows at the same moment now share one read. The memory figures in the diagnostic report now work on Homey, and the helper apps no longer fill the log with API messages at start."
+                    }
+                },
+                {
+                    "version": "0.7.10",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Opgelost: het BackupTools-statusapparaat kon dagenlang oude waarden houden. Als Homey net hoog geheugen- of CPU-gebruik had gemeld, werd de controleronde overgeslagen en pas bij de volgende ronde opnieuw geprobeerd. Nu loopt hij zodra de pauze voorbij is, wordt het statusapparaat toch bijgewerkt en slaat een mislukte controle het niet meer over. De gezondheidsscore wordt elke ronde gezet, zodat de tijd erbij laat zien hoe vers de waarden zijn.",
+                        "en": "Fixed: the BackupTools status device could keep old values for days. When Homey had just reported high memory or CPU, the check round was skipped and only tried again at the next round. It now runs as soon as the pause is over, the status device is still brought up to date, and a check that fails no longer skips it. The health score is set every round, so its time shows how fresh the values are."
+                    },
+                    "_src": {
+                        "nl": "Opgelost: het BackupTools-statusapparaat kon dagenlang oude waarden houden. Als Homey net hoog geheugen- of CPU-gebruik had gemeld, werd de controleronde overgeslagen en pas bij de volgende ronde opnieuw geprobeerd. Nu loopt hij zodra de pauze voorbij is, wordt het statusapparaat toch bijgewerkt en slaat een mislukte controle het niet meer over. De gezondheidsscore wordt elke ronde gezet, zodat de tijd erbij laat zien hoe vers de waarden zijn.",
+                        "en": "Fixed: the BackupTools status device could keep old values for days. When Homey had just reported high memory or CPU, the check round was skipped and only tried again at the next round. It now runs as soon as the pause is over, the status device is still brought up to date, and a check that fails no longer skips it. The health score is set every round, so its time shows how fresh the values are."
+                    }
+                },
+                {
+                    "version": "0.7.9",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Verbeterd: de vaste controleronde van BackupTools Flows gebruikt minder CPU. Hij kopieert niet meer elk apparaat volledig om ontbrekende apparaten te vinden, vergelijkt Flows met één vingerafdruk in plaats van drie kopieën en pauzeert kort tijdens het werk, zodat Homey minder vaak een hoge CPU-belasting meldt. Het diagnoserapport laat nu zien hoeveel geheugen de app gebruikt vóór en na een back-up en elk uur. Opgelost: twee onnodige foutmeldingen in het logboek na het starten van Homey.",
+                        "en": "Improved: the regular check round of BackupTools Flows uses less CPU. It no longer copies every device in full to find missing devices, it compares Flows with one fingerprint instead of three copies, and it pauses briefly while it works, so Homey should report high CPU less often. The diagnostic report now shows how much memory the app uses before and after a backup and once an hour. Fixed: two needless errors in the log after Homey starts."
+                    },
+                    "_src": {
+                        "nl": "Verbeterd: de vaste controleronde van BackupTools Flows gebruikt minder CPU. Hij kopieert niet meer elk apparaat volledig om ontbrekende apparaten te vinden, vergelijkt Flows met één vingerafdruk in plaats van drie kopieën en pauzeert kort tijdens het werk, zodat Homey minder vaak een hoge CPU-belasting meldt. Het diagnoserapport laat nu zien hoeveel geheugen de app gebruikt vóór en na een back-up en elk uur. Opgelost: twee onnodige foutmeldingen in het logboek na het starten van Homey.",
+                        "en": "Improved: the regular check round of BackupTools Flows uses less CPU. It no longer copies every device in full to find missing devices, it compares Flows with one fingerprint instead of three copies, and it pauses briefly while it works, so Homey should report high CPU less often. The diagnostic report now shows how much memory the app uses before and after a backup and once an hour. Fixed: two needless errors in the log after Homey starts."
+                    }
+                },
                 {
                     "version": "0.7.8",
                     "date": "2026-12-28",
@@ -10633,42 +10680,6 @@
                         "nl": "Nieuwe tag Map op de Flow-kaarten van BackupTools Flows (Flow toegevoegd, gewijzigd of verwijderd, kapot, werkt weer, kapotte variabele): het volledige mappad van de Flow.",
                         "en": "New Folder tag on the Flow cards of BackupTools Flows (Flow added, changed or deleted, became broken, works again, broken variable): the full folder path of the Flow."
                     }
-                },
-                {
-                    "version": "0.7.1",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
-                        "en": "Fixed a warning in the app log when BackupTools starts."
-                    },
-                    "_src": {
-                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
-                        "en": "Fixed a warning in the app log when BackupTools starts."
-                    }
-                },
-                {
-                    "version": "0.7.0",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Eerste versie: het Flow-deel van BackupTools (kapotte Flows, reparatie, verwijzingen, Flow-geschiedenis, sjablonen, variabelen) draait nu in een eigen app, met de Flow-kaarten en widgets daarvan.",
-                        "en": "First version: the Flow part of BackupTools (broken Flows, repair, references, Flow history, templates, variables) now runs in its own app, with its Flow cards and widgets."
-                    },
-                    "_src": {
-                        "nl": "Eerste versie: het Flow-deel van BackupTools (kapotte Flows, reparatie, verwijzingen, Flow-geschiedenis, sjablonen, variabelen) draait nu in een eigen app, met de Flow-kaarten en widgets daarvan.",
-                        "en": "First version: the Flow part of BackupTools (broken Flows, repair, references, Flow history, templates, variables) now runs in its own app, with its Flow cards and widgets."
-                    }
-                },
-                {
-                    "version": "0.6.2",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Flows van vóór de splitsing die \"Kaart niet beschikbaar\" toonden, worden automatisch hersteld: hun kaarten gaan na een veiligheidsback-up naar BackupTools Health of BackupTools Flows.",
-                        "en": "Flows from before the split that showed \"Card unavailable\" are repaired automatically: their cards are moved to BackupTools Health or BackupTools Flows, after a safety backup."
-                    },
-                    "_src": {
-                        "nl": "Flows van vóór de splitsing die \"Kaart niet beschikbaar\" toonden, worden automatisch hersteld: hun kaarten gaan na een veiligheidsback-up naar BackupTools Health of BackupTools Flows.",
-                        "en": "Flows from before the split that showed \"Card unavailable\" are repaired automatically: their cards are moved to BackupTools Health or BackupTools Flows, after a safety backup."
-                    }
                 }
             ],
             "added": "2026-12-27",
@@ -10681,8 +10692,8 @@
                             "nl": "Kapotte Flows",
                             "en": "Broken Flows"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/20/eefcb3db-02c1-4e6a-bfef-34080a4d501f/widgets/broken_flows/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/20/eefcb3db-02c1-4e6a-bfef-34080a4d501f/widgets/broken_flows/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/23/928efdd9-ec16-4c7d-837d-1c64ca535e5c/widgets/broken_flows/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/23/928efdd9-ec16-4c7d-837d-1c64ca535e5c/widgets/broken_flows/preview-dark.png"
                     },
                     {
                         "id": "changes_today",
@@ -10690,8 +10701,8 @@
                             "nl": "Wijzigingen vandaag",
                             "en": "Changes today"
                         },
-                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/20/eefcb3db-02c1-4e6a-bfef-34080a4d501f/widgets/changes_today/preview-light.png",
-                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/20/eefcb3db-02c1-4e6a-bfef-34080a4d501f/widgets/changes_today/preview-dark.png"
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/23/928efdd9-ec16-4c7d-837d-1c64ca535e5c/widgets/changes_today/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/23/928efdd9-ec16-4c7d-837d-1c64ca535e5c/widgets/changes_today/preview-dark.png"
                     }
                 ],
                 "flow": {
@@ -10785,7 +10796,7 @@
                 "homepage": "https://lrvdlinden.app",
                 "support": "https://community.homey.app/t/app-pro-backuptool/163701",
                 "category": "tools",
-                "test": "0.7.8"
+                "test": "0.7.11"
             }
         },
         {
@@ -10803,6 +10814,42 @@
                 "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.backuptools.move/BackupTools-Move/test/"
             },
             "history": [
+                {
+                    "version": "0.7.11",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Opgelost: BackupTools Flows kon zonder geheugen komen en herstarten terwijl je in de Flows-schermen werkte. Bij het klein houden van de Flow-geschiedenis werd voor elke oude versie die wegging de hele geschiedenis opnieuw als tekst geschreven; dat gebeurt nu één keer. Het geschiedenisbestand is beperkt tot 3 MB, de oudste versies gaan eerst. Schermen en het opruimen die tegelijk alle Flows nodig hebben, delen nu één keer lezen. De geheugencijfers in het diagnoserapport werken nu op Homey, en de hulp-apps vullen het logboek bij het starten niet meer met API-meldingen.",
+                        "en": "Fixed: BackupTools Flows could run out of memory and restart while you worked in the Flows screens. Keeping the Flow history small wrote the whole history to text again for every old version it dropped; that now happens once. The history file is limited to 3 MB, the oldest versions go first. Screens and the cleanup that need all Flows at the same moment now share one read. The memory figures in the diagnostic report now work on Homey, and the helper apps no longer fill the log with API messages at start."
+                    },
+                    "_src": {
+                        "nl": "Opgelost: BackupTools Flows kon zonder geheugen komen en herstarten terwijl je in de Flows-schermen werkte. Bij het klein houden van de Flow-geschiedenis werd voor elke oude versie die wegging de hele geschiedenis opnieuw als tekst geschreven; dat gebeurt nu één keer. Het geschiedenisbestand is beperkt tot 3 MB, de oudste versies gaan eerst. Schermen en het opruimen die tegelijk alle Flows nodig hebben, delen nu één keer lezen. De geheugencijfers in het diagnoserapport werken nu op Homey, en de hulp-apps vullen het logboek bij het starten niet meer met API-meldingen.",
+                        "en": "Fixed: BackupTools Flows could run out of memory and restart while you worked in the Flows screens. Keeping the Flow history small wrote the whole history to text again for every old version it dropped; that now happens once. The history file is limited to 3 MB, the oldest versions go first. Screens and the cleanup that need all Flows at the same moment now share one read. The memory figures in the diagnostic report now work on Homey, and the helper apps no longer fill the log with API messages at start."
+                    }
+                },
+                {
+                    "version": "0.7.10",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Opgelost: het BackupTools-statusapparaat kon dagenlang oude waarden houden. Als Homey net hoog geheugen- of CPU-gebruik had gemeld, werd de controleronde overgeslagen en pas bij de volgende ronde opnieuw geprobeerd. Nu loopt hij zodra de pauze voorbij is, wordt het statusapparaat toch bijgewerkt en slaat een mislukte controle het niet meer over. De gezondheidsscore wordt elke ronde gezet, zodat de tijd erbij laat zien hoe vers de waarden zijn.",
+                        "en": "Fixed: the BackupTools status device could keep old values for days. When Homey had just reported high memory or CPU, the check round was skipped and only tried again at the next round. It now runs as soon as the pause is over, the status device is still brought up to date, and a check that fails no longer skips it. The health score is set every round, so its time shows how fresh the values are."
+                    },
+                    "_src": {
+                        "nl": "Opgelost: het BackupTools-statusapparaat kon dagenlang oude waarden houden. Als Homey net hoog geheugen- of CPU-gebruik had gemeld, werd de controleronde overgeslagen en pas bij de volgende ronde opnieuw geprobeerd. Nu loopt hij zodra de pauze voorbij is, wordt het statusapparaat toch bijgewerkt en slaat een mislukte controle het niet meer over. De gezondheidsscore wordt elke ronde gezet, zodat de tijd erbij laat zien hoe vers de waarden zijn.",
+                        "en": "Fixed: the BackupTools status device could keep old values for days. When Homey had just reported high memory or CPU, the check round was skipped and only tried again at the next round. It now runs as soon as the pause is over, the status device is still brought up to date, and a check that fails no longer skips it. The health score is set every round, so its time shows how fresh the values are."
+                    }
+                },
+                {
+                    "version": "0.7.9",
+                    "date": "2026-12-29",
+                    "notes": {
+                        "nl": "Verbeterd: de vaste controleronde van BackupTools Flows gebruikt minder CPU. Hij kopieert niet meer elk apparaat volledig om ontbrekende apparaten te vinden, vergelijkt Flows met één vingerafdruk in plaats van drie kopieën en pauzeert kort tijdens het werk, zodat Homey minder vaak een hoge CPU-belasting meldt. Het diagnoserapport laat nu zien hoeveel geheugen de app gebruikt vóór en na een back-up en elk uur. Opgelost: twee onnodige foutmeldingen in het logboek na het starten van Homey.",
+                        "en": "Improved: the regular check round of BackupTools Flows uses less CPU. It no longer copies every device in full to find missing devices, it compares Flows with one fingerprint instead of three copies, and it pauses briefly while it works, so Homey should report high CPU less often. The diagnostic report now shows how much memory the app uses before and after a backup and once an hour. Fixed: two needless errors in the log after Homey starts."
+                    },
+                    "_src": {
+                        "nl": "Verbeterd: de vaste controleronde van BackupTools Flows gebruikt minder CPU. Hij kopieert niet meer elk apparaat volledig om ontbrekende apparaten te vinden, vergelijkt Flows met één vingerafdruk in plaats van drie kopieën en pauzeert kort tijdens het werk, zodat Homey minder vaak een hoge CPU-belasting meldt. Het diagnoserapport laat nu zien hoeveel geheugen de app gebruikt vóór en na een back-up en elk uur. Opgelost: twee onnodige foutmeldingen in het logboek na het starten van Homey.",
+                        "en": "Improved: the regular check round of BackupTools Flows uses less CPU. It no longer copies every device in full to find missing devices, it compares Flows with one fingerprint instead of three copies, and it pauses briefly while it works, so Homey should report high CPU less often. The diagnostic report now shows how much memory the app uses before and after a backup and once an hour. Fixed: two needless errors in the log after Homey starts."
+                    }
+                },
                 {
                     "version": "0.7.8",
                     "date": "2026-12-28",
@@ -10886,30 +10933,6 @@
                         "nl": "Nieuwe tag Map op de Flow-kaarten van BackupTools Flows (Flow toegevoegd, gewijzigd of verwijderd, kapot, werkt weer, kapotte variabele): het volledige mappad van de Flow.",
                         "en": "New Folder tag on the Flow cards of BackupTools Flows (Flow added, changed or deleted, became broken, works again, broken variable): the full folder path of the Flow."
                     }
-                },
-                {
-                    "version": "0.7.1",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
-                        "en": "Fixed a warning in the app log when BackupTools starts."
-                    },
-                    "_src": {
-                        "nl": "Een waarschuwing in het applog bij het starten van BackupTools verholpen.",
-                        "en": "Fixed a warning in the app log when BackupTools starts."
-                    }
-                },
-                {
-                    "version": "0.7.0",
-                    "date": "2026-12-27",
-                    "notes": {
-                        "nl": "Eerste versie: stap voor stap verhuizen naar een nieuwe Homey. Zones, variabelen, Flows en Advanced Flows komen mee uit een back-up, nieuwe apparaten worden aan de oude gekoppeld en Flows gaan vanzelf weer aan.",
-                        "en": "First version: move to a new Homey step by step. Zones, variables, Flows and Advanced Flows come along from a backup, new devices are linked to the old ones and Flows switch on again by themselves."
-                    },
-                    "_src": {
-                        "nl": "Eerste versie: stap voor stap verhuizen naar een nieuwe Homey. Zones, variabelen, Flows en Advanced Flows komen mee uit een back-up, nieuwe apparaten worden aan de oude gekoppeld en Flows gaan vanzelf weer aan.",
-                        "en": "First version: move to a new Homey step by step. Zones, variables, Flows and Advanced Flows come along from a backup, new devices are linked to the old ones and Flows switch on again by themselves."
-                    }
                 }
             ],
             "added": "2026-12-27",
@@ -10966,7 +10989,7 @@
                 "homepage": "https://lrvdlinden.app",
                 "support": "https://community.homey.app/t/app-pro-backuptool/163701",
                 "category": "tools",
-                "test": "0.7.8"
+                "test": "0.7.11"
             }
         }
     ]
