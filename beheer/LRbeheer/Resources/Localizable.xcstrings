@@ -10578,6 +10578,22 @@
         }
       }
     },
+    "Downloads, reviews en TestFlight": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads, reviews and TestFlight"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads, reviews en TestFlight"
+          }
+        }
+      }
+    },
     "Downloads, reviews en update-meldingen": {
       "localizations": {
         "en": {
@@ -15166,6 +15182,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hoe wil je de app toevoegen?"
+          }
+        }
+      }
+    },
+    "Hoeveel laadpalen gevolgd worden en welke laadpaalmeldingen verstuurd zijn, staat in het web-beheer: laadvrij.lrvdlinden.app/beheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many charge points are followed and which charge point notifications were sent is shown in the web admin: laadvrij.lrvdlinden.app/beheer"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoeveel laadpalen gevolgd worden en welke laadpaalmeldingen verstuurd zijn, staat in het web-beheer: laadvrij.lrvdlinden.app/beheer"
           }
         }
       }
@@ -21298,6 +21330,22 @@
         }
       }
     },
+    "Nieuw: Laadvrij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Laadvrij"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw: Laadvrij"
+          }
+        }
+      }
+    },
     "Nieuw: Weekdot": {
       "localizations": {
         "en": {
@@ -21742,6 +21790,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuwe omgeving Bekendr, met dezelfde beheer-inlog"
+          }
+        }
+      }
+    },
+    "Nieuwe omgeving Laadvrij: statistieken via stats.lrvdlinden.app, net als Weekdot en BackupTools: App Store, Android (APK van laadvrij.lrvdlinden.app), website, update-meldingen, TestFlight, reviews en weekoverzicht": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Laadvrij environment: statistics via stats.lrvdlinden.app, just like Weekdot and BackupTools: App Store, Android (APK from laadvrij.lrvdlinden.app), website, update notifications, TestFlight, reviews and weekly summary"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe omgeving Laadvrij: statistieken via stats.lrvdlinden.app, net als Weekdot en BackupTools: App Store, Android (APK van laadvrij.lrvdlinden.app), website, update-meldingen, TestFlight, reviews en weekoverzicht"
           }
         }
       }

@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Nieuw: Laadvrij") {
+                    Label("Nieuwe omgeving Laadvrij: statistieken via stats.lrvdlinden.app, net als Weekdot en BackupTools: App Store, Android (APK van laadvrij.lrvdlinden.app), website, update-meldingen, TestFlight, reviews en weekoverzicht", systemImage: "ev.charger")
+                    Label("Hoeveel laadpalen gevolgd worden en welke laadpaalmeldingen verstuurd zijn, staat in het web-beheer: laadvrij.lrvdlinden.app/beheer", systemImage: "safari")
+                }
                 Section("A-Alerts: geplande pushberichten") {
                     Label("Bij A-Alerts › Push een nieuw blok Gepland: een pushbericht voor iedereen (Apple en Android) inplannen op een vast moment, eenmalig of elk jaar, met een Engelse tekst voor toestellen in een andere taal. {jaar} wordt het jaar van verzending", systemImage: "calendar.badge.clock")
                     Label("De nieuwjaarswens van Team A-Alerts staat er standaard in (elk jaar 1 januari 00:00) en is te wijzigen of te verwijderen. Ook in P2000Beheer en het web-beheer", systemImage: "party.popper")

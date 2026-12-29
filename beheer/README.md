@@ -89,7 +89,7 @@ originele code.
 
 - **Splash** (±1 s, geen netwerk) → **vergrendeling** met Face ID (Instellingen → *Vergrendelen met Face ID*) →
   **overzicht** met de omgevingen in vaste volgorde: LRvdLinden, PixelForges, Bingr, Tunr, Pasr, P2000 Apeldoorn, Bekendr,
-  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
+  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, Laadvrij, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
 - **Wisselen**: bovenin elke omgeving staat de omgevingskiezer (logo + naam + ⌄, en op brede schermen de andere logo's).
   Eén tik wisselt direct, zonder terug naar het overzicht. De actieve omgeving is altijd zichtbaar (naam, logo en een
   lijn in de kleur van de omgeving).
@@ -467,3 +467,14 @@ in `web/api/_lib/apps.php` van LRvdLinden/app.lrvdlinden.stats). Het web-beheer 
 | --- | --- | --- |
 | Statistieken: App Store, Android, website, updates, TestFlight-feedback, reviews, TestFlight en weekoverzicht | ✓ | ✓ (stats.lrvdlinden.app/#backuptools) |
 | Update-melding handmatig versturen naar iPhone/iPad en Mac (eigen versie en build, alleen oudere versies) | – | ✓ (backuptools.lrvdlinden.app/beheer) |
+
+### Laadvrij (via stats.lrvdlinden.app, nieuw)
+
+Laadvrij gebruikt in LRbeheer dezelfde statistieken als Weekdot (`StatsSection(env: .laadvrij)`, app-id `laadvrij` in
+`web/api/_lib/apps.php` van LRvdLinden/app.lrvdlinden.stats). Het web-beheer staat op laadvrij.lrvdlinden.app/beheer
+(map `website/beheer/` in LRvdLinden/app.lrvdlinden.laadvrij, door Léon zelf geüpload).
+
+| Functie | LRbeheer | Web |
+| --- | --- | --- |
+| Statistieken: App Store, Android, website, updates, TestFlight-feedback, reviews, TestFlight en weekoverzicht | ✓ | ✓ (stats.lrvdlinden.app/#laadvrij) |
+| Laadpalen: gevolgde palen, verstuurde laadpaalmeldingen, laatste controle en tarieven | – | ✓ (laadvrij.lrvdlinden.app/beheer) |
