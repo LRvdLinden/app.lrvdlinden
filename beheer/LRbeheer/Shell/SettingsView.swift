@@ -92,6 +92,10 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("A-Alerts: geplande pushberichten") {
+                    Label("Bij A-Alerts › Push een nieuw blok Gepland: een pushbericht voor iedereen (Apple en Android) inplannen op een vast moment, eenmalig of elk jaar, met een Engelse tekst voor toestellen in een andere taal. {jaar} wordt het jaar van verzending", systemImage: "calendar.badge.clock")
+                    Label("De nieuwjaarswens van Team A-Alerts staat er standaard in (elk jaar 1 januari 00:00) en is te wijzigen of te verwijderen. Ook in P2000Beheer en het web-beheer", systemImage: "party.popper")
+                }
                 Section("Verbeterd") {
                     Label("Statistieken: de app-kiezer toont het icoon weer klein naast de naam in plaats van groot over het scherm", systemImage: "square.grid.2x2")
                 }

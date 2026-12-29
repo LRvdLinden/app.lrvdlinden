@@ -111,6 +111,16 @@ struct BeheerAPI: Sendable {
 
     func broadcastHistory(token: String) async throws -> [BroadcastItem] { try await get("v1/beheer/push", token: token) }
 
+    struct GeplandRequest: Encodable { let title: String; let body: String; let op: String; let herhaal: String?; let en: GeplandTekst?; let plaatsen: [String] }
+    func gepland(token: String) async throws -> [GeplandItem] { try await get("v1/beheer/push/gepland", token: token) }
+    func planOpslaan(_ r: GeplandRequest, id: String?, token: String) async throws {
+        if let id { _ = try await request("PUT", "v1/beheer/push/gepland/\(id)", body: r, token: token) }
+        else { _ = try await request("POST", "v1/beheer/push/gepland", body: r, token: token) }
+    }
+    func planVerwijder(_ id: String, token: String) async throws {
+        _ = try await request("DELETE", "v1/beheer/push/gepland/\(id)", token: token)
+    }
+
     func content(_ name: String, token: String) async throws -> ContentDoc { try await get("v1/beheer/content/\(name)", token: token) }
     func saveContent(_ name: String, _ doc: ContentDoc, token: String) async throws {
         _ = try await request("PUT", "v1/beheer/content/\(name)", body: doc, token: token)

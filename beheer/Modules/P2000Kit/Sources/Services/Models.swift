@@ -109,6 +109,19 @@ struct AdminMelding: Codable, Identifiable, Hashable {
 
 // MARK: - Push
 
+/// Planned push for everyone (GET /v1/beheer/push/gepland). {jaar} in the text becomes the year of sending.
+struct GeplandTekst: Codable, Hashable { var title: String; var body: String }
+struct GeplandItem: Decodable, Identifiable, Hashable {
+    let id: String
+    let op: String
+    let herhaal: String?
+    let title: String
+    let body: String
+    let en: GeplandTekst?
+    let plaatsen: [String]?
+    let laatst_verstuurd: String?
+}
+
 struct BroadcastItem: Decodable, Identifiable {
     let id: String
     let at: String
