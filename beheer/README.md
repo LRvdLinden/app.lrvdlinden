@@ -481,7 +481,7 @@ inlog: is de ene server niet bereikbaar, dan werkt de andere door. Kent de serve
 | --- | --- | --- |
 | Statistieken: App Store, Android, website, updates, TestFlight-feedback, reviews, TestFlight en weekoverzicht | ✓ | ✓ (stats.lrvdlinden.app/#laadvrij) |
 | Bronnen: status, daglimieten, schakelaars per functie, waarschuwen aan/uit | ✓ | ✓ (laadvrij.lrvdlinden.app/beheer) |
-| Navigatie: grafieken per dag, mislukte routes, meldingen op de kaart, wissen, melders blokkeren en deblokkeren | ✓ | ✓ |
+| Navigatie: grafieken per dag, mislukte verzoeken, meldingen op de kaart, wissen, melders blokkeren en deblokkeren | ✓ | ✓ |
 | Paal opzoeken: status, aansluitingen met prijs, volgers, storingen, drukte per uur | ✓ | ✓ |
 | Pushmelding bij een storing (tik opent Bronnen) | ✓ | – (schakelaar wel) |
 | Laadpalen: gevolgde palen, verstuurde laadpaalmeldingen, laatste controle en tarieven | – | ✓ |

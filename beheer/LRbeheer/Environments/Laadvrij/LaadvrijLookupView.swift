@@ -24,6 +24,7 @@ struct LaadvrijLookupView: View {
                 .disabled(store.searchState.loading || query.trimmingCharacters(in: .whitespaces).isEmpty)
                 .accessibilityLabel("Zoeken")
             }
+            if let n = store.searchNote { Label(n, systemImage: "info.circle").font(.footnote).foregroundStyle(.secondary) }
             if let hits = store.hits {
                 VStack(alignment: .leading, spacing: 0) {
                     if hits.isEmpty { Text("Niets gevonden.").font(.subheadline).foregroundStyle(.secondary).padding(.vertical, 8) }
@@ -114,6 +115,7 @@ struct LaadvrijStationView: View {
             if let a = s.address, a != s.name { Text(verbatim: a).font(.subheadline) }
             if let p = s.provider { Text(verbatim: p).font(.subheadline).foregroundStyle(.secondary) }
             Text(verbatim: s.id).font(.caption.monospaced()).foregroundStyle(.secondary).textSelection(.enabled)
+            if let n = s.note { Label(n, systemImage: "info.circle").font(.footnote).foregroundStyle(.secondary) }
             if s.active == false {
                 Label("Deze paal staat niet meer in de landelijke gegevens.", systemImage: "exclamationmark.triangle.fill")
                     .font(.footnote).foregroundStyle(Theme.bad)
@@ -161,7 +163,10 @@ struct LaadvrijStationView: View {
 
         VStack(alignment: .leading, spacing: 10) {
             Text("Storingen").font(Theme.display(.headline))
-            if s.faults.isEmpty { Text("Geen storingen gemeld.").font(.subheadline).foregroundStyle(.secondary) }
+            if s.defects > 0 {
+                Label("\(s.defects) defect volgens de aanbieder", systemImage: "wrench.and.screwdriver").font(.subheadline).foregroundStyle(Theme.bad)
+            }
+            if s.faults.isEmpty && s.defects == 0 { Text("Geen storingen gemeld.").font(.subheadline).foregroundStyle(.secondary) }
             ForEach(s.faults) { f in
                 let look = LaadvrijText.fault(f.kind)
                 HStack {
@@ -246,7 +251,7 @@ private struct LaadvrijBusyCard: View {
                     }
                 }
                 .frame(height: 180)
-                Text("Hoe vol de paal gemiddeld is, van 0 tot 100%. Een leeg uur is nog niet gemeten.").font(.caption).foregroundStyle(.secondary)
+                Text("Hoe druk het vandaag naar verwachting is, van 0 tot 100%. Een leeg uur is nog niet gemeten.").font(.caption).foregroundStyle(.secondary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)

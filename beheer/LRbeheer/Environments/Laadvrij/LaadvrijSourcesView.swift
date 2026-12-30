@@ -4,6 +4,8 @@ import SwiftUI
 struct LaadvrijSourcesView: View {
     let store: LaadvrijStore
     @State private var push = CentralPush.shared
+    @State private var testing = false
+    @State private var testResult: String?
     @State private var turningOff: LaadvrijSwitch?
 
     var body: some View {
@@ -104,6 +106,15 @@ struct LaadvrijSourcesView: View {
                 Button { Task { await push.requestPermission() } } label: { Label("Meldingen op dit apparaat aanzetten", systemImage: "bell") }
                     .font(.subheadline)
                     .tint(LaadvrijPalette.brand)
+            } else if on {
+                Button {
+                    testing = true
+                    Task { testResult = await store.testPush(); testing = false }
+                } label: { Label("Stuur een testmelding", systemImage: "paperplane") }
+                    .font(.subheadline)
+                    .tint(LaadvrijPalette.brand)
+                    .disabled(testing)
+                if let testResult { Text(verbatim: testResult).font(.caption).foregroundStyle(.secondary) }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -140,7 +151,7 @@ private struct LaadvrijSourceRow: View {
                 if let g = source.goodToday, let f = source.failedToday, g + f > 0 {
                     Text("Vandaag: \(g) goed, \(f) fout").font(.caption).foregroundStyle(.secondary)
                 }
-                if source.status == .failed || source.status == .slow {
+                if source.status == .failed {
                     if let e = source.error { Text(verbatim: e).font(.caption).foregroundStyle(look.color) }
                     if let d = source.goodAt {
                         Text("Laatst goed: \(d.formatted(date: .abbreviated, time: .shortened))").font(.caption).foregroundStyle(.secondary)

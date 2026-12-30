@@ -63,9 +63,6 @@ struct LaadvrijNavigationView: View {
             if n.has("routes") {
                 BekendrTile(title: "Routes vandaag", value: n.today("routes"), symbol: "point.topleft.down.to.point.bottomright.curvepath", color: LaadvrijPalette.brand)
             }
-            if n.has("herberekend") {
-                BekendrTile(title: "Herberekend", value: n.today("herberekend"), symbol: "arrow.triangle.2.circlepath", color: LaadvrijPalette.bike, note: "Vandaag")
-            }
             if n.has("fouten") {
                 BekendrTile(title: "Mislukt", value: n.today("fouten"), symbol: "xmark.octagon", color: n.today("fouten") > 0 ? Theme.bad : Color.secondary, note: "Vandaag")
             }
@@ -75,7 +72,7 @@ struct LaadvrijNavigationView: View {
 
     private func errorsCard(_ errors: [LaadvrijNavigation.ErrorKind]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Mislukte routes").font(Theme.display(.headline))
+            Text("Mislukte verzoeken").font(Theme.display(.headline))
             ForEach(errors) { e in
                 LabeledContent {
                     Text("\(e.today) vandaag · \(e.week) in 7 dagen").monospacedDigit()
@@ -127,7 +124,7 @@ struct LaadvrijNavigationView: View {
                 ForEach(blocks) { b in
                     HStack {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text(verbatim: String(b.id.prefix(12))).font(.subheadline.monospaced())
+                            Text(verbatim: b.reporter ?? String(localized: "Code van een eerdere dag")).font(.subheadline.weight(.semibold))
                             if let s = b.since { Text("Sinds \(s.formatted(date: .abbreviated, time: .shortened))").font(.caption).foregroundStyle(.secondary) }
                             if let t = b.until { Text("Tot \(t.formatted(date: .abbreviated, time: .omitted))").font(.caption).foregroundStyle(.secondary) }
                         }
@@ -152,13 +149,12 @@ private struct LaadvrijDaysCard: View {
     let navigation: LaadvrijNavigation
     @State private var metric = "routes"
 
-    private static let metrics = ["routes", "herberekend", "fouten", "ms", "meldingen", "stemmen", "parkeren", "langs", "rond"]
+    private static let metrics = ["routes", "fouten", "ms", "meldingen", "stemmen", "parkeren", "langs", "rond"]
 
     private static func title(_ m: String) -> LocalizedStringKey {
         switch m {
-        case "herberekend": "Herberekend"
-        case "fouten": "Mislukte routes"
-        case "ms": "Rekentijd (ms)"
+        case "fouten": "Mislukte verzoeken"
+        case "ms": "Wachttijd op een route (ms)"
         case "meldingen": "Meldingen van gebruikers"
         case "stemmen": "Stemmen op meldingen"
         case "parkeren": "Parkeren gezocht"

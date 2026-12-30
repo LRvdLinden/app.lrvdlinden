@@ -834,6 +834,22 @@
         }
       }
     },
+    "%lld defect volgens de aanbieder": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld out of order according to the operator"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld defect volgens de aanbieder"
+          }
+        }
+      }
+    },
     "%lld downloads · %lld updates": {
       "localizations": {
         "en": {
@@ -5794,6 +5810,22 @@
         }
       }
     },
+    "Autobahn-verkeer (Duitsland)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autobahn traffic (Germany)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autobahn-verkeer (Duitsland)"
+          }
+        }
+      }
+    },
     "Automatisch": {
       "localizations": {
         "en": {
@@ -8066,18 +8098,18 @@
         }
       }
     },
-    "Bronnen: per databron of hij goed, traag of stuk is, de daglimieten, en schakelaars om functies zoals flitspalen, parkeren en omrijden meteen voor iedereen uit of aan te zetten": {
+    "Bronnen: per databron of hij goed, traag of stuk is, de daglimieten, en schakelaars om functies zoals flitspalen, live verkeer en parkeren meteen voor iedereen uit of aan te zetten": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sources: whether each data source is good, slow or down, the daily limits, and switches to turn features such as speed cameras, parking and detours off or on for everyone right away"
+            "value": "Sources: whether each data source is good, slow or down, the daily limits, and switches to turn features such as speed cameras, live traffic and parking off or on for everyone right away"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bronnen: per databron of hij goed, traag of stuk is, de daglimieten, en schakelaars om functies zoals flitspalen, parkeren en omrijden meteen voor iedereen uit of aan te zetten"
+            "value": "Bronnen: per databron of hij goed, traag of stuk is, de daglimieten, en schakelaars om functies zoals flitspalen, live verkeer en parkeren meteen voor iedereen uit of aan te zetten"
           }
         }
       }
@@ -8418,6 +8450,22 @@
         }
       }
     },
+    "Code van een eerdere dag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code from an earlier day"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code van een eerdere dag"
+          }
+        }
+      }
+    },
     "Codes genereren": {
       "localizations": {
         "en": {
@@ -8542,6 +8590,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Contactformulier wordt naar dit adres gestuurd"
+          }
+        }
+      }
+    },
+    "Controle van de palen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Station check"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controle van de palen"
           }
         }
       }
@@ -9794,6 +9858,22 @@
         }
       }
     },
+    "De stand van nu is niet op te halen bij NDW.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current status can't be retrieved from NDW."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De stand van nu is niet op te halen bij NDW."
+          }
+        }
+      }
+    },
     "De tarieven zijn nog niet gekoppeld aan het Standr-project. Start de workflow ‘LRbeheer push’ en probeer het opnieuw.": {
       "localizations": {
         "en": {
@@ -10050,22 +10130,6 @@
         }
       }
     },
-    "Defect volgens de aanbieder": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Out of order according to the operator"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Defect volgens de aanbieder"
-          }
-        }
-      }
-    },
     "Defensie": {
       "localizations": {
         "en": {
@@ -10226,6 +10290,22 @@
         }
       }
     },
+    "Deze melder is niet meer bekend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This reporter is no longer known"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze melder is niet meer bekend"
+          }
+        }
+      }
+    },
     "Deze melding verwijderen?": {
       "localizations": {
         "en": {
@@ -10270,6 +10350,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deze paal is niet gevonden."
+          }
+        }
+      }
+    },
+    "Deze paal kennen we niet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We don't know this station"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze paal kennen we niet"
           }
         }
       }
@@ -11362,6 +11458,22 @@
         }
       }
     },
+    "Duurde te lang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Took too long"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duurde te lang"
+          }
+        }
+      }
+    },
     "Dynamisch contract": {
       "localizations": {
         "en": {
@@ -12402,6 +12514,22 @@
         }
       }
     },
+    "Er is geen apparaat bereikt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No device was reached."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er is geen apparaat bereikt."
+          }
+        }
+      }
+    },
     "Er is geen e-mailadres van de eigenaar bekend: er gaat geen mail naar de eigenaar.": {
       "localizations": {
         "en": {
@@ -13038,6 +13166,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Financiën"
+          }
+        }
+      }
+    },
+    "Flitspalen en trajectcontroles": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speed cameras and average speed checks"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flitspalen en trajectcontroles"
           }
         }
       }
@@ -14386,6 +14530,22 @@
         }
       }
     },
+    "Geen verbinding": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen verbinding"
+          }
+        }
+      }
+    },
     "Geen verbinding met de server.": {
       "localizations": {
         "en": {
@@ -15490,22 +15650,6 @@
         }
       }
     },
-    "Herberekend": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recalculated"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Herberekend"
-          }
-        }
-      }
-    },
     "Herinnerd": {
       "localizations": {
         "en": {
@@ -16066,18 +16210,18 @@
         }
       }
     },
-    "Hoe vol de paal gemiddeld is, van 0 tot 100%. Een leeg uur is nog niet gemeten.": {
+    "Hoe druk het vandaag naar verwachting is, van 0 tot 100%. Een leeg uur is nog niet gemeten.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "How full the station is on average, from 0 to 100%. An empty hour hasn't been measured yet."
+            "value": "How busy it's expected to be today, from 0 to 100%. An empty hour hasn't been measured yet."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hoe vol de paal gemiddeld is, van 0 tot 100%. Een leeg uur is nog niet gemeten."
+            "value": "Hoe druk het vandaag naar verwachting is, van 0 tot 100%. Een leeg uur is nog niet gemeten."
           }
         }
       }
@@ -16158,6 +16302,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Homey App Store"
+          }
+        }
+      }
+    },
+    "Homey-app": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey app"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Homey-app"
           }
         }
       }
@@ -19890,6 +20050,22 @@
         }
       }
     },
+    "Live verkeer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live traffic"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live verkeer"
+          }
+        }
+      }
+    },
     "Liveblog": {
       "localizations": {
         "en": {
@@ -21106,6 +21282,22 @@
         }
       }
     },
+    "Meldingen via Apple": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications via Apple"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen via Apple"
+          }
+        }
+      }
+    },
     "Meldingen, push, teksten en statistieken": {
       "localizations": {
         "en": {
@@ -21394,18 +21586,18 @@
         }
       }
     },
-    "Mislukte routes": {
+    "Mislukte verzoeken": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Failed routes"
+            "value": "Failed requests"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mislukte routes"
+            "value": "Mislukte verzoeken"
           }
         }
       }
@@ -21422,6 +21614,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Muziek"
+          }
+        }
+      }
+    },
+    "NDW laadpalen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NDW charging stations"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NDW laadpalen"
+          }
+        }
+      }
+    },
+    "NDW verkeer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NDW traffic"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NDW verkeer"
           }
         }
       }
@@ -21650,18 +21874,18 @@
         }
       }
     },
-    "Navigatie: grafieken per dag, mislukte routes, de meldingen van gebruikers op de kaart, meldingen wissen en melders 30 dagen blokkeren of deblokkeren": {
+    "Navigatie: grafieken per dag, mislukte verzoeken, de meldingen van gebruikers op de kaart, meldingen wissen en melders 30 dagen blokkeren of deblokkeren": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navigation: charts per day, failed routes, user reports on the map, deleting reports and blocking reporters for 30 days or unblocking them"
+            "value": "Navigation: charts per day, failed requests, user reports on the map, deleting reports and blocking reporters for 30 days or unblocking them"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Navigatie: grafieken per dag, mislukte routes, de meldingen van gebruikers op de kaart, meldingen wissen en melders 30 dagen blokkeren of deblokkeren"
+            "value": "Navigatie: grafieken per dag, mislukte verzoeken, de meldingen van gebruikers op de kaart, meldingen wissen en melders 30 dagen blokkeren of deblokkeren"
           }
         }
       }
@@ -25058,6 +25282,22 @@
         }
       }
     },
+    "Onleesbaar antwoord": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unreadable response"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onleesbaar antwoord"
+          }
+        }
+      }
+    },
     "Online (kan na goedkeuring van de zaak)": {
       "localizations": {
         "en": {
@@ -26750,6 +26990,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pakketten"
+          }
+        }
+      }
+    },
+    "Parkeergarages": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking garages"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkeergarages"
+          }
+        }
+      }
+    },
+    "Parkeergarages (RDW)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parking garages (RDW)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parkeergarages (RDW)"
           }
         }
       }
@@ -28514,22 +28786,6 @@
         }
       }
     },
-    "Rekentijd (ms)": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Processing time (ms)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rekentijd (ms)"
-          }
-        }
-      }
-    },
     "Releases op GitHub": {
       "localizations": {
         "en": {
@@ -28770,6 +29026,38 @@
         }
       }
     },
+    "Routeplanner Android": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android route planner"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routeplanner Android"
+          }
+        }
+      }
+    },
+    "Routeplanner Android (OSRM)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android route planner (OSRM)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routeplanner Android (OSRM)"
+          }
+        }
+      }
+    },
     "Routes": {
       "localizations": {
         "en": {
@@ -28782,6 +29070,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Routes"
+          }
+        }
+      }
+    },
+    "Routes (Valhalla)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routes (Valhalla)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routes (Valhalla)"
           }
         }
       }
@@ -29534,6 +29838,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Staat in Nieuw en onderweg"
+          }
+        }
+      }
+    },
+    "Staat stil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Staat stil"
           }
         }
       }
@@ -30558,6 +30878,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tarieven"
+          }
+        }
+      }
+    },
+    "Tarieven (NDW)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prices (NDW)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarieven (NDW)"
           }
         }
       }
@@ -32126,6 +32462,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uit. iPhone, iPad, Apple TV en Mac; pas na de goedkeuring van Apple."
+          }
+        }
+      }
+    },
+    "Uit: de app vindt geen garages bij de bestemming.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off: the app finds no garages near the destination."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit: de app vindt geen garages bij de bestemming."
+          }
+        }
+      }
+    },
+    "Uit: geen files, afsluitingen, bruggen en matrixborden, en de route rekent er niet mee. Meldingen van gebruikers hebben een eigen schakelaar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off: no traffic jams, closures, bridges or matrix signs, and routes ignore them. User reports have their own switch."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit: geen files, afsluitingen, bruggen en matrixborden, en de route rekent er niet mee. Meldingen van gebruikers hebben een eigen schakelaar."
+          }
+        }
+      }
+    },
+    "Uit: geen flitspalen, trajectcontroles en gemelde snelheidscontroles in de app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off: no speed cameras, average speed checks or reported speed checks in the app."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit: geen flitspalen, trajectcontroles en gemelde snelheidscontroles in de app."
+          }
+        }
+      }
+    },
+    "Uit: koffie, toilet, eten en supermarkt geven niets op Android. De iPhone zoekt dit zelf via Apple.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off: coffee, toilets, food and supermarkets return nothing on Android. The iPhone searches for these itself through Apple."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit: koffie, toilet, eten en supermarkt geven niets op Android. De iPhone zoekt dit zelf via Apple."
+          }
+        }
+      }
+    },
+    "Uit: melden en bevestigen kan niet, en bestaande meldingen zijn niet te zien.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off: reporting and confirming isn't possible, and existing reports are hidden."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit: melden en bevestigen kan niet, en bestaande meldingen zijn niet te zien."
           }
         }
       }
@@ -35250,6 +35666,22 @@
         }
       }
     },
+    "Wachttijd op een route (ms)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for a route (ms)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wachttijd op een route (ms)"
+          }
+        }
+      }
+    },
     "Wachtwoord": {
       "localizations": {
         "en": {
@@ -36770,6 +37202,70 @@
         }
       }
     },
+    "Zoeken in het buitenland": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching abroad"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken in het buitenland"
+          }
+        }
+      }
+    },
+    "Zoeken in het buitenland (Overpass)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching abroad (Overpass)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken in het buitenland (Overpass)"
+          }
+        }
+      }
+    },
+    "Zoeken langs de route": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching along the route"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken langs de route"
+          }
+        }
+      }
+    },
+    "Zoeken op plaats werkt na de volgende meting, binnen een half uur. Zoek nu alleen op straat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching by town works after the next measurement, within half an hour. For now, search by street only."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken op plaats werkt na de volgende meting, binnen een half uur. Zoek nu alleen op straat."
+          }
+        }
+      }
+    },
     "Zolang Lifetime-only uit staat, werkt alles zoals nu. Na de overgangsdatum zien gratis accounts alleen nog Activeer Lifetime. Nieuwe accounts eerst kopen: accounts die op of na die datum worden aangemaakt, moeten op dat platform eerst Lifetime kopen; bestaande gratis accounts blijven gratis tot de overgangsdatum. Tijden in Nederlandse tijd.": {
       "localizations": {
         "en": {
@@ -36946,6 +37442,22 @@
         }
       }
     },
+    "antwoord mislukt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "response failed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "antwoord mislukt"
+          }
+        }
+      }
+    },
     "apps.json laden mislukt.": {
       "localizations": {
         "en": {
@@ -37090,6 +37602,22 @@
         }
       }
     },
+    "daglimiet bereikt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "daily limit reached"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "daglimiet bereikt"
+          }
+        }
+      }
+    },
     "dev": {
       "localizations": {
         "en": {
@@ -37186,6 +37714,22 @@
         }
       }
     },
+    "fout in onze server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "error in our server"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fout in onze server"
+          }
+        }
+      }
+    },
     "geannuleerd": {
       "localizations": {
         "en": {
@@ -37230,6 +37774,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "geen adressen"
+          }
+        }
+      }
+    },
+    "geen route": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no route"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "geen route"
           }
         }
       }
@@ -37746,6 +38306,22 @@
         }
       }
     },
+    "routeserver reageert niet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "route server not responding"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "routeserver reageert niet"
+          }
+        }
+      }
+    },
     "sessie": {
       "localizations": {
         "en": {
@@ -38030,6 +38606,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "wordt verstuurd"
+          }
+        }
+      }
+    },
+    "zoeken langs de route mislukt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "searching along the route failed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zoeken langs de route mislukt"
           }
         }
       }

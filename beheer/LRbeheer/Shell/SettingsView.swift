@@ -94,9 +94,9 @@ struct WhatsNewView: View {
             List {
                 Section("Laadvrij: bronnen, navigatie en paal opzoeken") {
                     Label("Laadvrij heeft bovenin vier onderdelen: Statistieken, Bronnen, Navigatie en Paal. Je logt één keer in; is de ene server niet bereikbaar, dan werkt de andere gewoon door", systemImage: "square.split.2x1")
-                    Label("Bronnen: per databron of hij goed, traag of stuk is, de daglimieten, en schakelaars om functies zoals flitspalen, parkeren en omrijden meteen voor iedereen uit of aan te zetten", systemImage: "switch.2")
+                    Label("Bronnen: per databron of hij goed, traag of stuk is, de daglimieten, en schakelaars om functies zoals flitspalen, live verkeer en parkeren meteen voor iedereen uit of aan te zetten", systemImage: "switch.2")
                     Label("Pushmelding bij een storing en als het weer werkt, aan of uit bij Bronnen. Een tik op de melding opent Bronnen", systemImage: "bell.badge")
-                    Label("Navigatie: grafieken per dag, mislukte routes, de meldingen van gebruikers op de kaart, meldingen wissen en melders 30 dagen blokkeren of deblokkeren", systemImage: "map")
+                    Label("Navigatie: grafieken per dag, mislukte verzoeken, de meldingen van gebruikers op de kaart, meldingen wissen en melders 30 dagen blokkeren of deblokkeren", systemImage: "map")
                     Label("Paal: zoek op straat, paalnummer of EVSE-id en zie status, aansluitingen met prijs, aantal volgers, storingen en drukte per uur. Ook in het web-beheer", systemImage: "magnifyingglass")
                 }
                 Section("Nieuw: Laadvrij") {

@@ -62,6 +62,8 @@ final class LaadvrijStore {
     var days = 30
 
     private(set) var hits: [LaadvrijHit]?
+    /// Uitleg van de server bij het zoekresultaat (bv. dat de plaatsnaam nog niet in de gids staat).
+    private(set) var searchNote: String?
     private(set) var searchState = PageState()
 
     /// Wijziging die nu verstuurd wordt (id van schakelaar, melding of melder).
@@ -98,6 +100,7 @@ final class LaadvrijStore {
         switches = []
         navigation = nil
         hits = nil
+        searchNote = nil
         sourcesState = PageState()
         navigationState = PageState()
         searchState = PageState()
@@ -190,16 +193,20 @@ final class LaadvrijStore {
         searchState.loading = true
         defer { searchState.loading = false }
         do {
-            hits = LaadvrijHit.list(try await request("/beheer/paal", query: ["zoek": q]))
+            let j = try await request("/beheer/paal", query: ["zoek": q])
+            hits = LaadvrijHit.list(j)
+            searchNote = LaadvrijText.note(j)
             searchState.done()
         } catch {
             hits = nil
+            searchNote = nil
             searchState.fail(error)
         }
     }
 
     func clearSearch() {
         hits = nil
+        searchNote = nil
         searchState = PageState()
     }
 
@@ -223,6 +230,16 @@ final class LaadvrijStore {
             "env": CentralPush.sandbox ? "sandbox" : "production", "name": UIDevice.current.name, "enabled": true,
             "kinds": ["feedback": false, "review": false, "live": false, "android": false, "report": false],
         ])
+    }
+
+    /// Testmelding naar de beheer-apparaten; soort `error`, net als de echte waarschuwingen.
+    func testPush() async -> String {
+        await registerPush()
+        do {
+            let j = try await request("/beheer/push/test", body: ["kind": "error"])
+            if let sent = j["sent"].int, sent > 0 { return String(localized: "Testmelding verstuurd") }
+            return j["skipped"].string ?? String(localized: "Er is geen apparaat bereikt.")
+        } catch { return error.localizedDescription }
     }
 
     /// `laadvrij.lrvdlinden.app/beheer/#bronnen` (pushmelding), `lrbeheer://laadvrij/bronnen` of een statistiekenlink.
@@ -388,7 +405,7 @@ struct LaadvrijSources {
             default: .unknown
             }
             return Source(id: id, name: LaadvrijText.server(b["naam"].string ?? id), status: status, ms: b["ms"].int, seen: b["gezien"].date,
-                          goodAt: b["goedAt"].date, failedAt: b["foutAt"].date, error: b["fout"].string.flatMap { $0.isEmpty ? nil : $0 },
+                          goodAt: b["goedAt"].date, failedAt: b["foutAt"].date, error: b["fout"].string.flatMap { $0.isEmpty ? nil : LaadvrijText.server($0) },
                           goodToday: b["vandaag"]["goed"].int, failedToday: b["vandaag"]["fout"].int)
         }
         limits = j["grenzen"].array.compactMap { g in
@@ -441,9 +458,9 @@ struct LaadvrijNavigation {
     }
 
     struct Reporter: Identifiable { let id: String; let count: Int; let denied: Int; let deleted: Int; let blocked: Bool }
-    struct Block: Identifiable { let id: String; let since: Date?; let until: Date? }
+    struct Block: Identifiable { let id: String; let reporter: String?; let since: Date?; let until: Date? }
 
-    static let keys = ["routes", "auto", "fiets", "lopen", "herberekend", "fouten", "ms", "meldingen", "stemmen", "parkeren", "langs", "rond"]
+    static let keys = ["routes", "auto", "fiets", "lopen", "fouten", "ms", "meldingen", "stemmen", "parkeren", "langs", "rond"]
 
     let days: [Day]
     let errors: [ErrorKind]
@@ -474,7 +491,7 @@ struct LaadvrijNavigation {
         }
         blocks = j["geblokkeerd"].array.compactMap { b in
             guard let id = b["id"].string, !id.isEmpty else { return nil }
-            return Block(id: id, since: b["sinds"].date, until: b["tot"].date)
+            return Block(id: id, reporter: b["melder"].string.flatMap { $0.isEmpty ? nil : $0 }, since: b["sinds"].date, until: b["tot"].date)
         }
     }
 
@@ -527,7 +544,10 @@ struct LaadvrijStation {
     let followers: Int?
     let waiting: Int?
     let faults: [Fault]
-    /// Per uur (0–23) hoe vol het gemiddeld is, 0–100; nil = nog niet gemeten.
+    /// Aantal punten dat de aanbieder als defect meldt.
+    let defects: Int
+    let note: String?
+    /// Per uur (0–23) hoe druk het vandaag naar verwachting is, 0–100; nil = nog niet gemeten.
     let busy: [Double?]
     let active: Bool?
 
@@ -549,6 +569,8 @@ struct LaadvrijStation {
         followers = j["volgers"].int
         waiting = j["wachters"].int
         faults = j["storingen"].array.enumerated().map { i, s in Fault(id: i, kind: s["soort"].string ?? "", at: s["at"].date) }
+        defects = j["defect"].int ?? 0
+        note = LaadvrijText.note(j)
         busy = j["drukte"].array.prefix(24).map { $0.double.map { min(100, max(0, $0)) } }
         active = j["actief"].bool
     }
@@ -558,6 +580,8 @@ struct LaadvrijStation {
 enum LaadvrijText {
     /// Nederlandse tekst van de server: vertaald als hij in de teksten staat, anders zoals hij is.
     static func server(_ s: String) -> String { Bundle.main.localizedString(forKey: s, value: s, table: nil) }
+
+    static func note(_ j: LaadvrijJSON) -> String? { j["melding"].string.flatMap { $0.isEmpty ? nil : server($0) } }
 
     static func report(_ kind: String) -> (name: String, symbol: String) {
         switch kind {
@@ -580,7 +604,6 @@ enum LaadvrijText {
         case "pas": (String(localized: "Laadpas werkt niet"), "creditcard.trianglebadge.exclamationmark")
         case "geblokkeerd": (String(localized: "De plek is geblokkeerd"), "nosign")
         case "werkt": (String(localized: "De paal werkt weer"), "checkmark.circle")
-        case "defect": (String(localized: "Defect volgens de aanbieder"), "wrench.and.screwdriver")
         default: (kind.isEmpty ? String(localized: "Storing") : server(kind), "exclamationmark.triangle")
         }
     }
