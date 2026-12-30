@@ -468,13 +468,24 @@ in `web/api/_lib/apps.php` van LRvdLinden/app.lrvdlinden.stats). Het web-beheer 
 | Statistieken: App Store, Android, website, updates, TestFlight-feedback, reviews, TestFlight en weekoverzicht | ✓ | ✓ (stats.lrvdlinden.app/#backuptools) |
 | Update-melding handmatig versturen naar iPhone/iPad en Mac (eigen versie en build, alleen oudere versies) | – | ✓ (backuptools.lrvdlinden.app/beheer) |
 
-### Laadvrij (via stats.lrvdlinden.app, nieuw)
+### Laadvrij (stats.lrvdlinden.app en laadvrij.lrvdlinden.app/beheer)
 
-Laadvrij gebruikt in LRbeheer dezelfde statistieken als Weekdot (`StatsSection(env: .laadvrij)`, app-id `laadvrij` in
-`web/api/_lib/apps.php` van LRvdLinden/app.lrvdlinden.stats). Het web-beheer staat op laadvrij.lrvdlinden.app/beheer
-(map `website/beheer/` in LRvdLinden/app.lrvdlinden.laadvrij, door Léon zelf geüpload).
+Vier onderdelen (`LRbeheer/Environments/Laadvrij/`): **Statistieken** via stats.lrvdlinden.app, net als Weekdot
+(`StatsSection(env: .laadvrij)`, app-id `laadvrij` in `web/api/_lib/apps.php` van LRvdLinden/app.lrvdlinden.stats), en
+**Bronnen**, **Navigatie** en **Paal** via `laadvrij.lrvdlinden.app/beheer/api` (map `website/beheer/` in
+LRvdLinden/app.lrvdlinden.laadvrij, door Léon zelf geüpload; afspraak in `docs/beheer-navigatie.md` daar). Twee sessies, één
+inlog: is de ene server niet bereikbaar, dan werkt de andere door. Kent de server de nieuwe routes nog niet, dan staat er
+"Upload eerst de nieuwe website van Laadvrij".
 
 | Functie | LRbeheer | Web |
 | --- | --- | --- |
 | Statistieken: App Store, Android, website, updates, TestFlight-feedback, reviews, TestFlight en weekoverzicht | ✓ | ✓ (stats.lrvdlinden.app/#laadvrij) |
-| Laadpalen: gevolgde palen, verstuurde laadpaalmeldingen, laatste controle en tarieven | – | ✓ (laadvrij.lrvdlinden.app/beheer) |
+| Bronnen: status, daglimieten, schakelaars per functie, waarschuwen aan/uit | ✓ | ✓ (laadvrij.lrvdlinden.app/beheer) |
+| Navigatie: grafieken per dag, mislukte routes, meldingen op de kaart, wissen, melders blokkeren en deblokkeren | ✓ | ✓ |
+| Paal opzoeken: status, aansluitingen met prijs, volgers, storingen, drukte per uur | ✓ | ✓ |
+| Pushmelding bij een storing (tik opent Bronnen) | ✓ | – (schakelaar wel) |
+| Laadpalen: gevolgde palen, verstuurde laadpaalmeldingen, laatste controle en tarieven | – | ✓ |
+
+Pushmeldingen: LRbeheer meldt het toestel aan met `POST /beheer/push/register` en zet daar de soorten uit die
+stats.lrvdlinden.app al stuurt, zodat er geen dubbele meldingen komen. Links: `lrbeheer://laadvrij/bronnen`, `/navigatie`, `/paal` en
+`laadvrij.lrvdlinden.app/beheer/#bronnen`.

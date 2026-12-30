@@ -22,6 +22,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
             PasrEnvironment.didRegister(deviceToken: deviceToken)
             P2000Environment.didRegister(deviceToken: deviceToken)
             StatsAuth.shared.didRegister(deviceToken: deviceToken)
+            Task { await LaadvrijStore.shared.registerPush() } // gebruikt het token dat StatsAuth net bewaarde
             CentralPush.shared.didRegister(deviceToken: deviceToken)
         }
     }

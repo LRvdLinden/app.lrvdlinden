@@ -45,7 +45,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .weekdot: "Downloads, feedback, reviews en update-meldingen"
         case .standr: "Bezoekers, Android-downloads en App Store"
         case .backuptools: "Downloads, reviews en update-meldingen"
-        case .laadvrij: "Downloads, reviews en TestFlight"
+        case .laadvrij: "Downloads, bronnen, navigatie en laadpalen"
         }
     }
 
@@ -129,7 +129,9 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .heli112: Heli112Store.shared.isSignedIn
         case .weekdot: StatsAuth.shared.isSignedIn
         case .standr: StandrStore.shared.isSignedIn
-        case .backuptools, .laadvrij: StatsAuth.shared.isSignedIn
+        case .backuptools: StatsAuth.shared.isSignedIn
+        // statistieken en eigen beheer: Eén inlog vult aan wat ontbreekt
+        case .laadvrij: StatsAuth.shared.isSignedIn && LaadvrijStore.shared.isSignedIn
         }
     }
 
@@ -174,7 +176,9 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
             // lrbeheer://standr/accounts (pushmelding bij een nieuw Standr-account)
             if url.path.contains("accounts") || url.host == "accounts" { StandrStore.shared.openAccounts = true }
         case .pixelforges, .bekendr, .noodpakket, .pairr, .heli112: break
-        case .weekdot, .backuptools, .laadvrij: StatsAuth.shared.openLink(url)
+        case .weekdot, .backuptools: StatsAuth.shared.openLink(url)
+        // laadvrij.lrvdlinden.app/beheer/#bronnen (pushmelding) of lrbeheer://laadvrij/bronnen
+        case .laadvrij: LaadvrijStore.shared.openLink(url)
         case .bingr: BingrEnvironment.open(url)
         case .tunr: TunrEnvironment.open(url)
         case .pasr: PasrEnvironment.open(url)

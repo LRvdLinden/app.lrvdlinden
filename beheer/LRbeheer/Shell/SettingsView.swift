@@ -92,6 +92,13 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Laadvrij: bronnen, navigatie en paal opzoeken") {
+                    Label("Laadvrij heeft bovenin vier onderdelen: Statistieken, Bronnen, Navigatie en Paal. Je logt één keer in; is de ene server niet bereikbaar, dan werkt de andere gewoon door", systemImage: "square.split.2x1")
+                    Label("Bronnen: per databron of hij goed, traag of stuk is, de daglimieten, en schakelaars om functies zoals flitspalen, parkeren en omrijden meteen voor iedereen uit of aan te zetten", systemImage: "switch.2")
+                    Label("Pushmelding bij een storing en als het weer werkt, aan of uit bij Bronnen. Een tik op de melding opent Bronnen", systemImage: "bell.badge")
+                    Label("Navigatie: grafieken per dag, mislukte routes, de meldingen van gebruikers op de kaart, meldingen wissen en melders 30 dagen blokkeren of deblokkeren", systemImage: "map")
+                    Label("Paal: zoek op straat, paalnummer of EVSE-id en zie status, aansluitingen met prijs, aantal volgers, storingen en drukte per uur. Ook in het web-beheer", systemImage: "magnifyingglass")
+                }
                 Section("Nieuw: Laadvrij") {
                     Label("Nieuwe omgeving Laadvrij: statistieken via stats.lrvdlinden.app, net als Weekdot en BackupTools: App Store, Android (APK van laadvrij.lrvdlinden.app), website, update-meldingen, TestFlight, reviews en weekoverzicht", systemImage: "ev.charger")
                     Label("Hoeveel laadpalen gevolgd worden en welke laadpaalmeldingen verstuurd zijn, staat in het web-beheer: laadvrij.lrvdlinden.app/beheer", systemImage: "safari")
@@ -542,6 +549,7 @@ struct NotificationSettingsView: View {
                 envRow(.bingr, "Eigen pushsysteem van BingrBeheer: tickets, antwoorden, builds en status. Per soort in Bingr → Instellingen.")
                 envRow(.pasr, "Eigen pushsysteem van PasrBeheer. Per soort in Pasr → Instellingen.")
                 envRow(.p2000, "Eigen pushsysteem van P2000Beheer: storingen van de feed en tests. Aan/uit in P2000 → Instellingen.")
+                envRow(.laadvrij, "Storingen van databronnen en bijna volle daglimieten, van laadvrij.lrvdlinden.app. Aan/uit in Laadvrij → Bronnen.")
             } header: { Text("Bestaande meldingen") }
 
             Section {

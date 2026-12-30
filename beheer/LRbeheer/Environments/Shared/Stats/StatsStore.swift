@@ -248,6 +248,8 @@ final class StatsAuth {
         Keychain.writeCodable(Self.account, s)
         session = s
         Task { _ = try? await registerPush() }
+        // Zelfde inlog: het eigen beheer van Laadvrij meteen ook (los, zodat de statistieken er nooit op wachten).
+        if !LaadvrijStore.shared.isSignedIn { Task { try? await LaadvrijStore.shared.signIn(user: user, password: password) } }
     }
 
     func signOut() {

@@ -87,7 +87,15 @@ final class SharedLogin {
             case .heli112: try await Heli112Store.shared.signIn(user: user, password: password)
                 Task { await Heli112Store.shared.load() }
             // Weekdot staat op stats.lrvdlinden.app: deze inlog geldt voor de statistieken van alle apps.
-            case .weekdot, .backuptools, .laadvrij: try await StatsAuth.shared.signIn(user: user, password: password)
+            case .weekdot, .backuptools: try await StatsAuth.shared.signIn(user: user, password: password)
+            // Laadvrij heeft twee inlogs: de statistieken en het eigen beheer. Is de ene server niet bereikbaar, dan toch de andere.
+            case .laadvrij:
+                var problem: Error?
+                if !StatsAuth.shared.isSignedIn {
+                    do { try await StatsAuth.shared.signIn(user: user, password: password) } catch { problem = error }
+                }
+                try await LaadvrijStore.shared.signIn(user: user, password: password)
+                if let problem { throw problem }
             case .standr: try await StandrStore.shared.signIn(user: user, password: password)
                 Task { await StandrStore.shared.load() }
             }
