@@ -10,11 +10,17 @@
  "sources": {
   "promo-nl.webp": "e53547f2245a777ebe18a71ff29e2b7d8b1a81c9",
   "promo-en.webp": "e53547f2245a777ebe18a71ff29e2b7d8b1a81c9",
+  "cover.webp": "e53547f2245a777ebe18a71ff29e2b7d8b1a81c9",
   "og-nl.jpg": "e53547f2245a777ebe18a71ff29e2b7d8b1a81c9",
   "og-en.jpg": "e53547f2245a777ebe18a71ff29e2b7d8b1a81c9"
  },
  "promo": {
   "nl": "promo-nl.webp",
   "en": "promo-en.webp"
+ },
+ "cover": {
+  "src": "cover.webp",
+  "w": 1000,
+  "h": 700
  }
 }

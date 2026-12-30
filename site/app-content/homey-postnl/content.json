@@ -9,10 +9,16 @@
  },
  "sources": {
   "promo-nl.webp": "36e08709c4aea55efee20624fa86730b77cc1e6c",
+  "cover.webp": "36e08709c4aea55efee20624fa86730b77cc1e6c",
   "og-nl.jpg": "36e08709c4aea55efee20624fa86730b77cc1e6c",
   "og-en.jpg": "36e08709c4aea55efee20624fa86730b77cc1e6c"
  },
  "promo": {
   "nl": "promo-nl.webp"
+ },
+ "cover": {
+  "src": "cover.webp",
+  "w": 1000,
+  "h": 700
  }
 }
