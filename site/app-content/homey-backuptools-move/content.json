@@ -8,7 +8,13 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "og-nl.jpg": "gen:f47673c0eb0539b56451fbedcb42389a8acbf8a8",
-  "og-en.jpg": "gen:577e8f125f083e5944d40b33b1374ea6d41dfcdf"
+  "promo-nl.webp": "e53547f2245a777ebe18a71ff29e2b7d8b1a81c9",
+  "promo-en.webp": "e53547f2245a777ebe18a71ff29e2b7d8b1a81c9",
+  "og-nl.jpg": "e53547f2245a777ebe18a71ff29e2b7d8b1a81c9",
+  "og-en.jpg": "e53547f2245a777ebe18a71ff29e2b7d8b1a81c9"
+ },
+ "promo": {
+  "nl": "promo-nl.webp",
+  "en": "promo-en.webp"
  }
 }

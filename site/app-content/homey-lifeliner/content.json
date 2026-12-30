@@ -8,7 +8,11 @@
   "en": "og-en.jpg"
  },
  "sources": {
-  "og-nl.jpg": "gen:f6987dca6969941db10d5b8b6366d05a03edb15d",
-  "og-en.jpg": "gen:9ab9e1af44e68b455dd0a444f62516a136c06248"
+  "promo-nl.webp": "85e1e35c9d0d4decb9cc0f9fdca6550809ca21b2",
+  "og-nl.jpg": "85e1e35c9d0d4decb9cc0f9fdca6550809ca21b2",
+  "og-en.jpg": "85e1e35c9d0d4decb9cc0f9fdca6550809ca21b2"
+ },
+ "promo": {
+  "nl": "promo-nl.webp"
  }
 }

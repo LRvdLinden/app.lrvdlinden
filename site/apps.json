@@ -3224,6 +3224,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.appstoreconnect/5/a0645811-1fbd-4557-8c81-9a54058d03dd/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.appstoreconnect/5/a0645811-1fbd-4557-8c81-9a54058d03dd/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-app-store-connect/promo-nl.webp",
+                    "en": "app-content/homey-app-store-connect/promo-en.webp"
+                }
             }
         },
         {
@@ -3595,6 +3601,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.p2000/209/58da9d18-aa70-4291-9764-9b845557bcc7/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.p2000/209/58da9d18-aa70-4291-9764-9b845557bcc7/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-p2000/promo-nl.webp"
+                }
             }
         },
         {
@@ -3790,6 +3801,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.nlalert-widget/24/5bf7fbe9-5419-4cab-9349-5600ce5c1f6a/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.nlalert-widget/24/5bf7fbe9-5419-4cab-9349-5600ce5c1f6a/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-nl-alert/promo-nl.webp"
+                }
             }
         },
         {
@@ -3894,6 +3910,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.burgernet/1/19c04253-9c56-4835-b5a3-14ed0acbcd35/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.burgernet/1/19c04253-9c56-4835-b5a3-14ed0acbcd35/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-burgernet/promo-nl.webp"
+                }
             }
         },
         {
@@ -4014,6 +4035,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.vermist/1/6e70f210-8a23-4bdc-9df9-e7f5c087f42c/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.vermist/1/6e70f210-8a23-4bdc-9df9-e7f5c087f42c/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-vermiste-personen/promo-nl.webp"
+                }
             }
         },
         {
@@ -4357,6 +4383,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.lifeliner/105/a1eec722-26ff-4fa3-99b7-919e3b621e8f/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.lifeliner/105/a1eec722-26ff-4fa3-99b7-919e3b621e8f/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-lifeliner/promo-nl.webp"
+                }
             }
         },
         {
@@ -5377,6 +5408,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.knmi-weerwaarschuwing/119/33ca6e79-d97b-4fc5-b308-966efb777f25/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.knmi-weerwaarschuwing/119/33ca6e79-d97b-4fc5-b308-966efb777f25/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-knmi/promo-nl.webp"
+                }
             }
         },
         {
@@ -6399,6 +6435,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.KMI/42/316f5217-4fd6-416a-9597-d11b85d659be/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.KMI/42/316f5217-4fd6-416a-9597-d11b85d659be/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-kmi/promo-nl.webp"
+                }
             }
         },
         {
@@ -6744,6 +6785,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.postnl/49/5682538b-362e-487a-8440-db3060526e63/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.postnl/49/5682538b-362e-487a-8440-db3060526e63/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-postnl/promo-nl.webp"
+                }
             }
         },
         {
@@ -6969,6 +7015,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.birthdays/56/d71d52d2-630e-46d2-aa34-fd76b9130fbb/assets/images/xlarge.jpg",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.birthdays/56/d71d52d2-630e-46d2-aa34-fd76b9130fbb/assets/images/large.jpg"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-verjaardagen/promo-nl.webp",
+                    "en": "app-content/homey-verjaardagen/promo-en.webp"
+                }
             }
         },
         {
@@ -7817,6 +7869,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.custom-tokens/22/ef3751bf-4f64-4cb9-9ae0-d8e22bf29d97/assets/images/xlarge.jpg",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.custom-tokens/22/ef3751bf-4f64-4cb9-9ae0-d8e22bf29d97/assets/images/large.jpg"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-custom-logic/promo-nl.webp",
+                    "en": "app-content/homey-custom-logic/promo-en.webp"
+                }
             }
         },
         {
@@ -7991,6 +8049,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.rss-feed-reader/10/486341c7-5f48-4928-9d66-478f8746491d/assets/images/xlarge.jpg",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.rss-feed-reader/10/486341c7-5f48-4928-9d66-478f8746491d/assets/images/large.jpg"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-rss-feed-reader/promo-nl.webp",
+                    "en": "app-content/homey-rss-feed-reader/promo-en.webp"
+                }
             }
         },
         {
@@ -8632,6 +8696,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-apple-health/promo-nl.webp",
+                    "en": "app-content/homey-apple-health/promo-en.webp"
+                }
             }
         },
         {
@@ -8932,6 +9002,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.hyxi-cloud/13/a927fb8d-455c-4113-b0b8-6c67cf8d13d4/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.hyxi-cloud/13/a927fb8d-455c-4113-b0b8-6c67cf8d13d4/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-hyxi-cloud/promo-nl.webp",
+                    "en": "app-content/homey-hyxi-cloud/promo-en.webp"
+                }
             }
         },
         {
@@ -9308,6 +9384,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.hyves/24/df4b29ca-4b68-421c-85fd-87338e800433/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.hyves/24/df4b29ca-4b68-421c-85fd-87338e800433/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-hyves/promo-nl.webp"
+                }
             }
         },
         {
@@ -9598,6 +9679,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/3/c7063a92-4909-4bc2-8eed-022b8a53d870/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/3/c7063a92-4909-4bc2-8eed-022b8a53d870/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-butlr/promo-nl.webp",
+                    "en": "app-content/homey-butlr/promo-en.webp"
+                }
             }
         },
         {
@@ -10172,6 +10259,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/74/a8a55e30-1897-4ae6-a12d-e40de73fad78/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/74/a8a55e30-1897-4ae6-a12d-e40de73fad78/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-backuptools/promo-nl.webp",
+                    "en": "app-content/homey-backuptools/promo-en.webp"
+                }
             }
         },
         {
@@ -10634,6 +10727,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/25/01334204-6429-407d-9d95-b32cff25c3ae/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/25/01334204-6429-407d-9d95-b32cff25c3ae/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-backuptools-health/promo-nl.webp",
+                    "en": "app-content/homey-backuptools-health/promo-en.webp"
+                }
             }
         },
         {
@@ -10892,6 +10991,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/25/23ef6ecb-ab82-4d83-aaaa-6d0b4494b4bc/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/25/23ef6ecb-ab82-4d83-aaaa-6d0b4494b4bc/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-backuptools-flows/promo-nl.webp",
+                    "en": "app-content/homey-backuptools-flows/promo-en.webp"
+                }
             }
         },
         {
@@ -11090,6 +11195,12 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.move/13/5066af76-2f46-4903-a7d3-6d02ff3e6b23/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.move/13/5066af76-2f46-4903-a7d3-6d02ff3e6b23/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-backuptools-move/promo-nl.webp",
+                    "en": "app-content/homey-backuptools-move/promo-en.webp"
+                }
             }
         },
         {
@@ -11572,6 +11683,11 @@
             "storeImage": {
                 "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/5/0557e960-1c14-4318-9af8-d62716c5852d/assets/images/xlarge.png",
                 "large": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/5/0557e960-1c14-4318-9af8-d62716c5852d/assets/images/large.png"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/homey-laadvrij/promo-nl.webp"
+                }
             }
         }
     ]
