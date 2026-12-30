@@ -42,13 +42,13 @@ def name(p):
     return ALIASES.get(str(p).lower(), p)
 
 
-# Echte Homey-afbeeldingen (zelfde als in BackupTools); gaan voor het lijnicoon
-IMGS = {"Homey Pro": "/img/platform-homey-pro.png", "Homey Cloud": "/img/platform-homey-cloud.png"}
+# Echte Homey-afbeeldingen (van homey.app); gaan voor het lijnicoon
+IMGS = {"Homey Pro": "/img/platform-homey-pro.png?v=2", "Homey Cloud": "/img/platform-homey-cloud.png?v=2"}
 
 
 def svg(p):
     if name(p) in IMGS:
-        return f'<img class="pimg" src="{IMGS[name(p)]}" alt="" width="20" height="20" aria-hidden="true">'
+        return f'<img class="pimg" src="{IMGS[name(p)]}" alt="" width="24" height="24" aria-hidden="true">'
     v = ICONS.get(name(p))
     if not v:
         return ""
