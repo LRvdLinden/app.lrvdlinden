@@ -90,7 +90,8 @@ jobs:
             gh workflow run release.yml --ref main
             echo "Site wordt opnieuw live gezet."
           fi
-          if [ "$STORE_MODE" != "nieuw" ]; then
-            # Bij bijwerken altijd ook de nieuwste screenshots ophalen (content-repo of App Store)
+          if [ "$STORE_MODE" != "nieuw" ] || [ "$released" = "1" ]; then
+            # Bij bijwerken, en bij nieuw gevonden apps, ook de nieuwste screenshots en banners ophalen
+            # (content-repo, App Store of de banner van de Homey App Store)
             gh workflow run content-sync.yml --ref main && echo "Content-sync gestart voor de nieuwste screenshots."
           fi
