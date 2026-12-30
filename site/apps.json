@@ -2112,7 +2112,11 @@
                 "category": "tools",
                 "live": "1.1.8"
             },
-            "added": "2026-10-30"
+            "added": "2026-10-30",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/25/dd36503a-f610-48b6-8184-02420dd5be99/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.weekdot/25/dd36503a-f610-48b6-8184-02420dd5be99/assets/images/large.png"
+            }
         },
         {
             "id": "vlagdagen-be",
@@ -3216,7 +3220,11 @@
                 "category": "internet",
                 "live": "1.1.1"
             },
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.appstoreconnect/5/a0645811-1fbd-4557-8c81-9a54058d03dd/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.appstoreconnect/5/a0645811-1fbd-4557-8c81-9a54058d03dd/assets/images/large.png"
+            }
         },
         {
             "id": "homey-p2000",
@@ -3583,7 +3591,11 @@
                 "live": "6.2.8"
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.p2000/209/58da9d18-aa70-4291-9764-9b845557bcc7/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.p2000/209/58da9d18-aa70-4291-9764-9b845557bcc7/assets/images/large.png"
+            }
         },
         {
             "id": "homey-nlalert-widget",
@@ -3774,7 +3786,11 @@
                 "live": "1.0.4"
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.nlalert-widget/24/5bf7fbe9-5419-4cab-9349-5600ce5c1f6a/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.nlalert-widget/24/5bf7fbe9-5419-4cab-9349-5600ce5c1f6a/assets/images/large.png"
+            }
         },
         {
             "id": "homey-burgernet",
@@ -3874,7 +3890,11 @@
                 "live": "2.0.0"
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.burgernet/1/19c04253-9c56-4835-b5a3-14ed0acbcd35/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.burgernet/1/19c04253-9c56-4835-b5a3-14ed0acbcd35/assets/images/large.png"
+            }
         },
         {
             "id": "homey-vermist",
@@ -3990,7 +4010,11 @@
                 "live": "2.0.0"
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.vermist/1/6e70f210-8a23-4bdc-9df9-e7f5c087f42c/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.vermist/1/6e70f210-8a23-4bdc-9df9-e7f5c087f42c/assets/images/large.png"
+            }
         },
         {
             "id": "homey-lifeliner",
@@ -4329,7 +4353,11 @@
                 "live": "6.1.4"
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.lifeliner/105/a1eec722-26ff-4fa3-99b7-919e3b621e8f/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.lifeliner/105/a1eec722-26ff-4fa3-99b7-919e3b621e8f/assets/images/large.png"
+            }
         },
         {
             "id": "homey-knmi-weerwaarschuwing",
@@ -5345,7 +5373,11 @@
                 "live": "4.3.8"
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.knmi-weerwaarschuwing/119/33ca6e79-d97b-4fc5-b308-966efb777f25/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.knmi-weerwaarschuwing/119/33ca6e79-d97b-4fc5-b308-966efb777f25/assets/images/large.png"
+            }
         },
         {
             "id": "homey-kmi",
@@ -6363,7 +6395,11 @@
                 "live": "3.0.2"
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.KMI/42/316f5217-4fd6-416a-9597-d11b85d659be/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.KMI/42/316f5217-4fd6-416a-9597-d11b85d659be/assets/images/large.png"
+            }
         },
         {
             "id": "homey-postnl",
@@ -6704,7 +6740,11 @@
                 "live": "1.3.1"
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.postnl/49/5682538b-362e-487a-8440-db3060526e63/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.postnl/49/5682538b-362e-487a-8440-db3060526e63/assets/images/large.png"
+            }
         },
         {
             "id": "homey-birthdays",
@@ -6925,7 +6965,11 @@
                 "category": "tools",
                 "live": "2.1.6"
             },
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.birthdays/56/d71d52d2-630e-46d2-aa34-fd76b9130fbb/assets/images/xlarge.jpg",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.birthdays/56/d71d52d2-630e-46d2-aa34-fd76b9130fbb/assets/images/large.jpg"
+            }
         },
         {
             "id": "homey-custom-tokens",
@@ -7769,7 +7813,11 @@
                 "live": "2.1.2",
                 "test": "2.2.0"
             },
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.custom-tokens/22/ef3751bf-4f64-4cb9-9ae0-d8e22bf29d97/assets/images/xlarge.jpg",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.custom-tokens/22/ef3751bf-4f64-4cb9-9ae0-d8e22bf29d97/assets/images/large.jpg"
+            }
         },
         {
             "id": "homey-rss-feed-reader",
@@ -7939,7 +7987,11 @@
                 "category": "internet",
                 "live": "1.1.3"
             },
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.rss-feed-reader/10/486341c7-5f48-4928-9d66-478f8746491d/assets/images/xlarge.jpg",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.rss-feed-reader/10/486341c7-5f48-4928-9d66-478f8746491d/assets/images/large.jpg"
+            }
         },
         {
             "id": "homey-applehealth",
@@ -8576,7 +8628,11 @@
                 "category": "tools",
                 "live": "1.0.5"
             },
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.applehealth/8/0c8813b8-3576-40e2-ac8f-f6a9e83cbccd/assets/images/large.png"
+            }
         },
         {
             "id": "homey-hyxi-cloud",
@@ -8872,7 +8928,11 @@
                 "category": "energy",
                 "live": "1.1.5"
             },
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.hyxi-cloud/13/a927fb8d-455c-4113-b0b8-6c67cf8d13d4/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.hyxi-cloud/13/a927fb8d-455c-4113-b0b8-6c67cf8d13d4/assets/images/large.png"
+            }
         },
         {
             "id": "homey-hyves",
@@ -9244,7 +9304,11 @@
                 "live": "1.0.5"
             },
             "nlOnly": true,
-            "added": "2026-10-24"
+            "added": "2026-10-24",
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/nl.lrvdlinden.hyves/24/df4b29ca-4b68-421c-85fd-87338e800433/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/nl.lrvdlinden.hyves/24/df4b29ca-4b68-421c-85fd-87338e800433/assets/images/large.png"
+            }
         },
         {
             "id": "homey-butlr",
@@ -9530,6 +9594,10 @@
                 "support": "https://community.homey.app/t/app-pro-butlr/163543",
                 "category": "tools",
                 "live": "1.0.2"
+            },
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/3/c7063a92-4909-4bc2-8eed-022b8a53d870/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/app.lrvdlinden.butlr/3/c7063a92-4909-4bc2-8eed-022b8a53d870/assets/images/large.png"
             }
         },
         {
@@ -10100,6 +10168,10 @@
                 "support": "https://community.homey.app/t/app-pro-backuptool/163701",
                 "category": "tools",
                 "test": "0.7.12"
+            },
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/74/a8a55e30-1897-4ae6-a12d-e40de73fad78/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools/74/a8a55e30-1897-4ae6-a12d-e40de73fad78/assets/images/large.png"
             }
         },
         {
@@ -10558,6 +10630,10 @@
                 "support": "https://community.homey.app/t/app-pro-backuptool/163701",
                 "category": "tools",
                 "test": "0.7.13"
+            },
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/25/01334204-6429-407d-9d95-b32cff25c3ae/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.health/25/01334204-6429-407d-9d95-b32cff25c3ae/assets/images/large.png"
             }
         },
         {
@@ -10812,6 +10888,10 @@
                 "support": "https://community.homey.app/t/app-pro-backuptool/163701",
                 "category": "tools",
                 "test": "0.7.13"
+            },
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/25/23ef6ecb-ab82-4d83-aaaa-6d0b4494b4bc/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.flows/25/23ef6ecb-ab82-4d83-aaaa-6d0b4494b4bc/assets/images/large.png"
             }
         },
         {
@@ -11006,6 +11086,10 @@
                 "support": "https://community.homey.app/t/app-pro-backuptool/163701",
                 "category": "tools",
                 "test": "0.7.12"
+            },
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.move/13/5066af76-2f46-4903-a7d3-6d02ff3e6b23/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/app.lrvdlinden.backuptools.move/13/5066af76-2f46-4903-a7d3-6d02ff3e6b23/assets/images/large.png"
             }
         },
         {
@@ -11484,6 +11568,10 @@
                 "support": "https://community.homey.app/t/app-pro-laadvrij/164258",
                 "category": "energy",
                 "test": "1.0.2"
+            },
+            "storeImage": {
+                "xlarge": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/5/0557e960-1c14-4318-9af8-d62716c5852d/assets/images/xlarge.png",
+                "large": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/5/0557e960-1c14-4318-9af8-d62716c5852d/assets/images/large.png"
             }
         }
     ]
