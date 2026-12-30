@@ -296,7 +296,13 @@ def page_content(a, c, lang, others):
     <div class="shots" tabindex="0" aria-label="{e(t["shots"])}">{"".join(f'<img src="/app-content/{e(slug)}/{e(s["src"])}" alt="{e(name)} screenshot {i}" width="{s["w"]}" height="{s["h"]}" loading="{"eager" if i <= 2 else "lazy"}" decoding="async">' for i, s in enumerate(shots, 1))}</div>
   </section>'''
     about_body = (f'<p class="promo">{e(promo)}</p>' if promo else "") + (paras(long_desc) if long_desc else (f"<p>{e(short)}</p>" if short else ""))
-    about = f'<section class="block wrap"><h2>{e(t["about"].format(n=name))}</h2><div class="prose">{about_body}</div></section>' if about_body else ""
+    cov = c.get("cover") or {}
+    cover = (f'<img class="cover" src="/app-content/{e(slug)}/{e(cov["src"])}" alt="{e(name)}" width="{cov.get("w", 1000)}" '
+             f'height="{cov.get("h", 700)}" loading="lazy" decoding="async">') if cov.get("src") else ""
+    if cover:  # banner van de Homey App Store naast de beschrijving
+        about = f'<section class="block wrap"><h2>{e(t["about"].format(n=name))}</h2><div class="aboutgrid">{cover}<div class="prose">{about_body}</div></div></section>'
+    else:
+        about = f'<section class="block wrap"><h2>{e(t["about"].format(n=name))}</h2><div class="prose">{about_body}</div></section>' if about_body else ""
     homey = f'<div class="wrap">{homey_blocks(a, lang)}</div>' if a.get("section") == "homey" else ""
     news = ""
     if hist:
@@ -506,6 +512,9 @@ header.top{padding-block:24px 8px}
 .block h2 small{font:500 15px var(--f-body);color:var(--muted);letter-spacing:0}
 .shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .shots img{height:min(560px,72vh);width:auto;flex:none;border-radius:22px;scroll-snap-align:start;border:1px solid var(--line);background:var(--surface)}
+.aboutgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.cover{width:100%;max-width:500px;height:auto;aspect-ratio:10/7;object-fit:cover;border-radius:20px;border:1px solid var(--line);display:block}
+@media (min-width:900px){.aboutgrid{grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:start}.aboutgrid .cover{order:2}}
 .prose{max-width:72ch;color:var(--ink)}.prose p{margin:0 0 14px}.prose ul{margin:0 0 14px;padding-left:20px}.prose li{margin:4px 0}
 .prose .promo{font-size:18px;font-weight:500}
 .prose .ph{font:700 17px var(--f-display);margin:22px 0 6px}

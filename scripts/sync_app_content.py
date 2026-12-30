@@ -617,6 +617,16 @@ def main():
                 app.pop("promo", None)
             apps_changed = True
             log.append(f"- {app['name']}: promo-banner uit de " + ("Homey App Store" if any(str(v).startswith("homey:") for v in (picked.get("promo") or {}).values()) else "content-repo"))
+        # Homey-apps: de banner van de Homey App Store ook op ware verhouding (10:7) voor bij "Over" op de app-pagina
+        hsrc = next((v for v in (picked.get("promo") or {}).values() if str(v).startswith("homey:")), None) \
+            or next((v for v in picked["og"].values() if str(v).startswith("homey:")), None)
+        if hsrc:
+            try:
+                fetch(hsrc, "cover.webp", lambda b: to_webp(b, 1000)[0])
+                im = Image.open(os.path.join(sdir, "cover.webp"))
+                new["cover"] = {"src": "cover.webp", "w": im.width, "h": im.height}
+            except Exception as e:
+                print(f"::warning::{app['name']}: banner van de Homey App Store overgeslagen ({e})")
         # OG: uit de content-repo, anders zelf maken
         for lg in ("nl", "en"):
             target = f"og-{lg}.jpg"
