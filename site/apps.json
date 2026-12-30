@@ -27,7 +27,7 @@
             "icon": "img/app-lrvdlinden-laadvrij.webp",
             "promo": {
                 "image": {
-                    "nl": "img/promo-app-lrvdlinden-laadvrij-nl.webp"
+                    "nl": "app-content/laadvrij/promo-nl.webp"
                 },
                 "show": true
             }
