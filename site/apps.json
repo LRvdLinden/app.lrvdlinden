@@ -11007,6 +11007,184 @@
                 "category": "tools",
                 "test": "0.7.12"
             }
+        },
+        {
+            "id": "homey-laadvrij",
+            "name": "Laadvrij",
+            "section": "homey",
+            "status": "beta",
+            "bundleId": "app.lrvdlinden.laadvrij",
+            "description": {
+                "nl": "Zie of jouw openbare laadpaal vrij is"
+            },
+            "links": {
+                "homey": "https://homey.app/nl-nl/app/app.lrvdlinden.laadvrij/Laadvrij/test/",
+                "homeyTest": "https://homey.app/nl-nl/app/app.lrvdlinden.laadvrij/Laadvrij/test/"
+            },
+            "history": [
+                {
+                    "version": "0.0.2",
+                    "date": "2026-12-30",
+                    "notes": {
+                        "nl": "Nieuwe widgetvoorbeelden volgens de richtlijnen van Homey.",
+                        "en": "New widget previews that follow Homey’s guidelines."
+                    },
+                    "_src": {
+                        "nl": "Nieuwe widgetvoorbeelden volgens de richtlijnen van Homey.",
+                        "en": "New widget previews that follow Homey’s guidelines."
+                    }
+                },
+                {
+                    "version": "0.0.1",
+                    "date": "2026-12-30",
+                    "notes": {
+                        "nl": "Eerste versie van Laadvrij voor Homey.",
+                        "en": "First version of Laadvrij for Homey."
+                    },
+                    "_src": {
+                        "nl": "Eerste versie van Laadvrij voor Homey.",
+                        "en": "First version of Laadvrij for Homey."
+                    }
+                }
+            ],
+            "added": "2026-12-30",
+            "nlOnly": true,
+            "icon": "img/homey-laadvrij.svg",
+            "homey": {
+                "drivers": [
+                    {
+                        "id": "laadpaal",
+                        "name": {
+                            "nl": "Laadpaal",
+                            "en": "Charge point"
+                        },
+                        "class": "sensor",
+                        "image": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/3/51f23e69-99af-4502-a7fe-e51c4bc01fe3/drivers/laadpaal/assets/images/small.png",
+                        "icon": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/3/51f23e69-99af-4502-a7fe-e51c4bc01fe3/drivers/laadpaal/assets/icon.svg"
+                    }
+                ],
+                "widgets": [
+                    {
+                        "id": "mijn_paal",
+                        "name": {
+                            "nl": "Mijn laadpaal",
+                            "en": "My charge point"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/3/51f23e69-99af-4502-a7fe-e51c4bc01fe3/widgets/mijn_paal/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/3/51f23e69-99af-4502-a7fe-e51c4bc01fe3/widgets/mijn_paal/preview-dark.png"
+                    },
+                    {
+                        "id": "palen_kaart",
+                        "name": {
+                            "nl": "Laadpalen in de buurt",
+                            "en": "Charge points nearby"
+                        },
+                        "light": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/3/51f23e69-99af-4502-a7fe-e51c4bc01fe3/widgets/palen_kaart/preview-light.png",
+                        "dark": "https://apps.homeycdn.net/app/app.lrvdlinden.laadvrij/3/51f23e69-99af-4502-a7fe-e51c4bc01fe3/widgets/palen_kaart/preview-dark.png"
+                    }
+                ],
+                "flow": {
+                    "triggers": [
+                        {
+                            "id": "charger_full",
+                            "title": {
+                                "nl": "De laadpaal is vol",
+                                "en": "The charge point is full"
+                            }
+                        },
+                        {
+                            "id": "fault_reported",
+                            "title": {
+                                "nl": "Er is een storing gemeld",
+                                "en": "A fault was reported"
+                            }
+                        },
+                        {
+                            "id": "free_changed",
+                            "title": {
+                                "nl": "Het aantal vrije plekken is veranderd",
+                                "en": "The number of free spots changed"
+                            }
+                        },
+                        {
+                            "id": "price_changed",
+                            "title": {
+                                "nl": "De prijs is veranderd",
+                                "en": "The price changed"
+                            }
+                        },
+                        {
+                            "id": "spot_free",
+                            "title": {
+                                "nl": "Er komt een plek vrij",
+                                "en": "A spot became free"
+                            }
+                        }
+                    ],
+                    "conditions": [
+                        {
+                            "id": "is_free",
+                            "title": {
+                                "nl": "De laadpaal is !{{|niet}} vrij",
+                                "en": "The charge point !{{is|is not}} free"
+                            }
+                        },
+                        {
+                            "id": "min_free",
+                            "title": {
+                                "nl": "!{{Minstens|Minder dan}} een aantal plekken vrij",
+                                "en": "!{{At least|Fewer than}} a number of spots are free"
+                            }
+                        },
+                        {
+                            "id": "usually_quiet",
+                            "title": {
+                                "nl": "Het is op dit uur meestal !{{rustig|druk}}",
+                                "en": "It is usually !{{quiet|busy}} at this hour"
+                            }
+                        }
+                    ],
+                    "actions": [
+                        {
+                            "id": "find_fast",
+                            "title": {
+                                "nl": "Zoek een vrije snellader bij een adres",
+                                "en": "Find a free fast charger near an address"
+                            }
+                        },
+                        {
+                            "id": "find_nearest",
+                            "title": {
+                                "nl": "Zoek de dichtstbijzijnde vrije laadpaal",
+                                "en": "Find the nearest free charge point"
+                            }
+                        },
+                        {
+                            "id": "stop_watch",
+                            "title": {
+                                "nl": "Stop met wachten op een plek",
+                                "en": "Stop watching for a free spot"
+                            }
+                        },
+                        {
+                            "id": "watch",
+                            "title": {
+                                "nl": "Waarschuw mij als er een plek vrijkomt",
+                                "en": "Tell me when a spot becomes free"
+                            }
+                        }
+                    ]
+                },
+                "platforms": [
+                    "local"
+                ],
+                "compatibility": ">=12.3.0",
+                "color": "#5B2CC9",
+                "homepage": "https://lrvdlinden.app",
+                "support": "https://community.homey.app/t/app-pro-laadvrij/164258",
+                "category": "energy",
+                "test": "1.0.0"
+            }
         }
     ]
 }

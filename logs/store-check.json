@@ -1,6 +1,27 @@
 {
  "runs": [
   {
+   "id": "52723518410",
+   "time": "2026-12-30T09:42:28+00:00",
+   "mode": "toevoegen",
+   "trigger": "manual",
+   "changed": true,
+   "lines": [
+    "Nieuwe app: Laadvrij (Homey)",
+    "Laadvrij (Homey): versie 1.0.0"
+   ],
+   "checked": [
+    {
+     "app": "Laadvrij",
+     "store": "Homey",
+     "version": "1.0.0",
+     "test": "",
+     "changed": true
+    }
+   ],
+   "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/52723518410"
+  },
+  {
    "id": "52624814332",
    "time": "2026-12-29T22:17:27+00:00",
    "mode": "alles",
@@ -34537,16 +34558,6 @@
     }
    ],
    "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/44686721297"
-  },
-  {
-   "id": "44634332589",
-   "time": "2026-11-19T23:06:46+00:00",
-   "mode": "nieuw",
-   "trigger": "manual",
-   "changed": false,
-   "lines": [],
-   "checked": [],
-   "url": "https://github.com/LRvdLinden/app.lrvdlinden/actions/runs/44634332589"
   }
  ]
 }
