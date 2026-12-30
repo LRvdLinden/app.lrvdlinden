@@ -1,5 +1,5 @@
 """OS- en apparaat-iconen (zelfde stijl als bingr.online). Gebruikt door build_app_pages.py.
-Dezelfde set staat als PLAT_ICONS in site/index.html; pas ze samen aan."""
+Dezelfde set staat als PLAT_ICONS (en PLAT_IMGS) in site/index.html; pas ze samen aan."""
 
 ICONS = {
     "iPhone": ("0 0 48 48", "fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"",
@@ -42,7 +42,13 @@ def name(p):
     return ALIASES.get(str(p).lower(), p)
 
 
+# Echte Homey-afbeeldingen (zelfde als in BackupTools); gaan voor het lijnicoon
+IMGS = {"Homey Pro": "/img/platform-homey-pro.png", "Homey Cloud": "/img/platform-homey-cloud.png"}
+
+
 def svg(p):
+    if name(p) in IMGS:
+        return f'<img class="pimg" src="{IMGS[name(p)]}" alt="" width="20" height="20" aria-hidden="true">'
     v = ICONS.get(name(p))
     if not v:
         return ""

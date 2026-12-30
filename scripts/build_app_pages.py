@@ -506,6 +506,7 @@ header.top{padding-block:24px 8px}
 .tag{font-size:12.5px;padding:3px 9px;border-radius:7px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .ostag{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 9px;border-radius:10px;color:var(--ink);font-size:13.5px;font-weight:600}
 .ostag svg{width:20px;height:20px;flex:none}
+.ostag .pimg{width:22px;height:22px;flex:none;border-radius:6px;object-fit:cover;border:1px solid var(--line)}
 .note{margin:16px 0 0;color:var(--muted);font-size:14px}
 .block{padding-block:34px 4px}
 .block h2{font-size:clamp(22px,2.6vw,28px);font-weight:700;letter-spacing:-.02em;margin-bottom:16px}
