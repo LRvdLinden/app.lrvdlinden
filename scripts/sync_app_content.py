@@ -137,7 +137,47 @@ def _zip_bytes(commit, z):
     return _ZIP_CACHE[z]
 
 
+def homey_image(img):
+    """Eerste banner van de Homey App Store die echt bestaat: xlarge (1000x700), anders large (500x350)."""
+    for key in ("xlarge", "large"):
+        u = img.get(key)
+        if not u:
+            continue
+        try:
+            req = urllib.request.Request(u, method="HEAD", headers={"User-Agent": "lrvdlinden-content-sync"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.status == 200 and r.headers.get("Content-Type", "").startswith("image/"):
+                    return u
+        except Exception:
+            continue
+    return None
+
+
+def fit(data, size, fmt, **kw):
+    """Afbeelding in zijn geheel in het kader (niets afsnijden), aangevuld door de randen door te trekken."""
+    im = Image.open(io.BytesIO(data)).convert("RGB")
+    W, H = size
+    s = min(W / im.width, H / im.height)
+    sm = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+    x0, y0 = (W - sm.width) // 2, (H - sm.height) // 2
+    out_im = Image.new("RGB", (W, H))  # randen aanvullen door de buitenste pixels door te trekken
+    if x0 > 0:
+        out_im.paste(sm.crop((3, 0, 4, sm.height)).resize((x0, sm.height)), (0, y0))
+        out_im.paste(sm.crop((sm.width - 4, 0, sm.width - 3, sm.height)).resize((W - x0 - sm.width, sm.height)), (x0 + sm.width, y0))
+    if y0 > 0:
+        out_im.paste(sm.crop((0, 3, sm.width, 4)).resize((sm.width, y0)), (x0, 0))
+        out_im.paste(sm.crop((0, sm.height - 4, sm.width, sm.height - 3)).resize((sm.width, H - y0 - sm.height)), (x0, y0 + sm.height))
+    out_im.paste(sm, (x0, y0))
+    out_im = out_im.filter(ImageFilter.GaussianBlur(4))
+    out_im.paste(sm, (x0, y0))
+    out = io.BytesIO()
+    out_im.save(out, fmt, **kw)
+    return out.getvalue()
+
+
 def read_file(commit, path):
+    if path.startswith("homey:"):  # banner rechtstreeks uit de Homey App Store
+        path = "store:" + path[6:]
     if path.startswith("store:"):  # screenshot rechtstreeks uit de App Store
         req = urllib.request.Request(path[6:], headers={"User-Agent": "lrvdlinden-content-sync"})
         with urllib.request.urlopen(req, timeout=60) as r:
@@ -483,6 +523,16 @@ def main():
                 files["store:" + u] = hashlib.sha1(u.encode()).hexdigest()
                 picked["shots"][lg].append("store:" + u)
             new["shotsFrom"] = "appstore"
+        # Homey-apps: de banner van de Homey App Store-pagina (xlarge, anders large) als promo-banner en
+        # deelafbeelding, als de content-repo er zelf geen heeft.
+        himg = app.get("storeImage") if app.get("section") == "homey" else None
+        if isinstance(himg, dict):
+            hurl = homey_image(himg)
+            if hurl:
+                files["homey:" + hurl] = hashlib.sha1(hurl.encode()).hexdigest()
+                for lg in ("nl", "en"):
+                    picked.setdefault("promo", {}).setdefault(lg, "homey:" + hurl)
+                    picked["og"].setdefault(lg, "homey:" + hurl)
         os.makedirs(sdir, exist_ok=True)
         wanted = set(["content.json"])
 
@@ -535,7 +585,7 @@ def main():
                 continue
             target = f"promo-{lg}.webp"
             try:
-                fetch(src, target, to_promo)
+                fetch(src, target, (lambda b: fit(b, (1600, 900), "WEBP", quality=82, method=6)) if src.startswith("homey:") else to_promo)
                 new.setdefault("promo", {})[lg] = target
             except Exception as e:
                 print(f"::warning::{app['name']}: promo {src} overgeslagen ({e})")
@@ -546,6 +596,8 @@ def main():
         for lg in ("nl", "en"):
             auto = f"app-content/{slug}/promo-{lg}.webp"
             if (new.get("promo") or {}).get(lg):
+                if str(picked["promo"].get(lg, "")).startswith("homey:") and img.get(lg) and not str(img[lg]).startswith("app-content/"):
+                    continue  # banner uit de Homey App Store: een eigen upload in beheer gaat voor
                 img[lg] = auto  # de content-repo gaat voor; een eigen upload alleen als daar niets staat
             elif str(img.get(lg) or "").startswith("app-content/"):
                 img.pop(lg)
@@ -564,14 +616,14 @@ def main():
             else:
                 app.pop("promo", None)
             apps_changed = True
-            log.append(f"- {app['name']}: promo-banner uit de content-repo")
+            log.append(f"- {app['name']}: promo-banner uit de " + ("Homey App Store" if any(str(v).startswith("homey:") for v in (picked.get("promo") or {}).values()) else "content-repo"))
         # OG: uit de content-repo, anders zelf maken
         for lg in ("nl", "en"):
             target = f"og-{lg}.jpg"
             src = picked["og"].get(lg)
             if src:
                 try:
-                    fetch(src, target, to_og)
+                    fetch(src, target, (lambda b: fit(b, (1200, 630), "JPEG", quality=86, optimize=True, progressive=True)) if src.startswith("homey:") else to_og)
                     new["og"][lg] = target
                     continue
                 except Exception as e:

@@ -586,6 +586,12 @@ def check_homey(apps, log, only=None):
         build = info.get("liveBuild") if live else (info.get("testBuild") or info.get("liveBuild"))
         if isinstance(build, dict):
             app["homey"] = homey_details(build, app.get("homey"))
+            # Banner uit de Homey App Store (assets/images/xlarge.png, anders large.png) voor de site
+            big = build.get("imageLarge") or ""
+            if big:
+                app["storeImage"] = {"xlarge": re.sub(r"/large\.(png|jpe?g)$", r"/xlarge.\1", big), "large": big}
+            else:
+                app.pop("storeImage", None)
         # Live- en testversie apart bewaren; een test die gelijk is aan live telt niet
         hx = app.setdefault("homey", {})
         hx.pop("live", None); hx.pop("test", None)
