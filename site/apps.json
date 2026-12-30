@@ -30,6 +30,9 @@
                     "nl": "app-content/laadvrij/promo-nl.webp"
                 },
                 "show": true
+            },
+            "subtitle": {
+                "nl": "Zie of je laadpaal vrij is en navigeer er heen!"
             }
         },
         {
