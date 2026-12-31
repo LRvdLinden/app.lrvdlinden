@@ -9,7 +9,7 @@ Portfolio-site met iOS- en Homey-apps van Léon van der Linden.
   - `apps.json` – alle apps, status, platformen en teksten
   - `beheer.html` – beheerpagina om `apps.json` te bewerken (achter wachtwoord)
   - `img/` – app-iconen
-- `.github/workflows/release.yml` – maakt bij elke wijziging in `site/` een zip-release
+- `.github/workflows/release.yml` – zet elke wijziging in `site/` live (alleen inhoud) en maakt een zip-release
 
 ## Secrets
 
@@ -20,10 +20,8 @@ Zet deze onder **Settings → Secrets and variables → Actions → New reposito
 | `BEHEER_USER` | Gebruikersnaam voor `beheer.html` |
 | `BEHEER_PASSWORD` | Wachtwoord voor `beheer.html` |
 | `BEHEER_HTPASSWD_PATH` | `/home/dotenter/public_html/lrvdlinden.app/.htpasswd` |
-| `FTP_SERVER` | FTP-server uit cPanel (bijv. `ftp.lrvdlinden.app`) |
 | `FTP_USER` | Volledige FTP-gebruikersnaam uit cPanel (bijv. `naam@domein.nl`) |
 | `FTP_PASSWORD` | Wachtwoord van dat FTP-account |
-| `FTP_PORT` | Meestal `21` (`22` = SFTP) |
 | `FTP_DIR` | Optioneel: doelmap als die niet automatisch klopt |
 | `PUBLISH_GITHUB_TOKEN` | Fine-grained token, alleen voor deze repo, met *Contents: Read and write* en *Actions: Read and write* |
 | `ANTHROPIC_API_KEY` | API-sleutel voor vertalen: wat-is-nieuw in de store-check en de knop **Vertaal NL → EN** in beheer |
@@ -37,13 +35,23 @@ Wachtwoord en token komen alleen op de server terecht, nooit in de repo of in de
 2. Pas apps aan, upload eventueel een icoon en klik **Publiceren**. Met **Vertaal NL → EN** vul je de
    Engelse teksten van een app automatisch in vanuit het Nederlands.
 3. De wijziging staat direct live en wordt als commit in deze repo opgeslagen.
-4. De workflow zet daarna de hele site via FTP opnieuw neer en maakt een zip-release als back-up.
+4. De workflow zet daarna de inhoud van de site via FTP opnieuw neer en maakt een zip-release als back-up.
 
 Apps met alleen een TestFlight-link (nog geen App Store-link) staan op de site in een eigen blok **Via TestFlight**.
 Zodra de store-check een App Store-link vindt, verhuist de app vanzelf naar **In de App Store**.
 
 Wijzigingen aan de code (bijv. `index.html`) gaan via een commit in `site/`; ook die worden automatisch live gezet.
 Handmatig opnieuw uitrollen: **Actions → Release site → Run workflow**.
+
+### PHP, `.htaccess`, wachtwoorden en sleutels
+
+Een gewone release zet alleen inhoud online: pagina's, afbeeldingen en gegevens. Heb je een `.php`-bestand, de
+`.htaccess`-regels in `release.yml`, het beheerwachtwoord of een sleutel gewijzigd, start dan **Run workflow** met het
+vinkje **Ook serverbestanden**. Die uitrol loopt via de omgeving `server`. Zet daar onder **Settings → Environments →
+server** een *Required reviewer* aan, zodat hij pas doorgaat na jouw goedkeuring.
+
+Uploaden gaat altijd versleuteld en met certificaatcontrole, via de servernaam in `FTP_HOST` in `release.yml`
+(nu `cpanel04.zxcs.nl`). Verhuist de hosting, pas dan die naam aan.
 
 ## Automatische store-check
 

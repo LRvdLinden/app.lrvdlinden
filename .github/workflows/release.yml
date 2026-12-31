@@ -1,9 +1,14 @@
 name: Release site
 
-# Elke wijziging in site/ (of handmatig starten):
-# 1. bouwt de site met .htaccess en .htpasswd voor beheer.html,
-# 2. zet hem via FTP direct live op lrvdlinden.app,
-# 3. maakt een zip-release (zonder .htpasswd, want releases zijn publiek).
+# Elke wijziging in site/ (of handmatig starten) zet de site live en maakt een zip-release. Drie losse taken:
+# 1. bouw      - draait de scripts uit de repo, zonder geheimen;
+# 2. live      - uploadt via FTP (versleuteld, certificaat gecontroleerd) en draait geen code uit de repo;
+# 3. nakijken  - controleert de live site en maakt de zip (zonder wachtwoorden, want releases zijn publiek).
+#
+# Een gewone release zet ALLEEN INHOUD online (pagina's, afbeeldingen, gegevens). PHP, .htaccess, het beheer-
+# wachtwoord en de sleutels gaan alleen mee bij: Actions > Release site > Run workflow, met het vinkje
+# "Ook serverbestanden". Die uitrol gebruikt de omgeving "server"; stel daar een verplichte goedkeuring in
+# (Settings > Environments > server > Required reviewers).
 
 on:
   push:
@@ -15,125 +20,43 @@ on:
       - "scripts/appslug.py"
       - ".github/workflows/release.yml"
   workflow_dispatch:
+    inputs:
+      serverbestanden:
+        description: "Ook serverbestanden (PHP, .htaccess, wachtwoorden en sleutels)"
+        type: boolean
+        default: false
 
-permissions:
-  contents: write
-  actions: write
+permissions: {}
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 jobs:
-  release:
+  bouw:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      missing: ${{ steps.content.outputs.missing }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0  # voor de lastmod-datums in sitemap.xml
-
-      - name: Controleer secrets
-        env:
-          BEHEER_USER: ${{ secrets.BEHEER_USER }}
-          BEHEER_PASSWORD: ${{ secrets.BEHEER_PASSWORD }}
-          BEHEER_HTPASSWD_PATH: ${{ secrets.BEHEER_HTPASSWD_PATH }}
-        run: |
-          missing=""
-          [ -z "$BEHEER_USER" ] && missing="$missing BEHEER_USER"
-          [ -z "$BEHEER_PASSWORD" ] && missing="$missing BEHEER_PASSWORD"
-          [ -z "$BEHEER_HTPASSWD_PATH" ] && missing="$missing BEHEER_HTPASSWD_PATH"
-          if [ -n "$missing" ]; then
-            echo "::error::Ontbrekende secrets:$missing. Voeg ze toe onder Settings > Secrets and variables > Actions."
-            exit 1
-          fi
-          # Spaties, enters en aanhalingstekens rond het pad weghalen
-          P=$(printf '%s' "$BEHEER_HTPASSWD_PATH" | tr -d '\r\n' | sed -e 's/^[[:space:]"'"'"']*//' -e 's/[[:space:]"'"'"']*$//')
-          case "$P" in
-            /*) ;;
-            *)
-              echo "::error::BEHEER_HTPASSWD_PATH moet beginnen met een / (nu ${#P} tekens, eerste teken is niet /). Voorbeelden: /home/GEBRUIKER/domains/lrvdlinden.app/public_html/.htpasswd (DirectAdmin), /home/GEBRUIKER/public_html/.htpasswd (cPanel), /var/www/vhosts/lrvdlinden.app/httpdocs/.htpasswd (Plesk)."
-              exit 1 ;;
-          esac
-          case "$P" in
-            */) P="${P}.htpasswd" ;;
-          esac
-          case "$P" in
-            */.htpasswd) ;;
-            *) echo "::warning::BEHEER_HTPASSWD_PATH eindigt niet op /.htpasswd. Het pad moet naar het bestand .htpasswd in je webroot wijzen." ;;
-          esac
-
-      - name: Installeer htpasswd
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq apache2-utils zip lftp
+          persist-credentials: false
 
       - name: Bouw site
-        env:
-          PUBLISH_GITHUB_TOKEN: ${{ secrets.PUBLISH_GITHUB_TOKEN }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
-          BEHEER_USER: ${{ secrets.BEHEER_USER }}
-          BEHEER_PASSWORD: ${{ secrets.BEHEER_PASSWORD }}
-          BEHEER_HTPASSWD_PATH: ${{ secrets.BEHEER_HTPASSWD_PATH }}
-          IMAP_HOST: ${{ secrets.IMAP_HOST }}
-          IMAP_PORT: ${{ secrets.IMAP_PORT }}
-          IMAP_USER: ${{ secrets.IMAP_USER }}
-          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
-          SMTP_HOST: ${{ secrets.SMTP_HOST }}
-          SMTP_PORT: ${{ secrets.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          SMTP_FROM: ${{ secrets.SMTP_FROM }}
         run: |
-          BEHEER_HTPASSWD_PATH=$(printf '%s' "$BEHEER_HTPASSWD_PATH" | tr -d '\r\n' | sed -e 's/^[[:space:]"'"'"']*//' -e 's/[[:space:]"'"'"']*$//')
-          case "$BEHEER_HTPASSWD_PATH" in */) BEHEER_HTPASSWD_PATH="${BEHEER_HTPASSWD_PATH}.htpasswd" ;; esac
           python3 -c "import json; json.load(open('site/apps.json'))" || { echo "::error::site/apps.json is geen geldige JSON"; exit 1; }
-          rm -rf build && mkdir build
+          rm -rf build uit && mkdir -p build uit/inhoud uit/server
           cp -r site/. build/
-          # sitemap.xml en gestructureerde gegevens (JSON-LD) voor zoekmachines
           # eigen pagina per app: /app/<naam>/ (iOS) en /homey/<naam>/ (teksten en screenshots uit site/app-content)
           python3 scripts/build_app_pages.py build
+          # sitemap.xml en gestructureerde gegevens (JSON-LD) voor zoekmachines
           python3 scripts/build_seo.py build
 
-          # Wachtwoord via stdin, zodat het niet in de proceslijst verschijnt. bcrypt-hash.
-          printf '%s' "$BEHEER_PASSWORD" | htpasswd -niB -C 12 "$BEHEER_USER" | sed '/^$/d' > build/.htpasswd
-
-          # GitHub-token voor de Publiceren-knop (alleen op de server, nooit in repo of zip)
-          if [ -n "$PUBLISH_GITHUB_TOKEN" ]; then
-            TOKEN=$(printf '%s' "$PUBLISH_GITHUB_TOKEN" | tr -d '[:space:]')
-            printf '%s' "$TOKEN" | grep -Eq '^[A-Za-z0-9_]+$' || { echo "::error::PUBLISH_GITHUB_TOKEN bevat ongeldige tekens."; exit 1; }
-            printf "<?php\nreturn ['token' => '%s', 'repo' => '%s', 'branch' => 'main'];\n" "$TOKEN" "$GITHUB_REPOSITORY" > build/.publish-config.php
-          else
-            echo "::warning::Secret PUBLISH_GITHUB_TOKEN ontbreekt. De Publiceren-knop zet wijzigingen wel live, maar slaat ze niet op in GitHub."
-          fi
-
-          # Vertaalsleutel voor de knop "Vertaal NL → EN" in beheer.html (alleen op de server)
-          if [ -n "$ANTHROPIC_API_KEY" ]; then
-            AK=$(printf '%s' "$ANTHROPIC_API_KEY" | tr -d '[:space:]')
-            WS=$(printf '%s' "$ANTHROPIC_WORKSPACE_ID" | tr -d '[:space:]')
-            printf '%s' "$AK$WS" | grep -Eq '^[A-Za-z0-9_-]*$' || { echo "::error::ANTHROPIC_API_KEY of ANTHROPIC_WORKSPACE_ID bevat ongeldige tekens."; exit 1; }
-            printf "<?php\nreturn ['key' => '%s', 'workspace' => '%s', 'model' => 'claude-haiku-5-5'];\n" "$AK" "$WS" > build/.translate-config.php
-          fi
-
-          # Mail voor het contactformulier en Berichten in beheer (alleen op de server, nooit in repo of zip).
-          # Pushmelding naar LRbeheer: sleutel afgeleid van de gedeelde beheer-inlog (zelfde berekening als siteNotifyKey
-          # in de functie lrbeheer), zodat er geen extra secret nodig is.
-          if [ -n "$SMTP_HOST" ] && [ -n "$SMTP_PASSWORD" ]; then
-            export NOTIFY_KEY=$(printf '%s' "lrbeheer-notify:lrvdlinden" | openssl dgst -sha256 -hmac "$BEHEER_PASSWORD" -r | cut -d' ' -f1)
-            python3 - > build/.mail-config.php <<'PY'
-          import os
-          def q(v): return "'" + (v or "").strip().replace("\\", "\\\\").replace("'", "\\'") + "'"
-          e = os.environ
-          print("<?php\nreturn [")
-          print(f"  'imap' => ['host' => {q(e.get('IMAP_HOST'))}, 'port' => {int((e.get('IMAP_PORT') or '993').strip() or 993)}, 'user' => {q(e.get('IMAP_USER'))}, 'pass' => {q(e.get('IMAP_PASSWORD'))}],")
-          print(f"  'smtp' => ['host' => {q(e.get('SMTP_HOST'))}, 'port' => {int((e.get('SMTP_PORT') or '465').strip() or 465)}, 'user' => {q(e.get('SMTP_USER'))}, 'pass' => {q(e.get('SMTP_PASSWORD'))}, 'from' => {q(e.get('SMTP_FROM') or e.get('SMTP_USER'))}],")
-          print(f"  'notify' => ['url' => 'https://vbhkewgyujzgbukkbtml.supabase.co/functions/v1/lrbeheer', 'key' => {q(e.get('NOTIFY_KEY'))}],")
-          print("];")
-          PY
-            php -l build/.mail-config.php > /dev/null 2>&1 || echo "::warning::.mail-config.php niet te controleren (geen php op de runner)"
-          else
-            echo "::warning::SMTP_*-secrets ontbreken: het contactformulier en Berichten in beheer werken nog niet."
-          fi
-
-          cat > build/.htaccess <<EOF
+          # Regels voor de server; het pad naar .htpasswd wordt pas bij de uitrol ingevuld
+          cat > uit/server/htaccess.txt <<EOF
           AddDefaultCharset UTF-8
           AddCharset UTF-8 .html .json .svg
 
@@ -141,7 +64,7 @@ jobs:
           <FilesMatch "^(beheer\.html|publish\.php|store-refresh\.php|store-log\.php|translate\.php|inbox\.php)$">
             AuthType Basic
             AuthName "LRvdLinden beheer"
-            AuthUserFile "${BEHEER_HTPASSWD_PATH}"
+            AuthUserFile "__HTPASSWD_PAD__"
             Require valid-user
           </FilesMatch>
 
@@ -176,44 +99,205 @@ jobs:
             </Files>
           </IfModule>
           EOF
-          sed -i 's/^          //' build/.htaccess
+          sed -i 's/^          //' uit/server/htaccess.txt
           # oude adressen van Homey-apps (/app/<naam>/) doorsturen naar /homey/<naam>/
-          cat build/app-redirects.conf >> build/.htaccess && rm build/app-redirects.conf
+          cat build/app-redirects.conf >> uit/server/htaccess.txt && rm build/app-redirects.conf
+          # Serverbestanden (PHP) apart van de inhoud houden
+          mv build/*.php uit/server/
+          cp -r build/. uit/inhoud/
+
+      - name: Meld gewijzigde serverbestanden
+        if: ${{ github.event_name == 'push' }}
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$(git diff --name-only "$BEFORE" "$GITHUB_SHA" -- 'site/*.php' 2>/dev/null)" ]; then
+            echo "::warning::PHP is gewijzigd maar staat nog NIET live. Start Release site handmatig met het vinkje 'Ook serverbestanden'."
+          fi
+
+      - name: Kijk of er content ontbreekt
+        id: content
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os
+          pages = json.load(open('build/app-pages.json'))
+          m = any(not os.path.isfile(f"site/app-content/{p['ckey']}/content.json") for p in pages)
+          print("missing=" + ("ja" if m else "nee"))
+          PY
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: site
+          path: uit/
+          if-no-files-found: error
+          retention-days: 3
+
+  live:
+    needs: bouw
+    runs-on: ubuntu-24.04
+    environment: ${{ inputs.serverbestanden && 'server' || 'inhoud' }}
+    env:
+      # Naam van de hostingserver: het FTP-certificaat (*.zxcs.nl) staat op deze naam, niet op lrvdlinden.app.
+      # Verhuist de hosting, pas dan alleen deze naam aan (staat in cPanel bij FTP-accounts of Serverinformatie).
+      FTP_HOST: cpanel04.zxcs.nl
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site
+          path: uit
+
+      - name: Installeer lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq apache2-utils lftp
+
+      - name: Laat alleen inhoud door
+        run: |
+          # Alleen gewone bestanden met een bekende extensie; geen PHP, verborgen bestanden of snelkoppelingen.
+          rm -rf klaar && mkdir klaar
+          cd uit/inhoud
+          find . -type f -not -path '*/.*' -regextype posix-extended \
+            -iregex '.*/[^/.][^/]*\.(html|css|js|json|svg|png|jpe?g|webp|gif|ico|woff2|txt|xml|webmanifest|pdf)' \
+            -not -iregex '.*\.(php[0-9]*|phtml|phar|pht|cgi|pl|py|sh|shtml)(\..*)?' -print0 > ../lijst
+          xargs -0 cp --parents -t ../../klaar < ../lijst
+          cd ../..
+          (cd uit/inhoud && find . -type f -o -type l) | sort > /tmp/alles; (cd klaar && find . -type f) | sort > /tmp/door
+          comm -23 /tmp/alles /tmp/door > /tmp/weg
+          if [ -s /tmp/weg ]; then echo "::error::Deze bestanden horen niet bij de inhoud:"; head -20 /tmp/weg; exit 1; fi
+          [ -s klaar/index.html ] && [ -s klaar/apps.json ] || { echo "::error::index.html of apps.json ontbreekt"; exit 1; }
+          echo "$(wc -l < /tmp/door) bestanden met inhoud"
+
+      - name: Controleer secrets
+        if: ${{ inputs.serverbestanden }}
+        env:
+          BEHEER_USER: ${{ secrets.BEHEER_USER }}
+          BEHEER_PASSWORD: ${{ secrets.BEHEER_PASSWORD }}
+          BEHEER_HTPASSWD_PATH: ${{ secrets.BEHEER_HTPASSWD_PATH }}
+        run: |
+          missing=""
+          [ -z "$BEHEER_USER" ] && missing="$missing BEHEER_USER"
+          [ -z "$BEHEER_PASSWORD" ] && missing="$missing BEHEER_PASSWORD"
+          [ -z "$BEHEER_HTPASSWD_PATH" ] && missing="$missing BEHEER_HTPASSWD_PATH"
+          if [ -n "$missing" ]; then
+            echo "::error::Ontbrekende secrets:$missing. Voeg ze toe onder Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          # Spaties, enters en aanhalingstekens rond het pad weghalen
+          P=$(printf '%s' "$BEHEER_HTPASSWD_PATH" | tr -d '\r\n' | sed -e 's/^[[:space:]"'"'"']*//' -e 's/[[:space:]"'"'"']*$//')
+          case "$P" in
+            /*) ;;
+            *)
+              echo "::error::BEHEER_HTPASSWD_PATH moet beginnen met een / (nu ${#P} tekens, eerste teken is niet /). Voorbeelden: /home/GEBRUIKER/domains/lrvdlinden.app/public_html/.htpasswd (DirectAdmin), /home/GEBRUIKER/public_html/.htpasswd (cPanel), /var/www/vhosts/lrvdlinden.app/httpdocs/.htpasswd (Plesk)."
+              exit 1 ;;
+          esac
+          case "$P" in
+            */) P="${P}.htpasswd" ;;
+          esac
+          case "$P" in
+            */.htpasswd) ;;
+            *) echo "::warning::BEHEER_HTPASSWD_PATH eindigt niet op /.htpasswd. Het pad moet naar het bestand .htpasswd in je webroot wijzen." ;;
+          esac
+
+      - name: Serverbestanden klaarzetten
+        if: ${{ inputs.serverbestanden }}
+        env:
+          PUBLISH_GITHUB_TOKEN: ${{ secrets.PUBLISH_GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_WORKSPACE_ID: ${{ secrets.ANTHROPIC_WORKSPACE_ID }}
+          BEHEER_USER: ${{ secrets.BEHEER_USER }}
+          BEHEER_PASSWORD: ${{ secrets.BEHEER_PASSWORD }}
+          BEHEER_HTPASSWD_PATH: ${{ secrets.BEHEER_HTPASSWD_PATH }}
+          IMAP_HOST: ${{ secrets.IMAP_HOST }}
+          IMAP_PORT: ${{ secrets.IMAP_PORT }}
+          IMAP_USER: ${{ secrets.IMAP_USER }}
+          IMAP_PASSWORD: ${{ secrets.IMAP_PASSWORD }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+        run: |
+          BEHEER_HTPASSWD_PATH=$(printf '%s' "$BEHEER_HTPASSWD_PATH" | tr -d '\r\n' | sed -e 's/^[[:space:]"'"'"']*//' -e 's/[[:space:]"'"'"']*$//')
+          case "$BEHEER_HTPASSWD_PATH" in */) BEHEER_HTPASSWD_PATH="${BEHEER_HTPASSWD_PATH}.htpasswd" ;; esac
+          cp uit/server/*.php klaar/
+          for f in klaar/*.php; do php -l "$f" > /dev/null || { echo "::error::PHP-fout in $f"; exit 1; }; done
+          HT="$BEHEER_HTPASSWD_PATH" python3 -I -c "import os; t=open('uit/server/htaccess.txt').read(); assert t.count('__HTPASSWD_PAD__')==1; open('klaar/.htaccess','w').write(t.replace('__HTPASSWD_PAD__', os.environ['HT']))"
+
+          # Wachtwoord via stdin, zodat het niet in de proceslijst verschijnt. bcrypt-hash.
+          printf '%s' "$BEHEER_PASSWORD" | htpasswd -niB -C 12 "$BEHEER_USER" | sed '/^$/d' > klaar/.htpasswd
+
+          # GitHub-token voor de Publiceren-knop (alleen op de server, nooit in repo of zip)
+          if [ -n "$PUBLISH_GITHUB_TOKEN" ]; then
+            TOKEN=$(printf '%s' "$PUBLISH_GITHUB_TOKEN" | tr -d '[:space:]')
+            printf '%s' "$TOKEN" | grep -Eq '^[A-Za-z0-9_]+$' || { echo "::error::PUBLISH_GITHUB_TOKEN bevat ongeldige tekens."; exit 1; }
+            printf "<?php\nreturn ['token' => '%s', 'repo' => '%s', 'branch' => 'main'];\n" "$TOKEN" "$GITHUB_REPOSITORY" > klaar/.publish-config.php
+          else
+            echo "::warning::Secret PUBLISH_GITHUB_TOKEN ontbreekt. De Publiceren-knop zet wijzigingen wel live, maar slaat ze niet op in GitHub."
+          fi
+
+          # Vertaalsleutel voor de knop "Vertaal NL → EN" in beheer.html (alleen op de server)
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            AK=$(printf '%s' "$ANTHROPIC_API_KEY" | tr -d '[:space:]')
+            WS=$(printf '%s' "$ANTHROPIC_WORKSPACE_ID" | tr -d '[:space:]')
+            printf '%s' "$AK$WS" | grep -Eq '^[A-Za-z0-9_-]*$' || { echo "::error::ANTHROPIC_API_KEY of ANTHROPIC_WORKSPACE_ID bevat ongeldige tekens."; exit 1; }
+            printf "<?php\nreturn ['key' => '%s', 'workspace' => '%s', 'model' => 'claude-haiku-5-5'];\n" "$AK" "$WS" > klaar/.translate-config.php
+          fi
+
+          # Mail voor het contactformulier en Berichten in beheer (alleen op de server, nooit in repo of zip).
+          # Pushmelding naar LRbeheer: sleutel afgeleid van de gedeelde beheer-inlog (zelfde berekening als siteNotifyKey
+          # in de functie lrbeheer), zodat er geen extra secret nodig is.
+          if [ -n "$SMTP_HOST" ] && [ -n "$SMTP_PASSWORD" ]; then
+            export NOTIFY_KEY=$(printf '%s' "lrbeheer-notify:lrvdlinden" | openssl dgst -sha256 -hmac "$BEHEER_PASSWORD" -r | cut -d' ' -f1)
+            python3 - > klaar/.mail-config.php <<'PY'
+          import os
+          def q(v): return "'" + (v or "").strip().replace("\\", "\\\\").replace("'", "\\'") + "'"
+          e = os.environ
+          print("<?php\nreturn [")
+          print(f"  'imap' => ['host' => {q(e.get('IMAP_HOST'))}, 'port' => {int((e.get('IMAP_PORT') or '993').strip() or 993)}, 'user' => {q(e.get('IMAP_USER'))}, 'pass' => {q(e.get('IMAP_PASSWORD'))}],")
+          print(f"  'smtp' => ['host' => {q(e.get('SMTP_HOST'))}, 'port' => {int((e.get('SMTP_PORT') or '465').strip() or 465)}, 'user' => {q(e.get('SMTP_USER'))}, 'pass' => {q(e.get('SMTP_PASSWORD'))}, 'from' => {q(e.get('SMTP_FROM') or e.get('SMTP_USER'))}],")
+          print(f"  'notify' => ['url' => 'https://vbhkewgyujzgbukkbtml.supabase.co/functions/v1/lrbeheer', 'key' => {q(e.get('NOTIFY_KEY'))}],")
+          print("];")
+          PY
+            php -l klaar/.mail-config.php > /dev/null 2>&1 || echo "::warning::.mail-config.php niet te controleren (geen php op de runner)"
+          else
+            echo "::warning::SMTP_*-secrets ontbreken: het contactformulier en Berichten in beheer werken nog niet."
+          fi
 
       - name: Zet live via FTP
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USER: ${{ secrets.FTP_USER }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_PORT: ${{ secrets.FTP_PORT }}
           FTP_DIR: ${{ secrets.FTP_DIR }}
         run: |
-          for v in FTP_SERVER FTP_USER FTP_PASSWORD; do
+          for v in FTP_USER FTP_PASSWORD; do
             [ -z "${!v}" ] && { echo "::error::Secret $v ontbreekt."; exit 1; }
           done
-          HOST=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-z]+://##; s#/.*$##')
-          PORT=$(printf '%s' "${FTP_PORT:-21}" | tr -cd '0-9'); PORT=${PORT:-21}
           # Wachtwoord via omgevingsvariabele, zodat het niet in de opdrachtregel of logs staat
           FTP_USER=$(printf '%s' "$FTP_USER" | tr -d '[:space:]')
           export LFTP_PASSWORD="$(printf '%s' "$FTP_PASSWORD" | tr -d '\r\n')"
+          URL="ftp://$FTP_HOST"
+          # Altijd versleuteld, en alleen als het certificaat echt van de hostingserver is
+          SETTINGS="set cmd:fail-exit yes; set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set ssl:verify-certificate yes; set ssl:check-hostname yes; set ftp:passive-mode yes; set net:timeout 25; set net:max-retries 3; set net:reconnect-interval-base 5"
 
-          if [ "$PORT" = "22" ]; then URL="sftp://$HOST"; else URL="ftp://$HOST"; fi
-          SETTINGS="set sftp:auto-confirm yes; set ftp:ssl-allow yes; set ssl:verify-certificate no; set ftp:passive-mode yes; set net:timeout 25; set net:max-retries 2; set net:reconnect-interval-base 5"
-
-          # Doelmap bepalen: secret FTP_DIR, anders public_html/lrvdlinden.app als het account in de thuismap begint
-          if [ -n "$FTP_DIR" ]; then
-            TARGET="$FTP_DIR"
-          else
-            ROOT=$(lftp --env-password -u "$FTP_USER" -p "$PORT" -e "$SETTINGS; cls -1; bye" "$URL" 2>&1) || { MSG=$(printf '%s' "$ROOT" | tail -3 | tr '\n' ' ' | cut -c1-300); echo "::error::Kan niet verbinden met de FTP-server (poort $PORT, ${URL%%://*}). Melding: $MSG"; exit 1; }
-            if printf '%s\n' "$ROOT" | grep -qx 'public_html/\?'; then
-              TARGET="public_html/lrvdlinden.app"
-            else
-              TARGET="."
-            fi
-          fi
+          ROOT=$(lftp --env-password -u "$FTP_USER" -e "$SETTINGS; cls -1; bye" "$URL" 2>&1) || {
+            MSG=$(printf '%s' "$ROOT" | tail -3 | tr '\n' ' ' | cut -c1-300)
+            echo "::error::Kan niet veilig verbinden met $FTP_HOST. Melding: $MSG. Is de hosting verhuisd, pas dan FTP_HOST in release.yml aan; zet de certificaatcontrole niet uit."; exit 1; }
+          # Doelmap: secret FTP_DIR, anders public_html/lrvdlinden.app als het account in de thuismap begint
+          if [ -n "$FTP_DIR" ]; then TARGET="$FTP_DIR"
+          elif printf '%s\n' "$ROOT" | grep -qx 'public_html/\?'; then TARGET="public_html/lrvdlinden.app"
+          else TARGET="."; fi
           echo "Uploaden naar: $TARGET"
+          lftp --env-password -u "$FTP_USER" -e "$SETTINGS; cd '$TARGET'; mirror --reverse --verbose=1 --parallel=4 --no-perms ./klaar/ ./; bye" "$URL"
 
-          lftp --env-password -u "$FTP_USER" -p "$PORT" -e "$SETTINGS; mkdir -p -f '$TARGET'; cd '$TARGET'; mirror --reverse --verbose=1 --parallel=4 --no-perms --exclude-glob .git* ./build/ ./; bye" "$URL"
+  nakijken:
+    needs: [bouw, live]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: site
+          path: uit
 
       - name: Controleer live site
         run: |
@@ -221,7 +305,7 @@ jobs:
           code=$(curl -s -o /tmp/live.html -w '%{http_code}' "https://lrvdlinden.app/?v=${GITHUB_RUN_NUMBER}")
           echo "homepagina: HTTP $code"
           [ "$code" = "200" ] || { echo "::error::lrvdlinden.app geeft HTTP $code na upload. Klopt de doelmap? Zet eventueel secret FTP_DIR."; exit 1; }
-          for pth in $(python3 -c "import json; p=json.load(open('build/app-pages.json')); ios=[x['path'] for x in p if x['path'].startswith('/app/')]; hy=[x['path'] for x in p if x['path'].startswith('/homey/')]; print(' '.join((ios[:1]+hy[:1]+['/en/']+['/en'+x['path'] for x in p if not x.get('nlOnly')][:1])))"); do
+          for pth in $(python3 -c "import json; p=json.load(open('uit/inhoud/app-pages.json')); ios=[x['path'] for x in p if x['path'].startswith('/app/')]; hy=[x['path'] for x in p if x['path'].startswith('/homey/')]; print(' '.join((ios[:1]+hy[:1]+['/en/']+['/en'+x['path'] for x in p if not x.get('nlOnly')][:1])))"); do
             c=$(curl -s -o /dev/null -w '%{http_code}' "https://lrvdlinden.app$pth")
             echo "$pth: HTTP $c"
             [ "$c" = "200" ] || echo "::warning::De app-pagina $pth geeft HTTP $c."
@@ -273,7 +357,9 @@ jobs:
         run: |
           TAG="v$(date -u +%Y.%m.%d)-${GITHUB_RUN_NUMBER}"
           NAME="lrvdlinden-site-${TAG}.zip"
-          (cd build && zip -qr "../${NAME}" . -x .htpasswd .publish-config.php .translate-config.php .mail-config.php)
+          # Inhoud plus PHP; .htaccess als sjabloon zonder pad, en nooit wachtwoorden of sleutels
+          cp uit/server/*.php uit/inhoud/ && cp uit/server/htaccess.txt uit/inhoud/htaccess-voorbeeld.txt
+          (cd uit/inhoud && zip -qr "../../${NAME}" .)
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
           unzip -l "${NAME}" | tail -1
@@ -281,28 +367,22 @@ jobs:
       - name: Publiceer release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.zip.outputs.tag }}
+          NAME: ${{ steps.zip.outputs.name }}
           MSG: ${{ github.event.head_commit.message || 'Handmatige release' }}
+          SOORT: ${{ inputs.serverbestanden && 'inhoud en serverbestanden' || 'alleen inhoud' }}
         run: |
           {
             echo "${MSG}"
             echo
-            echo "Deze versie is automatisch live gezet op https://lrvdlinden.app. De zip is een back-up (zonder .htpasswd)."
+            echo "Automatisch live gezet op https://lrvdlinden.app (${SOORT}). De zip is een back-up zonder wachtwoorden en sleutels."
           } > notes.md
-          gh release create "${{ steps.zip.outputs.tag }}" "${{ steps.zip.outputs.name }}" \
-            --target "${GITHUB_SHA}" \
-            --title "Site ${{ steps.zip.outputs.tag }}" \
-            --notes-file notes.md
+          gh release create "$TAG" "$NAME" --target "${GITHUB_SHA}" --title "Site $TAG" --notes-file notes.md
 
       - name: Content ophalen voor nieuwe apps
+        if: ${{ needs.bouw.outputs.missing == 'ja' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          # Heeft een app nog geen content (screenshots, OG), dan meteen de content-sync starten.
-          missing=$(python3 -c "
-          import json, os
-          pages = json.load(open('build/app-pages.json'))
-          print(' '.join(p['ckey'] for p in pages if not os.path.isfile(f\"site/app-content/{p['ckey']}/content.json\")))")
-          if [ -n "$missing" ]; then
-            echo "Nog geen content voor: $missing"
-            gh workflow run content-sync.yml --ref main
-          fi
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run content-sync.yml --ref main
