@@ -17,12 +17,11 @@ jobs:
         run: |
           HOST=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-z]+://##; s#/.*$##')
           PORT=$(printf '%s' "${FTP_PORT:-21}" | tr -cd '0-9'); PORT=${PORT:-21}
-          for h in "$HOST" lrvdlinden.app ftp.lrvdlinden.app; do
-            echo "== $h"
-            timeout 25 openssl s_client -starttls ftp -connect "$h:$PORT" -servername "$h" -verify_hostname "$h" </dev/null > /tmp/o 2>&1 || true
-            grep -m1 -E "Verify return code|Verification" /tmp/o || tail -3 /tmp/o
-            openssl x509 -in /tmp/o -noout -subject -issuer -enddate -ext subjectAltName 2>/dev/null | cut -c1-400 || true
-          done
+          IP=$(dig +short A "$HOST" | tail -1)
+          NAME=$(dig +short -x "$IP" | head -1 | sed 's/\.$//')
+          echo "== servernaam: $NAME, zelfde adres: $([ "$(dig +short A "$NAME" | tail -1)" = "$IP" ] && echo ja || echo nee), IP $IP"
+          case "$NAME" in *.zxcs.nl) ;; *) echo "geen zxcs-naam"; exit 0 ;; esac
+          HOST="$NAME"
           FTP_USER=$(printf '%s' "$FTP_USER" | tr -d '[:space:]')
           export LFTP_PASSWORD="$(printf '%s' "$FTP_PASSWORD" | tr -d '\r\n')"
           # Alleen het eigen adres uit het secret krijgt de inloggegevens
