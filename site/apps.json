@@ -2860,6 +2860,13 @@
             "subtitle": {
                 "nl": "Navigatie-app",
                 "en": "Navigation app"
+            },
+            "promo": {
+                "image": {
+                    "nl": "app-content/routevrij/promo-nl.webp"
+                },
+                "show": true,
+                "auto": true
             }
         },
         {

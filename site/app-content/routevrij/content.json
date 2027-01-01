@@ -1,0 +1,80 @@
+{
+ "slug": "routevrij",
+ "id": "routevrij",
+ "shots": {
+  "nl": [
+   {
+    "src": "shot-nl-01.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-02.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-03.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-04.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-05.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-06.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-07.webp",
+    "w": 540,
+    "h": 1174
+   },
+   {
+    "src": "shot-nl-08.webp",
+    "w": 540,
+    "h": 1174
+   }
+  ]
+ },
+ "text": {
+  "nl": {
+   "description": "Routevrij wijst je de weg en vergeet waar je was. Je navigeert met stem, rijstroken en live verkeer, zonder account, zonder reclame en zonder tracking.\n\nNAVIGEREN\n• Rijd naar elk adres in Europa, met stem en rijstroken\n• Kies uit hooguit drie routes en vermijd snelwegen, tol of veerponten\n• Zet tot negen stops erbij en sleep ze in de goede volgorde\n• Vul Thuis en Werk in en vertrek met één tik\n• Navigeer ook op de fiets of te voet\n• Geef op hoe laat je er wilt zijn en krijg een herinnering als je weg moet\n\nOM DE FILE HEEN\n• Zie files, ongevallen, wegwerk en open bruggen\n• Scheelt een andere weg minstens 3 minuten, dan stelt Routevrij die voor of rijdt om\n• Meld zelf een file, ongeval of stilstaande auto en zie wat anderen melden\n• Gebruik Meerijden als je de weg kent en toch waarschuwingen wilt\n\nALS JE ER BENT\n• Bewaar waar je auto staat en loop er later zo naar terug\n• Vind parkeergarages bij je bestemming, in Nederland ook met vrije plekken als die bekend zijn\n\nOOK ZONDER DE APP TE OPENEN\n• Je rit op je toegangsscherm en in de Dynamic Island\n• Elke afslag op je Apple Watch, met een tik op je pols\n• Knoppen voor het Bedieningspaneel, vanaf iOS 18\n• Siri: “Navigeer naar huis met Routevrij”\n• CarPlay: navigeer op het scherm van je auto en zeg waar je heen wilt\n\nGOED OM TE WETEN\n• Live verkeer is er in Nederland, in Vlaanderen en op Duitse snelwegen. In Wallonië en Brussel zijn die gegevens niet vrij beschikbaar\n• Flitspalen en trajectcontroles werken alleen in Nederland en staan uit tot jij ze aanzet\n• In Zwitserland kan een app die voor flitsers waarschuwt al op je telefoon een probleem zijn. Verwijder Routevrij voordat je erheen rijdt\n• Verkeersborden gaan altijd voor. Navigeren met het scherm uit gebruikt je locatie en kost extra batterij\n• Voor een nieuwe route, verkeer en meldingen heb je internet nodig\n• De app is er in het Nederlands, Duits, Frans en Engels\n• Rijd je elektrisch? Onze app Laadvrij toont ook laadpalen\n\nPRIVACY\nThuis, werk, favorieten, ritten en je parkeerplek staan alleen op je toestel. Voor een route en het verkeer gaat je plek naar onze server, zonder toestelcode. Die bewaren we niet. De kaart en het zoeken komen van Apple. Meld je iets op de weg, dan bewaren we het soort, de plek, de richting en de tijd hooguit 24 uur, met een code die elke dag verandert. In de app zie je bij Jouw privacy precies wat je telefoon verlaat.\n\nMeer apps van de ontwikkelaar: https://lrvdlinden.app",
+   "promotional_text": "Navigeer met stem, rijstroken en live verkeer. Zonder account, zonder reclame en zonder tracking. Je route bewaren we niet. Gratis.",
+   "subtitle": "Navigeren zonder volger"
+  }
+ },
+ "og": {
+  "nl": "og-nl.jpg",
+  "en": "og-en.jpg"
+ },
+ "sources": {
+  "shot-nl-01.webp": "2a2c8642dbc3d45fbd629c0c5419a0b530e57719",
+  "shot-nl-02.webp": "9ffa465760b65670c697decfb9684e779f39af88",
+  "shot-nl-03.webp": "def14fac04fdd8adae878eef9ec97e4888729ebc",
+  "shot-nl-04.webp": "62b488ac048ceda3fd3d85282a9df5293f041af1",
+  "shot-nl-05.webp": "a80c4e6381a6a7465c0d6fa8b11b5bccd3bdcd44",
+  "shot-nl-06.webp": "25f3195908fba09f5285bab8dd0ae46ef8822c7c",
+  "shot-nl-07.webp": "e644e6857f21e240eb88c3c872b84ed867206eb3",
+  "shot-nl-08.webp": "d6c1c0aa32b134209d9e11aa50f48591901e48c8",
+  "text-nl-description": "5b870f6c320cab057152b38494ed421c96b5d301",
+  "text-nl-promotional_text": "dddfa2d7e39aee372d831c5cb7fd7b94e778dcfe",
+  "text-nl-subtitle": "b403c4ce96f9320d8bcf7689a0ec2aa81a744024",
+  "promo-nl.webp": "f8c9dd746297d8f8e2755357af9f1b767ddbd608",
+  "og-nl.jpg": "d9325e79f19e2330fe5c1d50f54e8a251d100f66",
+  "og-en.jpg": "1b2bda4823aa07b0441202bad9f7c2e7b3e602f8"
+ },
+ "folder": "Routevrij",
+ "source": "Routevrij/AppStore/2027-01-01-2",
+ "promo": {
+  "nl": "promo-nl.webp"
+ }
+}
