@@ -8169,7 +8169,8 @@
                 "en": "Your Apple Health and Apple Watch data in Homey."
             },
             "links": {
-                "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.applehealth/"
+                "homey": "https://homey.app/nl-nl/app/nl.lrvdlinden.applehealth/",
+                "website": "https://healthlink.lrvdlinden.app/"
             },
             "history": [
                 {
