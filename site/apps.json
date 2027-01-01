@@ -2841,6 +2841,28 @@
             }
         },
         {
+            "id": "routevrij",
+            "name": "Routevrij",
+            "section": "ios",
+            "status": "dev",
+            "featured": true,
+            "category": "utilities",
+            "description": {
+                "nl": "Navigeer met spraakbegeleiding, rijstrookadvies en live verkeer in Nederland, België en Duitsland. Je hebt geen account nodig en er zijn geen advertenties of tracking.",
+                "en": "Navigate with voice guidance, lane advice and live traffic in the Netherlands, Belgium and Germany. No account is needed, and there are no ads or tracking."
+            },
+            "links": {
+                "website": "https://routevrij.lrvdlinden.app"
+            },
+            "history": [],
+            "added": "2027-01-01",
+            "icon": "img/routevrij.webp",
+            "subtitle": {
+                "nl": "Navigatie-app",
+                "en": "Navigation app"
+            }
+        },
+        {
             "id": "homey-appstoreconnect",
             "name": "App Store Connect",
             "section": "homey",
