@@ -35,7 +35,8 @@
             },
             "subtitle": {
                 "nl": "Zie of je laadpaal vrij is en navigeer er heen!"
-            }
+            },
+            "nlOnly": true
         },
         {
             "id": "jigglr",
