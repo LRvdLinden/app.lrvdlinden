@@ -2818,6 +2818,28 @@
             }
         },
         {
+            "id": "testflight",
+            "name": "TestFlight",
+            "section": "ios",
+            "status": "beta",
+            "featured": true,
+            "category": "utilities",
+            "description": {
+                "nl": "Met TestFlight installeer en test je bètaversies van apps voordat ze in de App Store verschijnen. Zo help je ontwikkelaars problemen vroeg te vinden.",
+                "en": "TestFlight lets you install and test beta versions of apps before they are released in the App Store. This helps developers find problems early."
+            },
+            "links": {
+                "testflight": "https://testflight.apple.com/join/ma8W5HY7"
+            },
+            "history": [],
+            "added": "2027-01-01",
+            "icon": "img/testflight.webp",
+            "subtitle": {
+                "nl": "Bètatestapp",
+                "en": "Beta testing app"
+            }
+        },
+        {
             "id": "homey-appstoreconnect",
             "name": "App Store Connect",
             "section": "homey",
