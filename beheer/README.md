@@ -89,7 +89,7 @@ originele code.
 
 - **Splash** (±1 s, geen netwerk) → **vergrendeling** met Face ID (Instellingen → *Vergrendelen met Face ID*) →
   **overzicht** met de omgevingen in vaste volgorde: LRvdLinden, PixelForges, Bingr, Tunr, Pasr, P2000 Apeldoorn, Bekendr,
-  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, Laadvrij, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
+  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, Laadvrij, Routevrij, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
 - **Wisselen**: bovenin elke omgeving staat de omgevingskiezer (logo + naam + ⌄, en op brede schermen de andere logo's).
   Eén tik wisselt direct, zonder terug naar het overzicht. De actieve omgeving is altijd zichtbaar (naam, logo en een
   lijn in de kleur van de omgeving).
@@ -97,7 +97,7 @@ originele code.
   is daar gemarkeerd. Een tik op een pushmelding of een deeplink opent wel direct de juiste omgeving.
 - **Eén inlog**: overzicht → sleutel-icoon, of Instellingen → *Eén inlog voor alle omgevingen*. Eén keer gebruikersnaam
   en wachtwoord (`BEHEER_APP_USER` / `BEHEER_APP_PASSWORD` uit app.lrvdlinden.secrets, op de servers gezet met de workflow
-  *Beheer-inlog verdelen*, zie `server/README.md`). LRbeheer logt daarmee in bij alle zes en logt stil opnieuw in als een
+  *Beheer-inlog verdelen*, zie `server/README.md`). LRbeheer logt daarmee in bij alle omgevingen en logt stil opnieuw in als een
   sessie verloopt. De inlog staat alleen in de sleutelhanger van het toestel.
 - **Inloggen per omgeving** blijft ook kunnen, met de bestaande inlogschermen: Bingr/Tunr/Pasr/P2000 met hun eigen beheer-inlog (zelfde
   functies en tokens als de losse apps), LRvdLinden en PixelForges met dezelfde gebruikersnaam en hetzelfde wachtwoord als
@@ -489,3 +489,17 @@ inlog: is de ene server niet bereikbaar, dan werkt de andere door. Kent de serve
 Pushmeldingen: LRbeheer meldt het toestel aan met `POST /beheer/push/register` en zet daar de soorten uit die
 stats.lrvdlinden.app al stuurt, zodat er geen dubbele meldingen komen. Links: `lrbeheer://laadvrij/bronnen`, `/navigatie`, `/paal` en
 `laadvrij.lrvdlinden.app/beheer/#bronnen`.
+
+### Routevrij (stats.lrvdlinden.app, laadvrij.lrvdlinden.app en routevrij.lrvdlinden.app/beheer)
+
+Drie onderdelen (`LRbeheer/Environments/Routevrij/`): **Statistieken** (app-id `routevrij`), **Navigatie** en **Bronnen**.
+Routevrij heeft geen eigen server; de schermen, sessie en store van Laadvrij worden gebruikt met `navigationApp = .routevrij`.
+Een aanpassing in `Environments/Laadvrij/` raakt dus beide. Toon bij Routevrij geen codes van melders, toestellen of routes.
+
+| Functie | LRbeheer | Web |
+| --- | --- | --- |
+| Statistieken: App Store, Android, website met taal en soort toestel, TestFlight, reviews en weekoverzicht | ✓ | ✓ (routevrij.lrvdlinden.app/beheer en stats.lrvdlinden.app/#routevrij) |
+| Navigatie: routes per dag (alleen Routevrij), mislukte verzoeken, meldingen op de kaart, wissen, melders blokkeren | ✓ | ✓ |
+| Bronnen: status, daglimieten, schakelaars (ook voor Laadvrij), waarschuwingen | ✓ | ✓ |
+
+Links: `lrbeheer://routevrij/navigatie`, `/bronnen` en `routevrij.lrvdlinden.app/beheer/#navigatie`.

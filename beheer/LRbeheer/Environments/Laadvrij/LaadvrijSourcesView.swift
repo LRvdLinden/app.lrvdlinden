@@ -7,10 +7,11 @@ struct LaadvrijSourcesView: View {
     @State private var testing = false
     @State private var testResult: String?
     @State private var turningOff: LaadvrijSwitch?
+    @Environment(\.navigationApp) private var app
 
     var body: some View {
         LaadvrijPage(title: "Bronnen", store: store, state: store.sourcesState, hasData: store.sources != nil, reload: { await store.loadSources() }) {
-            if let s = store.sources {
+            if let s = store.sources?.shown(in: app) {
                 if s.failing > 0 {
                     Label("\(s.failing) bronnen met een storing", systemImage: "xmark.octagon.fill")
                         .font(.subheadline.weight(.semibold)).foregroundStyle(Theme.bad)
@@ -29,7 +30,8 @@ struct LaadvrijSourcesView: View {
                             titleVisibility: .visible, presenting: turningOff) { s in
             Button("Uitzetten", role: .destructive) { Task { await store.setSwitch(s.id, false) } }
         } message: { _ in
-            Text("Dit geldt meteen voor iedereen met de app, zonder app-update. Je kunt het altijd weer aanzetten.")
+            Text(app == .routevrij ? "Dit geldt meteen voor iedereen met Routevrij én Laadvrij, zonder app-update. Je kunt het altijd weer aanzetten."
+                 : "Dit geldt meteen voor iedereen met de app, zonder app-update. Je kunt het altijd weer aanzetten.")
         }
     }
 

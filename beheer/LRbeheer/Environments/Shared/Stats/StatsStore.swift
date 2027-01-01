@@ -202,6 +202,7 @@ struct StatsApp: Identifiable, Hashable {
         StatsApp(id: "standr", env: "standr", name: "Standr", android: true, site: "https://standr.lrvdlinden.app", color: 0x10B981),
         StatsApp(id: "backuptools", env: "backuptools", name: "BackupTools", android: true, site: "https://backuptools.lrvdlinden.app", color: 0x2747E8),
         StatsApp(id: "laadvrij", env: "laadvrij", name: "Laadvrij", android: true, site: "https://laadvrij.lrvdlinden.app", color: 0x5B2CC9),
+        StatsApp(id: "routevrij", env: "routevrij", name: "Routevrij", android: true, site: "https://routevrij.lrvdlinden.app", color: 0x5B2CC9),
     ]
 
     static func find(_ id: String) -> StatsApp? { all.first { $0.id == id } }
@@ -215,6 +216,8 @@ struct StatsApp: Identifiable, Hashable {
 extension BeheerEnvironment {
     /// Heeft deze omgeving statistieken op stats.lrvdlinden.app?
     var hasStats: Bool { !StatsApp.apps(for: self).isEmpty }
+    /// Statistieken zijn een vast onderdeel van de omgeving zelf; dan geen aparte knop in de balk.
+    var statsAreInside: Bool { [.weekdot, .backuptools, .laadvrij, .routevrij].contains(self) }
 }
 
 /// Inlog bij stats.lrvdlinden.app (één token voor alle apps), meldingen voor de beheerder en welk statistiekenscherm

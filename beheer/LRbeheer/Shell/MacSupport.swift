@@ -58,6 +58,7 @@ struct LRbeheerCommands: Commands {
             Link("standr.lrvdlinden.app/beheer", destination: URL(string: "https://standr.lrvdlinden.app/beheer/")!)
             Link("backuptools.lrvdlinden.app/beheer", destination: URL(string: "https://backuptools.lrvdlinden.app/beheer/")!)
             Link("laadvrij.lrvdlinden.app/beheer", destination: URL(string: "https://laadvrij.lrvdlinden.app/beheer/")!)
+            Link("routevrij.lrvdlinden.app/beheer", destination: URL(string: "https://routevrij.lrvdlinden.app/beheer/")!)
         }
     }
 }

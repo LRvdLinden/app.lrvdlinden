@@ -47,11 +47,14 @@ struct StatsWebsite: Decodable {
     struct Page: Decodable, Identifiable { let page: String; let views: Int; let clicks: Int; let rate: Double; var id: String { page } }
     struct Ref: Decodable, Identifiable { let ref: String?; let views: Int; var id: String { ref ?? "-" } }
     struct Lang: Decodable, Identifiable { let lang: String; let views: Int; var id: String { lang } }
+    struct Kind: Decodable, Identifiable { let device: String; let views: Int; var id: String { device } }
     let views: Int
     let perDay: [Day]
     let pages: [Page]
     let referrers: [Ref]
     let languages: [Lang]
+    /// Soort toestel, los dagtotaal; alleen bij apps die dat tellen (Routevrij).
+    let devices: [Kind]?
 }
 
 struct StatsRating: Decodable, Identifiable {
@@ -782,6 +785,27 @@ struct StatsPageviewsCard: View {
                 } label: {
                     if let ref = r.ref { Text(verbatim: ref) } else { Text("Direct") }
                 }
+            }
+            if !website.languages.isEmpty {
+                Text("Taal").font(.subheadline.bold()).padding(.top, 4)
+                ForEach(website.languages) { l in
+                    LabeledContent {
+                        Text(l.views.formatted()).monospacedDigit()
+                    } label: {
+                        if l.lang == "other" { Text("Overig") } else { Text(verbatim: Locale.current.localizedString(forLanguageCode: l.lang)?.capitalized ?? l.lang) }
+                    }
+                }
+            }
+            if let devices = website.devices, !devices.isEmpty {
+                Text("Soort toestel").font(.subheadline.bold()).padding(.top, 4)
+                ForEach(devices) { d in
+                    LabeledContent {
+                        Text(d.views.formatted()).monospacedDigit()
+                    } label: {
+                        if d.device == "Overig" { Text("Overig") } else { Text(verbatim: d.device) }
+                    }
+                }
+                Text("Een iPad meldt zich vaak als Mac.").font(.caption).foregroundStyle(.secondary)
             }
             Text("Geen cookies en geen IP-adressen; alleen de naam van de verwijzende site.").font(.caption).foregroundStyle(.secondary)
         }

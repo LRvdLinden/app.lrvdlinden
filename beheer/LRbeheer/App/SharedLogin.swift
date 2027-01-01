@@ -89,7 +89,8 @@ final class SharedLogin {
             // Weekdot staat op stats.lrvdlinden.app: deze inlog geldt voor de statistieken van alle apps.
             case .weekdot, .backuptools: try await StatsAuth.shared.signIn(user: user, password: password)
             // Laadvrij heeft twee inlogs: de statistieken en het eigen beheer. Is de ene server niet bereikbaar, dan toch de andere.
-            case .laadvrij:
+            // Routevrij gebruikt dezelfde twee.
+            case .laadvrij, .routevrij:
                 var problem: Error?
                 if !StatsAuth.shared.isSignedIn {
                     do { try await StatsAuth.shared.signIn(user: user, password: password) } catch { problem = error }

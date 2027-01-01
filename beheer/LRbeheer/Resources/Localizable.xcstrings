@@ -4146,6 +4146,22 @@
         }
       }
     },
+    "Alleen Routevrij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routevrij only"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen Routevrij"
+          }
+        }
+      }
+    },
     "Alleen aantallen en korte kenmerken, nooit e-mailadressen of account-id's": {
       "localizations": {
         "en": {
@@ -4222,6 +4238,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alleen dagtotalen: plekken, routes en bestemmingen worden nooit bewaard. De code van een melder verandert elke dag."
+          }
+        }
+      }
+    },
+    "Alleen dagtotalen: plekken, routes en bestemmingen worden nooit bewaard. Melders hebben alleen een volgnummer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily totals only: places, routes and destinations are never stored. Reporters only have a sequence number."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen dagtotalen: plekken, routes en bestemmingen worden nooit bewaard. Melders hebben alleen een volgnummer."
           }
         }
       }
@@ -10754,6 +10786,22 @@
         }
       }
     },
+    "Dit geldt meteen voor iedereen met Routevrij én Laadvrij, zonder app-update. Je kunt het altijd weer aanzetten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This applies at once to everyone with Routevrij and Laadvrij, without an app update. You can always turn it back on."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit geldt meteen voor iedereen met Routevrij én Laadvrij, zonder app-update. Je kunt het altijd weer aanzetten."
+          }
+        }
+      }
+    },
     "Dit geldt meteen voor iedereen met de app, zonder app-update. Je kunt het altijd weer aanzetten.": {
       "localizations": {
         "en": {
@@ -11346,6 +11394,22 @@
         }
       }
     },
+    "Downloads, website, navigatie en bronnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads, website, navigation and sources"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloads, website, navigatie en bronnen"
+          }
+        }
+      }
+    },
     "Downloads: iPhone en iPad uit App Store Connect, Android uit GitHub Releases, met grafiek per dag": {
       "localizations": {
         "en": {
@@ -11742,6 +11806,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Een event afgelasten (iedereen krijgt een mail en een pushmelding) of een klantenkaart archiveren"
+          }
+        }
+      }
+    },
+    "Een iPad meldt zich vaak als Mac.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An iPad often reports itself as a Mac."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een iPad meldt zich vaak als Mac."
           }
         }
       }
@@ -21890,6 +21970,22 @@
         }
       }
     },
+    "Navigatie: routes per dag van alleen Routevrij, meldingen op de kaart wissen en melders blokkeren. Melders krijgen alleen een volgnummer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigation: routes per day for Routevrij only, delete reports on the map and block reporters. Reporters only get a sequence number"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Navigatie: routes per dag van alleen Routevrij, meldingen op de kaart wissen en melders blokkeren. Melders krijgen alleen een volgnummer"
+          }
+        }
+      }
+    },
     "Nederlands": {
       "localizations": {
         "en": {
@@ -22818,6 +22914,22 @@
         }
       }
     },
+    "Nieuw: Routevrij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Routevrij"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw: Routevrij"
+          }
+        }
+      }
+    },
     "Nieuw: Weekdot": {
       "localizations": {
         "en": {
@@ -23310,6 +23422,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuwe omgeving Pairr, met dezelfde beheer-inlog"
+          }
+        }
+      }
+    },
+    "Nieuwe omgeving Routevrij met drie onderdelen: Statistieken (App Store, Android, website, TestFlight, reviews en weekoverzicht), Navigatie en Bronnen. Zelfde inlog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Routevrij environment with three sections: Statistics (App Store, Android, website, TestFlight, reviews and weekly summary), Navigation and Sources. Same sign-in"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe omgeving Routevrij met drie onderdelen: Statistieken (App Store, Android, website, TestFlight, reviews en weekoverzicht), Navigatie en Bronnen. Zelfde inlog"
           }
         }
       }
@@ -29106,6 +29234,70 @@
         }
       }
     },
+    "Routevrij beheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routevrij admin"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routevrij beheer"
+          }
+        }
+      }
+    },
+    "Routevrij en Laadvrij delen deze server. Wat je hier wijzigt, geldt voor allebei.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routevrij and Laadvrij share this server. What you change here applies to both."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routevrij en Laadvrij delen deze server. Wat je hier wijzigt, geldt voor allebei."
+          }
+        }
+      }
+    },
+    "Routevrij en Laadvrij delen één server: schakelaars, wissen en blokkeren gelden voor allebei. Dat staat er steeds bij": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routevrij and Laadvrij share one server: switches, deleting and blocking apply to both. The screens always say so"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routevrij en Laadvrij delen één server: schakelaars, wissen en blokkeren gelden voor allebei. Dat staat er steeds bij"
+          }
+        }
+      }
+    },
+    "Routevrij en Laadvrij samen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routevrij and Laadvrij together"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Routevrij en Laadvrij samen"
+          }
+        }
+      }
+    },
     "Saldo": {
       "localizations": {
         "en": {
@@ -29774,6 +29966,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Soort ticket"
+          }
+        }
+      }
+    },
+    "Soort toestel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type of device"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soort toestel"
           }
         }
       }
@@ -30482,18 +30690,18 @@
         }
       }
     },
-    "Storingen van databronnen en bijna volle daglimieten, van laadvrij.lrvdlinden.app. Aan/uit in Laadvrij → Bronnen.": {
+    "Storingen van databronnen en bijna volle daglimieten, van laadvrij.lrvdlinden.app, ook voor Routevrij. Aan/uit in Laadvrij of Routevrij → Bronnen.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Data source faults and daily limits that are almost reached, from laadvrij.lrvdlinden.app. On/off in Laadvrij → Sources."
+            "value": "Data source faults and daily limits that are almost reached, from laadvrij.lrvdlinden.app, also for Routevrij. On/off in Laadvrij or Routevrij → Sources."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Storingen van databronnen en bijna volle daglimieten, van laadvrij.lrvdlinden.app. Aan/uit in Laadvrij → Bronnen."
+            "value": "Storingen van databronnen en bijna volle daglimieten, van laadvrij.lrvdlinden.app, ook voor Routevrij. Aan/uit in Laadvrij of Routevrij → Bronnen."
           }
         }
       }
@@ -30782,6 +30990,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Synchroniseren"
+          }
+        }
+      }
+    },
+    "Taal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taal"
           }
         }
       }
@@ -32702,6 +32926,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uitloggen bij Pairr?"
+          }
+        }
+      }
+    },
+    "Uitloggen bij Routevrij en Laadvrij?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out of Routevrij and Laadvrij?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitloggen bij Routevrij en Laadvrij?"
           }
         }
       }
@@ -35950,6 +36190,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Website, pakketten, portfolio en reviews"
+          }
+        }
+      }
+    },
+    "Website: talen en soort toestel (iPhone, iPad, Android, computer), als anonieme dagtotalen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website: languages and type of device (iPhone, iPad, Android, computer), as anonymous daily totals"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website: talen en soort toestel (iPhone, iPad, Android, computer), als anonieme dagtotalen"
           }
         }
       }

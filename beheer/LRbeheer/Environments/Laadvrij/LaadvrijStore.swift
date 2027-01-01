@@ -12,8 +12,6 @@ import UIKit
 final class LaadvrijStore {
     static let shared = LaadvrijStore()
     static let api = "https://laadvrij.lrvdlinden.app/beheer/api"
-    static let web = URL(string: "https://laadvrij.lrvdlinden.app/beheer/")!
-    static let site = URL(string: "https://laadvrij.lrvdlinden.app")!
 
     struct Session: Codable { let token: String; let expires: Date }
 
@@ -50,8 +48,9 @@ final class LaadvrijStore {
     }
 
     private(set) var session: Session?
-    /// Onderdeel dat een melding of link wil openen.
+    /// Onderdeel dat een melding of link wil openen, en in welke app (Routevrij deelt deze server en sessie).
     var requested: Part?
+    private(set) var requestedApp: BeheerEnvironment = .laadvrij
 
     private(set) var sources: LaadvrijSources?
     private(set) var switches: [LaadvrijSwitch] = []
@@ -243,7 +242,8 @@ final class LaadvrijStore {
     }
 
     /// `laadvrij.lrvdlinden.app/beheer/#bronnen` (pushmelding), `lrbeheer://laadvrij/bronnen` of een statistiekenlink.
-    func openLink(_ url: URL) {
+    func openLink(_ url: URL, app: BeheerEnvironment = .laadvrij) {
+        requestedApp = app
         if url.host?.lowercased() == "stats.lrvdlinden.app" {
             requested = .stats
             StatsAuth.shared.openLink(url)
@@ -254,10 +254,10 @@ final class LaadvrijStore {
         switch first {
         case "bronnen", "schakelaars": requested = .sources
         case "navigatie", "weg": requested = .navigation
-        case "paal", "palen": requested = .lookup
+        case "paal", "palen": requested = app == .laadvrij ? .lookup : .stats
         default:
             requested = .stats
-            StatsAuth.shared.open(app: "laadvrij", section: first)
+            StatsAuth.shared.open(app: app.rawValue, section: first)
         }
     }
 
@@ -395,6 +395,20 @@ struct LaadvrijSources {
 
     var failing: Int { sources.filter { $0.status == .failed }.count }
 
+    /// Wat Routevrij gebruikt; de rest van de server is voor laadpalen.
+    private static let routevrij: Set<String> = ["routes", "ndw-verkeer", "vlaanderen", "autobahn", "photon", "overpass", "parkeren"]
+
+    func shown(in app: BeheerEnvironment) -> LaadvrijSources {
+        guard app == .routevrij else { return self }
+        return LaadvrijSources(sources: sources.filter { Self.routevrij.contains($0.id) }, limits: limits.filter { $0.id != "planner" }, warnings: warnings)
+    }
+
+    private init(sources: [Source], limits: [Limit], warnings: Bool?) {
+        self.sources = sources
+        self.limits = limits
+        self.warnings = warnings
+    }
+
     init(_ j: LaadvrijJSON) {
         sources = j["bronnen"].array.compactMap { b in
             guard let id = b["id"].string ?? b["naam"].string else { return nil }
@@ -463,6 +477,8 @@ struct LaadvrijNavigation {
     static let keys = ["routes", "auto", "fiets", "lopen", "fouten", "ms", "meldingen", "stemmen", "parkeren", "langs", "rond"]
 
     let days: [Day]
+    /// Routes per dag van alleen Routevrij; nil = de server telt ze nog niet apart.
+    let routevrijDays: [Day]?
     let errors: [ErrorKind]
     let reports: [Report]
     let reporters: [Reporter]
@@ -475,6 +491,10 @@ struct LaadvrijNavigation {
             for k in Self.keys { if let n = d[k].int { v[k] = n } }
             return Day(id: day, date: date, values: v)
         }.sorted { $0.id < $1.id }
+        routevrijDays = j["routevrij"].exists ? j["routevrij"].array.compactMap { d in
+            guard let day = d["dag"].string, let date = BekendrStats.dayFormatter.date(from: day) else { return nil }
+            return Day(id: day, date: date, values: ["routes": d["routes"].int ?? 0])
+        }.sorted { $0.id < $1.id } : nil
         errors = j["fouten"].array.compactMap { f in
             f["soort"].string.map { ErrorKind(id: $0, today: f["vandaag"].int ?? 0, week: f["week"].int ?? 0) }
         }
@@ -493,6 +513,17 @@ struct LaadvrijNavigation {
             guard let id = b["id"].string, !id.isEmpty else { return nil }
             return Block(id: id, reporter: b["melder"].string.flatMap { $0.isEmpty ? nil : $0 }, since: b["sinds"].date, until: b["tot"].date)
         }
+    }
+
+    /// Dagen voor de grafiek Routes: bij Routevrij alleen de eigen routes, als de server die apart telt.
+    func routeDays(in app: BeheerEnvironment) -> [Day] { app == .routevrij ? routevrijDays ?? days : days }
+
+    /// Naam van een melder. Routevrij toont geen codes, alleen een volgnummer.
+    func label(_ code: String, in app: BeheerEnvironment) -> String {
+        guard app == .routevrij else { return code }
+        var seen: [String] = []
+        for c in reporters.map(\.id) + reports.compactMap(\.reporter) + blocks.compactMap(\.reporter) where !seen.contains(c) { seen.append(c) }
+        return String((seen.firstIndex(of: code) ?? seen.count) + 1)
     }
 
     func has(_ key: String) -> Bool { days.contains { $0.values[key] != nil } }

@@ -92,6 +92,12 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Nieuw: Routevrij") {
+                    Label("Nieuwe omgeving Routevrij met drie onderdelen: Statistieken (App Store, Android, website, TestFlight, reviews en weekoverzicht), Navigatie en Bronnen. Zelfde inlog", systemImage: "location.north.fill")
+                    Label("Navigatie: routes per dag van alleen Routevrij, meldingen op de kaart wissen en melders blokkeren. Melders krijgen alleen een volgnummer", systemImage: "map")
+                    Label("Routevrij en Laadvrij delen één server: schakelaars, wissen en blokkeren gelden voor allebei. Dat staat er steeds bij", systemImage: "arrow.triangle.branch")
+                    Label("Website: talen en soort toestel (iPhone, iPad, Android, computer), als anonieme dagtotalen", systemImage: "globe")
+                }
                 Section("Laadvrij: bronnen, navigatie en paal opzoeken") {
                     Label("Laadvrij heeft bovenin vier onderdelen: Statistieken, Bronnen, Navigatie en Paal. Je logt één keer in; is de ene server niet bereikbaar, dan werkt de andere gewoon door", systemImage: "square.split.2x1")
                     Label("Bronnen: per databron of hij goed, traag of stuk is, de daglimieten, en schakelaars om functies zoals flitspalen, live verkeer en parkeren meteen voor iedereen uit of aan te zetten", systemImage: "switch.2")
@@ -549,7 +555,7 @@ struct NotificationSettingsView: View {
                 envRow(.bingr, "Eigen pushsysteem van BingrBeheer: tickets, antwoorden, builds en status. Per soort in Bingr → Instellingen.")
                 envRow(.pasr, "Eigen pushsysteem van PasrBeheer. Per soort in Pasr → Instellingen.")
                 envRow(.p2000, "Eigen pushsysteem van P2000Beheer: storingen van de feed en tests. Aan/uit in P2000 → Instellingen.")
-                envRow(.laadvrij, "Storingen van databronnen en bijna volle daglimieten, van laadvrij.lrvdlinden.app. Aan/uit in Laadvrij → Bronnen.")
+                envRow(.laadvrij, "Storingen van databronnen en bijna volle daglimieten, van laadvrij.lrvdlinden.app, ook voor Routevrij. Aan/uit in Laadvrij of Routevrij → Bronnen.")
             } header: { Text("Bestaande meldingen") }
 
             Section {
