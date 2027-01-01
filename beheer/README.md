@@ -89,7 +89,7 @@ originele code.
 
 - **Splash** (±1 s, geen netwerk) → **vergrendeling** met Face ID (Instellingen → *Vergrendelen met Face ID*) →
   **overzicht** met de omgevingen in vaste volgorde: LRvdLinden, PixelForges, Bingr, Tunr, Pasr, P2000 Apeldoorn, Bekendr,
-  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, Laadvrij, Routevrij, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
+  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, Laadvrij, Routevrij, Hectometerpaal, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
 - **Wisselen**: bovenin elke omgeving staat de omgevingskiezer (logo + naam + ⌄, en op brede schermen de andere logo's).
   Eén tik wisselt direct, zonder terug naar het overzicht. De actieve omgeving is altijd zichtbaar (naam, logo en een
   lijn in de kleur van de omgeving).
@@ -503,3 +503,15 @@ Een aanpassing in `Environments/Laadvrij/` raakt dus beide. Toon bij Routevrij g
 | Bronnen: status, daglimieten, schakelaars (ook voor Laadvrij), waarschuwingen | ✓ | ✓ |
 
 Links: `lrbeheer://routevrij/navigatie`, `/bronnen` en `routevrij.lrvdlinden.app/beheer/#navigatie`.
+
+### Hectometerpaal (stats.lrvdlinden.app en hectometerpaal.lrvdlinden.app/beheer)
+
+Drie onderdelen (`LRbeheer/Environments/Hectometerpaal/`). De app heet Paalvinder, het app-id in stats is `hectometerpaal`.
+
+| Functie | LRbeheer | Web |
+| --- | --- | --- |
+| Statistieken: App Store, Android, TestFlight, reviews en weekoverzicht | ✓ | ✓ (stats.lrvdlinden.app/#hectometerpaal) |
+| Meldingen: toestellen, versies, gevolgde wegen, noodrem, bericht sturen, verzonden | ✓ | ✓ |
+| Website: bezoek, wegen, palen, knoppen, bronnen verversen | ✓ | ✓ |
+
+Links: `lrbeheer://hectometerpaal/push`, `/site` en `hectometerpaal.lrvdlinden.app/beheer/#push`.

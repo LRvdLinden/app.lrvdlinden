@@ -92,6 +92,11 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Nieuw: Hectometerpaal") {
+                    Label("Nieuwe omgeving Hectometerpaal met drie onderdelen: Statistieken van de app Paalvinder, Meldingen en Website. Zelfde inlog", systemImage: "signpost.right.fill")
+                    Label("Meldingen: toestellen, gevolgde wegen, een bericht sturen naar iPhone, iPad en Android, en verkeersmeldingen in één keer stilzetten", systemImage: "bell.badge")
+                    Label("Website: bezoek, meest bekeken wegen en palen, en de staat van de verkeersbronnen", systemImage: "globe")
+                }
                 Section("Nieuw: Routevrij") {
                     Label("Nieuwe omgeving Routevrij met drie onderdelen: Statistieken (App Store, Android, website, TestFlight, reviews en weekoverzicht), Navigatie en Bronnen. Zelfde inlog", systemImage: "location.north.fill")
                     Label("Navigatie: routes per dag van alleen Routevrij, meldingen op de kaart wissen en melders blokkeren. Melders krijgen alleen een volgnummer", systemImage: "map")

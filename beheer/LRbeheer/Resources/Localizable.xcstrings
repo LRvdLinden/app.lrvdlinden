@@ -1266,6 +1266,22 @@
         }
       }
     },
+    "%lld toestellen, %lld aangekomen, %lld mislukt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld devices, %lld delivered, %lld failed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld toestellen, %lld aangekomen, %lld mislukt"
+          }
+        }
+      }
+    },
     "%lld toestellen. Gegevens komen automatisch uit de herkenning van A-Alerts; corrigeren doe je daar.": {
       "localizations": {
         "en": {
@@ -2199,7 +2215,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "To"
+            "value": "On"
           }
         },
         "nl": {
@@ -3182,6 +3198,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actief in 30 dagen"
+          }
+        }
+      }
+    },
+    "Actief vandaag": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Active today"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actief vandaag"
           }
         }
       }
@@ -4994,6 +5026,22 @@
         }
       }
     },
+    "Android-toestellen met meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android devices with notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android-toestellen met meldingen"
+          }
+        }
+      }
+    },
     "Android: de versie van de APK op de site, en downloads uit App Store Connect zodra Standr in de App Store staat": {
       "localizations": {
         "en": {
@@ -5506,6 +5554,22 @@
         }
       }
     },
+    "Apparaat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apparaat"
+          }
+        }
+      }
+    },
     "Apparaattypes": {
       "localizations": {
         "en": {
@@ -5598,6 +5662,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple + Android"
+          }
+        }
+      }
+    },
+    "Apple Kaarten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Maps"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Kaarten"
           }
         }
       }
@@ -5710,6 +5790,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple-omzet bijwerken"
+          }
+        }
+      }
+    },
+    "Apple-pushsleutel ontbreekt: start Hectometerpaal config.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple push key missing: run Hectometerpaal config."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple-pushsleutel ontbreekt: start Hectometerpaal config."
           }
         }
       }
@@ -8162,6 +8258,22 @@
         }
       }
     },
+    "Brugopeningen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bridge openings"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brugopeningen"
+          }
+        }
+      }
+    },
     "Bruto": {
       "localizations": {
         "en": {
@@ -9662,6 +9774,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "De meldingen verdwijnen meteen bij iedereen. Dit kan niet ongedaan worden gemaakt."
+          }
+        }
+      }
+    },
+    "De minuuttaak op de server heeft nog niet gedraaid.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The minute task on the server has not run yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De minuuttaak op de server heeft nog niet gedraaid."
           }
         }
       }
@@ -12722,6 +12850,22 @@
         }
       }
     },
+    "Er zijn nog geen toestellen die berichten willen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no devices that want messages yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn nog geen toestellen die berichten willen."
+          }
+        }
+      }
+    },
     "Er zijn nog geen toestellen.": {
       "localizations": {
         "en": {
@@ -15054,6 +15198,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gevaarlijke zone"
+          }
+        }
+      }
+    },
+    "Gevolgde wegen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Followed roads"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gevolgde wegen"
           }
         }
       }
@@ -18434,6 +18594,22 @@
         }
       }
     },
+    "Knoppen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buttons"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knoppen"
+          }
+        }
+      }
+    },
     "Komma's ertussen, bijv. Website Pro, CRM. Labels worden filters op de site.": {
       "localizations": {
         "en": {
@@ -19490,6 +19666,22 @@
         }
       }
     },
+    "Laden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laden"
+          }
+        }
+      }
+    },
     "Laden…": {
       "localizations": {
         "en": {
@@ -19966,6 +20158,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Link werkt niet"
+          }
+        }
+      }
+    },
+    "Link, mag leeg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link, optional"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link, mag leeg"
           }
         }
       }
@@ -20882,6 +21090,22 @@
         }
       }
     },
+    "Matrixborden": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matrix signs"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matrixborden"
+          }
+        }
+      }
+    },
     "Max per scan": {
       "localizations": {
         "en": {
@@ -21410,6 +21634,22 @@
         }
       }
     },
+    "Meldingen: toestellen, gevolgde wegen, een bericht sturen naar iPhone, iPad en Android, en verkeersmeldingen in één keer stilzetten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications: devices, followed roads, sending a message to iPhone, iPad and Android, and silencing traffic alerts in one go"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen: toestellen, gevolgde wegen, een bericht sturen naar iPhone, iPad en Android, en verkeersmeldingen in één keer stilzetten"
+          }
+        }
+      }
+    },
     "Merk": {
       "localizations": {
         "en": {
@@ -21614,6 +21854,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Minuten"
+          }
+        }
+      }
+    },
+    "Minuuttaak op de server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minute task on the server"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuuttaak op de server"
           }
         }
       }
@@ -22898,6 +23154,22 @@
         }
       }
     },
+    "Nieuw: Hectometerpaal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Hectometerpaal"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw: Hectometerpaal"
+          }
+        }
+      }
+    },
     "Nieuw: Laadvrij": {
       "localizations": {
         "en": {
@@ -23374,6 +23646,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuwe omgeving Bekendr, met dezelfde beheer-inlog"
+          }
+        }
+      }
+    },
+    "Nieuwe omgeving Hectometerpaal met drie onderdelen: Statistieken van de app Paalvinder, Meldingen en Website. Zelfde inlog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New environment Hectometerpaal with three parts: Statistics for the Paalvinder app, Notifications and Website. Same login"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe omgeving Hectometerpaal met drie onderdelen: Statistieken van de app Paalvinder, Meldingen en Website. Zelfde inlog"
           }
         }
       }
@@ -24338,6 +24626,22 @@
         }
       }
     },
+    "Nog niet opgehaald": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not fetched yet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niet opgehaald"
+          }
+        }
+      }
+    },
     "Nog niet te tellen.": {
       "localizations": {
         "en": {
@@ -24430,6 +24734,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nog niets toegevoegd"
+          }
+        }
+      }
+    },
+    "Nog niets verstuurd.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing sent yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niets verstuurd."
           }
         }
       }
@@ -26994,6 +27314,22 @@
         }
       }
     },
+    "Paalvinder-app, pushberichten en website": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paalvinder app, push messages and website"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paalvinder-app, pushberichten en website"
+          }
+        }
+      }
+    },
     "Pagina": {
       "localizations": {
         "en": {
@@ -27118,6 +27454,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pakketten"
+          }
+        }
+      }
+    },
+    "Palen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posts"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palen"
+          }
+        }
+      }
+    },
+    "Palen, stand van": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posts, data from"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Palen, stand van"
           }
         }
       }
@@ -33810,6 +34178,38 @@
         }
       }
     },
+    "Verkeersdrukte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traffic density"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkeersdrukte"
+          }
+        }
+      }
+    },
+    "Verkeersmeldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traffic alerts"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkeersmeldingen"
+          }
+        }
+      }
+    },
     "Verkocht": {
       "localizations": {
         "en": {
@@ -34098,6 +34498,22 @@
         }
       }
     },
+    "Versies, 30 dagen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versions, 30 days"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versies, 30 dagen"
+          }
+        }
+      }
+    },
     "Verstoord": {
       "localizations": {
         "en": {
@@ -34194,6 +34610,22 @@
         }
       }
     },
+    "Verstuur naar %lld toestellen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send to %lld devices"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuur naar %lld toestellen"
+          }
+        }
+      }
+    },
     "Verstuurd": {
       "localizations": {
         "en": {
@@ -34270,6 +34702,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verstuurd naar %lld iPhones en iPads; Android haalt het meestal binnen een kwartier op."
+          }
+        }
+      }
+    },
+    "Verstuurd naar %lld toestellen.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to %lld devices."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verstuurd naar %lld toestellen."
           }
         }
       }
@@ -34414,6 +34862,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vertalen mislukt."
+          }
+        }
+      }
+    },
+    "Ververs verkeer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh traffic"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ververs verkeer"
           }
         }
       }
@@ -36194,6 +36658,22 @@
         }
       }
     },
+    "Website: bezoek, meest bekeken wegen en palen, en de staat van de verkeersbronnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website: visits, most viewed roads and posts, and the state of the traffic sources"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website: bezoek, meest bekeken wegen en palen, en de staat van de verkeersbronnen"
+          }
+        }
+      }
+    },
     "Website: talen en soort toestel (iPhone, iPad, Android, computer), als anonieme dagtotalen": {
       "localizations": {
         "en": {
@@ -36478,6 +36958,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weet je het zeker?"
+          }
+        }
+      }
+    },
+    "Wegen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roads"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wegen"
           }
         }
       }
@@ -37118,6 +37614,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zet een functie voor iedereen uit of aan, zonder app-update."
+          }
+        }
+      }
+    },
+    "Zet je dit uit, dan krijgt niemand nog een melding over files of ongevallen. Berichten die je hieronder stuurt, gaan wel door.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn this off and nobody gets alerts about queues or accidents. Messages you send below still go out."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet je dit uit, dan krijgt niemand nog een melding over files of ongevallen. Berichten die je hieronder stuurt, gaan wel door."
           }
         }
       }
@@ -38242,6 +38754,22 @@
         }
       }
     },
+    "iPhone, iPad en Android": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone, iPad and Android"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone, iPad en Android"
+          }
+        }
+      }
+    },
     "iPhone, iPad en Mac": {
       "localizations": {
         "en": {
@@ -38286,6 +38814,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone: vijf tabs (Overzicht, Gebruikers, Support, Status, Meer) met de gegroepeerde lijst onder Meer; iPad en Mac: zijbalk met kopjes. Oude koppelingen (bingrbeheer://insights, premium, lifetime) openen de nieuwe plek"
+          }
+        }
+      }
+    },
+    "iPhones en iPads met meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhones and iPads with notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhones en iPads met meldingen"
           }
         }
       }

@@ -97,6 +97,14 @@ final class SharedLogin {
                 }
                 try await LaadvrijStore.shared.signIn(user: user, password: password)
                 if let problem { throw problem }
+            // Hectometerpaal: statistieken en eigen beheer, net als Laadvrij
+            case .hectometerpaal:
+                var problem: Error?
+                if !StatsAuth.shared.isSignedIn {
+                    do { try await StatsAuth.shared.signIn(user: user, password: password) } catch { problem = error }
+                }
+                try await HectometerpaalStore.shared.signIn(user: user, password: password)
+                if let problem { throw problem }
             case .standr: try await StandrStore.shared.signIn(user: user, password: password)
                 Task { await StandrStore.shared.load() }
             }
