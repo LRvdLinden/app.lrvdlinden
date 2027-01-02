@@ -89,7 +89,7 @@ originele code.
 
 - **Splash** (±1 s, geen netwerk) → **vergrendeling** met Face ID (Instellingen → *Vergrendelen met Face ID*) →
   **overzicht** met de omgevingen in vaste volgorde: LRvdLinden, PixelForges, Bingr, Tunr, Pasr, P2000 Apeldoorn, Bekendr,
-  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, Laadvrij, Routevrij, Hectometerpaal, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
+  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, Laadvrij, Routevrij, Hectometerpaal, Weerzo, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
 - **Wisselen**: bovenin elke omgeving staat de omgevingskiezer (logo + naam + ⌄, en op brede schermen de andere logo's).
   Eén tik wisselt direct, zonder terug naar het overzicht. De actieve omgeving is altijd zichtbaar (naam, logo en een
   lijn in de kleur van de omgeving).
@@ -515,3 +515,17 @@ Drie onderdelen (`LRbeheer/Environments/Hectometerpaal/`). De app heet Paalvinde
 | Website: bezoek, wegen, palen, knoppen, bronnen verversen | ✓ | ✓ |
 
 Links: `lrbeheer://hectometerpaal/push`, `/site` en `hectometerpaal.lrvdlinden.app/beheer/#push`.
+
+### Weerzo (stats.lrvdlinden.app en weerzo.lrvdlinden.app/beheer)
+
+Vier onderdelen (`LRbeheer/Environments/Weerzo/`). Weer-apps voor iPhone, iPad, Mac, Apple Watch en Android; het app-id in stats is `weerzo`.
+
+| Functie | LRbeheer | Web |
+| --- | --- | --- |
+| Statistieken: App Store, Android, TestFlight, reviews en weekoverzicht | ✓ | ✓ (stats.lrvdlinden.app/#weerzo) |
+| Meldingen: toestellen (Apple, Android, Firebase), alarmen per soort, talen, versies, gevolgde plaatsen, noodrem, bericht sturen per platform en taal, verzonden | ✓ | ✓ |
+| Website: bezoek, pagina's, plaatsen, knoppen, apparaat, API-gebruik | ✓ (totalen en lijsten) | ✓ (ook grafiek per dag) |
+| Bronnen: Open-Meteo, Weerlive, KNMI, radar, luchtkwaliteit; KNMI-stand; verversen | ✓ | ✓ |
+| Instellingen op de server: APNs, Firebase, Weerlive-sleutel, minuuttaak | ✓ | ✓ |
+
+Links: `lrbeheer://weerzo/push`, `/site`, `/bronnen` en `weerzo.lrvdlinden.app/beheer/#push`.

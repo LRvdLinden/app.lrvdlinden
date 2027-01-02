@@ -60,6 +60,7 @@ struct LRbeheerCommands: Commands {
             Link("laadvrij.lrvdlinden.app/beheer", destination: URL(string: "https://laadvrij.lrvdlinden.app/beheer/")!)
             Link("routevrij.lrvdlinden.app/beheer", destination: URL(string: "https://routevrij.lrvdlinden.app/beheer/")!)
             Link("hectometerpaal.lrvdlinden.app/beheer", destination: URL(string: "https://hectometerpaal.lrvdlinden.app/beheer/")!)
+            Link("weerzo.lrvdlinden.app/beheer", destination: URL(string: "https://weerzo.lrvdlinden.app/beheer/")!)
         }
     }
 }

@@ -994,6 +994,22 @@
         }
       }
     },
+    "%lld keer, %lld mislukt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld times, %lld failed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld keer, %lld mislukt"
+          }
+        }
+      }
+    },
     "%lld leden": {
       "localizations": {
         "en": {
@@ -2078,6 +2094,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "A-Alerts: toestel zoeken"
+          }
+        }
+      }
+    },
+    "API-gebruik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API usage"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API-gebruik"
           }
         }
       }
@@ -3778,6 +3810,22 @@
         }
       }
     },
+    "Alarmen aan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alerts on"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alarmen aan"
+          }
+        }
+      }
+    },
     "Algemeen": {
       "localizations": {
         "en": {
@@ -4562,6 +4610,22 @@
         }
       }
     },
+    "Alles gaat via de cache: een plaats wordt hooguit elke 10 minuten opgehaald, KNMI en radar elke 5 minuten.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything goes through the cache: a place is fetched at most every 10 minutes, KNMI and radar every 5 minutes."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles gaat via de cache: een plaats wordt hooguit elke 10 minuten opgehaald, KNMI en radar elke 5 minuten."
+          }
+        }
+      }
+    },
     "Alles gepubliceerd": {
       "localizations": {
         "en": {
@@ -5038,6 +5102,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Android-toestellen met meldingen"
+          }
+        }
+      }
+    },
+    "Android-versie op de site": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android version on the site"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Android-versie op de site"
           }
         }
       }
@@ -5650,6 +5730,22 @@
         }
       }
     },
+    "Apple (APNs)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple (APNs)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple (APNs)"
+          }
+        }
+      }
+    },
     "Apple + Android": {
       "localizations": {
         "en": {
@@ -5694,6 +5790,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple Kaarten (website)"
+          }
+        }
+      }
+    },
+    "Apple en Android": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple and Android"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple en Android"
           }
         }
       }
@@ -5794,6 +5906,22 @@
         }
       }
     },
+    "Apple-push (APNs)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple push (APNs)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple-push (APNs)"
+          }
+        }
+      }
+    },
     "Apple-pushsleutel ontbreekt: start Hectometerpaal config.": {
       "localizations": {
         "en": {
@@ -5806,6 +5934,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple-pushsleutel ontbreekt: start Hectometerpaal config."
+          }
+        }
+      }
+    },
+    "Apple-toestellen met meldingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple devices with notifications"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple-toestellen met meldingen"
           }
         }
       }
@@ -7426,6 +7570,22 @@
         }
       }
     },
+    "Bezoekers, per dag geteld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visitors, counted per day"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezoekers, per dag geteld"
+          }
+        }
+      }
+    },
     "Bij A-Alerts-bronnen staat nu ook Verkeer (NDW, Koyeb): je ziet of de verkeersservice werkt en krijgt een pushmelding als hij langer dan 30 minuten geen gegevens geeft": {
       "localizations": {
         "en": {
@@ -7518,6 +7678,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bij een nieuwe app kies je meteen of hij alleen Nederlands is: dan worden er geen Engelse teksten gemaakt"
+          }
+        }
+      }
+    },
+    "Bijgewerkt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijgewerkt"
           }
         }
       }
@@ -8226,6 +8402,22 @@
         }
       }
     },
+    "Bronnen: de staat van Open-Meteo, Weerlive, KNMI en de radar, en de KNMI-waarschuwingen van nu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources: the state of Open-Meteo, Weerlive, KNMI and the radar, and the current KNMI warnings"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bronnen: de staat van Open-Meteo, Weerlive, KNMI en de radar, en de KNMI-waarschuwingen van nu"
+          }
+        }
+      }
+    },
     "Bronnen: per databron of hij goed, traag of stuk is, de daglimieten, en schakelaars om functies zoals flitspalen, live verkeer en parkeren meteen voor iedereen uit of aan te zetten": {
       "localizations": {
         "en": {
@@ -8590,6 +8782,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Code"
+          }
+        }
+      }
+    },
+    "Code geel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code yellow"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code geel"
+          }
+        }
+      }
+    },
+    "Code oranje": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code orange"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code oranje"
+          }
+        }
+      }
+    },
+    "Code rood": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code red"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code rood"
           }
         }
       }
@@ -10290,6 +10530,22 @@
         }
       }
     },
+    "Deens": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danish"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deens"
+          }
+        }
+      }
+    },
     "Defensie": {
       "localizations": {
         "en": {
@@ -11618,6 +11874,22 @@
         }
       }
     },
+    "Duits": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "German"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duits"
+          }
+        }
+      }
+    },
     "Dupliceren": {
       "localizations": {
         "en": {
@@ -12222,6 +12494,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eerste downloads"
+          }
+        }
+      }
+    },
+    "Eigen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Own"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigen"
           }
         }
       }
@@ -13394,6 +13682,22 @@
         }
       }
     },
+    "Firebase (Android)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firebase (Android)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Firebase (Android)"
+          }
+        }
+      }
+    },
     "Flitspalen en trajectcontroles": {
       "localizations": {
         "en": {
@@ -13534,6 +13838,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Foutlogs"
+          }
+        }
+      }
+    },
+    "Frans": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "French"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frans"
           }
         }
       }
@@ -13934,6 +14254,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gedownload vanaf: %@"
+          }
+        }
+      }
+    },
+    "Geen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen"
           }
         }
       }
@@ -15198,6 +15534,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gevaarlijke zone"
+          }
+        }
+      }
+    },
+    "Gevolgde plaatsen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Followed places"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gevolgde plaatsen"
           }
         }
       }
@@ -16610,6 +16962,22 @@
         }
       }
     },
+    "Hoogste code": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highest code"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoogste code"
+          }
+        }
+      }
+    },
     "Hoogstens 200 adressen per mail. Ontvangers in BCC zien elkaar niet. Zonder Aan gaat de mail naar de afzender zelf, met de BCC-adressen verborgen.": {
       "localizations": {
         "en": {
@@ -17426,6 +17794,22 @@
         }
       }
     },
+    "Instellingen op de server": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings on the server"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Instellingen op de server"
+          }
+        }
+      }
+    },
     "Instellingen opslaan": {
       "localizations": {
         "en": {
@@ -17566,6 +17950,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inzichten: Push aan per platform (iOS, Android en Pasr Zakelijk) en of Android-push is ingericht"
+          }
+        }
+      }
+    },
+    "Italiaans": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Italian"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Italiaans"
           }
         }
       }
@@ -17854,6 +18254,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "K"
+          }
+        }
+      }
+    },
+    "KNMI": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KNMI"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KNMI"
+          }
+        }
+      }
+    },
+    "KNMI niet bereikbaar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KNMI not reachable"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KNMI niet bereikbaar"
+          }
+        }
+      }
+    },
+    "KNMI-waarschuwingen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KNMI warnings"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KNMI-waarschuwingen"
           }
         }
       }
@@ -20626,6 +21074,22 @@
         }
       }
     },
+    "Luchtkwaliteit en pollen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Air quality and pollen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Luchtkwaliteit en pollen"
+          }
+        }
+      }
+    },
     "Lukt niet": {
       "localizations": {
         "en": {
@@ -21630,6 +22094,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meldingen, waarschuwingen, push en statistieken"
+          }
+        }
+      }
+    },
+    "Meldingen: toestellen, alarmen per soort, een bericht sturen per platform en taal, en alle weeralarmen in één keer stilzetten": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications: devices, alerts per kind, send a message per platform and language, and pause all weather alerts at once"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldingen: toestellen, alarmen per soort, een bericht sturen per platform en taal, en alle weeralarmen in één keer stilzetten"
           }
         }
       }
@@ -23218,6 +23698,22 @@
         }
       }
     },
+    "Nieuw: Weerzo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: Weerzo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuw: Weerzo"
+          }
+        }
+      }
+    },
     "Nieuwe Android-installaties": {
       "localizations": {
         "en": {
@@ -23758,6 +24254,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nieuwe omgeving Weekdot (beheer.weekdot.com): downloads per platform (iPhone, iPad, Mac, Apple Watch uit App Store Connect en Android-downloadkliks op weekdot.com), per versie, per land en per dag, en actieve Android-installaties per versie"
+          }
+        }
+      }
+    },
+    "Nieuwe omgeving Weerzo met vier onderdelen: Statistieken van de weer-apps, Meldingen, Website en Bronnen. Zelfde inlog": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Weerzo environment with four parts: Statistics of the weather apps, Notifications, Website and Sources. Same sign-in"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe omgeving Weerzo met vier onderdelen: Statistieken van de weer-apps, Meldingen, Website en Bronnen. Zelfde inlog"
           }
         }
       }
@@ -24722,6 +25234,22 @@
         }
       }
     },
+    "Nog niets opgehaald.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing fetched yet."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog niets opgehaald."
+          }
+        }
+      }
+    },
     "Nog niets toegevoegd": {
       "localizations": {
         "en": {
@@ -24814,6 +25342,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nooit gezien"
+          }
+        }
+      }
+    },
+    "Noors": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Norwegian"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noors"
           }
         }
       }
@@ -25794,6 +26338,22 @@
         }
       }
     },
+    "Ontbreekt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ontbreekt"
+          }
+        }
+      }
+    },
     "Ontgrendel LRbeheer": {
       "localizations": {
         "en": {
@@ -25934,6 +26494,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Onvolledig langer dan 1 dag"
+          }
+        }
+      }
+    },
+    "Onweer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thunderstorms"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onweer"
           }
         }
       }
@@ -26430,6 +27006,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open voor dezelfde plaats"
+          }
+        }
+      }
+    },
+    "Open-Meteo (verwachting)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-Meteo (forecast)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-Meteo (verwachting)"
           }
         }
       }
@@ -27378,6 +27970,22 @@
         }
       }
     },
+    "Pagina's bekeken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages viewed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pagina's bekeken"
+          }
+        }
+      }
+    },
     "Pagina's en conversie": {
       "localizations": {
         "en": {
@@ -28258,6 +28866,38 @@
         }
       }
     },
+    "Plaatsen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Places"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plaatsen"
+          }
+        }
+      }
+    },
+    "Plaatsen zoeken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place search"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plaatsen zoeken"
+          }
+        }
+      }
+    },
     "Plaatsing": {
       "localizations": {
         "en": {
@@ -28270,6 +28910,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plaatsing"
+          }
+        }
+      }
+    },
+    "Plaatsnaam (OpenStreetMap)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place name (OpenStreetMap)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plaatsnaam (OpenStreetMap)"
           }
         }
       }
@@ -28334,6 +28990,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Politie"
+          }
+        }
+      }
+    },
+    "Pools": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Polish"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pools"
           }
         }
       }
@@ -29154,6 +29826,22 @@
         }
       }
     },
+    "RainViewer (radar)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RainViewer (radar)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RainViewer (radar)"
+          }
+        }
+      }
+    },
     "Recent": {
       "localizations": {
         "en": {
@@ -29230,6 +29918,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reeksen Website en Apple in de grafiek en de knop Apple-omzet bijwerken"
+          }
+        }
+      }
+    },
+    "Regenalarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rain alert"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenalarm"
           }
         }
       }
@@ -30366,6 +31070,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Soorten meldingen"
+          }
+        }
+      }
+    },
+    "Spaans": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spanish"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spaans"
           }
         }
       }
@@ -34866,6 +35586,22 @@
         }
       }
     },
+    "Ververs bronnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refresh sources"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ververs bronnen"
+          }
+        }
+      }
+    },
     "Ververs verkeer": {
       "localizations": {
         "en": {
@@ -36194,6 +36930,22 @@
         }
       }
     },
+    "Waarschuwingen nu of straks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warnings now or upcoming"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waarschuwingen nu of straks"
+          }
+        }
+      }
+    },
     "Waarschuwingen: NL-Alert, Burgernet en KNMI bekijken, verbergen of handmatig beëindigen": {
       "localizations": {
         "en": {
@@ -36206,6 +36958,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waarschuwingen: NL-Alert, Burgernet en KNMI bekijken, verbergen of handmatig beëindigen"
+          }
+        }
+      }
+    },
+    "Waarvan via Firebase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Of which via Firebase"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waarvan via Firebase"
           }
         }
       }
@@ -36882,6 +37650,22 @@
         }
       }
     },
+    "Weer-apps, alarmen, website en weerbronnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather apps, alerts, website and weather sources"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weer-apps, alarmen, website en weerbronnen"
+          }
+        }
+      }
+    },
     "Weerbeperking": {
       "localizations": {
         "en": {
@@ -36894,6 +37678,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weerbeperking"
+          }
+        }
+      }
+    },
+    "Weerbronnen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weather sources"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weerbronnen"
           }
         }
       }
@@ -36930,6 +37730,38 @@
         }
       }
     },
+    "Weerlive (actueel NL)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weerlive (current NL)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weerlive (actueel NL)"
+          }
+        }
+      }
+    },
+    "Weerlive-sleutel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weerlive key"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weerlive-sleutel"
+          }
+        }
+      }
+    },
     "Weerwaarschuwing": {
       "localizations": {
         "en": {
@@ -36942,6 +37774,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weerwaarschuwing"
+          }
+        }
+      }
+    },
+    "Weerzo-apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weerzo apps"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weerzo-apps"
           }
         }
       }
@@ -37634,6 +38482,22 @@
         }
       }
     },
+    "Zet je dit uit, dan krijgt niemand nog een regenalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you turn this off, nobody gets a rain alert, thunderstorm notice or KNMI warning. Messages you send below still go out."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet je dit uit, dan krijgt niemand nog een regenalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door."
+          }
+        }
+      }
+    },
     "Zet per weerartikel, Burgernet, AMBER Alert, NL-Alert en Vermist Kind zelf aan of het een liveblog is: dan staat er \"Liveblog\" bij en LIVEBLOG op de afbeelding (standaard uit). NL-Alert krijgt nu ook een artikel": {
       "localizations": {
         "en": {
@@ -38142,6 +39006,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Zwart"
+          }
+        }
+      }
+    },
+    "Zweeds": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swedish"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zweeds"
           }
         }
       }

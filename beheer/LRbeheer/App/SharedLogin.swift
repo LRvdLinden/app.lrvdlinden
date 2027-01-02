@@ -105,6 +105,14 @@ final class SharedLogin {
                 }
                 try await HectometerpaalStore.shared.signIn(user: user, password: password)
                 if let problem { throw problem }
+            // Weerzo: statistieken en eigen beheer, net als Hectometerpaal
+            case .weerzo:
+                var problem: Error?
+                if !StatsAuth.shared.isSignedIn {
+                    do { try await StatsAuth.shared.signIn(user: user, password: password) } catch { problem = error }
+                }
+                try await WeerzoStore.shared.signIn(user: user, password: password)
+                if let problem { throw problem }
             case .standr: try await StandrStore.shared.signIn(user: user, password: password)
                 Task { await StandrStore.shared.load() }
             }

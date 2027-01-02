@@ -6,7 +6,7 @@ import TunrKit
 
 /// De beheeromgevingen, in de vaste volgorde van het overzicht (nieuwe omgevingen achteraan).
 enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
-    case lrvdlinden, pixelforges, bingr, tunr, pasr, p2000, bekendr, noodpakket, pairr, heli112, weekdot, standr, backuptools, laadvrij, routevrij, hectometerpaal
+    case lrvdlinden, pixelforges, bingr, tunr, pasr, p2000, bekendr, noodpakket, pairr, heli112, weekdot, standr, backuptools, laadvrij, routevrij, hectometerpaal, weerzo
 
     var id: String { rawValue }
 
@@ -28,6 +28,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .laadvrij: "Laadvrij"
         case .routevrij: "Routevrij"
         case .hectometerpaal: "Hectometerpaal"
+        case .weerzo: "Weerzo"
         }
     }
 
@@ -50,6 +51,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .laadvrij: "Downloads, bronnen, navigatie en laadpalen"
         case .routevrij: "Downloads, website, navigatie en bronnen"
         case .hectometerpaal: "Paalvinder-app, pushberichten en website"
+        case .weerzo: "Weer-apps, alarmen, website en weerbronnen"
         }
     }
 
@@ -71,6 +73,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .laadvrij: "laadvrij.lrvdlinden.app"
         case .routevrij: "routevrij.lrvdlinden.app"
         case .hectometerpaal: "hectometerpaal.lrvdlinden.app"
+        case .weerzo: "weerzo.lrvdlinden.app"
         }
     }
 
@@ -92,6 +95,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .backuptools: Color(light: 0x2747E8, dark: 0x8A9DFF)
         case .laadvrij, .routevrij: Color(light: 0x5B2CC9, dark: 0xB79CF7)
         case .hectometerpaal: Color(light: 0x00703C, dark: 0x4CC98A)
+        case .weerzo: Color(light: 0x2E7CF6, dark: 0x5C9BFF)
         }
     }
 
@@ -123,6 +127,8 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
             || (url.host?.lowercased() == "stats.lrvdlinden.app" && (url.fragment ?? "").hasPrefix("routevrij"))
         case .hectometerpaal: return url.host?.lowercased() == "hectometerpaal.lrvdlinden.app"
             || (url.host?.lowercased() == "stats.lrvdlinden.app" && (url.fragment ?? "").hasPrefix("hectometerpaal"))
+        case .weerzo: return url.host?.lowercased() == "weerzo.lrvdlinden.app"
+            || (url.host?.lowercased() == "stats.lrvdlinden.app" && (url.fragment ?? "").hasPrefix("weerzo"))
         }
     }
 
@@ -145,13 +151,14 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         // Routevrij deelt de server van Laadvrij, dus ook die sessie
         case .laadvrij, .routevrij: StatsAuth.shared.isSignedIn && LaadvrijStore.shared.isSignedIn
         case .hectometerpaal: StatsAuth.shared.isSignedIn && HectometerpaalStore.shared.isSignedIn
+        case .weerzo: StatsAuth.shared.isSignedIn && WeerzoStore.shared.isSignedIn
         }
     }
 
     /// Weergave die de oorspronkelijke app afdwong (Bingr, Tunr en Pasr waren altijd donker).
     @MainActor var forcedScheme: ColorScheme? {
         switch self {
-        case .lrvdlinden, .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .weekdot, .standr, .backuptools, .laadvrij, .routevrij, .hectometerpaal: nil
+        case .lrvdlinden, .pixelforges, .bekendr, .noodpakket, .pairr, .heli112, .weekdot, .standr, .backuptools, .laadvrij, .routevrij, .hectometerpaal, .weerzo: nil
         case .bingr: BingrEnvironment.colorScheme
         case .tunr: TunrEnvironment.colorScheme
         case .pasr: PasrEnvironment.colorScheme
@@ -178,6 +185,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .laadvrij: LaadvrijRoot()
         case .routevrij: RoutevrijRoot()
         case .hectometerpaal: HectometerpaalRoot()
+        case .weerzo: WeerzoRoot()
         }
     }
 
@@ -198,6 +206,8 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .routevrij: LaadvrijStore.shared.openLink(url, app: .routevrij)
         // hectometerpaal.lrvdlinden.app/beheer/#push of lrbeheer://hectometerpaal/push
         case .hectometerpaal: HectometerpaalStore.shared.openLink(url)
+        // weerzo.lrvdlinden.app/beheer/#push of lrbeheer://weerzo/push
+        case .weerzo: WeerzoStore.shared.openLink(url)
         case .bingr: BingrEnvironment.open(url)
         case .tunr: TunrEnvironment.open(url)
         case .pasr: PasrEnvironment.open(url)
