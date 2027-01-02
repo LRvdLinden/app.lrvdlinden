@@ -23746,18 +23746,18 @@
         }
       }
     },
-    "Nieuw: Weerzo": {
+    "Nieuw: WeerZo": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New: Weerzo"
+            "value": "New: WeerZo"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nieuw: Weerzo"
+            "value": "Nieuw: WeerZo"
           }
         }
       }
@@ -24306,18 +24306,18 @@
         }
       }
     },
-    "Nieuwe omgeving Weerzo met vier onderdelen: Statistieken van de weer-apps, Meldingen, Website en Bronnen. Zelfde inlog": {
+    "Nieuwe omgeving WeerZo met vier onderdelen: Statistieken van de weer-apps, Meldingen, Website en Bronnen. Zelfde inlog": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New Weerzo environment with four parts: Statistics of the weather apps, Notifications, Website and Sources. Same sign-in"
+            "value": "New WeerZo environment with four parts: Statistics of the weather apps, Notifications, Website and Sources. Same sign-in"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nieuwe omgeving Weerzo met vier onderdelen: Statistieken van de weer-apps, Meldingen, Website en Bronnen. Zelfde inlog"
+            "value": "Nieuwe omgeving WeerZo met vier onderdelen: Statistieken van de weer-apps, Meldingen, Website en Bronnen. Zelfde inlog"
           }
         }
       }
@@ -37714,6 +37714,22 @@
         }
       }
     },
+    "WeerZo-apps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WeerZo apps"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WeerZo-apps"
+          }
+        }
+      }
+    },
     "Weerbeperking": {
       "localizations": {
         "en": {
@@ -37822,22 +37838,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weerwaarschuwing"
-          }
-        }
-      }
-    },
-    "Weerzo-apps": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weerzo apps"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weerzo-apps"
           }
         }
       }

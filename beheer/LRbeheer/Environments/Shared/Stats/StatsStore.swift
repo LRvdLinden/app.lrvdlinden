@@ -204,7 +204,7 @@ struct StatsApp: Identifiable, Hashable {
         StatsApp(id: "laadvrij", env: "laadvrij", name: "Laadvrij", android: true, site: "https://laadvrij.lrvdlinden.app", color: 0x5B2CC9),
         StatsApp(id: "routevrij", env: "routevrij", name: "Routevrij", android: true, site: "https://routevrij.lrvdlinden.app", color: 0x5B2CC9),
         StatsApp(id: "hectometerpaal", env: "hectometerpaal", name: "Paalvinder", android: true, site: "https://hectometerpaal.lrvdlinden.app", color: 0x00703C),
-        StatsApp(id: "weerzo", env: "weerzo", name: "Weerzo", android: true, site: "https://weerzo.lrvdlinden.app", color: 0x2E7CF6),
+        StatsApp(id: "weerzo", env: "weerzo", name: "WeerZo", android: true, site: "https://weerzo.lrvdlinden.app", color: 0x2E7CF6),
     ]
 
     static func find(_ id: String) -> StatsApp? { all.first { $0.id == id } }

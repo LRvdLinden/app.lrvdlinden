@@ -81,7 +81,7 @@ private struct WeerzoPushView: View {
         List {
             WeerzoStatus(store: store)
             if let app, let push {
-                Section("Weerzo-apps") {
+                Section("WeerZo-apps") {
                     row("Actief vandaag", app["actief"]["dag"].int)
                     row("Actief in 30 dagen", app["actief"]["maand"].int)
                     row("Apple-toestellen met meldingen", app["toestellen"]["ios"].int)

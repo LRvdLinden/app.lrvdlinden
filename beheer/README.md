@@ -89,7 +89,7 @@ originele code.
 
 - **Splash** (±1 s, geen netwerk) → **vergrendeling** met Face ID (Instellingen → *Vergrendelen met Face ID*) →
   **overzicht** met de omgevingen in vaste volgorde: LRvdLinden, PixelForges, Bingr, Tunr, Pasr, P2000 Apeldoorn, Bekendr,
-  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, Laadvrij, Routevrij, Hectometerpaal, Weerzo, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
+  Noodpakket, Pairr, 112Heli, Weekdot, Standr, BackupTools, Laadvrij, Routevrij, Hectometerpaal, WeerZo, elk met eigen logo, of je ingelogd bent en welke het laatst gebruikt is.
 - **Wisselen**: bovenin elke omgeving staat de omgevingskiezer (logo + naam + ⌄, en op brede schermen de andere logo's).
   Eén tik wisselt direct, zonder terug naar het overzicht. De actieve omgeving is altijd zichtbaar (naam, logo en een
   lijn in de kleur van de omgeving).
@@ -516,7 +516,7 @@ Drie onderdelen (`LRbeheer/Environments/Hectometerpaal/`). De app heet Paalvinde
 
 Links: `lrbeheer://hectometerpaal/push`, `/site` en `hectometerpaal.lrvdlinden.app/beheer/#push`.
 
-### Weerzo (stats.lrvdlinden.app en weerzo.lrvdlinden.app/beheer)
+### WeerZo (stats.lrvdlinden.app en weerzo.lrvdlinden.app/beheer)
 
 Vier onderdelen (`LRbeheer/Environments/Weerzo/`). Weer-apps voor iPhone, iPad, Mac, Apple Watch en Android; het app-id in stats is `weerzo`.
 

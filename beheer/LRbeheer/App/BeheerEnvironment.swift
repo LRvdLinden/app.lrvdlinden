@@ -28,7 +28,7 @@ enum BeheerEnvironment: String, CaseIterable, Identifiable, Codable {
         case .laadvrij: "Laadvrij"
         case .routevrij: "Routevrij"
         case .hectometerpaal: "Hectometerpaal"
-        case .weerzo: "Weerzo"
+        case .weerzo: "WeerZo"
         }
     }
 

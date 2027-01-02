@@ -92,8 +92,8 @@ struct WhatsNewView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section("Nieuw: Weerzo") {
-                    Label("Nieuwe omgeving Weerzo met vier onderdelen: Statistieken van de weer-apps, Meldingen, Website en Bronnen. Zelfde inlog", systemImage: "cloud.sun.rain.fill")
+                Section("Nieuw: WeerZo") {
+                    Label("Nieuwe omgeving WeerZo met vier onderdelen: Statistieken van de weer-apps, Meldingen, Website en Bronnen. Zelfde inlog", systemImage: "cloud.sun.rain.fill")
                     Label("Meldingen: toestellen, alarmen per soort, een bericht sturen per platform en taal, en alle weeralarmen in één keer stilzetten", systemImage: "bell.badge")
                     Label("Bronnen: de staat van Open-Meteo, Weerlive, KNMI en de radar, en de KNMI-waarschuwingen van nu", systemImage: "antenna.radiowaves.left.and.right")
                 }
