@@ -2518,6 +2518,9 @@
   "Weerlive (actueel NL)": "Weerlive (current NL)",
   "Weerlive-sleutel": "Weerlive key",
   "Weerzo-apps": "Weerzo apps",
-  "Zet je dit uit, dan krijgt niemand nog een regenalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door.": "If you turn this off, nobody gets a rain alert, thunderstorm notice or KNMI warning. Messages you send below still go out.",
-  "Zweeds": "Swedish"
+  "Zweeds": "Swedish",
+  "KNMI-waarschuwing": "KNMI warning",
+  "Krabalarm": "Scraping alert",
+  "Beheer": "Admin",
+  "Zet je dit uit, dan krijgt niemand nog een regenalarm, krabalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door.": "If you turn this off, nobody gets a rain alert, scraping alert, thunderstorm notice or KNMI warning. Messages you send below still go out."
 }

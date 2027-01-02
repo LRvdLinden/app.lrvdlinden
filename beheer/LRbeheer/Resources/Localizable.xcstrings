@@ -6290,6 +6290,22 @@
         }
       }
     },
+    "Beheer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Admin"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beheer"
+          }
+        }
+      }
+    },
     "Beheer op het web": {
       "localizations": {
         "en": {
@@ -18290,6 +18306,22 @@
         }
       }
     },
+    "KNMI-waarschuwing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KNMI warning"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KNMI-waarschuwing"
+          }
+        }
+      }
+    },
     "KNMI-waarschuwingen": {
       "localizations": {
         "en": {
@@ -19438,6 +19470,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kortingscodes genereren (droog en echt) met de totalen"
+          }
+        }
+      }
+    },
+    "Krabalarm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scraping alert"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krabalarm"
           }
         }
       }
@@ -38482,18 +38530,18 @@
         }
       }
     },
-    "Zet je dit uit, dan krijgt niemand nog een regenalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door.": {
+    "Zet je dit uit, dan krijgt niemand nog een regenalarm, krabalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If you turn this off, nobody gets a rain alert, thunderstorm notice or KNMI warning. Messages you send below still go out."
+            "value": "If you turn this off, nobody gets a rain alert, scraping alert, thunderstorm notice or KNMI warning. Messages you send below still go out."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zet je dit uit, dan krijgt niemand nog een regenalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door."
+            "value": "Zet je dit uit, dan krijgt niemand nog een regenalarm, krabalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door."
           }
         }
       }

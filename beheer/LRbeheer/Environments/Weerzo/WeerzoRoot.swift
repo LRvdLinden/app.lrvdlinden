@@ -74,7 +74,7 @@ private struct WeerzoPushView: View {
     @State private var result: String?
     private static let languages: [(String, LocalizedStringKey)] = [("", "Alle talen"), ("nl", "Nederlands"), ("en", "Engels"), ("de", "Duits"), ("fr", "Frans"), ("es", "Spaans"),
                                                                     ("it", "Italiaans"), ("sv", "Zweeds"), ("no", "Noors"), ("da", "Deens"), ("pl", "Pools")]
-    private static let kinds: [String: LocalizedStringKey] = ["regen": "Regenalarm", "onweer": "Onweer", "knmi": "KNMI", "beheer": "Bericht", "test": "Test"]
+    private static let kinds: [String: LocalizedStringKey] = ["regen": "Regenalarm", "onweer": "Onweer", "knmi": "KNMI-waarschuwing", "krabben": "Krabalarm", "beheer": "Beheer", "test": "Test"]
 
     var body: some View {
         let app = store.data?["app"], push = app?["push"]
@@ -92,7 +92,8 @@ private struct WeerzoPushView: View {
                 Section("Alarmen aan") {
                     row("Regenalarm", app["alarmen"]["regen"].int)
                     row("Onweer", app["alarmen"]["onweer"].int)
-                    row("KNMI-waarschuwingen", app["alarmen"]["knmi"].int)
+                    row("KNMI-waarschuwing", app["alarmen"]["knmi"].int)
+                    row("Krabalarm", app["alarmen"]["krabben"].int)
                 }
                 Section {
                     Toggle("Pushmeldingen", isOn: Binding(get: { push["aan"].bool ?? true }, set: { on in Task { await store.setPush(on) } })).disabled(store.busy)
@@ -100,7 +101,7 @@ private struct WeerzoPushView: View {
                     LabeledContent("Firebase (Android)") { Text(push["fcm"].bool == true ? "Ingesteld" : "Niet ingesteld").foregroundStyle(push["fcm"].bool == true ? Theme.good : .secondary) }
                     if let last = push["cron"].date { LabeledContent("Minuuttaak op de server") { Text(last, style: .relative) } } else { Label("De minuuttaak op de server heeft nog niet gedraaid.", systemImage: "clock.badge.exclamationmark").foregroundStyle(Theme.bad) }
                     row("In de wachtrij", push["wachtrij"].int)
-                } footer: { Text("Zet je dit uit, dan krijgt niemand nog een regenalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door.") }
+                } footer: { Text("Zet je dit uit, dan krijgt niemand nog een regenalarm, krabalarm, onweersmelding of KNMI-waarschuwing. Berichten die je hieronder stuurt, gaan wel door.") }
                 Section("Bericht sturen") {
                     TextField("Titel", text: $title)
                     TextField("Tekst", text: $text, axis: .vertical).lineLimit(2...6)

@@ -523,7 +523,7 @@ Vier onderdelen (`LRbeheer/Environments/Weerzo/`). Weer-apps voor iPhone, iPad, 
 | Functie | LRbeheer | Web |
 | --- | --- | --- |
 | Statistieken: App Store, Android, TestFlight, reviews en weekoverzicht | ✓ | ✓ (stats.lrvdlinden.app/#weerzo) |
-| Meldingen: toestellen (Apple, Android, Firebase), alarmen per soort, talen, versies, gevolgde plaatsen, noodrem, bericht sturen per platform en taal, verzonden | ✓ | ✓ |
+| Meldingen: toestellen (Apple, Android, Firebase), alarmen per soort (regen, onweer, KNMI, krabben), talen, versies, gevolgde plaatsen, noodrem, bericht sturen per platform en taal, verzonden | ✓ | ✓ |
 | Website: bezoek, pagina's, plaatsen, knoppen, apparaat, API-gebruik | ✓ (totalen en lijsten) | ✓ (ook grafiek per dag) |
 | Bronnen: Open-Meteo, Weerlive, KNMI, radar, luchtkwaliteit; KNMI-stand; verversen | ✓ | ✓ |
 | Instellingen op de server: APNs, Firebase, Weerlive-sleutel, minuuttaak | ✓ | ✓ |
